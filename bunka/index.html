@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>分荷チェック</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+    background: #f4f4f2;
+    color: #1a1a1a;
+    padding-bottom: 110px;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: #ffffff;
+    border-bottom: 1px solid #ddd;
+    padding: 8px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  #dateLabel { font-size: 20px; font-weight: 700; white-space: nowrap; }
+  .headerBtns { display: flex; gap: 8px; }
+  .hbtn {
+    font-size: 17px; font-weight: 700;
+    padding: 10px 14px; border-radius: 10px;
+    border: 2px solid #1a7a3c; background: #1a7a3c; color: #fff;
+    cursor: pointer; white-space: nowrap;
+  }
+  .hbtn.sub { background: #fff; color: #1a7a3c; }
+  #summary {
+    padding: 8px 16px 2px;
+    font-size: 18px; font-weight: 700; color: #444;
+  }
+  #list { padding: 8px 10px; display: flex; flex-direction: column; gap: 8px; }
+  .card {
+    position: relative;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    height: 96px;
+    padding: 10px 14px;
+    display: flex; align-items: flex-start; gap: 12px;
+    cursor: pointer;
+    user-select: none; -webkit-user-select: none;
+  }
+  .card.selected { background: #dff3e4; border-color: #1a7a3c; }
+  .card.done { background: #e8e8e8; color: #888; }
+  .okiba {
+    font-size: 26px; font-weight: 800; line-height: 1.1;
+    min-width: 74px; padding-top: 2px;
+  }
+  .main { flex: 1; min-width: 0; }
+  .hinmei {
+    font-size: 27px; font-weight: 800; line-height: 1.15;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sub {
+    font-size: 17px; color: #555; margin-top: 5px; line-height: 1.2;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .card.done .sub { color: #999; }
+  .right { text-align: right; min-width: 86px; }
+  .hako { font-size: 36px; font-weight: 800; line-height: 1; }
+  .hako .unit { font-size: 18px; font-weight: 700; margin-left: 2px; }
+  .irisu { font-size: 16px; font-weight: 700; color: #555; margin-top: 4px; }
+  .card.done .irisu { color: #999; }
+  .check {
+    position: absolute; right: 12px; bottom: 10px;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 3px solid #bbb; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 800; color: #fff;
+  }
+  .card.selected .check { background: #1a7a3c; border-color: #1a7a3c; }
+  .card.done .check { background: #999; border-color: #999; }
+  .stamp {
+    position: absolute; right: 64px; bottom: 8px;
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 3px solid #c73e2e; color: #c73e2e;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 800;
+    transform: rotate(-12deg);
+    background: rgba(255,255,255,0.55);
+    pointer-events: none;
+  }
+  #bottomBar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    background: rgba(255,255,255,0.97);
+    border-top: 1px solid #ddd;
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+    display: none; gap: 10px; align-items: center;
+  }
+  #modeBtn {
+    flex: 1;
+    font-size: 21px; font-weight: 800;
+    padding: 16px 10px; border-radius: 12px;
+    border: none; background: #1a7a3c; color: #fff; cursor: pointer;
+  }
+  #modeBtn.disabled { background: #bbb; }
+  #remainLabel { font-size: 20px; font-weight: 800; white-space: nowrap; }
+  #howto {
+    margin: 14px; padding: 20px 18px;
+    background: #fff; border: 1px solid #e0e0e0; border-radius: 14px;
+    font-size: 21px; line-height: 1.7;
+  }
+  #howto h1 { font-size: 26px; margin: 0 0 12px; }
+  #howto ol { margin: 0; padding-left: 1.4em; }
+  #howto .note { font-size: 17px; color: #555; margin-top: 14px; line-height: 1.6; }
+  #msg {
+    margin: 10px 14px 0; padding: 14px 16px;
+    background: #fff3e0; border: 1px solid #e0a030; border-radius: 12px;
+    font-size: 19px; font-weight: 700; display: none;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div id="dateLabel">分荷チェック</div>
+  <div class="headerBtns">
+    <button class="hbtn sub" id="howtoBtn" type="button">使い方</button>
+    <button class="hbtn" id="loadBtn" type="button">CSVを読み込む</button>
+  </div>
+</header>
+<input type="file" id="fileInput" accept=".csv,text/csv" style="display:none">
+<div id="msg"></div>
+<div id="howto">
+  <h1>使い方</h1>
+  <ol>
+    <li>大田市場ナビシステムで「分荷案内」を開く</li>
+    <li>右上のメニュー（三本線）から「CSV出力」を選んで保存する</li>
+    <li>このページの「CSVを読み込む」を押して、そのファイルを選ぶ</li>
+  </ol>
+  <div class="note">
+    読み込んだデータとチェックの状態は、このiPhoneの中に保存されます。次に開いたときもそのまま残っています。新しい日の分は、またCSVを読み込んでください。
+  </div>
+</div>
+<div id="summary"></div>
+<div id="list"></div>
+<div id="bottomBar">
+  <div id="remainLabel"></div>
+  <button id="modeBtn" type="button"></button>
+</div>
+
+<script>
+"use strict";
+// === PURE-BEGIN ===
+// CSVテキスト（デコード済み）を分荷データに変換する純粋関数群。
+// ブラウザでもNodeでの検証でも同じコードを使う。
+
+function parseCSVText(text) {
+  // クォート対応のCSVパーサ。行の配列（各行はセルの配列）を返す。
+  var rows = [];
+  var row = [];
+  var cell = "";
+  var inQuotes = false;
+  var i = 0;
+  var n = text.length;
+  if (n > 0 && text.charCodeAt(0) === 0xFEFF) i = 1; // BOM除去
+  for (; i < n; i++) {
+    var c = text[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { cell += '"'; i++; }
+        else inQuotes = false;
+      } else {
+        cell += c;
+      }
+    } else if (c === '"') {
+      inQuotes = true;
+    } else if (c === ",") {
+      row.push(cell); cell = "";
+    } else if (c === "\r") {
+      // 次の \n で行確定
+    } else if (c === "\n") {
+      row.push(cell); cell = "";
+      rows.push(row); row = [];
+    } else {
+      cell += c;
+    }
+  }
+  if (cell !== "" || row.length > 0) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+function cleanName(s) {
+  // 字間調整の全角スペース・空白を除去
+  return (s || "").replace(/[\s　]+/g, "");
+}
+
+function cleanTrim(s) {
+  return (s || "").replace(/^[\s　]+|[\s　]+$/g, "").replace(/[\s　]+/g, " ");
+}
+
+function truncate8(s) {
+  var chars = Array.from(s || "");
+  if (chars.length <= 8) return s;
+  return chars.slice(0, 8).join("") + "…";
+}
+
+function toNum(s) {
+  var v = parseFloat((s || "").replace(/,/g, ""));
+  return isNaN(v) ? 0 : v;
+}
+
+// CSVテキスト → { date: "2026-12-11", items: [...] }。失敗時は null。
+function bunkaFromCSVText(text) {
+  var rows = parseCSVText(text);
+  if (rows.length < 2) return null;
+  var header = rows[0].map(function (h) { return cleanTrim(h); });
+  function col(name) { return header.indexOf(name); }
+  var idx = {
+    date: col("荷渡日"),
+    okiba: col("置場コード"),
+    hinmei: col("品名"),
+    nushi: col("荷主名（漢字）"),
+    sanchi: col("原産地名"),
+    tokkyu: col("等級"),
+    kaikyuu: col("階級"),
+    irisu: col("入数"),
+    hako: col("梱数（箱数）")
+  };
+  if (idx.okiba < 0 || idx.hinmei < 0 || idx.hako < 0) return null;
+
+  var items = [];
+  var dateStr = "";
+  var seen = {};
+  for (var r = 1; r < rows.length; r++) {
+    var row = rows[r];
+    if (!row || row.length < 2) continue;
+    var hinmei = cleanName(row[idx.hinmei]);
+    var okiba = cleanTrim(row[idx.okiba]);
+    if (!hinmei && !okiba) continue;
+    if (!dateStr && idx.date >= 0) {
+      var d = cleanTrim(row[idx.date]).replace(/\D/g, "");
+      if (d.length === 8) dateStr = d.slice(0, 4) + "-" + d.slice(4, 6) + "-" + d.slice(6, 8);
+    }
+    var item = {
+      okiba: okiba,
+      hinmei: hinmei,
+      nushi: idx.nushi >= 0 ? cleanName(row[idx.nushi]) : "",
+      sanchi: idx.sanchi >= 0 ? cleanName(row[idx.sanchi]) : "",
+      tokkyu: idx.tokkyu >= 0 ? cleanName(row[idx.tokkyu]) : "",
+      kaikyuu: idx.kaikyuu >= 0 ? cleanName(row[idx.kaikyuu]) : "",
+      irisu: idx.irisu >= 0 ? toNum(row[idx.irisu]) : 1,
+      hako: toNum(row[idx.hako])
+    };
+    if (!item.irisu) item.irisu = 1;
+    var baseId = [item.okiba, item.hinmei, item.nushi, item.tokkyu, item.kaikyuu, item.irisu, item.hako].join("|");
+    var count = seen[baseId] || 0;
+    seen[baseId] = count + 1;
+    item.id = baseId + "#" + count;
+    items.push(item);
+  }
+  if (items.length === 0) return null;
+  return { date: dateStr, items: items };
+}
+// === PURE-END ===
+
+// ===== ここからブラウザ用 =====
+var DATA_KEY = "bunka-standalone-data";
+var STATE_PREFIX = "bunka-standalone-state-";
+
+var current = null; // { date, items }
+var state = { mode: "select", selected: [], done: [] };
+var howtoVisible = false;
+
+function $(id) { return document.getElementById(id); }
+
+function saveData() {
+  try { localStorage.setItem(DATA_KEY, JSON.stringify(current)); } catch (e) {}
+}
+function loadData() {
+  try {
+    var raw = localStorage.getItem(DATA_KEY);
+    if (raw) current = JSON.parse(raw);
+  } catch (e) { current = null; }
+}
+function saveState() {
+  if (!current || !current.date) return;
+  try { localStorage.setItem(STATE_PREFIX + current.date, JSON.stringify(state)); } catch (e) {}
+}
+function loadState() {
+  state = { mode: "select", selected: [], done: [] };
+  if (!current || !current.date) return;
+  try {
+    var raw = localStorage.getItem(STATE_PREFIX + current.date);
+    if (raw) {
+      var s = JSON.parse(raw);
+      if (s && (s.mode === "select" || s.mode === "pickup")) state = s;
+    }
+  } catch (e) {}
+}
+
+function dateLabelText(dateStr) {
+  if (!dateStr) return "分荷チェック";
+  var p = dateStr.split("-");
+  var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  var youbi = ["日", "月", "火", "水", "木", "金", "土"][d.getDay()];
+  return Number(p[1]) + "月" + Number(p[2]) + "日（" + youbi + "）";
+}
+
+function showMsg(text) {
+  var el = $("msg");
+  if (text) { el.textContent = text; el.style.display = "block"; }
+  else { el.style.display = "none"; }
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+
+function render() {
+  var hasData = !!(current && current.items && current.items.length);
+  $("dateLabel").textContent = hasData ? dateLabelText(current.date) : "分荷チェック";
+  $("howto").style.display = (!hasData || howtoVisible) ? "block" : "none";
+  $("bottomBar").style.display = hasData ? "flex" : "none";
+  $("summary").style.display = hasData ? "block" : "none";
+
+  var list = $("list");
+  list.innerHTML = "";
+  if (!hasData) { $("summary").textContent = ""; return; }
+
+  var totalHako = current.items.reduce(function (a, it) { return a + it.hako; }, 0);
+  var selSet = {};
+  state.selected.forEach(function (id) { selSet[id] = true; });
+  var doneSet = {};
+  state.done.forEach(function (id) { doneSet[id] = true; });
+
+  var visible = current.items.filter(function (it) {
+    return state.mode === "select" || selSet[it.id];
+  });
+
+  if (state.mode === "select") {
+    $("summary").textContent = current.items.length + "件・" + totalHako + "箱　集荷する品目をタップで選んでね";
+    $("remainLabel").textContent = "";
+    var btn = $("modeBtn");
+    btn.textContent = "チェックした" + state.selected.length + "件だけ表示";
+    btn.className = state.selected.length ? "" : "disabled";
+  } else {
+    var remain = visible.filter(function (it) { return !doneSet[it.id]; }).length;
+    $("summary").textContent = "集荷する品目 " + visible.length + "件";
+    $("remainLabel").textContent = "残り " + remain + "件";
+    var btn2 = $("modeBtn");
+    btn2.textContent = "全表示に戻す";
+    btn2.className = "";
+  }
+
+  visible.forEach(function (it) {
+    var card = document.createElement("div");
+    var cls = "card";
+    if (state.mode === "select" && selSet[it.id]) cls += " selected";
+    if (state.mode === "pickup" && doneSet[it.id]) cls += " done";
+    card.className = cls;
+
+    var subParts = [it.tokkyu, it.kaikyuu, it.sanchi, truncate8(it.nushi)]
+      .filter(function (x) { return x; }).join("・");
+
+    var checkMark = "";
+    if (state.mode === "select" && selSet[it.id]) checkMark = "✓";
+    if (state.mode === "pickup" && doneSet[it.id]) checkMark = "✓";
+
+    card.innerHTML =
+      '<div class="okiba">' + esc(it.okiba) + "</div>" +
+      '<div class="main">' +
+        '<div class="hinmei">' + esc(it.hinmei) + "</div>" +
+        '<div class="sub">' + esc(subParts) + "</div>" +
+      "</div>" +
+      '<div class="right">' +
+        '<div class="hako">' + it.hako + '<span class="unit">箱</span></div>' +
+        '<div class="irisu">入数' + it.irisu + "</div>" +
+      "</div>" +
+      (state.mode === "pickup" && doneSet[it.id] ? '<div class="stamp">済</div>' : "") +
+      '<div class="check">' + checkMark + "</div>";
+
+    card.addEventListener("click", function () { onCardTap(it.id); });
+    list.appendChild(card);
+  });
+
+  if (state.mode === "pickup" && visible.length === 0) {
+    var empty = document.createElement("div");
+    empty.style.cssText = "font-size:21px;font-weight:700;padding:20px 6px;";
+    empty.textContent = "選択された品目がありません。「全表示に戻す」で選び直してね。";
+    list.appendChild(empty);
+  }
+}
+
+function toggleIn(arr, id) {
+  var i = arr.indexOf(id);
+  if (i >= 0) arr.splice(i, 1); else arr.push(id);
+}
+
+function onCardTap(id) {
+  if (state.mode === "select") toggleIn(state.selected, id);
+  else toggleIn(state.done, id);
+  saveState();
+  render();
+}
+
+$("modeBtn").addEventListener("click", function () {
+  if (state.mode === "select") {
+    if (!state.selected.length) {
+      showMsg("先に集荷する品目をタップで選んでね。");
+      return;
+    }
+    state.mode = "pickup";
+  } else {
+    state.mode = "select";
+  }
+  showMsg("");
+  saveState();
+  render();
+  window.scrollTo(0, 0);
+});
+
+$("howtoBtn").addEventListener("click", function () {
+  howtoVisible = !howtoVisible;
+  render();
+});
+
+$("loadBtn").addEventListener("click", function () {
+  $("fileInput").click();
+});
+
+$("fileInput").addEventListener("change", function (ev) {
+  var file = ev.target.files && ev.target.files[0];
+  ev.target.value = "";
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    var buf = reader.result;
+    var text = new TextDecoder("shift-jis").decode(buf);
+    var parsed = bunkaFromCSVText(text);
+    if (!parsed) {
+      // 念のためUTF-8でも試す
+      text = new TextDecoder("utf-8").decode(buf);
+      parsed = bunkaFromCSVText(text);
+    }
+    if (!parsed) {
+      showMsg("このファイルは分荷のCSVとして読み込めなかったよ。ナビシステムの「CSV出力」のファイルか確認してね。");
+      return;
+    }
+    current = parsed;
+    saveData();
+    loadState();
+    howtoVisible = false;
+    showMsg("");
+    render();
+    window.scrollTo(0, 0);
+  };
+  reader.onerror = function () {
+    showMsg("ファイルが読めなかったよ。もう一度試してね。");
+  };
+  reader.readAsArrayBuffer(file);
+});
+
+// 起動時：保存済みデータと状態を復元
+loadData();
+loadState();
+render();
+</script>
+</body>
+</html>
