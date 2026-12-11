@@ -122,12 +122,35 @@
     background: #fff3e0; border: 1px solid #e0a030; border-radius: 12px;
     font-size: 19px; font-weight: 700; display: none;
   }
+  /* ふつうサイズ（老眼じゃない人向け） */
+  body.compact { padding-bottom: 84px; }
+  body.compact #dateLabel { font-size: 17px; }
+  body.compact .hbtn { font-size: 14px; padding: 8px 10px; }
+  body.compact #summary { font-size: 14px; padding: 6px 14px 0; }
+  body.compact #list { gap: 5px; padding: 6px 8px; }
+  body.compact .card { height: 58px; padding: 5px 10px; border-radius: 9px; }
+  body.compact .row1 { gap: 8px; }
+  body.compact .okiba { font-size: 19px; }
+  body.compact .hinmei { font-size: 18px; }
+  body.compact .hako { font-size: 23px; }
+  body.compact .hako .unit { font-size: 13px; }
+  body.compact .row2 { margin-top: 1px; }
+  body.compact .sub { font-size: 13px; max-height: 1.25em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.compact .irisu { font-size: 15px; margin-right: 40px; }
+  body.compact .irisu small { font-size: 11px; }
+  body.compact .check { width: 30px; height: 30px; font-size: 18px; right: 8px; bottom: 6px; border-width: 2px; }
+  body.compact .stamp { width: 34px; height: 34px; font-size: 18px; right: 84px; bottom: 4px; border-width: 2px; }
+  body.compact #modeBtn { font-size: 17px; padding: 12px 10px; }
+  body.compact #remainLabel { font-size: 16px; }
+  body.compact #howto { font-size: 16px; }
+  body.compact #howto h1 { font-size: 20px; }
 </style>
 </head>
 <body>
 <header>
   <div id="dateLabel">分荷チェック</div>
   <div class="headerBtns">
+    <button class="hbtn sub" id="sizeBtn" type="button">ふつうサイズ</button>
     <button class="hbtn sub" id="howtoBtn" type="button">使い方</button>
     <button class="hbtn" id="loadBtn" type="button">CSVを読み込む</button>
   </div>
@@ -430,6 +453,17 @@ $("howtoBtn").addEventListener("click", function () {
   howtoVisible = !howtoVisible;
   render();
 });
+
+var SIZE_KEY = "bunka-standalone-size";
+function applySize(compact) {
+  document.body.classList.toggle("compact", compact);
+  $("sizeBtn").textContent = compact ? "大きい文字" : "ふつうサイズ";
+  try { localStorage.setItem(SIZE_KEY, compact ? "compact" : "large"); } catch (e) {}
+}
+$("sizeBtn").addEventListener("click", function () {
+  applySize(!document.body.classList.contains("compact"));
+});
+try { if (localStorage.getItem(SIZE_KEY) === "compact") applySize(true); } catch (e) {}
 
 $("loadBtn").addEventListener("click", function () {
   $("fileInput").click();
