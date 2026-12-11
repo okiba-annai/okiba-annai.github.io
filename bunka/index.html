@@ -17,14 +17,14 @@
     position: sticky; top: 0; z-index: 10;
     background: #ffffff;
     border-bottom: 1px solid #ddd;
-    padding: 8px 14px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
   }
-  #dateLabel { font-size: 20px; font-weight: 700; white-space: nowrap; }
-  .headerBtns { display: flex; gap: 8px; }
+  #dateLabel { font-size: 19px; font-weight: 700; white-space: nowrap; }
+  .headerBtns { display: flex; gap: 6px; flex-wrap: wrap; }
   .hbtn {
-    font-size: 17px; font-weight: 700;
-    padding: 10px 14px; border-radius: 10px;
+    font-size: 15px; font-weight: 700;
+    padding: 9px 11px; border-radius: 10px;
     border: 2px solid #1a7a3c; background: #1a7a3c; color: #fff;
     cursor: pointer; white-space: nowrap;
   }
@@ -47,7 +47,7 @@
   }
   .card.selected { background: #dff3e4; border-color: #1a7a3c; }
   .card.done { background: #e8e8e8; color: #888; }
-  .row1 { display: flex; align-items: baseline; gap: 10px; }
+  .row1 { display: flex; align-items: baseline; gap: 10px; padding-right: 50px; }
   .okiba {
     font-size: 27px; font-weight: 900; line-height: 1.1;
     white-space: nowrap;
@@ -61,7 +61,7 @@
   .hako .unit { font-size: 17px; font-weight: 700; margin-left: 2px; }
   .row2 {
     display: flex; align-items: flex-start; gap: 10px;
-    margin-top: 3px;
+    margin-top: 3px; padding-right: 50px;
   }
   .sub {
     flex: 1; min-width: 0;
@@ -71,7 +71,7 @@
   .card.done .sub { color: #999; }
   .irisu {
     font-size: 20px; font-weight: 900; color: #333; white-space: nowrap;
-    margin-right: 52px;
+    margin-right: 0;
   }
   .irisu small { font-size: 13px; font-weight: 800; color: #555; margin-right: 2px; }
   .card.done .irisu, .card.done .irisu small { color: #999; }
@@ -85,7 +85,7 @@
   .card.selected .check { background: #1a7a3c; border-color: #1a7a3c; }
   .card.done .check { background: #999; border-color: #999; }
   .stamp {
-    position: absolute; right: 120px; bottom: 6px;
+    position: absolute; right: 104px; bottom: 6px;
     width: 46px; height: 46px; border-radius: 50%;
     border: 3px solid #c73e2e; color: #c73e2e;
     display: flex; align-items: center; justify-content: center;
@@ -125,21 +125,22 @@
   /* ふつうサイズ（老眼じゃない人向け） */
   body.compact { padding-bottom: 84px; }
   body.compact #dateLabel { font-size: 17px; }
-  body.compact .hbtn { font-size: 14px; padding: 8px 10px; }
+  body.compact .hbtn { font-size: 13px; padding: 7px 9px; }
   body.compact #summary { font-size: 14px; padding: 6px 14px 0; }
   body.compact #list { gap: 5px; padding: 6px 8px; }
   body.compact .card { height: 58px; padding: 5px 10px; border-radius: 9px; }
-  body.compact .row1 { gap: 8px; }
+  body.compact .row1 { gap: 8px; padding-right: 40px; }
+  body.compact .row2 { padding-right: 40px; }
   body.compact .okiba { font-size: 19px; }
   body.compact .hinmei { font-size: 18px; }
   body.compact .hako { font-size: 23px; }
   body.compact .hako .unit { font-size: 13px; }
   body.compact .row2 { margin-top: 1px; }
   body.compact .sub { font-size: 13px; max-height: 1.25em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  body.compact .irisu { font-size: 15px; margin-right: 40px; }
+  body.compact .irisu { font-size: 15px; }
   body.compact .irisu small { font-size: 11px; }
   body.compact .check { width: 30px; height: 30px; font-size: 18px; right: 8px; bottom: 6px; border-width: 2px; }
-  body.compact .stamp { width: 34px; height: 34px; font-size: 18px; right: 84px; bottom: 4px; border-width: 2px; }
+  body.compact .stamp { width: 34px; height: 34px; font-size: 18px; right: 78px; bottom: 4px; border-width: 2px; }
   body.compact #modeBtn { font-size: 17px; padding: 12px 10px; }
   body.compact #remainLabel { font-size: 16px; }
   body.compact #howto { font-size: 16px; }
@@ -150,9 +151,9 @@
 <header>
   <div id="dateLabel">分荷チェック</div>
   <div class="headerBtns">
-    <button class="hbtn sub" id="sizeBtn" type="button">ふつうサイズ</button>
+    <button class="hbtn sub" id="sizeBtn" type="button">ふつう</button>
     <button class="hbtn sub" id="howtoBtn" type="button">使い方</button>
-    <button class="hbtn" id="loadBtn" type="button">CSVを読み込む</button>
+    <button class="hbtn" id="loadBtn" type="button">CSV読込</button>
   </div>
 </header>
 <input type="file" id="fileInput" accept=".csv,text/csv" style="display:none">
@@ -457,7 +458,7 @@ $("howtoBtn").addEventListener("click", function () {
 var SIZE_KEY = "bunka-standalone-size";
 function applySize(compact) {
   document.body.classList.toggle("compact", compact);
-  $("sizeBtn").textContent = compact ? "大きい文字" : "ふつうサイズ";
+  $("sizeBtn").textContent = compact ? "大きめ" : "ふつう";
   try { localStorage.setItem(SIZE_KEY, compact ? "compact" : "large"); } catch (e) {}
 }
 $("sizeBtn").addEventListener("click", function () {
