@@ -13,6 +13,8 @@
   #nowLabel { font-size: 22px; color: #444; }
   #nowOkiba { font-size: 64px; font-weight: 900; line-height: 1.15; }
   #nowItem { font-size: 40px; font-weight: 900; line-height: 1.3; }
+  #nowSub { font-size: 26px; font-weight: bold; color: #333; line-height: 1.4; margin-top: 6px; }
+  li .sub { display: block; font-size: 20px; font-weight: normal; color: #555; }
   button { font-family: inherit; cursor: pointer; border-radius: 18px; border: 3px solid #111; background: #f7f7f2; color: #111; }
   button:active { transform: scale(0.98); }
   #startBtn { width: 100%; font-size: 36px; font-weight: 900; padding: 26px 6px; background: #ffe3c2; margin-bottom: 14px; }
@@ -37,6 +39,7 @@
   <div id="nowLabel">「集荷スタート」を押してね</div>
   <div id="nowOkiba">—</div>
   <div id="nowItem"></div>
+  <div id="nowSub"></div>
 </div>
 <div id="msg"></div>
 <button id="startBtn">集荷スタート</button>
@@ -45,7 +48,7 @@
 <button id="resetBtn">最初からやり直す</button>
 <ul id="list"></ul>
 <script>
-var ITEMS = [{"okiba": "0000", "name": "ごぼう", "iri": "30", "hako": "5"}, {"okiba": "1130", "name": "ピーマン", "iri": "1", "hako": "6"}, {"okiba": "1130", "name": "ピーマン", "iri": "1", "hako": "8"}, {"okiba": "1130", "name": "赤ピーマン", "iri": "1", "hako": "10"}, {"okiba": "1330", "name": "大豆もやし", "iri": "1", "hako": "10"}, {"okiba": "1330", "name": "ベストもやし", "iri": "1", "hako": "220"}, {"okiba": "1530", "name": "サンふじリンゴ", "iri": "1", "hako": "3"}, {"okiba": "1530", "name": "サンふじリンゴ", "iri": "1", "hako": "10"}, {"okiba": "1530", "name": "サンふじリンゴ", "iri": "1", "hako": "9"}, {"okiba": "1530", "name": "サンふじリンゴ", "iri": "1", "hako": "15"}, {"okiba": "1530", "name": "サンふじリンゴ", "iri": "1", "hako": "14"}, {"okiba": "1780", "name": "ぶなしめじＮＮ", "iri": "30", "hako": "1"}, {"okiba": "1780", "name": "ぶなしめじＮＮ", "iri": "20", "hako": "2"}, {"okiba": "1790", "name": "菌床しいたけ", "iri": "10", "hako": "1"}, {"okiba": "1790", "name": "えのき茸", "iri": "30", "hako": "6"}, {"okiba": "1790", "name": "エリンギ茸", "iri": "30", "hako": "1"}, {"okiba": "1810", "name": "ピーマン", "iri": "1", "hako": "70"}, {"okiba": "1810", "name": "抑制ピーマン", "iri": "1", "hako": "10"}, {"okiba": "1810", "name": "温室ピーマン", "iri": "1", "hako": "22"}, {"okiba": "2310", "name": "えん菜", "iri": "1", "hako": "20"}, {"okiba": "2310", "name": "豆苗", "iri": "10", "hako": "20"}, {"okiba": "2312", "name": "セルリー", "iri": "1", "hako": "3"}, {"okiba": "2314", "name": "かいわれパック", "iri": "20", "hako": "1"}, {"okiba": "2411", "name": "ビーツ", "iri": "1", "hako": "4"}, {"okiba": "2414", "name": "マッシュルーム", "iri": "1", "hako": "36"}, {"okiba": "2612", "name": "あまおう", "iri": "1", "hako": "2"}, {"okiba": "2612", "name": "あまおう", "iri": "1", "hako": "15"}, {"okiba": "2612", "name": "あまおう", "iri": "20", "hako": "2"}, {"okiba": "3245", "name": "レタス", "iri": "1", "hako": "16"}, {"okiba": "3250", "name": "レタス", "iri": "1", "hako": "12"}, {"okiba": "4007", "name": "男爵", "iri": "1", "hako": "100"}, {"okiba": "4201", "name": "博多なす", "iri": "25", "hako": "3"}, {"okiba": "4201", "name": "博多なす", "iri": "1", "hako": "20"}, {"okiba": "4205", "name": "なす", "iri": "30", "hako": "3"}, {"okiba": "5503", "name": "キャベツ", "iri": "1", "hako": "20"}, {"okiba": "7210", "name": "黄芯はくさい", "iri": "1", "hako": "20"}, {"okiba": "7210", "name": "モロッコいんげん", "iri": "1", "hako": "10"}, {"okiba": "7210", "name": "ジヤンボいんげん", "iri": "1", "hako": "15"}, {"okiba": "7210", "name": "ジヤンボいんげん", "iri": "1", "hako": "2"}, {"okiba": "7210", "name": "ジヤンボいんげん", "iri": "1", "hako": "2"}, {"okiba": "7210", "name": "キセラいんげん", "iri": "1", "hako": "4"}, {"okiba": "7210", "name": "ビックリジヤンボ", "iri": "1", "hako": "10"}, {"okiba": "7210", "name": "ビックリジヤンボ", "iri": "1", "hako": "1"}, {"okiba": "7210", "name": "香菜", "iri": "1", "hako": "5"}, {"okiba": "7210", "name": "香菜", "iri": "1", "hako": "5"}, {"okiba": "7210", "name": "グリーンパパイヤ", "iri": "1", "hako": "1"}, {"okiba": "9913", "name": "鶏卵", "iri": "1", "hako": "60"}, {"okiba": "9913", "name": "鶏卵", "iri": "1", "hako": "10"}];
+var ITEMS = [{"okiba": "0000", "name": "ごぼう", "iri": "30", "hako": "5", "origin": "中華人民共和国", "shipper": "株)南九"}, {"okiba": "1130", "name": "ピーマン", "iri": "1", "hako": "6", "origin": "千葉県", "shipper": "ちばみどり農協サンフレッシュそうさ"}, {"okiba": "1130", "name": "ピーマン", "iri": "1", "hako": "8", "origin": "千葉県", "shipper": "ちばみどり農協サンフレッシュそうさ"}, {"okiba": "1130", "name": "赤ピーマン", "iri": "1", "hako": "10", "origin": "千葉県", "shipper": "ちばみどり農協サンフレッシュそうさ"}, {"okiba": "1330", "name": "大豆もやし", "iri": "1", "hako": "10", "origin": "栃木県", "shipper": "邑楽館林農協4074400"}, {"okiba": "1330", "name": "ベストもやし", "iri": "1", "hako": "220", "origin": "福島県", "shipper": "成田食品(株"}, {"okiba": "1530", "name": "サンふじリンゴ", "iri": "1", "hako": "3", "origin": "山形県", "shipper": "東根市農協東部FC2302400"}, {"okiba": "1530", "name": "サンふじリンゴ", "iri": "1", "hako": "10", "origin": "山形県", "shipper": "東根市農協東部FC2302400"}, {"okiba": "1530", "name": "サンふじリンゴ", "iri": "1", "hako": "9", "origin": "山形県", "shipper": "東根市農協東部FC2302400"}, {"okiba": "1530", "name": "サンふじリンゴ", "iri": "1", "hako": "15", "origin": "山形県", "shipper": "東根市農協東部FC2302400"}, {"okiba": "1530", "name": "サンふじリンゴ", "iri": "1", "hako": "14", "origin": "山形県", "shipper": "東根市農協東部FC2302400"}, {"okiba": "1780", "name": "ぶなしめじＮＮ", "iri": "30", "hako": "1", "origin": "長野県", "shipper": "中野市農協5800000"}, {"okiba": "1780", "name": "ぶなしめじＮＮ", "iri": "20", "hako": "2", "origin": "長野県", "shipper": "ながのNちくま西部6105411"}, {"okiba": "1790", "name": "菌床しいたけ", "iri": "10", "hako": "1", "origin": "岩手県", "shipper": "大船渡市N39001"}, {"okiba": "1790", "name": "えのき茸", "iri": "30", "hako": "6", "origin": "長野県", "shipper": "中野市農協5800000"}, {"okiba": "1790", "name": "エリンギ茸", "iri": "30", "hako": "1", "origin": "新潟県", "shipper": "エヌワイアグリ(株"}, {"okiba": "1810", "name": "ピーマン", "iri": "1", "hako": "70", "origin": "茨城県", "shipper": "長島茂"}, {"okiba": "1810", "name": "抑制ピーマン", "iri": "1", "hako": "10", "origin": "茨城県", "shipper": "なめがたしおさいN280009波崎"}, {"okiba": "1810", "name": "温室ピーマン", "iri": "1", "hako": "22", "origin": "茨城県", "shipper": "なめがたしおさいN280009波崎"}, {"okiba": "2310", "name": "えん菜", "iri": "1", "hako": "20", "origin": "静岡県", "shipper": "静岡市農協久能2333244"}, {"okiba": "2310", "name": "豆苗", "iri": "10", "hako": "20", "origin": "山梨県", "shipper": "株)村上農園(佐伯区)"}, {"okiba": "2312", "name": "セルリー", "iri": "1", "hako": "3", "origin": "メキシコ県", "shipper": "株)ローヤル東京支社"}, {"okiba": "2314", "name": "かいわれパック", "iri": "20", "hako": "1", "origin": "埼玉県", "shipper": "南彩農協(三和)62800"}, {"okiba": "2411", "name": "ビーツ", "iri": "1", "hako": "4", "origin": "長野県", "shipper": "洗馬N3860000"}, {"okiba": "2414", "name": "マッシュルーム", "iri": "1", "hako": "36", "origin": "静岡県", "shipper": "有)長谷川農産"}, {"okiba": "2612", "name": "あまおう", "iri": "1", "hako": "2", "origin": "福岡県", "shipper": "南筑後N高田選果場(いちご)510050"}, {"okiba": "2612", "name": "あまおう", "iri": "1", "hako": "15", "origin": "福岡県", "shipper": "南筑後N高田選果場(いちご)510050"}, {"okiba": "2612", "name": "あまおう", "iri": "20", "hako": "2", "origin": "福岡県", "shipper": "南筑後N高田選果場(いちご)510050"}, {"okiba": "3245", "name": "レタス", "iri": "1", "hako": "16", "origin": "静岡県", "shipper": "遠州中央農協本店(経済連)"}, {"okiba": "3250", "name": "レタス", "iri": "1", "hako": "12", "origin": "栃木県", "shipper": "おやま農協小山314100"}, {"okiba": "4007", "name": "男爵", "iri": "1", "hako": "100", "origin": "北海道", "shipper": "富良野地方卸売市場(株)系統なし"}, {"okiba": "4201", "name": "博多なす", "iri": "25", "hako": "3", "origin": "福岡県", "shipper": "南筑後N瀬高中央第1(510010"}, {"okiba": "4201", "name": "博多なす", "iri": "1", "hako": "20", "origin": "福岡県", "shipper": "南筑後N瀬高中央第1(510010"}, {"okiba": "4205", "name": "なす", "iri": "30", "hako": "3", "origin": "高知県", "shipper": "株)カネエイ"}, {"okiba": "5503", "name": "キャベツ", "iri": "1", "hako": "20", "origin": "愛知県", "shipper": "豊橋N南部地域0901601"}, {"okiba": "7210", "name": "黄芯はくさい", "iri": "1", "hako": "20", "origin": "群馬県", "shipper": "あがつま農協東部営農経済C"}, {"okiba": "7210", "name": "モロッコいんげん", "iri": "1", "hako": "10", "origin": "福岡県", "shipper": "JAふくおか八女黒木地区S"}, {"okiba": "7210", "name": "ジヤンボいんげん", "iri": "1", "hako": "15", "origin": "鹿児島県", "shipper": "高山支所"}, {"okiba": "7210", "name": "ジヤンボいんげん", "iri": "1", "hako": "2", "origin": "沖縄県", "shipper": "有)サニ-沖縄"}, {"okiba": "7210", "name": "ジヤンボいんげん", "iri": "1", "hako": "2", "origin": "沖縄県", "shipper": "(有)セプタ"}, {"okiba": "7210", "name": "キセラいんげん", "iri": "1", "hako": "4", "origin": "鹿児島県", "shipper": "JA鹿児島県経済連"}, {"okiba": "7210", "name": "ビックリジヤンボ", "iri": "1", "hako": "10", "origin": "沖縄県", "shipper": "(有)あらぐさ(前田亘)"}, {"okiba": "7210", "name": "ビックリジヤンボ", "iri": "1", "hako": "1", "origin": "沖縄県", "shipper": "(有)あらぐさ(前田亘)"}, {"okiba": "7210", "name": "香菜", "iri": "1", "hako": "5", "origin": "茨城県", "shipper": "県南VFステ-ション"}, {"okiba": "7210", "name": "香菜", "iri": "1", "hako": "5", "origin": "茨城県", "shipper": "小川営農経済センター(野菜"}, {"okiba": "7210", "name": "グリーンパパイヤ", "iri": "1", "hako": "1", "origin": "高知県", "shipper": "土佐香我美町農協"}, {"okiba": "9913", "name": "鶏卵", "iri": "1", "hako": "60", "origin": "青森県", "shipper": "株)大石商店"}, {"okiba": "9913", "name": "鶏卵", "iri": "1", "hako": "10", "origin": "青森県", "shipper": "株)大石商店"}];
 var state = ITEMS.map(function () { return false; });
 var current = -1;
 function remaining() { return state.filter(function (d) { return !d; }).length; }
@@ -70,7 +73,8 @@ function render() {
   ITEMS.forEach(function (it, i) {
     var li = document.createElement("li");
     li.className = (state[i] ? "done" : "") + (i === current ? " current" : "");
-    li.innerHTML = '<span class="name">' + (state[i] ? "✓ " : "") + it.okiba + "　" + it.name + '</span>' +
+    li.innerHTML = '<span class="name">' + (state[i] ? "✓ " : "") + it.okiba + "　" + it.name +
+      '<span class="sub">' + [it.origin, it.shipper].filter(Boolean).join("　") + '</span></span>' +
       '<span class="hako">' + it.hako + "箱（入数" + it.iri + "）</span>";
     ul.appendChild(li);
   });
@@ -80,10 +84,13 @@ function render() {
     document.getElementById("nowOkiba").textContent = ITEMS[current].okiba;
     document.getElementById("nowItem").textContent =
       ITEMS[current].name + "　" + ITEMS[current].hako + "箱";
+    document.getElementById("nowSub").textContent =
+      [ITEMS[current].origin, ITEMS[current].shipper].filter(Boolean).join("　");
   } else if (remaining() === 0) {
     document.getElementById("nowLabel").textContent = "おつかれさま";
     document.getElementById("nowOkiba").textContent = "全部取ったよ";
     document.getElementById("nowItem").textContent = "";
+    document.getElementById("nowSub").textContent = "";
   }
 }
 function announce() {
@@ -92,7 +99,8 @@ function announce() {
   render();
   if (current >= 0) {
     var it = ITEMS[current];
-    speak("次はおきば" + it.okiba + "、" + it.name + "、" + it.hako + "箱です");
+    speak("次はおきば" + it.okiba + "、" + it.name + "、" + it.hako + "箱" +
+      (it.origin ? "、" + it.origin : "") + (it.shipper ? "、" + it.shipper : "") + "です");
   } else {
     speak("全部取ったよ");
   }
@@ -117,6 +125,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
   document.getElementById("nowLabel").textContent = "「集荷スタート」を押してね";
   document.getElementById("nowOkiba").textContent = "—";
   document.getElementById("nowItem").textContent = "";
+    document.getElementById("nowSub").textContent = "";
   render();
 });
 var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
