@@ -154,7 +154,7 @@
 <header>
   <div id="dateLabel">分荷チェック</div>
   <div class="headerBtns">
-    <button class="hbtn sub" id="sizeBtn" type="button">ふつう</button>
+    <button class="hbtn sub" id="sizeBtn" type="button">サイズ小</button>
     <button class="hbtn sub" id="howtoBtn" type="button">使い方</button>
     <button class="hbtn" id="loadBtn" type="button">CSV読込</button>
   </div>
@@ -374,7 +374,7 @@ function render() {
   });
 
   if (state.mode === "select") {
-    $("summary").textContent = current.items.length + "件・" + totalHako + "箱　集荷する品目をタップで選んでね";
+    $("summary").textContent = current.items.length + "件・" + totalHako + "箱　集荷する品目を押して選んでください";
     $("remainLabel").textContent = "";
     var btn = $("modeBtn");
     btn.textContent = "チェックした" + state.selected.length + "件だけ表示";
@@ -443,7 +443,7 @@ function onCardTap(id) {
 $("modeBtn").addEventListener("click", function () {
   if (state.mode === "select") {
     if (!state.selected.length) {
-      showMsg("先に集荷する品目をタップで選んでね。");
+      showMsg("先に集荷する品目を押して選んでください。");
       return;
     }
     state.mode = "pickup";
@@ -464,7 +464,7 @@ $("howtoBtn").addEventListener("click", function () {
 var SIZE_KEY = "bunka-standalone-size";
 function applySize(compact) {
   document.body.classList.toggle("compact", compact);
-  $("sizeBtn").textContent = compact ? "大きめ" : "ふつう";
+  $("sizeBtn").textContent = compact ? "サイズ大" : "サイズ小";
   try { localStorage.setItem(SIZE_KEY, compact ? "compact" : "large"); } catch (e) {}
 }
 $("sizeBtn").addEventListener("click", function () {
