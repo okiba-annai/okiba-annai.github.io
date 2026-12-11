@@ -21,9 +21,10 @@
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
   }
   #dateLabel { font-size: 19px; font-weight: 700; white-space: nowrap; }
-  .headerBtns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .headerBtns { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .hbtn {
-    font-size: 15px; font-weight: 700;
+    font-size: 15px; font-weight: 700; line-height: 1.4;
+    min-height: 42px; flex: none;
     padding: 9px 11px; border-radius: 10px;
     border: 2px solid #1a7a3c; background: #1a7a3c; color: #fff;
     cursor: pointer; white-space: nowrap;
@@ -125,7 +126,7 @@
   /* ふつうサイズ（老眼じゃない人向け） */
   body.compact { padding-bottom: 84px; }
   body.compact #dateLabel { font-size: 17px; }
-  body.compact .hbtn { font-size: 13px; padding: 7px 9px; }
+  body.compact .hbtn { font-size: 13px; padding: 7px 9px; min-height: 36px; }
   body.compact #summary { font-size: 14px; padding: 6px 14px 0; }
   body.compact #list { gap: 5px; padding: 6px 8px; }
   body.compact .card { height: 58px; padding: 5px 10px; border-radius: 9px; }
