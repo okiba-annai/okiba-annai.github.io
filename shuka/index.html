@@ -20,6 +20,8 @@
   #startBtn { width: 100%; font-size: 36px; font-weight: 900; padding: 26px 6px; background: #ffe3c2; margin-bottom: 14px; }
   #doneBtn { width: 100%; font-size: 48px; font-weight: 900; padding: 38px 6px; background: #1a7f37; color: #fff; border-color: #1a7f37; margin-bottom: 14px; }
   #doneBtn:disabled { background: #bbb; border-color: #bbb; }
+  #repeatBtn { width: 100%; font-size: 36px; font-weight: 900; padding: 26px 6px; background: #ffe3c2; margin-bottom: 14px; }
+  #repeatBtn:disabled { background: #bbb; border-color: #bbb; color: #fff; }
   #voiceBtn { width: 100%; font-size: 26px; font-weight: bold; padding: 18px 6px; margin-bottom: 14px; display: none; }
   #voiceBtn.listening { background: #c0392b; color: #fff; border-color: #c0392b; }
   #resetBtn { width: 100%; font-size: 22px; padding: 14px 6px; margin-bottom: 20px; }
@@ -44,6 +46,7 @@
 <div id="msg"></div>
 <button id="startBtn">集荷スタート</button>
 <button id="doneBtn" disabled>取ったよ</button>
+<button id="repeatBtn" disabled>もう一度</button>
 <button id="voiceBtn">🎤 声で「取ったよ」</button>
 <button id="resetBtn">最初からやり直す</button>
 <ul id="list"></ul>
@@ -79,6 +82,7 @@ function render() {
     ul.appendChild(li);
   });
   document.getElementById("doneBtn").disabled = current < 0;
+  document.getElementById("repeatBtn").disabled = current < 0;
   if (current >= 0) {
     document.getElementById("nowLabel").textContent = "次は置場";
     document.getElementById("nowOkiba").textContent = ITEMS[current].okiba;
@@ -93,17 +97,23 @@ function render() {
     document.getElementById("nowSub").textContent = "";
   }
 }
+function guideText(it) {
+  return "次はおきば" + it.okiba + "、" + it.name + "、" + it.hako + "箱" +
+    (it.origin ? "、" + it.origin : "") + (it.shipper ? "、" + it.shipper : "") + "です";
+}
 function announce() {
   current = -1;
   for (var i = 0; i < ITEMS.length; i++) { if (!state[i]) { current = i; break; } }
   render();
   if (current >= 0) {
-    var it = ITEMS[current];
-    speak("次はおきば" + it.okiba + "、" + it.name + "、" + it.hako + "箱" +
-      (it.origin ? "、" + it.origin : "") + (it.shipper ? "、" + it.shipper : "") + "です");
+    speak(guideText(ITEMS[current]));
   } else {
     speak("全部取ったよ");
   }
+}
+function repeat() {
+  if (current < 0) return;
+  speak(guideText(ITEMS[current]));
 }
 function done() {
   if (current < 0) return;
@@ -118,6 +128,7 @@ function done() {
 }
 document.getElementById("startBtn").addEventListener("click", announce);
 document.getElementById("doneBtn").addEventListener("click", done);
+document.getElementById("repeatBtn").addEventListener("click", repeat);
 document.getElementById("resetBtn").addEventListener("click", function () {
   state = ITEMS.map(function () { return false; });
   current = -1;
@@ -137,7 +148,8 @@ if (SR) {
   var listening = false;
   rec.onresult = function (e) {
     var text = e.results[0][0].transcript;
-    if (/取った|とった|オッケー|OK|はい|済んだ|すんだ/.test(text)) done();
+    if (/もう一度|もういちど|置場もう一度|おきばもう一度|繰り返して|くりかえして/.test(text)) repeat();
+    else if (/取った|とった|オッケー|OK|はい|済んだ|すんだ/.test(text)) done();
     else speak("聞き取れなかった。もう一回言ってね");
   };
   rec.onend = function () {
