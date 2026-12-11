@@ -6,7 +6,7 @@
 <title>分荷チェック</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; padding: 0; }
+  html, body { margin: 0; padding: 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
     font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
     background: #f4f4f2;
@@ -20,7 +20,7 @@
     padding: 8px 12px;
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap;
   }
-  #dateLabel { font-size: 15px; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 700; white-space: nowrap; }
+  #dateLabel { font-size: 14px; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 700; white-space: nowrap; }
   .headerBtns { display: flex; flex: none; gap: 5px; flex-wrap: nowrap; align-items: center; margin-left: auto; }
   .hbtn {
     font-size: 13px; font-weight: 700; line-height: 1.4;
@@ -30,6 +30,7 @@
     cursor: pointer; white-space: nowrap;
   }
   .hbtn.sub { background: #fff; color: #1a7a3c; }
+  #sizeBtn { min-width: 78px; }
   #summary {
     padding: 8px 16px 2px;
     font-size: 18px; font-weight: 700; color: #444;
