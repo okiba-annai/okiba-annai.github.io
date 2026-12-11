@@ -40,32 +40,41 @@
     border: 1px solid #e0e0e0;
     border-radius: 12px;
     height: 96px;
-    padding: 10px 14px;
-    display: flex; align-items: flex-start; gap: 12px;
+    padding: 8px 14px;
+    display: flex; flex-direction: column; justify-content: flex-start;
     cursor: pointer;
     user-select: none; -webkit-user-select: none;
   }
   .card.selected { background: #dff3e4; border-color: #1a7a3c; }
   .card.done { background: #e8e8e8; color: #888; }
+  .row1 { display: flex; align-items: baseline; gap: 10px; }
   .okiba {
-    font-size: 26px; font-weight: 800; line-height: 1.1;
-    min-width: 74px; padding-top: 2px;
+    font-size: 27px; font-weight: 900; line-height: 1.1;
+    white-space: nowrap;
   }
-  .main { flex: 1; min-width: 0; }
   .hinmei {
-    font-size: 27px; font-weight: 800; line-height: 1.15;
+    flex: 1; min-width: 0;
+    font-size: 25px; font-weight: 900; line-height: 1.15;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .hako { font-size: 34px; font-weight: 900; line-height: 1; white-space: nowrap; }
+  .hako .unit { font-size: 17px; font-weight: 700; margin-left: 2px; }
+  .row2 {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-top: 3px;
   }
   .sub {
-    font-size: 17px; color: #555; margin-top: 5px; line-height: 1.2;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    flex: 1; min-width: 0;
+    font-size: 17px; font-weight: 600; color: #555; line-height: 1.25;
+    max-height: 2.5em; overflow: hidden;
   }
   .card.done .sub { color: #999; }
-  .right { text-align: right; min-width: 86px; }
-  .hako { font-size: 36px; font-weight: 800; line-height: 1; }
-  .hako .unit { font-size: 18px; font-weight: 700; margin-left: 2px; }
-  .irisu { font-size: 16px; font-weight: 700; color: #555; margin-top: 4px; }
-  .card.done .irisu { color: #999; }
+  .irisu {
+    font-size: 20px; font-weight: 900; color: #333; white-space: nowrap;
+    margin-right: 52px;
+  }
+  .irisu small { font-size: 13px; font-weight: 800; color: #555; margin-right: 2px; }
+  .card.done .irisu, .card.done .irisu small { color: #999; }
   .check {
     position: absolute; right: 12px; bottom: 10px;
     width: 40px; height: 40px; border-radius: 50%;
@@ -76,7 +85,7 @@
   .card.selected .check { background: #1a7a3c; border-color: #1a7a3c; }
   .card.done .check { background: #999; border-color: #999; }
   .stamp {
-    position: absolute; right: 64px; bottom: 8px;
+    position: absolute; right: 120px; bottom: 6px;
     width: 46px; height: 46px; border-radius: 50%;
     border: 3px solid #c73e2e; color: #c73e2e;
     display: flex; align-items: center; justify-content: center;
@@ -356,22 +365,23 @@ function render() {
     if (state.mode === "pickup" && doneSet[it.id]) cls += " done";
     card.className = cls;
 
-    var subParts = [it.tokkyu, it.kaikyuu, it.sanchi, truncate8(it.nushi)]
-      .filter(function (x) { return x; }).join("・");
+    var grade = (it.tokkyu || "") + (it.kaikyuu || "");
+    var subParts = [grade, it.sanchi, truncate8(it.nushi)]
+      .filter(function (x) { return x; }).join(" ・ ");
 
     var checkMark = "";
     if (state.mode === "select" && selSet[it.id]) checkMark = "✓";
     if (state.mode === "pickup" && doneSet[it.id]) checkMark = "✓";
 
     card.innerHTML =
-      '<div class="okiba">' + esc(it.okiba) + "</div>" +
-      '<div class="main">' +
+      '<div class="row1">' +
+        '<div class="okiba">' + esc(it.okiba) + "</div>" +
         '<div class="hinmei">' + esc(it.hinmei) + "</div>" +
-        '<div class="sub">' + esc(subParts) + "</div>" +
-      "</div>" +
-      '<div class="right">' +
         '<div class="hako">' + it.hako + '<span class="unit">箱</span></div>' +
-        '<div class="irisu">入数' + it.irisu + "</div>" +
+      "</div>" +
+      '<div class="row2">' +
+        '<div class="sub">' + esc(subParts) + "</div>" +
+        '<div class="irisu"><small>入数</small>' + it.irisu + "</div>" +
       "</div>" +
       (state.mode === "pickup" && doneSet[it.id] ? '<div class="stamp">済</div>' : "") +
       '<div class="check">' + checkMark + "</div>";
