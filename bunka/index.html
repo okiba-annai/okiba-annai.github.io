@@ -20,7 +20,9 @@
     padding: 8px 12px;
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap;
   }
-  #dateLabel { font-size: 14px; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 700; white-space: nowrap; }
+  .dateWrap { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
+  #dateLabel { font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 700; white-space: nowrap; line-height: 1.25; }
+  #buyerLabel { display: none; font-size: 12px; font-weight: 700; color: #333; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .headerBtns { display: flex; flex: none; gap: 5px; flex-wrap: nowrap; align-items: center; margin-left: auto; }
   .hbtn {
     font-size: 13px; font-weight: 700; line-height: 1.4;
@@ -136,6 +138,7 @@
   /* ふつうサイズ（老眼じゃない人向け） */
   body.compact { padding-bottom: 84px; }
   body.compact #dateLabel { font-size: 17px; }
+  body.compact #buyerLabel { font-size: 11px; }
   body.compact .hbtn { font-size: 13px; padding: 7px 9px; min-height: 36px; }
   body.compact #summary { font-size: 14px; padding: 6px 14px 0; }
   body.compact #list { gap: 5px; padding: 6px 8px; }
@@ -204,7 +207,10 @@
 </head>
 <body>
 <header>
-  <div id="dateLabel">分荷チェック</div>
+  <div class="dateWrap">
+    <div id="dateLabel">分荷チェック</div>
+    <div id="buyerLabel"></div>
+  </div>
   <div class="headerBtns">
     <button class="hbtn sub" id="sizeBtn" type="button">サイズ小</button>
     <button class="hbtn sub" id="howtoBtn" type="button">使い方</button>
@@ -328,12 +334,16 @@ function bunkaFromCSVText(text) {
     tokkyu: col("等級"),
     kaikyuu: col("階級"),
     irisu: col("入数"),
-    hako: col("梱数（箱数）")
+    hako: col("梱数（箱数）"),
+    buyerName: col("買人名"),
+    buyerCode: col("買受人コード")
   };
   if (idx.okiba < 0 || idx.hinmei < 0 || idx.hako < 0) return null;
 
   var items = [];
   var dateStr = "";
+  var buyerName = "";
+  var buyerCode = "";
   var seen = {};
   for (var r = 1; r < rows.length; r++) {
     var row = rows[r];
@@ -345,6 +355,8 @@ function bunkaFromCSVText(text) {
       var d = cleanTrim(row[idx.date]).replace(/\D/g, "");
       if (d.length === 8) dateStr = d.slice(0, 4) + "-" + d.slice(4, 6) + "-" + d.slice(6, 8);
     }
+    if (!buyerName && idx.buyerName >= 0) buyerName = cleanName(row[idx.buyerName]);
+    if (!buyerCode && idx.buyerCode >= 0) buyerCode = cleanName(row[idx.buyerCode]);
     var item = {
       company: idx.company >= 0 ? cleanName(row[idx.company]) : "",
       okiba: okiba,
@@ -364,7 +376,7 @@ function bunkaFromCSVText(text) {
     items.push(item);
   }
   if (items.length === 0) return null;
-  return { date: dateStr, items: items };
+  return { date: dateStr, items: items, buyerName: buyerName, buyerCode: buyerCode };
 }
 // === PURE-END ===
 
@@ -473,6 +485,9 @@ window.addEventListener("resize", positionMap);
 function render() {
   var hasData = !!(current && current.items && current.items.length);
   $("dateLabel").textContent = hasData ? dateLabelText(current.date) : "分荷チェック";
+  var buyerText = hasData ? [current.buyerName || "", current.buyerCode || ""].filter(function (x) { return x; }).join(" ") : "";
+  $("buyerLabel").textContent = buyerText;
+  $("buyerLabel").style.display = buyerText ? "block" : "none";
   $("howto").style.display = (!hasData || howtoVisible) ? "block" : "none";
   $("bottomBar").style.display = hasData ? "flex" : "none";
   $("summary").style.display = hasData ? "block" : "none";
