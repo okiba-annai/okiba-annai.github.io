@@ -86,6 +86,13 @@
   }
   .card.selected .check { background: #1a7a3c; border-color: #1a7a3c; }
   .card.done .check { background: #999; border-color: #999; }
+  .company {
+    position: absolute; right: 6px; top: 7px; width: 52px;
+    text-align: center; font-size: 15px; font-weight: 800; color: #333;
+    line-height: 1.15; white-space: nowrap; overflow: hidden;
+    pointer-events: none;
+  }
+  .card.done .company { color: #999; }
   .stamp {
     position: absolute; right: 104px; bottom: 6px;
     width: 46px; height: 46px; border-radius: 50%;
@@ -144,6 +151,7 @@
   body.compact .irisu { font-size: 15px; }
   body.compact .irisu small { font-size: 11px; }
   body.compact .check { width: 24px; height: 24px; font-size: 14px; right: 8px; bottom: 5px; border-width: 2px; }
+  body.compact .company { right: 2px; top: 4px; width: 40px; font-size: 11px; }
   body.compact .stamp { width: 34px; height: 34px; font-size: 18px; right: 78px; bottom: 4px; border-width: 2px; }
   body.compact #modeBtn { font-size: 17px; padding: 12px 10px; }
   body.compact #remainLabel { font-size: 16px; }
@@ -311,6 +319,7 @@ function bunkaFromCSVText(text) {
   var header = rows[0].map(function (h) { return cleanTrim(h); });
   function col(name) { return header.indexOf(name); }
   var idx = {
+    company: col("卸会社名"),
     date: col("荷渡日"),
     okiba: col("置場コード"),
     hinmei: col("品名"),
@@ -337,6 +346,7 @@ function bunkaFromCSVText(text) {
       if (d.length === 8) dateStr = d.slice(0, 4) + "-" + d.slice(4, 6) + "-" + d.slice(6, 8);
     }
     var item = {
+      company: idx.company >= 0 ? cleanName(row[idx.company]) : "",
       okiba: okiba,
       hinmei: hinmei,
       nushi: idx.nushi >= 0 ? cleanName(row[idx.nushi]) : "",
@@ -522,6 +532,7 @@ function render() {
         '<div class="irisu"><small>入数</small>' + it.irisu + "</div>" +
       "</div>" +
       (state.mode === "pickup" && doneSet[it.id] ? '<div class="stamp">済</div>' : "") +
+      (it.company ? '<div class="company">' + esc(it.company) + "</div>" : "") +
       '<div class="check">' + checkMark + "</div>";
 
     card.addEventListener("click", function () { onCardTap(it.id); });
