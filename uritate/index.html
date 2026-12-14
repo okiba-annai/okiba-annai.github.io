@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>売立案内 かんたん版</title>
+<style>
+body{font-family:-apple-system,sans-serif;margin:0;padding:12px;background:#fff;color:#111}
+h1{font-size:28px;margin:4px 0}
+#date{font-size:22px;font-weight:700}
+button{font-size:22px;font-weight:700;padding:14px 20px;border-radius:12px;border:2px solid #111;background:#e8f5e9}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{border:1px solid #999;padding:8px 6px;font-size:20px;text-align:left;vertical-align:top}
+th{background:#eee;font-size:18px}
+.num{text-align:right;font-weight:700}
+.price{font-size:30px;font-weight:900;color:#0a6b2d;text-align:right}
+.amt{font-size:17px;color:#555;text-align:right}
+#total{font-size:26px;font-weight:900;text-align:right;margin-top:10px}
+.howto{font-size:19px;line-height:1.7;margin-top:18px}
+.credit{text-align:center;color:#333;font-size:14px;margin:24px 0 8px}
+</style></head><body>
+<h1>売立案内 かんたん版</h1>
+<div id="date"></div>
+<p><button id="pick">CSVを読み込む</button><input type="file" id="file" accept=".csv,text/csv" hidden></p>
+<div id="out"></div>
+<div class="howto"><b>使い方</b><ol>
+<li>東京青果「お客様向け情報提供サービス」にログインして、売立案内のCSVをダウンロードします</li>
+<li>このページで「CSVを読み込む」を押して、ダウンロードしたファイルを選んでください</li>
+<li>品名・数量・単価・金額が大きく表示されます</li>
+<li>ホーム画面に追加すると、アプリみたいにすぐ開けます。下の共有ボタン（□に↑）を押して「ホーム画面に追加」を選んでください</li></ol>
+<p>読み込んだデータはこのiPhoneの中だけに残り、どこにも送られません。</p></div>
+<div class="credit">Produced by Pipi</div>
+<script>
+const $=id=>document.getElementById(id);
+function parseCSV(t){const rows=[];let row=[],cur='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}else if(c=='"')q=true;else if(c==','){row.push(cur);cur=''}else if(c=='\n'){row.push(cur);rows.push(row);row=[];cur=''}else if(c!='\r')cur+=c}if(cur||row.length){row.push(cur);rows.push(row)}return rows}
+const clean=s=>(s||'').replace(/[\u3000\s]+/g,' ').trim();
+function render(rows){
+ const head=rows.findIndex(r=>r[0]&&r[0].includes('明細行ナンバー'));
+ if(head<0){$('out').innerHTML='<p>売立案内のCSVではないみたいです</p>';return}
+ const h=rows[head].map(clean);const idx=n=>h.findIndex(x=>x.includes(n));
+ const iName=idx('商品名漢字'),iGrade=idx('品位基準名称漢字'),iSize=idx('大小基準名称漢字'),iQty=idx('梱箱数'),iPrice=idx('売単価'),iAmt=idx('売価金額'),iShip=idx('出荷元名－２漢字'),iDate=idx('販売年月日');
+ let total=0,html='<table><tr><th>品名</th><th>数量</th><th>単価</th><th>金額</th><th>等級・階級</th><th>荷主名</th></tr>',date='';
+ for(const r of rows.slice(head+1)){if(!r[iName]||!clean(r[iName]))continue;date=clean(r[iDate]);
+  const amt=parseInt(r[iAmt])||0;total+=amt;
+  const ship=clean(r[iShip]);const ship8=[...ship].slice(0,8).join('')+([...ship].length>8?'…':'');
+  html+=`<tr><td><b>${clean(r[iName])}</b></td><td class="num">${parseInt(r[iQty])||''}</td><td class="price">${(parseInt(r[iPrice])||'').toLocaleString()}</td><td class="amt">${amt.toLocaleString()}</td><td>${clean(r[iGrade])} ${clean(r[iSize])}</td><td>${ship8}</td></tr>`}
+ html+='</table>';
+ if(date.length==8)$('date').textContent=`${date.slice(0,4)}年${+date.slice(4,6)}月${+date.slice(6)}日`;
+ $('out').innerHTML=html+`<div id="total">合計 ${total.toLocaleString()}円</div>`;
+ localStorage.setItem('uritate-rows',JSON.stringify(rows));
+}
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const buf=await f.arrayBuffer();
+ let t;try{t=new TextDecoder('shift-jis').decode(buf)}catch(_){t=new TextDecoder().decode(buf)}
+ render(parseCSV(t))};
+try{const s=localStorage.getItem('uritate-rows');if(s)render(JSON.parse(s))}catch(_){}
+</script></body></html>
