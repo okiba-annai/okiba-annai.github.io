@@ -332,15 +332,15 @@ function bunkaFromCSVText(text) {
   function col(name) { return header.indexOf(name); }
   var idx = {
     company: col("卸会社名"),
-    date: col("荷渡日"),
+    date: col("荷渡日") >= 0 ? col("荷渡日") : col("販売年月日"),
     okiba: col("置場コード") >= 0 ? col("置場コード") : col("置場"),
-    hinmei: col("品名") >= 0 ? col("品名") : col("品目"),
-    nushi: col("荷主名（漢字）") >= 0 ? col("荷主名（漢字）") : col("荷主名"),
+    hinmei: col("品名") >= 0 ? col("品名") : (col("品目") >= 0 ? col("品目") : col("仕切品名漢字")),
+    nushi: col("荷主名（漢字）") >= 0 ? col("荷主名（漢字）") : (col("荷主名") >= 0 ? col("荷主名") : col("荷印漢字")),
     sanchi: col("原産地名") >= 0 ? col("原産地名") : col("原産地"),
-    tokkyu: col("等級"),
-    kaikyuu: col("階級"),
+    tokkyu: col("等級名") >= 0 ? col("等級名") : col("等級"),
+    kaikyuu: col("階級名") >= 0 ? col("階級名") : col("階級"),
     irisu: col("入数"),
-    hako: col("梱数（箱数）") >= 0 ? col("梱数（箱数）") : col("数量"),
+    hako: col("梱数（箱数）") >= 0 ? col("梱数（箱数）") : (col("梱・箱数") >= 0 ? col("梱・箱数") : col("数量")),
     buyerName: col("買人名") >= 0 ? col("買人名") : col("買人"),
     buyerCode: col("買受人コード")
   };
