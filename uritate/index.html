@@ -34,7 +34,7 @@ function render(rows){
  const head=rows.findIndex(r=>r[0]&&r[0].includes('明細行ナンバー'));
  if(head<0){$('out').innerHTML='<p>売立案内のCSVではないみたいです</p>';return}
  const h=rows[head].map(clean);const idx=n=>h.findIndex(x=>x.includes(n));
- const iName=idx('商品名漢字'),iGrade=idx('品位基準名称漢字'),iSize=idx('大小基準名称漢字'),iQty=idx('梱箱数'),iPrice=idx('売単価'),iAmt=idx('売価金額'),iShip=idx('出荷元名－２漢字'),iDate=idx('販売年月日');
+ const iName=idx('商品名漢字'),iGrade=idx('品位基準名称漢字'),iSize=idx('大小基準名称漢字'),iQty=idx('梱箱数'),iPrice=idx('売単価'),iAmt=idx('売価金額'),iShip=h.findIndex(x=>x.includes('出荷元名')&&x.includes('漢字')),iDate=idx('販売年月日');
  let total=0,html='<table><tr><th>品名</th><th>数量</th><th>単価</th><th>金額</th><th>等級・階級</th><th>荷主名</th></tr>',date='';
  for(const r of rows.slice(head+1)){if(!r[iName]||!clean(r[iName]))continue;date=clean(r[iDate]);
   const amt=parseInt(r[iAmt])||0;total+=amt;
