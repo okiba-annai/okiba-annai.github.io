@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261217n" />
+<meta name="page-version" content="20261217o" />
 <link rel="icon" href="data:," />
 <title>ご注文フォーム（多言語）</title>
 <style>
@@ -838,12 +838,13 @@ AKB: "Akihabara", OOM: "Omiya"
 };
 function updateCompanyBranchDisplay() {
 var el = document.getElementById("companyBranchDisplay");
-var text = combinedShopName();
+var branch = document.getElementById("branchName").value.trim();
+var text = branch || document.getElementById("shopName").value.trim();
+if (!branch && text.indexOf("／") !== -1) text = text.split("／").pop().trim();
 el.textContent = "";
 if (text) {
 el.appendChild(document.createTextNode(text));
-var branch = document.getElementById("branchName").value.trim();
-var codeMatch = branch.match(/^[A-Za-z0-9]+/);
+var codeMatch = text.match(/^[A-Za-z0-9]+/);
 var romaji = codeMatch ? BRANCH_ROMAJI[codeMatch[0].toUpperCase()] : "";
 if (romaji) {
 var romajiEl = document.createElement("span");
