@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ご注文フォーム（多言語）</title>
+<style>
+:root {
+--bg: #f4f7f2;
+--surface: #ffffff;
+--surface-2: #eef3ea;
+--ink: #1d2619;
+--ink-soft: #4c5a47;
+--line: #cfdcc9;
+--green: #2f7a2e;
+--green-dark: #256b25;
+--green-soft: #e3efe0;
+--red: #b3261e;
+--red-bg: #fdecea;
+--shadow: 0 1px 3px rgba(30, 50, 25, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #141a13;
+--surface: #1e271d;
+--surface-2: #27331f;
+--ink: #eef4ea;
+--ink-soft: #b3c2ab;
+--line: #3d4c38;
+--green: #57b356;
+--green-dark: #6cc26b;
+--green-soft: #2c3d29;
+--red: #ff9d97;
+--red-bg: #3d2422;
+--shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+}
+* { box-sizing: border-box;}
+html { -webkit-text-size-adjust: 100%;}
+body {
+margin: 0;
+background: var(--bg);
+color: var(--ink);
+font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "PingFang SC", "Microsoft YaHei", "Noto Sans JP", "Noto Sans SC", sans-serif;
+font-size: 18px;
+line-height: 1.55;
+}
+.wrap {
+max-width: 680px;
+margin: 0 auto;
+padding: 20px 16px 48px;
+}
+
+/* 言語切替 */
+.lang-switch {
+display: flex;
+gap: 8px;
+margin-bottom: 18px;
+}
+.lang-btn {
+flex: 1 1 0;
+min-height: 52px;
+border: 2px solid var(--line);
+border-radius: 12px;
+background: var(--surface);
+color: var(--ink-soft);
+font-size: 18px;
+font-weight: 700;
+font-family: inherit;
+cursor: pointer;
+}
+.lang-btn.active {
+background: var(--green);
+border-color: var(--green);
+color: #fff;
+}
+
+h1 {
+font-size: 26px;
+margin: 4px 0 4px;
+letter-spacing: 0.02em;
+}
+.company-branch {
+display: none;
+font-size: 24px;
+font-weight: 800;
+color: var(--green-dark);
+background: var(--green-soft);
+border: 2px solid var(--green);
+border-radius: 12px;
+padding: 12px 16px;
+margin: 0 0 18px;
+text-align: center;
+word-break: break-word;
+}
+.company-branch.show { display: block;}
+.lead {
+color: var(--ink-soft);
+font-size: 16px;
+margin: 0 0 20px;
+}
+section {
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: 14px;
+box-shadow: var(--shadow);
+padding: 18px 16px 20px;
+margin-bottom: 18px;
+}
+h2 {
+font-size: 20px;
+margin: 0 0 14px;
+padding-bottom: 8px;
+border-bottom: 2px solid var(--green-soft);
+display: flex;
+align-items: baseline;
+justify-content: space-between;
+gap: 10px;
+flex-wrap: wrap;
+}
+.count-badge {
+font-size: 16px;
+font-weight: 700;
+color: var(--green-dark);
+background: var(--green-soft);
+border-radius: 999px;
+padding: 3px 12px;
+white-space: nowrap;
+}
+label.field {
+display: block;
+margin-bottom: 16px;
+}
+label.field:last-child { margin-bottom: 0;}
+.label-text {
+display: block;
+font-weight: 700;
+font-size: 17px;
+margin-bottom: 6px;
+}
+.req {
+color: var(--red);
+font-size: 14px;
+font-weight: 700;
+margin-left: 6px;
+}
+.opt {
+color: var(--ink-soft);
+font-size: 14px;
+font-weight: 400;
+margin-left: 6px;
+}
+input[type="text"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+width: 100%;
+font-size: 19px;
+font-family: inherit;
+color: var(--ink);
+background: var(--surface);
+border: 2px solid var(--line);
+border-radius: 10px;
+padding: 12px;
+min-height: 52px;
+appearance: none;
+-webkit-appearance: none;
+}
+input:focus, select:focus, textarea:focus {
+outline: none;
+border-color: var(--green);
+}
+input.invalid { border-color: var(--red);}
+textarea { min-height: 96px; resize: vertical;}
+select {
+background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%), linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%);
+background-position: calc(100% - 22px) 50%, calc(100% - 15px) 50%;
+background-size: 7px 7px;
+background-repeat: no-repeat;
+padding-right: 40px;
+}
+
+/* 品目の行 */
+.item {
+border: 2px solid var(--line);
+border-radius: 12px;
+background: var(--surface-2);
+padding: 12px;
+margin-bottom: 12px;
+}
+.item.selected {
+border-color: var(--green);
+background: var(--green-soft);
+}
+.item-name {
+font-size: 21px;
+font-weight: 700;
+margin: 0 0 10px;
+line-height: 1.3;
+}
+.item-controls {
+display: flex;
+gap: 10px;
+align-items: stretch;
+}
+.stepper {
+display: flex;
+flex: 1 1 auto;
+min-width: 0;
+}
+.step-btn {
+flex: 0 0 56px;
+min-height: 56px;
+border: 2px solid var(--line);
+background: var(--surface);
+color: var(--green-dark);
+font-size: 28px;
+font-weight: 700;
+line-height: 1;
+cursor: pointer;
+font-family: inherit;
+}
+.step-btn.minus { border-radius: 10px 0 0 10px; border-right: none;}
+.step-btn.plus { border-radius: 0 10px 10px 0; border-left: none;}
+.stepper input[type="number"] {
+flex: 1 1 auto;
+min-width: 0;
+width: 100%;
+text-align: center;
+border-radius: 0;
+background: var(--surface);
+font-size: 22px;
+font-weight: 700;
+-moz-appearance: textfield;
+appearance: textfield;
+}
+.stepper input[type="number"]::-webkit-outer-spin-button,
+.stepper input[type="number"]::-webkit-inner-spin-button {
+-webkit-appearance: none;
+margin: 0;
+}
+.unit-fixed {
+flex: 0 0 96px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: var(--surface);
+border: 2px solid var(--line);
+border-radius: 10px;
+font-size: 19px;
+font-weight: 700;
+color: var(--ink-soft);
+min-height: 56px;
+}
+.saved-box {
+display: none;
+background: var(--green-soft);
+border: 1px solid var(--line);
+border-radius: 10px;
+padding: 12px;
+margin-bottom: 16px;
+}
+.saved-box.show { display: block;}
+.saved-note {
+margin: 0 0 10px;
+font-size: 16px;
+font-weight: 700;
+color: var(--green-dark);
+}
+.btn-clear-shop {
+width: 100%;
+min-height: 52px;
+border: 2px solid var(--red);
+border-radius: 10px;
+background: var(--surface);
+color: var(--red);
+font-size: 17px;
+font-weight: 700;
+font-family: inherit;
+cursor: pointer;
+}
+.hint {
+color: var(--ink-soft);
+font-size: 15px;
+margin: 4px 0 0;
+}
+
+/* 確認プレビュー */
+.preview-box {
+background: var(--surface-2);
+border: 1px solid var(--line);
+border-radius: 10px;
+padding: 14px;
+white-space: pre-wrap;
+word-break: break-word;
+font-size: 17px;
+line-height: 1.7;
+min-height: 80px;
+}
+.preview-empty { color: var(--ink-soft);}
+
+.error-box {
+display: none;
+background: var(--red-bg);
+color: var(--red);
+border: 1px solid var(--red);
+border-radius: 10px;
+padding: 12px 14px;
+font-size: 17px;
+font-weight: 700;
+margin-bottom: 14px;
+}
+.error-box.show { display: block;}
+
+.actions { display: grid; gap: 12px;}
+.btn-mail {
+width: 100%;
+min-height: 64px;
+border: none;
+border-radius: 14px;
+background: var(--green);
+color: #fff;
+font-size: 21px;
+font-weight: 700;
+font-family: inherit;
+cursor: pointer;
+box-shadow: var(--shadow);
+}
+.btn-mail:active { background: var(--green-dark);}
+.btn-copy {
+width: 100%;
+min-height: 56px;
+border: 2px solid var(--green);
+border-radius: 14px;
+background: var(--surface);
+color: var(--green-dark);
+font-size: 19px;
+font-weight: 700;
+font-family: inherit;
+cursor: pointer;
+}
+.copied-note {
+display: none;
+text-align: center;
+font-weight: 700;
+color: var(--green-dark);
+font-size: 17px;
+margin-top: 4px;
+}
+.copied-note.show { display: block;}
+.foot-note {
+color: var(--ink-soft);
+font-size: 14px;
+text-align: center;
+margin-top: 18px;
+}
+.btn-order {
+width: 100%;
+min-height: 76px;
+border: none;
+border-radius: 16px;
+background: var(--green);
+color: #fff;
+font-size: 24px;
+font-weight: 800;
+font-family: inherit;
+cursor: pointer;
+box-shadow: var(--shadow);
+padding: 14px 12px;
+}
+.btn-order:active { background: var(--green-dark);}
+#doneView { display: none;}
+#doneView.show { display: block;}
+.done-hero { text-align: center; padding: 10px 0 4px;}
+.done-check {
+width: 84px; height: 84px; margin: 0 auto 14px;
+border-radius: 50%; background: var(--green); color: #fff;
+display: flex; align-items: center; justify-content: center;
+font-size: 46px; font-weight: 800; line-height: 1;
+}
+.done-title { font-size: 30px; font-weight: 800; margin: 0 0 10px;}
+.done-lead { color: var(--ink-soft); font-size: 17px; margin: 0 0 20px;}
+.receipt-row {
+display: flex; justify-content: space-between; gap: 16px;
+padding: 10px 0; border-bottom: 1px solid var(--line);
+font-size: 19px;
+}
+.receipt-row:last-child { border-bottom: none;}
+.receipt-label { color: var(--ink-soft); font-weight: 700; flex: 0 0 auto;}
+.receipt-value { font-weight: 700; text-align: right; word-break: break-word;}
+.receipt-item {
+display: flex; justify-content: space-between; gap: 16px;
+padding: 10px 0; border-bottom: 1px solid var(--line);
+font-size: 20px;
+}
+.receipt-item:last-child { border-bottom: none;}
+.receipt-qty { font-weight: 800; color: var(--green-dark); white-space: nowrap;}
+.receipt-note { white-space: pre-wrap; word-break: break-word; font-size: 18px; margin: 0;}
+.btn-add {
+width: 100%; min-height: 72px; border: none; border-radius: 16px;
+background: var(--green); color: #fff; font-size: 23px; font-weight: 800;
+font-family: inherit; cursor: pointer; box-shadow: var(--shadow); padding: 14px 12px;
+}
+.btn-add:active { background: var(--green-dark);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="lang-switch" role="group" aria-label="Language / 言語 / 语言">
+<button type="button" class="lang-btn active" data-lang="ja">日本語</button>
+<button type="button" class="lang-btn" data-lang="en">English</button>
+<button type="button" class="lang-btn" data-lang="zh">中文</button>
+</div>
+
+<h1 id="t-title">関商事 ご注文フォーム</h1>
+<p class="lead" id="t-lead">お店の情報と、注文する品目の数量を入力して、「この注文内容で発注する」を押してください。</p>
+<p class="company-branch" id="companyBranchDisplay" aria-live="polite"></p>
+
+<div id="formView">
+
+<section aria-labelledby="h-shop">
+<h2 id="h-shop">お店の情報</h2>
+<label class="field">
+<span class="label-text"><span id="t-company">会社名</span><span class="opt" id="t-opt-company">任意</span></span>
+<input type="text" id="companyName" autocomplete="organization" />
+</label>
+<label class="field">
+<span class="label-text"><span id="t-branch">支店名</span><span class="opt" id="t-opt-branch">任意</span></span>
+<input type="text" id="branchName" autocomplete="off" />
+</label>
+<label class="field">
+<span class="label-text"><span id="t-shop">店名</span><span class="req" id="t-req">必須</span></span>
+<input type="text" id="shopName" autocomplete="organization" />
+</label>
+<label class="field">
+<span class="label-text"><span id="t-person">担当者名</span><span class="opt" id="t-opt1">任意</span></span>
+<input type="text" id="personName" autocomplete="name" />
+</label>
+<label class="field">
+<span class="label-text"><span id="t-phone">電話番号</span><span class="opt" id="t-opt2">任意</span></span>
+<input type="tel" id="phone" autocomplete="tel" inputmode="tel" />
+</label>
+<div class="saved-box" id="savedBox">
+<p class="saved-note" id="savedNote">この端末に保存されています。次回から入力不要です</p>
+<button type="button" class="btn-clear-shop" id="clearShopBtn">店情報を消す</button>
+</div>
+<label class="field">
+<span class="label-text" id="t-date">納品希望日</span>
+<input type="date" id="deliveryDate" />
+</label>
+</section>
+
+<section aria-labelledby="h-items">
+<h2 id="h-items"><span id="t-items">品目</span><span class="count-badge" id="selectedCount"></span></h2>
+<div id="itemList"></div>
+<p class="hint" id="t-hint">注文する品目は、数量を1以上にしてください。数量が0の品目は注文されません。</p>
+</section>
+
+<section aria-labelledby="h-note">
+<h2 id="h-note">メモ</h2>
+<label class="field">
+<span class="label-text"><span id="t-note-label">ご要望など</span><span class="opt" id="t-opt3">任意</span></span>
+<textarea id="note"></textarea>
+</label>
+</section>
+
+<section aria-labelledby="h-preview">
+<h2 id="h-preview">注文内容の確認</h2>
+<div class="preview-box" id="preview"></div>
+</section>
+
+<div class="error-box" id="errorBox" role="alert"></div>
+
+<div class="actions">
+<button type="button" class="btn-order" id="orderBtn">この注文内容で発注する</button>
+<button type="button" class="btn-copy" id="copyBtn">注文内容をコピーする</button>
+<p class="copied-note" id="copiedNote"></p>
+</div>
+
+<p class="foot-note" id="t-foot">「この注文内容で発注する」を押すと、メール作成画面が開きます。内容を確認して送信してください。</p>
+</div><!-- /formView -->
+
+<div id="doneView" aria-live="polite">
+<div class="done-hero">
+<div class="done-check" aria-hidden="true">✓</div>
+<p class="done-title" id="doneTitle">発注を受け付けました</p>
+<p class="done-lead" id="doneLead">メール作成画面が開きます。内容を確認して送信してください。送信が完了すると発注が確定します。</p>
+</div>
+<section aria-labelledby="h-receipt">
+<h2 id="h-receipt">注文内容の控え</h2>
+<div id="receiptMeta"></div>
+<div id="receiptItems"></div>
+<div id="receiptNoteWrap"></div>
+</section>
+<button type="button" class="btn-add" id="addBtn">追加する</button>
+</div>
+</div>
+
+<script>
+var MAIL_TO = "motsuotomo@gmail.com";
+
+// 単位（表示は言語ごとに切り替える。メール本文では必ず日本語）
+var UNITS = [
+{ ja: "個", en: "piece", zh: "个"},
+{ ja: "kg", en: "kg", zh: "公斤"},
+{ ja: "本", en: "piece", zh: "根"},
+{ ja: "ケース", en: "case", zh: "箱"},
+{ ja: "袋", en: "bag", zh: "袋"},
+{ ja: "パック", en: "pack", zh: "包"}
+];
+
+// 固定品目リスト45品目（unit = UNITS のインデックス＝固定単位、step = 数量の刻み）
+var ITEMS = [
+{ ja: "キャベツ", en: "Cabbage", zh: "圆白菜", unit: 0, step: 1},
+{ ja: "じゃが芋", en: "Potato", zh: "土豆", unit: 1, step: 1},
+{ ja: "ピーマン", en: "Green bell pepper", zh: "青椒", unit: 1, step: 0.5},
+{ ja: "ナス", en: "Eggplant", zh: "茄子", unit: 1, step: 1},
+{ ja: "大根", en: "Daikon radish", zh: "白萝卜", unit: 2, step: 1},
+{ ja: "人参", en: "Carrot", zh: "胡萝卜", unit: 1, step: 1},
+{ ja: "トマト", en: "Tomato", zh: "西红柿", unit: 3, step: 0.5},
+{ ja: "キュウリ", en: "Cucumber", zh: "黄瓜", unit: 3, step: 0.5},
+{ ja: "生姜", en: "Ginger", zh: "生姜", unit: 1, step: 0.5},
+{ ja: "2kgもやし", en: "Bean sprouts (2kg)", zh: "豆芽（2kg）", unit: 4, step: 1},
+{ ja: "アボカド", en: "Avocado", zh: "牛油果", unit: 0, step: 1},
+{ ja: "パパイヤ", en: "Papaya", zh: "木瓜", unit: 0, step: 1},
+{ ja: "ライム", en: "Lime", zh: "青柠", unit: 0, step: 1},
+{ ja: "オレンジ", en: "Orange", zh: "橙子", unit: 0, step: 1},
+{ ja: "カボチャ", en: "Pumpkin", zh: "南瓜", unit: 0, step: 1},
+{ ja: "カリフラワー", en: "Cauliflower", zh: "花椰菜", unit: 0, step: 1},
+{ ja: "レモン", en: "Lemon", zh: "柠檬", unit: 0, step: 1},
+{ ja: "ニンニク", en: "Garlic", zh: "大蒜", unit: 5, step: 1},
+{ ja: "赤ピーマン", en: "Red bell pepper", zh: "红椒", unit: 1, step: 0.5},
+{ ja: "赤玉ねぎ", en: "Red onion", zh: "红洋葱", unit: 1, step: 1},
+{ ja: "長芋", en: "Nagaimo yam", zh: "山药", unit: 2, step: 1},
+{ ja: "紫キャベツ", en: "Purple cabbage", zh: "紫甘蓝", unit: 0, step: 1},
+{ ja: "レタス", en: "Lettuce", zh: "生菜", unit: 0, step: 1},
+{ ja: "サニーレタス", en: "Sunny lettuce", zh: "散叶生菜", unit: 0, step: 1},
+{ ja: "セロリー", en: "Celery", zh: "芹菜", unit: 2, step: 1},
+{ ja: "にら", en: "Garlic chives", zh: "韭菜", unit: 5, step: 1},
+{ ja: "スペアミント", en: "Spearmint", zh: "留兰香", unit: 5, step: 1},
+{ ja: "空芯菜", en: "Water spinach", zh: "空心菜", unit: 5, step: 1},
+{ ja: "香菜", en: "Cilantro", zh: "香菜", unit: 5, step: 1},
+{ ja: "ほうれん草", en: "Spinach", zh: "菠菜", unit: 5, step: 1},
+{ ja: "水菜", en: "Mizuna", zh: "水菜", unit: 5, step: 1},
+{ ja: "万能ねぎ", en: "Green onion", zh: "小葱", unit: 5, step: 1},
+{ ja: "プチトマト", en: "Cherry tomato", zh: "小番茄", unit: 5, step: 1},
+{ ja: "インゲン", en: "Green beans", zh: "四季豆", unit: 5, step: 1},
+{ ja: "大葉", en: "Shiso leaves", zh: "紫苏叶", unit: 5, step: 1},
+{ ja: "厚揚げ", en: "Fried tofu (atsuage)", zh: "油豆腐", unit: 5, step: 1},
+{ ja: "りんご", en: "Apple", zh: "苹果", unit: 0, step: 1},
+{ ja: "バナナ", en: "Banana", zh: "香蕉", unit: 2, step: 1},
+{ ja: "タケノコ", en: "Bamboo shoot", zh: "竹笋", unit: 0, step: 1},
+{ ja: "青唐辛子", en: "Green chili pepper", zh: "青辣椒", unit: 5, step: 1},
+{ ja: "豆腐", en: "Tofu", zh: "豆腐", unit: 5, step: 1},
+{ ja: "しめじ", en: "Shimeji mushrooms", zh: "真姬菇", unit: 5, step: 1},
+{ ja: "ズッキーニ", en: "Zucchini", zh: "西葫芦", unit: 0, step: 1},
+{ ja: "パプリカ", en: "Bell pepper (paprika)", zh: "彩椒", unit: 0, step: 1},
+{ ja: "チンゲン菜", en: "Bok choy", zh: "青梗菜", unit: 5, step: 1}
+];
+
+var STRINGS = {
+ja: {
+title: "関商事 ご注文フォーム",
+lead: "お店の情報と、注文する品目の数量を入力して、「この注文内容で発注する」を押してください。",
+shopSection: "お店の情報",
+shop: "店名", company: "会社名", branch: "支店名", required: "必須", optional: "任意",
+person: "担当者名", phone: "電話番号", date: "納品希望日",
+shopPh: "例：居酒屋 〇〇", companyPh: "例：DIPWAY JAPAN", branchPh: "例：YOK", personPh: "例：山田", phonePh: "例：03-0000-0000",
+itemsSection: "品目",
+hint: "数量だけ入れてください。単位は品目ごとに固定です。数量が0の品目は注文されません。",
+noteSection: "メモ", noteLabel: "ご要望など", notePh: "例：午前中に納品お願いします",
+previewSection: "注文内容の確認",
+orderBtn: "この注文内容で発注する", copyBtn: "注文内容をコピーする",
+doneTitle: "発注を受け付けました",
+doneLead: "メール作成画面が開きます。内容を確認して送信してください。送信が完了すると発注が確定します。",
+receiptTitle: "注文内容の控え", addBtn: "追加する",
+copied: "コピーしました。LINEなどに貼り付けて送ってください。",
+foot: "「この注文内容で発注する」を押すと、メール作成画面が開きます。内容を確認して送信してください。",
+count: function (n) { return "選択中 " + n + " 品目";},
+errShop: "店名を入力してください。",
+errItems: "品目を1つ以上選んでください（数量を入れてください）。",
+previewEmpty: "入力すると、ここに注文内容が表示されます。",
+qtyLabel: "数量", unitLabel: "単位",
+minusLabel: "数量を減らす", plusLabel: "数量を増やす",
+savedNote: "この端末に保存されています。次回から入力不要です",
+clearShop: "店情報を消す"
+},
+en: {
+title: "Seki Shoji — Order Form",
+lead: "Enter your shop details and the quantity for each item you want, then tap “Place this order”.",
+shopSection: "Shop details",
+shop: "Shop name", company: "Company name", branch: "Branch name", required: "Required", optional: "Optional",
+person: "Contact person", phone: "Phone number", date: "Delivery date",
+shopPh: "e.g. Restaurant ABC", companyPh: "e.g. DIPWAY JAPAN", branchPh: "e.g. YOK", personPh: "e.g. John Smith", phonePh: "e.g. 03-0000-0000",
+itemsSection: "Items",
+hint: "Enter quantities only — the unit is fixed for each item. Items with quantity 0 will not be ordered.",
+noteSection: "Notes", noteLabel: "Requests, etc.", notePh: "e.g. Morning delivery, please",
+previewSection: "Review your order",
+orderBtn: "Place this order", copyBtn: "Copy order details",
+doneTitle: "Order received",
+doneLead: "Your mail app will open. Please check the contents and send the email to confirm your order.",
+receiptTitle: "Copy of your order", addBtn: "Add another order",
+copied: "Copied. You can paste it into LINE or another app and send it.",
+foot: "Tapping “Place this order” opens your mail app. Please check the contents and send.",
+count: function (n) { return n + (n === 1? " item": " items") + " selected";},
+errShop: "Please enter your shop name.",
+errItems: "Please select at least one item (enter a quantity).",
+previewEmpty: "Your order will appear here as you fill in the form.",
+qtyLabel: "Quantity", unitLabel: "Unit",
+minusLabel: "Decrease quantity", plusLabel: "Increase quantity",
+savedNote: "Saved on this device. You won't need to enter it next time.",
+clearShop: "Clear shop details"
+},
+zh: {
+title: "关商事 订货表",
+lead: "请输入店铺信息和每种商品的数量，然后点击“按此内容下单”。",
+shopSection: "店铺信息",
+shop: "店名", company: "公司名称", branch: "分店名称", required: "必填", optional: "选填",
+person: "负责人姓名", phone: "电话号码", date: "希望送货日期",
+shopPh: "例：居酒屋 〇〇", companyPh: "例：DIPWAY JAPAN", branchPh: "例：YOK", personPh: "例：张三", phonePh: "例：03-0000-0000",
+itemsSection: "商品",
+hint: "只需输入数量，单位已按商品固定。数量为0的商品不会被订购。",
+noteSection: "备注", noteLabel: "其他要求等", notePh: "例：请上午送货",
+previewSection: "确认订货内容",
+orderBtn: "按此内容下单", copyBtn: "复制订货内容",
+doneTitle: "已收到订货",
+doneLead: "将打开邮件应用。请确认内容并发送邮件，发送完成后订货即确定。",
+receiptTitle: "订货内容副本", addBtn: "追加订货",
+copied: "已复制。可以粘贴到LINE等应用中发送。",
+foot: "点击“按此内容下单”将打开邮件应用。请确认内容后发送。",
+count: function (n) { return "已选 " + n + " 种";},
+errShop: "请输入店名。",
+errItems: "请至少选择一种商品（请输入数量）。",
+previewEmpty: "输入后，订货内容会显示在这里。",
+qtyLabel: "数量", unitLabel: "单位",
+minusLabel: "减少数量", plusLabel: "增加数量",
+savedNote: "已保存在此设备上。下次无需再次输入。",
+clearShop: "清除店铺信息"
+}
+};
+
+// プレビュー文のラベル（言語ごと）
+var PREVIEW_LABELS = {
+ja: { head: "関商事", company: "会社名", branch: "支店名", shop: "店名", person: "担当者", phone: "電話", date: "納品希望日", items: "■注文内容", note: "■備考", empty: "（未入力）", noItems: "（数量を入れた品目がありません）", sep: "："},
+en: { head: "[Order] Seki Shoji", company: "Company", branch: "Branch", shop: "Shop", person: "Contact", phone: "Phone", date: "Delivery date", items: "■ Items", note: "■ Notes", empty: "(not entered)", noItems: "(No items selected yet)", sep: ": "},
+zh: { head: "关商事", company: "公司名称", branch: "分店名称", shop: "店名", person: "负责人", phone: "电话", date: "送货日期", items: "■订货内容", note: "■备注", empty: "（未填写）", noItems: "（尚未选择商品）", sep: "："}
+};
+
+var currentLang = "ja";
+
+var itemList = document.getElementById("itemList");
+var previewEl = document.getElementById("preview");
+var errorBox = document.getElementById("errorBox");
+var copiedNote = document.getElementById("copiedNote");
+var selectedCountEl = document.getElementById("selectedCount");
+var savedBox = document.getElementById("savedBox");
+
+var STORAGE_KEY = "seki-shoji-shop-profile";
+
+function isValidLang(lang) {
+return lang === "ja" || lang === "en" || lang === "zh";
+}
+function loadSavedProfile() {
+try {
+var raw = window.localStorage.getItem(STORAGE_KEY);
+if (!raw) return {};
+var data = JSON.parse(raw);
+return data && typeof data === "object"? data: {};
+} catch (e) {
+return {};
+}
+}
+function combinedShopName() {
+var company = document.getElementById("companyName").value.trim();
+var branch = document.getElementById("branchName").value.trim();
+if (company && branch) return company + "／" + branch;
+return company || branch || "";
+}
+function updateCompanyBranchDisplay() {
+var el = document.getElementById("companyBranchDisplay");
+var text = combinedShopName();
+el.textContent = text;
+if (text) el.classList.add("show");
+else el.classList.remove("show");
+}
+function syncShopFromCompanyBranch() {
+var combined = combinedShopName();
+if (combined) document.getElementById("shopName").value = combined;
+updateCompanyBranchDisplay();
+}
+function updateSavedBox() {
+var hasShopInfo =
+document.getElementById("companyName").value.trim() !== "" ||
+document.getElementById("branchName").value.trim() !== "" ||
+document.getElementById("shopName").value.trim() !== "" ||
+document.getElementById("personName").value.trim() !== "" ||
+document.getElementById("phone").value.trim() !== "";
+if (hasShopInfo) savedBox.classList.add("show");
+else savedBox.classList.remove("show");
+}
+function saveProfile() {
+try {
+window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+company: document.getElementById("companyName").value.trim(),
+branch: document.getElementById("branchName").value.trim(),
+shop: document.getElementById("shopName").value.trim(),
+contact: document.getElementById("personName").value.trim(),
+phone: document.getElementById("phone").value.trim(),
+lang: currentLang
+}));
+} catch (e) { /* 保存できない環境では専用リンクの自動入力だけ使う */}
+updateSavedBox();
+}
+
+// 納品希望日の初期値＝翌日
+function toISODate(d) {
+var y = d.getFullYear();
+var m = String(d.getMonth() + 1).padStart(2, "0");
+var day = String(d.getDate()).padStart(2, "0");
+return y + "-" + m + "-" + day;
+}
+var tomorrow = new Date();
+tomorrow.setDate(tomorrow.getDate() + 1);
+document.getElementById("deliveryDate").value = toISODate(tomorrow);
+
+function parseISO(iso) {
+if (!iso) return null;
+var p = iso.split("-");
+if (p.length!== 3) return null;
+return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+}
+function formatDate(iso, lang) {
+var d = parseISO(iso);
+if (!d) return null;
+if (lang === "ja") {
+var week = ["日", "月", "火", "水", "木", "金", "土"][d.getDay()];
+return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + week + "）";
+}
+if (lang === "en") {
+return d.toLocaleDateString("en-US", { weekday: "short", year: "numeric", month: "short", day: "numeric"});
+}
+var weekZh = ["日", "一", "二", "三", "四", "五", "六"][d.getDay()];
+return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（周" + weekZh + "）";
+}
+
+// 品目の行を作る
+function createItemRow(item, index) {
+var row = document.createElement("div");
+row.className = "item";
+row.setAttribute("data-index", String(index));
+
+var nameEl = document.createElement("p");
+nameEl.className = "item-name";
+nameEl.textContent = item[currentLang];
+
+var controls = document.createElement("div");
+controls.className = "item-controls";
+
+var stepper = document.createElement("div");
+stepper.className = "stepper";
+
+var minusBtn = document.createElement("button");
+minusBtn.type = "button";
+minusBtn.className = "step-btn minus";
+minusBtn.textContent = "−";
+
+var qtyInput = document.createElement("input");
+qtyInput.type = "number";
+qtyInput.className = "item-qty";
+qtyInput.value = "0";
+qtyInput.min = "0";
+qtyInput.step = String(item.step);
+qtyInput.inputMode = "decimal";
+
+var plusBtn = document.createElement("button");
+plusBtn.type = "button";
+plusBtn.className = "step-btn plus";
+plusBtn.textContent = "＋";
+
+function step(delta) {
+var v = parseFloat(qtyInput.value);
+if (isNaN(v)) v = 0;
+v = Math.round((v + delta) * 10) / 10;
+if (v < 0) v = 0;
+qtyInput.value = String(v);
+refreshRow(row);
+updatePreview();
+}
+minusBtn.addEventListener("click", function () { step(-item.step);});
+plusBtn.addEventListener("click", function () { step(item.step);});
+qtyInput.addEventListener("input", function () { refreshRow(row); updatePreview();});
+qtyInput.addEventListener("change", function () {
+var v = parseFloat(qtyInput.value);
+if (isNaN(v) || v < 0) v = 0;
+v = Math.round(Math.round(v / item.step) * item.step * 10) / 10;
+qtyInput.value = String(v);
+refreshRow(row);
+updatePreview();
+});
+
+stepper.appendChild(minusBtn);
+stepper.appendChild(qtyInput);
+stepper.appendChild(plusBtn);
+
+var unitFixed = document.createElement("div");
+unitFixed.className = "unit-fixed item-unit";
+unitFixed.textContent = UNITS[item.unit][currentLang];
+
+controls.appendChild(stepper);
+controls.appendChild(unitFixed);
+
+row.appendChild(nameEl);
+row.appendChild(controls);
+return row;
+}
+
+function refreshRow(row) {
+var qty = parseFloat(row.querySelector(".item-qty").value);
+if (!isNaN(qty) && qty > 0) row.classList.add("selected");
+else row.classList.remove("selected");
+}
+
+ITEMS.forEach(function (item, i) {
+itemList.appendChild(createItemRow(item, i));
+});
+
+// 入力内容を集める（数量が入った品目だけ）
+function collect() {
+var items = [];
+var rows = itemList.querySelectorAll(".item");
+rows.forEach(function (row) {
+var idx = Number(row.getAttribute("data-index"));
+var qty = parseFloat(row.querySelector(".item-qty").value);
+if (isNaN(qty) || qty <= 0) return;
+qty = Math.round(qty * 10) / 10;
+var unitIdx = ITEMS[idx].unit;
+items.push({ item: ITEMS[idx], qty: qty, unitIdx: unitIdx});
+});
+return {
+company: document.getElementById("companyName").value.trim(),
+branch: document.getElementById("branchName").value.trim(),
+shop: document.getElementById("shopName").value.trim() || combinedShopName(),
+person: document.getElementById("personName").value.trim(),
+phone: document.getElementById("phone").value.trim(),
+dateISO: document.getElementById("deliveryDate").value,
+items: items,
+note: document.getElementById("note").value.trim()
+};
+}
+
+// 注文テキストを組み立てる（lang = "ja" はメール本文・コピー用、プレビューは選択中の言語）
+function buildText(data, lang) {
+var L = PREVIEW_LABELS[lang];
+var dateStr = formatDate(data.dateISO, lang) || L.empty;
+var lines = [];
+lines.push(L.head);
+lines.push("");
+if (data.company) lines.push(L.company + L.sep + data.company);
+if (data.branch) lines.push(L.branch + L.sep + data.branch);
+lines.push(L.shop + L.sep + (data.shop || L.empty));
+if (data.person) lines.push(L.person + L.sep + data.person);
+if (data.phone) lines.push(L.phone + L.sep + data.phone);
+lines.push(L.date + L.sep + dateStr);
+lines.push("");
+lines.push(L.items);
+if (data.items.length === 0) {
+lines.push(L.noItems);
+} else {
+data.items.forEach(function (it, i) {
+var unit = UNITS[it.unitIdx][lang];
+var gap = lang === "en"? " — ": "　";
+lines.push((i + 1) + ". " + it.item[lang] + gap + String(it.qty) + (lang === "en"? " ": "") + unit);
+});
+}
+if (data.note) {
+lines.push("");
+lines.push(L.note);
+lines.push(data.note);
+}
+return lines.join("\n");
+}
+
+function updatePreview() {
+var data = collect();
+selectedCountEl.textContent = STRINGS[currentLang].count(data.items.length);
+if (!data.shop && !data.company && !data.branch && data.items.length === 0 &&!data.note &&!data.person &&!data.phone) {
+previewEl.innerHTML = "";
+var span = document.createElement("span");
+span.className = "preview-empty";
+span.textContent = STRINGS[currentLang].previewEmpty;
+previewEl.appendChild(span);
+return;
+}
+previewEl.textContent = buildText(data, currentLang);
+}
+
+["companyName", "branchName", "shopName", "personName", "phone", "deliveryDate", "note"].forEach(function (id) {
+var el = document.getElementById(id);
+el.addEventListener("input", updatePreview);
+el.addEventListener("change", updatePreview);
+});
+["companyName", "branchName", "shopName", "personName", "phone"].forEach(function (id) {
+var el = document.getElementById(id);
+el.addEventListener("input", saveProfile);
+el.addEventListener("change", saveProfile);
+});
+
+["companyName", "branchName"].forEach(function (id) {
+var el = document.getElementById(id);
+el.addEventListener("input", function () { syncShopFromCompanyBranch(); saveProfile(); updatePreview();});
+el.addEventListener("change", function () { syncShopFromCompanyBranch(); saveProfile(); updatePreview();});
+});
+document.getElementById("shopName").addEventListener("input", updateCompanyBranchDisplay);
+
+// 店情報を消す（この端末の保存を削除し、入力欄も空にする。表示中の言語はそのまま）
+document.getElementById("clearShopBtn").addEventListener("click", function () {
+try { window.localStorage.removeItem(STORAGE_KEY);} catch (e) { /* 保存できない環境では欄を空にするだけ */}
+document.getElementById("companyName").value = "";
+document.getElementById("branchName").value = "";
+document.getElementById("shopName").value = "";
+updateCompanyBranchDisplay();
+document.getElementById("personName").value = "";
+document.getElementById("phone").value = "";
+document.getElementById("shopName").classList.remove("invalid");
+updateSavedBox();
+updatePreview();
+});
+
+// バリデーション
+function validate(data) {
+var errors = [];
+if (!data.shop) errors.push(STRINGS[currentLang].errShop);
+if (data.items.length === 0) errors.push(STRINGS[currentLang].errItems);
+return errors;
+}
+
+function showErrors(errors) {
+if (errors.length === 0) {
+errorBox.classList.remove("show");
+errorBox.textContent = "";
+document.getElementById("shopName").classList.remove("invalid");
+return true;
+}
+errorBox.textContent = errors.join(" ");
+errorBox.classList.add("show");
+if (!document.getElementById("shopName").value.trim()) {
+document.getElementById("shopName").classList.add("invalid");
+}
+errorBox.scrollIntoView({ behavior: "smooth", block: "center"});
+return false;
+}
+
+// 発注後の画面（控え）
+var lastOrder = null;
+function renderDone() {
+if (!lastOrder) return;
+var L = PREVIEW_LABELS[currentLang];
+var meta = document.getElementById("receiptMeta");
+var itemsEl = document.getElementById("receiptItems");
+var noteWrap = document.getElementById("receiptNoteWrap");
+meta.innerHTML = ""; itemsEl.innerHTML = ""; noteWrap.innerHTML = "";
+function metaRow(label, value) {
+var row = document.createElement("div"); row.className = "receipt-row";
+var a = document.createElement("span"); a.className = "receipt-label"; a.textContent = label;
+var b = document.createElement("span"); b.className = "receipt-value"; b.textContent = value;
+row.appendChild(a); row.appendChild(b); meta.appendChild(row);
+}
+if (lastOrder.company) metaRow(L.company, lastOrder.company);
+if (lastOrder.branch) metaRow(L.branch, lastOrder.branch);
+metaRow(L.shop, lastOrder.shop);
+if (lastOrder.person) metaRow(L.person, lastOrder.person);
+if (lastOrder.phone) metaRow(L.phone, lastOrder.phone);
+metaRow(L.date, formatDate(lastOrder.dateISO, currentLang) || lastOrder.dateISO);
+lastOrder.items.forEach(function (it) {
+var row = document.createElement("div"); row.className = "receipt-item";
+var a = document.createElement("span"); a.textContent = it.item[currentLang];
+var b = document.createElement("span"); b.className = "receipt-qty";
+b.textContent = String(it.qty) + (currentLang === "en" ? " " : "") + UNITS[it.unitIdx][currentLang];
+row.appendChild(a); row.appendChild(b); itemsEl.appendChild(row);
+});
+if (lastOrder.note) {
+var row = document.createElement("div"); row.className = "receipt-row";
+var a = document.createElement("span"); a.className = "receipt-label";
+a.textContent = STRINGS[currentLang].noteSection;
+var b = document.createElement("span"); b.className = "receipt-value receipt-note";
+b.textContent = lastOrder.note;
+row.appendChild(a); row.appendChild(b); noteWrap.appendChild(row);
+}
+}
+function showDone(data) {
+lastOrder = data;
+renderDone();
+document.getElementById("formView").style.display = "none";
+document.getElementById("doneView").classList.add("show");
+window.scrollTo(0, 0);
+}
+// この注文内容で発注する（既存のメール注文の仕組み。本文は日本語・品目名は日本語）
+document.getElementById("orderBtn").addEventListener("click", function () {
+var data = collect();
+if (!showErrors(validate(data))) return;
+var dateJP = formatDate(data.dateISO, "ja") || data.dateISO;
+var subjectName = (data.company && data.branch) ? data.company + "／" + data.branch : data.shop;
+var subject = "" + subjectName + "・納品" + dateJP;
+var body = buildText(data, "ja");
+var mailto = "mailto:" + MAIL_TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+var link = document.createElement("a");
+link.href = mailto;
+link.style.display = "none";
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
+showDone(data);
+});
+// 追加する（数量を0に戻し、店情報は保持してフォームへ戻る）
+document.getElementById("addBtn").addEventListener("click", function () {
+itemList.querySelectorAll(".item").forEach(function (row) {
+row.querySelector(".item-qty").value = "0";
+row.classList.remove("selected");
+});
+document.getElementById("note").value = "";
+errorBox.classList.remove("show");
+copiedNote.classList.remove("show");
+document.getElementById("doneView").classList.remove("show");
+document.getElementById("formView").style.display = "";
+updatePreview();
+window.scrollTo(0, 0);
+});
+
+// 注文内容をコピーする（メール本文と同じ日本語の内容）
+document.getElementById("copyBtn").addEventListener("click", function () {
+var data = collect();
+if (!showErrors(validate(data))) return;
+var text = buildText(data, "ja");
+copiedNote.classList.remove("show");
+function done() {
+copiedNote.classList.add("show");
+setTimeout(function () { copiedNote.classList.remove("show");}, 4000);
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done);});
+} else {
+fallbackCopy(text, done);
+}
+});
+
+function fallbackCopy(text, done) {
+var ta = document.createElement("textarea");
+ta.value = text;
+ta.style.position = "fixed";
+ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand("copy");} catch (e) { /* コピーできない環境ではプレビューから手動コピー */}
+document.body.removeChild(ta);
+done();
+}
+
+// 言語切替
+function applyLang(lang) {
+currentLang = lang;
+var S = STRINGS[lang];
+document.documentElement.lang = lang === "zh"? "zh-CN": lang;
+document.title = lang === "ja"? "ご注文フォーム（多言語）": S.title;
+
+document.getElementById("t-title").textContent = S.title;
+document.getElementById("t-lead").textContent = S.lead;
+document.getElementById("h-shop").textContent = S.shopSection;
+document.getElementById("t-company").textContent = S.company;
+document.getElementById("t-branch").textContent = S.branch;
+document.getElementById("t-opt-company").textContent = S.optional;
+document.getElementById("t-opt-branch").textContent = S.optional;
+document.getElementById("companyName").placeholder = S.companyPh;
+document.getElementById("branchName").placeholder = S.branchPh;
+document.getElementById("t-shop").textContent = S.shop;
+document.getElementById("t-req").textContent = S.required;
+document.getElementById("t-person").textContent = S.person;
+document.getElementById("t-phone").textContent = S.phone;
+document.getElementById("t-date").textContent = S.date;
+document.getElementById("t-opt1").textContent = S.optional;
+document.getElementById("t-opt2").textContent = S.optional;
+document.getElementById("t-opt3").textContent = S.optional;
+document.getElementById("shopName").placeholder = S.shopPh;
+document.getElementById("personName").placeholder = S.personPh;
+document.getElementById("phone").placeholder = S.phonePh;
+document.getElementById("t-items").textContent = S.itemsSection;
+document.getElementById("t-hint").textContent = S.hint;
+document.getElementById("h-note").textContent = S.noteSection;
+document.getElementById("t-note-label").textContent = S.noteLabel;
+document.getElementById("note").placeholder = S.notePh;
+document.getElementById("h-preview").textContent = S.previewSection;
+document.getElementById("orderBtn").textContent = S.orderBtn;
+document.getElementById("doneTitle").textContent = S.doneTitle;
+document.getElementById("doneLead").textContent = S.doneLead;
+document.getElementById("h-receipt").textContent = S.receiptTitle;
+document.getElementById("addBtn").textContent = S.addBtn;
+if (document.getElementById("doneView").classList.contains("show")) renderDone();
+document.getElementById("copyBtn").textContent = S.copyBtn;
+copiedNote.textContent = S.copied;
+document.getElementById("t-foot").textContent = S.foot;
+document.getElementById("savedNote").textContent = S.savedNote;
+document.getElementById("clearShopBtn").textContent = S.clearShop;
+
+// 品目名・単位・ボタンの aria-label を切り替え
+var rows = itemList.querySelectorAll(".item");
+rows.forEach(function (row) {
+var idx = Number(row.getAttribute("data-index"));
+row.querySelector(".item-name").textContent = ITEMS[idx][lang];
+var unitEl = row.querySelector(".item-unit");
+unitEl.textContent = UNITS[ITEMS[idx].unit][lang];
+unitEl.setAttribute("aria-label", S.unitLabel);
+row.querySelector(".item-qty").setAttribute("aria-label", S.qtyLabel);
+row.querySelector(".step-btn.minus").setAttribute("aria-label", S.minusLabel);
+row.querySelector(".step-btn.plus").setAttribute("aria-label", S.plusLabel);
+});
+
+var btns = document.querySelectorAll(".lang-btn");
+btns.forEach(function (b) {
+if (b.getAttribute("data-lang") === lang) b.classList.add("active");
+else b.classList.remove("active");
+});
+
+// エラー表示中なら文言も切り替える
+if (errorBox.classList.contains("show")) {
+showErrors(validate(collect()));
+}
+updateCompanyBranchDisplay();
+saveProfile();
+updatePreview();
+}
+
+document.querySelectorAll(".lang-btn").forEach(function (btn) {
+btn.addEventListener("click", function () {
+applyLang(btn.getAttribute("data-lang"));
+});
+});
+
+// 初期表示: 店ごとの専用リンク（shop / contact / phone / lang）を最優先し、
+// なければこの端末に保存された店情報を使う
+var savedProfile = loadSavedProfile();
+var params = new URLSearchParams(window.location.search);
+var hasShopParams = params.has("company") || params.has("branch") || params.has("shop") || params.has("contact") || params.has("phone") || params.has("lang");
+document.getElementById("companyName").value =
+params.has("company")? (params.get("company") || "").trim(): (savedProfile.company || "");
+document.getElementById("branchName").value =
+params.has("branch")? (params.get("branch") || "").trim(): (savedProfile.branch || "");
+document.getElementById("shopName").value =
+params.has("shop")? (params.get("shop") || "").trim():
+((params.has("company") || params.has("branch"))? combinedShopName(): (savedProfile.shop || combinedShopName()));
+updateCompanyBranchDisplay();
+document.getElementById("personName").value =
+params.has("contact")? (params.get("contact") || "").trim(): (savedProfile.contact || "");
+document.getElementById("phone").value =
+params.has("phone")? (params.get("phone") || "").trim(): (savedProfile.phone || "");
+var initialLang = isValidLang(params.get("lang"))? params.get("lang"):
+(isValidLang(savedProfile.lang)? savedProfile.lang: "ja");
+if (hasShopParams) {
+try {
+var cleanParams = new URLSearchParams(window.location.search);
+["company", "branch", "shop", "contact", "phone", "lang"].forEach(function (key) { cleanParams.delete(key);});
+var cleanQuery = cleanParams.toString();
+window.history.replaceState(null, "",
+window.location.pathname + (cleanQuery? "?" + cleanQuery: "") + window.location.hash);
+} catch (e) { /* URLを書き換えられない環境ではそのまま表示する */}
+}
+applyLang(initialLang);
+updatePreview();
+</script>
+</body>
+</html>
