@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-17T16:58:00.000Z",
+ "updatedAt": "2026-12-17T17:01:00.000Z",
  "items": [
   {
    "ja": "キャベツ",
@@ -271,6 +271,14 @@
    "en": "Green beans",
    "ne": "हरियो सिमी",
    "unit": "パック",
+   "step": 1,
+   "heavy": false
+  },
+  {
+   "ja": "アスパラガス",
+   "en": "Asparagus",
+   "ne": "कुरिलो",
+   "unit": "個",
    "step": 1,
    "heavy": false
   },
