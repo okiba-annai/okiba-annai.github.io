@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>品目の順番</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,"Hiragino Sans",sans-serif;background:#fff;color:#111;margin:0;padding:16px 16px 48px}
+h1{font-size:36px;margin:0 0 8px}
+.sub{font-size:22px;line-height:1.6;margin:0 0 16px}
+.saved{font-size:22px;font-weight:bold;color:#0a6b2d;min-height:32px;margin:0 0 8px}
+h2{font-size:32px;margin:28px 0 4px;padding:10px 14px;border-radius:14px}
+h2.heavy{background:#111;color:#fff}
+h2.light{background:#e8f0e8;color:#111;border:3px solid #111}
+.note{font-size:20px;margin:6px 0 12px;color:#222}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid #111;border-radius:16px;padding:10px 12px;margin:0 0 10px;min-height:76px}
+li.dragging{opacity:.75;border-color:#0a6b2d;background:#eef7ee;position:relative;z-index:2}
+.handle{flex:none;width:64px;height:56px;font-size:34px;font-weight:bold;border:3px solid #111;border-radius:12px;background:#f7f7f2;color:#111;touch-action:none;cursor:grab;padding:0}
+.name{flex:1;font-size:30px;font-weight:bold;line-height:1.25}
+.unit{flex:none;font-size:22px;font-weight:bold;color:#333}
+.moves{flex:none;display:flex;flex-direction:column;gap:6px}
+.moves button{width:56px;height:34px;font-size:20px;font-weight:bold;border:2px solid #111;border-radius:10px;background:#fff;color:#111;padding:0;touch-action:manipulation}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
+.row a,.row button{font-size:24px;font-weight:bold;padding:16px 20px;border:3px solid #111;border-radius:14px;background:#f7f7f2;color:#111;text-decoration:none;touch-action:manipulation}
+.row a.primary{background:#111;color:#fff}
+</style></head><body>
+<h1>品目の順番</h1>
+<p class="sub">左の「≡」をつかんで、上下にスライドしてね。<br>重い品目と軽い品目、それぞれの中で順番が変わるよ。変えたら自動で保存されるよ。</p>
+<p class="saved" id="saved"></p>
+
+<h2 class="heavy">重い品目</h2>
+<p class="note">発注フォームと集計表では、この順番で先に出るよ。</p>
+<ul id="heavyList"></ul>
+
+<h2 class="light">軽い品目</h2>
+<p class="note">重い品目のあとに、この順番で出るよ。</p>
+<ul id="lightList"></ul>
+
+<div class="row">
+<a class="primary" href="../shukei/">集計表を見る</a>
+<a href="../order/">発注フォームを見る</a>
+<button id="resetBtn" type="button">元の順番に戻す</button>
+</div>
+
+<script>
+var HEAVY_DEFAULT=[["キャベツ","個"],["じゃが芋","kg"],["ピーマン","kg"],["ナス","kg"],["大根","本"],["人参","kg"],["トマト","ケース"],["キュウリ","ケース"],["生姜","kg"],["1kgもやし","袋"],["アボカド","個"],["パパイヤ","個"],["ライム","個"],["オレンジ","個"],["カボチャ","個"],["カリフラワー","個"],["レモン","個"],["ニンニク","パック"],["赤ピーマン","kg"],["赤玉ねぎ","kg"],["長芋","本"],["紫キャベツ","個"],["ブロッコリー","個"]];
+var LIGHT_DEFAULT=[["レタス","個"],["サニーレタス","個"],["セロリー","本"],["にら","パック"],["スペアミント","パック"],["空芯菜","パック"],["香菜","パック"],["ほうれん草","パック"],["水菜","パック"],["小ねぎ","パック"],["プチトマト","パック"],["インゲン","パック"],["大葉","パック"],["厚揚げ","パック"],["りんご","個"],["バナナ","本"],["タケノコ","個"],["青唐辛子","パック"],["豆腐","パック"],["しめじ","パック"],["ズッキーニ","個"],["赤パプリカ","個"],["黄パプリカ","個"],["チンゲン菜","パック"]];
+var KEY="seki-item-order-v1";
+var UNITS={};
+HEAVY_DEFAULT.concat(LIGHT_DEFAULT).forEach(function(p){UNITS[p[0]]=p[1]});
+
+function orderedNames(defaults,saved){
+  var names=[],seen={};
+  (saved||[]).forEach(function(n){
+    if(defaults.some(function(p){return p[0]===n})&&!seen[n]){seen[n]=1;names.push(n)}
+  });
+  defaults.forEach(function(p){if(!seen[p[0]])names.push(p[0])});
+  return names;
+}
+function loadOrder(){
+  var saved=null;
+  try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  return {
+    heavy:orderedNames(HEAVY_DEFAULT,saved&&saved.heavy),
+    light:orderedNames(LIGHT_DEFAULT,saved&&saved.light)
+  };
+}
+function saveOrder(showMsg){
+  var data={
+    heavy:Array.prototype.map.call(document.querySelectorAll("#heavyList li"),function(li){return li.getAttribute("data-name")}),
+    light:Array.prototype.map.call(document.querySelectorAll("#lightList li"),function(li){return li.getAttribute("data-name")})
+  };
+  try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+  if(showMsg!==false)document.getElementById("saved").textContent="保存したよ。発注フォームと集計表に反映されるよ。";
+}
+function makeRow(name){
+  var li=document.createElement("li");
+  li.setAttribute("data-name",name);
+  var handle=document.createElement("button");
+  handle.type="button";handle.className="handle";handle.textContent="≡";
+  handle.setAttribute("aria-label",name+"をスライドして順番を変える");
+  var nm=document.createElement("span");nm.className="name";nm.textContent=name;
+  var un=document.createElement("span");un.className="unit";un.textContent=UNITS[name]||"";
+  var moves=document.createElement("span");moves.className="moves";
+  var up=document.createElement("button");up.type="button";up.textContent="↑";
+  up.setAttribute("aria-label",name+"を上へ");
+  var down=document.createElement("button");down.type="button";down.textContent="↓";
+  down.setAttribute("aria-label",name+"を下へ");
+  up.addEventListener("click",function(){
+    var prev=li.previousElementSibling;
+    if(prev){li.parentNode.insertBefore(li,prev);saveOrder()}
+  });
+  down.addEventListener("click",function(){
+    var next=li.nextElementSibling;
+    if(next){li.parentNode.insertBefore(next,li);saveOrder()}
+  });
+  moves.appendChild(up);moves.appendChild(down);
+  li.appendChild(handle);li.appendChild(nm);li.appendChild(un);li.appendChild(moves);
+  attachDrag(handle,li);
+  return li;
+}
+function render(){
+  var order=loadOrder();
+  var heavy=document.getElementById("heavyList");
+  var light=document.getElementById("lightList");
+  heavy.innerHTML="";light.innerHTML="";
+  order.heavy.forEach(function(n){heavy.appendChild(makeRow(n))});
+  order.light.forEach(function(n){light.appendChild(makeRow(n))});
+}
+function attachDrag(handle,row){
+  var dragging=false,startY=0;
+  handle.addEventListener("pointerdown",function(e){
+    dragging=true;startY=e.clientY;
+    row.classList.add("dragging");
+    try{handle.setPointerCapture(e.pointerId)}catch(err){}
+    e.preventDefault();
+  });
+  handle.addEventListener("pointermove",function(e){
+    if(!dragging)return;
+    e.preventDefault();
+    var dy=e.clientY-startY;
+    row.style.transform="translateY("+dy+"px)";
+    var siblings=Array.prototype.slice.call(row.parentNode.children).filter(function(el){return el!==row});
+    for(var i=0;i<siblings.length;i++){
+      var r=siblings[i].getBoundingClientRect();
+      var mid=r.top+r.height/2;
+      var rowIndex=Array.prototype.indexOf.call(row.parentNode.children,row);
+      var sibIndex=Array.prototype.indexOf.call(row.parentNode.children,siblings[i]);
+      if(sibIndex<rowIndex&&e.clientY<mid){
+        row.parentNode.insertBefore(row,siblings[i]);
+        startY=e.clientY;row.style.transform="";
+        break;
+      }
+      if(sibIndex>rowIndex&&e.clientY>mid){
+        row.parentNode.insertBefore(siblings[i],row);
+        startY=e.clientY;row.style.transform="";
+        break;
+      }
+    }
+  });
+  function end(e){
+    if(!dragging)return;
+    dragging=false;
+    row.classList.remove("dragging");
+    row.style.transform="";
+    saveOrder();
+  }
+  handle.addEventListener("pointerup",end);
+  handle.addEventListener("pointercancel",end);
+}
+document.getElementById("resetBtn").addEventListener("click",function(){
+  if(!confirm("元の順番に戻す？"))return;
+  try{localStorage.removeItem(KEY)}catch(e){}
+  render();
+  document.getElementById("saved").textContent="元の順番に戻したよ。";
+});
+render();
+</script></body></html>

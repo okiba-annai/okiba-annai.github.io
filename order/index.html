@@ -522,6 +522,7 @@ var ITEMS = [
 { ja: "赤玉ねぎ", en: "Red onion", ne: "रातो प्याज", unit: 1, step: 1},
 { ja: "長芋", en: "Nagaimo yam", ne: "लामो तरुल", unit: 2, step: 1},
 { ja: "紫キャベツ", en: "Purple cabbage", ne: "रातो बन्दा", unit: 0, step: 1},
+{ ja: "ブロッコリー", en: "Broccoli", ne: "ब्रोकाउली (हरियो काउली)", unit: 0, step: 1},
 { ja: "レタス", en: "Lettuce", ne: "लेटुस", unit: 0, step: 1},
 { ja: "サニーレタス", en: "Sunny lettuce", ne: "सनी लेटुस", unit: 0, step: 1},
 { ja: "セロリー", en: "Celery", ne: "सेलरी", unit: 2, step: 1},
@@ -534,7 +535,6 @@ var ITEMS = [
 { ja: "小ねぎ", en: "Small green onion (scallion)", ne: "सानो हरियो प्याज", unit: 5, step: 1},
 { ja: "プチトマト", en: "Cherry tomato", ne: "सानो गोलभेडा", unit: 5, step: 1},
 { ja: "インゲン", en: "Green beans", ne: "हरियो सिमी", unit: 5, step: 1},
-{ ja: "ブロッコリー", en: "Broccoli", ne: "ब्रोकाउली (हरियो काउली)", unit: 0, step: 1},
 { ja: "大葉", en: "Shiso leaves", ne: "सिसो पात", unit: 5, step: 1},
 { ja: "厚揚げ", en: "Fried tofu (atsuage)", ne: "तारेको टोफु", unit: 5, step: 1},
 { ja: "りんご", en: "Apple", ne: "स्याउ", unit: 0, step: 1},
@@ -548,6 +548,28 @@ var ITEMS = [
 { ja: "黄パプリカ", en: "Yellow bell pepper (paprika)", ne: "पहेँलो भेडे खुर्सानी (पाप्रिका)", unit: 0, step: 1},
 { ja: "チンゲン菜", en: "Bok choy", ne: "चिनियाँ साग (बोक चोय)", unit: 5, step: 1}
 ];
+
+// 順番ページ（../junban/）で保存した並びを反映する。重い23品目→軽い24品目の順。
+(function () {
+var HEAVY_NAMES = ITEMS.slice(0, 23).map(function (it) { return it.ja; });
+var saved = null;
+try { saved = JSON.parse(window.localStorage.getItem("seki-item-order-v1") || "null"); } catch (e) {}
+if (!saved) return;
+function pick(names, pool) {
+var out = [], seen = {};
+(names || []).forEach(function (n) {
+var hit = pool.filter(function (it) { return it.ja === n; })[0];
+if (hit && !seen[n]) { seen[n] = 1; out.push(hit); }
+});
+pool.forEach(function (it) { if (!seen[it.ja]) out.push(it); });
+return out;
+}
+var heavy = ITEMS.filter(function (it) { return HEAVY_NAMES.indexOf(it.ja) >= 0; });
+var light = ITEMS.filter(function (it) { return HEAVY_NAMES.indexOf(it.ja) < 0; });
+var reordered = pick(saved.heavy, heavy).concat(pick(saved.light, light));
+ITEMS.length = 0;
+reordered.forEach(function (it) { ITEMS.push(it); });
+})();
 
 var STRINGS = {
 ja: {
