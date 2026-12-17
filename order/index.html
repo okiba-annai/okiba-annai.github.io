@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261217ar" />
-<link rel="icon" href="icon.svg?v=20261217ar" type="image/svg+xml" />
+<meta name="page-version" content="20261217as" />
+<link rel="icon" href="icon.svg?v=20261217as" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
-<link rel="manifest" href="manifest.json?v=20261217ar" />
+<link rel="manifest" href="manifest.json?v=20261217as" />
 <meta name="apple-mobile-web-app-title" content="ORDER SYSTEM" />
 <meta name="theme-color" content="#256b25" />
 <title>ご注文フォーム（多言語）</title>
@@ -765,6 +765,35 @@ var ITEMS = [
 { ja: "チンゲン菜", en: "Bok choy", ne: "चिनियाँ साग (बोक चोय)", unit: 5, step: 1}
 
 ];
+
+// 商品マスタ（../items.json と商品管理ページの保存分）を反映する。
+// 公開マスタが新しければそちら、この端末で変えた分が新しければそちらを使う。
+var ITEMS_UPDATED_AT = "2026-12-17T23:47:00+09:00";
+function applyItemMaster(data) {
+  if (!data || !Array.isArray(data.items) || !data.items.length) return false;
+  var out = [], seen = {};
+  data.items.forEach(function (it) {
+    if (!it) return;
+    var ja = String(it.ja || "").trim();
+    if (!ja || seen[ja]) return;
+    seen[ja] = 1;
+    var unitIdx = UNITS.findIndex(function (u) { return u.ja === it.unit; });
+    out.push({ ja: ja, en: String(it.en || ja), ne: String(it.ne || ja),
+      unit: unitIdx >= 0 ? unitIdx : 0,
+      step: Number(it.step) === 0.5 ? 0.5 : 1, heavy: !!it.heavy });
+  });
+  if (!out.length) return false;
+  out = out.filter(function (x) { return x.heavy; }).concat(out.filter(function (x) { return !x.heavy; }));
+  ITEMS = out;
+  ITEMS_UPDATED_AT = String(data.updatedAt || ITEMS_UPDATED_AT);
+  return true;
+}
+(function () {
+  try {
+    var local = JSON.parse(window.localStorage.getItem("seki-items-v1") || "null");
+    if (local && String(local.updatedAt || "") > ITEMS_UPDATED_AT) applyItemMaster(local);
+  } catch (e) {}
+})();
 
 var STRINGS = {
 ja: {
@@ -1892,6 +1921,40 @@ entry = upcoming[0];
 }
 }
 if (entry) showDone(entryToOrder(entry), true, entry.id);
+})();
+// 公開中の商品マスタが新しければ読み直して品目欄を作り直す（入力中の数量は品名で引き継ぐ）
+(function () {
+  if (!window.fetch) return;
+  fetch("../items.json?v=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      if (!data || String(data.updatedAt || "") <= ITEMS_UPDATED_AT) return;
+      var qtys = {};
+      itemList.querySelectorAll(".item").forEach(function (row) {
+        var idx = Number(row.getAttribute("data-index"));
+        var q = parseFloat(row.querySelector(".item-qty").value);
+        if (ITEMS[idx] && !isNaN(q) && q > 0) qtys[ITEMS[idx].ja] = q;
+      });
+      if (!applyItemMaster(data)) return;
+      try {
+        var local = JSON.parse(window.localStorage.getItem("seki-items-v1") || "null");
+        if (local && String(local.updatedAt || "") <= ITEMS_UPDATED_AT) {
+          window.localStorage.removeItem("seki-items-v1");
+        }
+      } catch (e) {}
+      itemList.innerHTML = "";
+      ITEMS.forEach(function (item, i) {
+        var row = createItemRow(item, i);
+        if (qtys[item.ja]) {
+          row.querySelector(".item-qty").value = String(qtys[item.ja]);
+          refreshRow(row);
+        }
+        itemList.appendChild(row);
+      });
+      applyLang(currentLang);
+      updatePreview();
+    })
+    .catch(function () {});
 })();
 // 古い版のタブが残っていたら、新しい版に読み直す
 (function () {

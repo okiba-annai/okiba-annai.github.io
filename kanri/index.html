@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>商品管理</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,"Hiragino Sans",sans-serif;background:#f7f7f2;color:#111;margin:0;padding:16px 12px 64px}
+h1{font-size:40px;margin:0 0 8px}
+.sub{font-size:22px;line-height:1.6;margin:0 0 12px}
+.saved{font-size:22px;font-weight:bold;color:#0a6b2d;min-height:34px;margin:0 0 8px}
+.card{background:#fff;border:3px solid #111;border-radius:18px;padding:16px 14px;margin:0 0 20px}
+.card h2{font-size:32px;margin:0 0 12px}
+label{display:block;font-size:22px;font-weight:bold;margin:14px 0 6px}
+input[type=text],select{width:100%;font-size:28px;font-weight:bold;padding:14px;border:3px solid #111;border-radius:14px;background:#fff;color:#111}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+.big-btn{display:block;width:100%;font-size:30px;font-weight:bold;padding:20px;border:3px solid #111;border-radius:16px;background:#0a6b2d;color:#fff;margin:18px 0 0}
+.copy-btn{background:#111}
+.note{font-size:20px;line-height:1.6;margin:12px 0 0}
+h2.group{font-size:32px;margin:28px 0 12px;padding:12px 14px;border-radius:14px}
+h2.heavy{background:#111;color:#fff}
+h2.light{background:#e8f0e8;border:3px solid #111}
+ul{list-style:none;margin:0;padding:0}
+li{background:#fff;border:3px solid #111;border-radius:16px;padding:12px;margin:0 0 12px}
+.row1{display:flex;align-items:center;gap:10px}
+.name{flex:1;font-size:32px;font-weight:bold;line-height:1.25;word-break:break-all}
+.moves{flex:none;display:flex;flex-direction:column;gap:6px}
+.moves button{width:60px;height:38px;font-size:22px;font-weight:bold;border:2px solid #111;border-radius:10px;background:#fff;color:#111;padding:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.row2 label{margin:0;font-size:19px}
+.row2 select{font-size:26px;padding:10px;margin-top:4px}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.row3 button{font-size:24px;font-weight:bold;padding:14px 6px;border:3px solid #111;border-radius:14px;background:#f7f7f2;color:#111}
+.row3 button.del{background:#fff;color:#b00020;border-color:#b00020}
+details{margin-top:12px}
+summary{font-size:22px;font-weight:bold;padding:8px 0}
+details input{font-size:24px;padding:10px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 0}
+.links a,.links button{font-size:24px;font-weight:bold;padding:16px 18px;border:3px solid #111;border-radius:14px;background:#fff;color:#111;text-decoration:none}
+.links a.primary{background:#111;color:#fff}
+textarea{width:100%;font-size:16px;min-height:140px;border:3px solid #111;border-radius:14px;padding:10px;margin-top:12px}
+.hidden{display:none}
+</style></head><body>
+<h1>商品管理</h1>
+<p class="sub">商品の追加・単位の変更・削除ができるよ。<br>変えたら自動で保存されて、この端末の発注フォームと集計表に反映されるよ。</p>
+<p class="saved" id="saved"></p>
+
+<div class="card">
+<h2>＋ 商品を追加</h2>
+<label for="newName">商品名</label>
+<input type="text" id="newName" placeholder="例：オレンジ">
+<div class="grid2">
+<div><label for="newUnit">単位</label>
+<select id="newUnit"><option>個</option><option>kg</option><option>本</option><option>ケース</option><option>袋</option><option>パック</option></select></div>
+<div><label for="newStep">数量の刻み</label>
+<select id="newStep"><option value="1">1ずつ</option><option value="0.5">0.5ずつ</option></select></div>
+</div>
+<label for="newHeavy">重い・軽い</label>
+<select id="newHeavy"><option value="heavy">重い</option><option value="light">軽い</option></select>
+<label for="newEn">英語（任意）</label>
+<input type="text" id="newEn" placeholder="例：Orange">
+<label for="newNe">ネパール語（任意）</label>
+<input type="text" id="newNe" placeholder="任意">
+<button class="big-btn" id="addBtn" type="button">この商品を追加する</button>
+</div>
+
+<h2 class="group heavy">重い商品</h2>
+<ul id="heavyList"></ul>
+<h2 class="group light">軽い商品</h2>
+<ul id="lightList"></ul>
+
+<div class="card">
+<h2>お店全体に反映</h2>
+<p class="note">ここで変えた内容は、まずこの端末だけに反映されるよ。<br>各店舗の発注フォームにも反映するには、下のボタンを押して、コピーした内容をピピに送ってね。ピピが公開するよ。</p>
+<button class="big-btn copy-btn" id="copyBtn" type="button">ピピに送る用にコピー</button>
+<textarea id="copyText" class="hidden" readonly></textarea>
+</div>
+
+<div class="links">
+<a class="primary" href="../shukei/">集計表を見る</a>
+<a href="../order/">発注フォームを見る</a>
+<a href="../junban/">品目の順番</a>
+<button id="resetBtn" type="button">公開中の商品に戻す</button>
+</div>
+
+<script>
+var KEY="seki-items-v1";
+var UNITS=["個","kg","本","ケース","袋","パック"];
+var items=[];
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function valid(list){
+  if(!Array.isArray(list)||!list.length)return null;
+  var out=[],seen={};
+  for(var i=0;i<list.length;i++){
+    var it=list[i]||{};
+    var ja=String(it.ja||"").trim();
+    if(!ja||seen[ja])continue;
+    seen[ja]=1;
+    out.push({ja:ja,en:String(it.en||ja),ne:String(it.ne||ja),
+      unit:UNITS.indexOf(it.unit)>=0?it.unit:"個",
+      step:Number(it.step)===0.5?0.5:1,heavy:!!it.heavy});
+  }
+  return out.length?out:null;
+}
+function save(msg){
+  try{localStorage.setItem(KEY,JSON.stringify({version:1,updatedAt:new Date().toISOString(),items:items}))}catch(e){}
+  document.getElementById("saved").textContent=msg||"保存したよ。この端末の発注フォームと集計表に反映されるよ。";
+}
+function loadLocal(){
+  try{var d=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(d&&valid(d.items))return d;}catch(e){}
+  return null;
+}
+function render(){
+  ["heavy","light"].forEach(function(kind){
+    var ul=document.getElementById(kind+"List");
+    ul.innerHTML="";
+    items.forEach(function(it,idx){
+      if((kind==="heavy")!==it.heavy)return;
+      var li=document.createElement("li");
+      li.innerHTML=
+        '<div class="row1"><span class="name">'+esc(it.ja)+'</span>'+
+        '<span class="moves"><button type="button" data-act="up" aria-label="上へ">↑</button>'+
+        '<button type="button" data-act="down" aria-label="下へ">↓</button></span></div>'+
+        '<div class="row2"><label>単位<select data-field="unit">'+
+        UNITS.map(function(u){return '<option'+(u===it.unit?" selected":"")+'>'+u+'</option>'}).join("")+
+        '</select></label><label>数量の刻み<select data-field="step">'+
+        '<option value="1"'+(it.step===1?" selected":"")+'>1ずつ</option>'+
+        '<option value="0.5"'+(it.step===0.5?" selected":"")+'>0.5ずつ</option></select></label></div>'+
+        '<div class="row3"><button type="button" data-act="toggle">'+(it.heavy?"軽いへ移す":"重いへ移す")+'</button>'+
+        '<button type="button" class="del" data-act="del">削除</button></div>'+
+        '<details><summary>名前・英語・ネパール語を変える</summary>'+
+        '<label>商品名<input type="text" data-field="ja" value="'+esc(it.ja)+'"></label>'+
+        '<label>英語<input type="text" data-field="en" value="'+esc(it.en)+'"></label>'+
+        '<label>ネパール語<input type="text" data-field="ne" value="'+esc(it.ne)+'"></label></details>';
+      li.querySelectorAll("[data-act]").forEach(function(btn){
+        btn.addEventListener("click",function(){act(btn.getAttribute("data-act"),idx)});
+      });
+      li.querySelectorAll("[data-field]").forEach(function(el){
+        el.addEventListener("change",function(){
+          var f=el.getAttribute("data-field"),v=el.value.trim();
+          if(f==="ja"){
+            if(!v){alert("商品名は空にできないよ。");render();return}
+            if(items.some(function(x,i){return i!==idx&&x.ja===v})){alert("同じ商品名がもうあるよ。");render();return}
+          }
+          if(f==="step")items[idx].step=Number(v)===0.5?0.5:1;
+          else items[idx][f]=v||items[idx][f];
+          save();render();
+        });
+      });
+      ul.appendChild(li);
+    });
+  });
+}
+function act(kind,idx){
+  var it=items[idx];
+  if(kind==="del"){
+    if(!confirm("「"+it.ja+"」を削除する？\n発注フォームと集計表から消えるよ。"))return;
+    items.splice(idx,1);save("「"+it.ja+"」を削除して保存したよ。");
+  }else if(kind==="toggle"){
+    it.heavy=!it.heavy;
+    // 移した先のグループの末尾へ
+    items.splice(idx,1);
+    var last=-1;
+    items.forEach(function(x,i){if(x.heavy===it.heavy)last=i});
+    items.splice(last+1,0,it);
+    save("「"+it.ja+"」を"+(it.heavy?"重い":"軽い")+"へ移して保存したよ。");
+  }else if(kind==="up"||kind==="down"){
+    var dir=kind==="up"?-1:1,j=idx+dir;
+    while(j>=0&&j<items.length&&items[j].heavy!==it.heavy)j+=dir;
+    if(j<0||j>=items.length)return;
+    var t=items[idx];items[idx]=items[j];items[j]=t;
+    save();
+  }
+  render();
+}
+document.getElementById("addBtn").addEventListener("click",function(){
+  var name=document.getElementById("newName").value.trim();
+  if(!name){alert("商品名を入れてね。");return}
+  if(items.some(function(x){return x.ja===name})){alert("同じ商品名がもうあるよ。");return}
+  var heavy=document.getElementById("newHeavy").value==="heavy";
+  var it={ja:name,
+    en:document.getElementById("newEn").value.trim()||name,
+    ne:document.getElementById("newNe").value.trim()||name,
+    unit:document.getElementById("newUnit").value,
+    step:Number(document.getElementById("newStep").value)===0.5?0.5:1,
+    heavy:heavy};
+  var last=-1;
+  items.forEach(function(x,i){if(x.heavy===heavy)last=i});
+  items.splice(last+1,0,it);
+  document.getElementById("newName").value="";
+  document.getElementById("newEn").value="";
+  document.getElementById("newNe").value="";
+  save("「"+name+"」を追加して保存したよ。");
+  render();
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var data={version:1,updatedAt:new Date().toISOString(),items:items};
+  var text="商品マスタを公開して\n"+JSON.stringify(data);
+  var ta=document.getElementById("copyText");
+  function done(){document.getElementById("saved").textContent="コピーしたよ。ピピに貼って送ってね。";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){showTa()});
+  }else showTa();
+  function showTa(){ta.value=text;ta.classList.remove("hidden");ta.select();
+    try{document.execCommand("copy");done()}catch(e){
+      document.getElementById("saved").textContent="下の文字を長押しでコピーして、ピピに送ってね。";}}
+});
+document.getElementById("resetBtn").addEventListener("click",function(){
+  if(!confirm("この端末で変えた分を消して、公開中の商品に戻す？"))return;
+  try{localStorage.removeItem(KEY)}catch(e){}
+  load(true);
+});
+function load(forcePublished){
+  var local=forcePublished?null:loadLocal();
+  fetch("../items.json?v="+Date.now(),{cache:"no-store"})
+    .then(function(r){return r.json()})
+    .then(function(pub){
+      var pubItems=valid(pub&&pub.items);
+      if(local&&(!pubItems||String(local.updatedAt||"")>String(pub.updatedAt||""))){
+        items=valid(local.items);
+      }else if(pubItems){
+        items=pubItems;
+        if(local)try{localStorage.removeItem(KEY)}catch(e){}
+      }else if(local){items=valid(local.items)}
+      render();
+    })
+    .catch(function(){
+      if(local){items=valid(local.items);render()}
+      else document.getElementById("saved").textContent="商品を読み込めなかったよ。通信を確認して開き直してね。";
+    });
+}
+load(false);
+</script></body></html>
