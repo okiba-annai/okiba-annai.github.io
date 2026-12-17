@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261217l" />
+<meta name="page-version" content="20261217n" />
 <link rel="icon" href="data:," />
 <title>ご注文フォーム（多言語）</title>
 <style>
@@ -98,6 +98,13 @@ text-align: center;
 word-break: break-word;
 }
 .company-branch.show { display: block;}
+.company-branch .branch-romaji {
+display: block;
+font-size: 22px;
+font-weight: 700;
+letter-spacing: 0.04em;
+margin-top: 2px;
+}
 .lead {
 color: var(--ink-soft);
 font-size: 16px;
@@ -821,12 +828,31 @@ var branch = document.getElementById("branchName").value.trim();
 if (company && branch) return company + "／" + branch;
 return company || branch || "";
 }
+var BRANCH_ROMAJI = {
+YOK: "Shin-Yokohama", NAK: "Nakameguro", OMO: "Omotesando", ROP: "Roppongi",
+HIV: "Hibiya", AZA: "Azabu-Juban", TAM: "Tameike-Sanno", ARI: "Ariake",
+MIT: "Mita", OKA: "Okachimachi", MOT: "Hanzomon", SAW: "Kojimachi",
+"4CH": "Yotsuya-Yonchome", HON: "Yotsuya", KAG: "Kagurazaka", KOI: "Bunkyo Garden",
+IID: "Iidabashi", OTE: "Otemachi", M: "Mitsukoshimae", CLO: "Kameido",
+AKB: "Akihabara", OOM: "Omiya"
+};
 function updateCompanyBranchDisplay() {
 var el = document.getElementById("companyBranchDisplay");
 var text = combinedShopName();
-el.textContent = text;
-if (text) el.classList.add("show");
-else el.classList.remove("show");
+el.textContent = "";
+if (text) {
+el.appendChild(document.createTextNode(text));
+var branch = document.getElementById("branchName").value.trim();
+var codeMatch = branch.match(/^[A-Za-z0-9]+/);
+var romaji = codeMatch ? BRANCH_ROMAJI[codeMatch[0].toUpperCase()] : "";
+if (romaji) {
+var romajiEl = document.createElement("span");
+romajiEl.className = "branch-romaji";
+romajiEl.textContent = romaji;
+el.appendChild(romajiEl);
+}
+el.classList.add("show");
+} else el.classList.remove("show");
 }
 function syncShopFromCompanyBranch() {
 var combined = combinedShopName();
