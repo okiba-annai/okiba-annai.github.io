@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>発注 集計表</title>
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans",sans-serif;background:#fff;color:#111;margin:0;padding:16px}
+h1{font-size:34px;margin:0 0 6px}.sub{font-size:20px;color:#333;margin:0 0 14px;line-height:1.5}
+textarea{width:100%;height:150px;font-size:18px;padding:12px;border:3px solid #111;border-radius:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+button{font-size:24px;font-weight:bold;padding:16px 20px;border:3px solid #111;border-radius:14px;background:#f7f7f2;color:#111;touch-action:manipulation}
+button.primary{background:#111;color:#fff}button.print{background:#0a6b2d;color:#fff;border-color:#0a6b2d}
+.tabs{display:flex;gap:8px;margin:18px 0 0}.tab{flex:1;font-size:22px;padding:16px 4px;border-radius:14px 14px 0 0;background:#eee}
+.tab.on{background:#111;color:#fff}
+.panel{border:3px solid #111;border-radius:0 0 14px 14px;padding:14px;min-height:200px}
+.hidden{display:none}.empty{font-size:26px;font-weight:bold;padding:30px 0;text-align:center}
+table{border-collapse:collapse;width:100%}th,td{border:1.5px solid #111;padding:8px 6px;font-size:22px;text-align:left}
+td.n,th.n{text-align:right;font-weight:bold;white-space:nowrap}
+.matrix-wrap{overflow-x:auto}.matrix th,.matrix td{font-size:18px;text-align:center;white-space:nowrap;padding:6px 4px}
+.matrix th.shop{writing-mode:vertical-rl;height:130px;text-align:left}
+.matrix td:first-child,.matrix th:first-child{text-align:left;font-weight:bold;position:sticky;left:0;background:#fff}
+.store{border:3px solid #111;border-radius:14px;padding:12px;margin-bottom:16px}
+.store h2{font-size:30px;margin:0 0 4px}.store.meta{font-size:19px;color:#333;margin-bottom:8px}
+.pick{display:flex;justify-content:space-between;gap:12px;font-size:28px;font-weight:bold;padding:14px 8px;border-top:2px solid #ccc;cursor:pointer}
+.pick.done{color:#888;text-decoration:line-through;background:#f2f2f2}.pick.box{flex:none}
+.date{font-size:22px;font-weight:bold;margin:0 0 10px}
+@media print{
+@page{size:A4;margin:10mm}
+body{padding:0}h1{font-size:24px}.sub,textarea,.row,.tabs,.no-print{display:none!important}
+.panel{border:none;padding:0}.hidden{display:none!important}
+th,td{font-size:15px;padding:4px}.matrix th,.matrix td{font-size:11px;padding:3px 2px}
+.matrix th.shop{height:90px}.store{break-inside:avoid;border:2px solid #111}
+.store h2{font-size:22px}.pick{font-size:19px;padding:7px 4px}
+.agg-cols{columns:2;column-gap:24px}.agg-cols table{break-inside:avoid}
+}
+</style></head><body>
+<h1>発注 集計表</h1>
+<p class="sub">発注メールの本文を貼り付けて「読み込む」を押してね。何通でも続けて貼って大丈夫。</p>
+<textarea id="paste" placeholder="ここに発注メールを貼り付け"></textarea>
+<div class="row">
+<button class="primary" id="loadBtn">読み込む</button>
+<button id="sampleBtn">見本を入れる</button>
+<button id="clearBtn">全部消す</button>
+<button class="print" id="printBtn">🖨 印刷する</button>
+</div>
+<p class="date" id="summary"></p>
+<div class="tabs">
+<button class="tab on" data-tab="agg">品物集計</button>
+<button class="tab" data-tab="matrix">店舗×品物</button>
+<button class="tab" data-tab="pick">ピッキング</button>
+</div>
+<section class="panel" id="panel-agg"></section>
+<section class="panel hidden" id="panel-matrix"></section>
+<section class="panel hidden" id="panel-pick"></section>
+<script>
+var ORDER=[["キャベツ", "個"], ["じゃが芋", "kg"], ["ピーマン", "kg"], ["ナス", "kg"], ["大根", "本"], ["人参", "kg"], ["トマト", "ケース"], ["キュウリ", "ケース"], ["生姜", "kg"], ["1kgもやし", "袋"], ["アボカド", "個"], ["パパイヤ", "個"], ["ライム", "個"], ["オレンジ", "個"], ["カボチャ", "個"], ["カリフラワー", "個"], ["レモン", "個"], ["ニンニク", "パック"], ["赤ピーマン", "kg"], ["赤玉ねぎ", "kg"], ["長芋", "本"], ["紫キャベツ", "個"], ["レタス", "個"], ["サニーレタス", "個"], ["セロリー", "本"], ["にら", "パック"], ["スペアミント", "パック"], ["空芯菜", "パック"], ["香菜", "パック"], ["ほうれん草", "パック"], ["水菜", "パック"], ["小ねぎ", "パック"], ["プチトマト", "パック"], ["インゲン", "パック"], ["大葉", "パック"], ["厚揚げ", "パック"], ["りんご", "個"], ["バナナ", "本"], ["タケノコ", "個"], ["青唐辛子", "パック"], ["豆腐", "パック"], ["しめじ", "パック"], ["ズッキーニ", "個"], ["赤パプリカ", "個"], ["黄パプリカ", "個"], ["チンゲン菜", "パック"]];
+var orders=[];try{orders=JSON.parse(localStorage.getItem("seki-shukei-orders")||"[]")}catch(e){}
+var done={};try{done=JSON.parse(localStorage.getItem("seki-shukei-done")||"{}")}catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(n){return String(Math.round(n*10)/10)}
+function parse(text){
+var chunks=text.split(/(?=^関商事\s*$)/m).filter(function(c){return c.trim()});
+if(!chunks.length)chunks=[text];
+var out=[];
+chunks.forEach(function(c){
+function grab(labels){for(var i=0;i<labels.length;i++){var m=c.match(new RegExp(labels[i]+"[：:]\\s*(.+)"));if(m)return m[1].trim()}return""}
+var shop=grab(["店名","Shop","पसल"])||[grab(["会社名","Company"]),grab(["支店名","Branch"])].filter(Boolean).join("／")||"店名なし";
+var date=grab(["納品希望日","Delivery date","डेलिभरी मिति"]);
+var items=[];
+c.split("\n").forEach(function(line){
+var m=line.match(/^\s*\d+[.．]\s*(.+?)[　\s—-]+(\d+(?:\.\d+)?)\s*(個|kg|本|ケース|袋|パック|piece|case|bag|pack)?\s*$/);
+if(!m)return;
+var name=m[1].trim(); if(name==="万能ねぎ"||name==="万能ネギ")name="小ねぎ";
+var known=ORDER.filter(function(o){return o[0]===name})[0];
+items.push({name:name,qty:parseFloat(m[2]),unit:m[3]||(known?known[1]:"")});
+});
+if(items.length)out.push({shop:shop,date:date,items:items});
+});
+return out;
+}
+function itemNames(){
+var seen={},names=[];
+ORDER.forEach(function(o){names.push(o[0]);seen[o[0]]=1});
+orders.forEach(function(o){o.items.forEach(function(it){if(!seen[it.name]){seen[it.name]=1;names.push(it.name)}})});
+return names.filter(function(n){return orders.some(function(o){return o.items.some(function(it){return it.name===n})})});
+}
+function unitOf(name){var k=ORDER.filter(function(o){return o[0]===name})[0];if(k)return k[1];
+for(var i=0;i<orders.length;i++)for(var j=0;j<orders[i].items.length;j++)if(orders[i].items[j].name===name)return orders[i].items[j].unit;return""}
+function total(name,shop){var s=0;orders.forEach(function(o){if(shop&&o.shop!==shop)return;o.items.forEach(function(it){if(it.name===name)s+=it.qty})});return s}
+function shops(){var s=[];orders.forEach(function(o){if(s.indexOf(o.shop)<0)s.push(o.shop)});return s}
+function render(){
+var names=itemNames(),sh=shops();
+document.getElementById("summary").textContent=orders.length?("発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):"";
+var empty='<p class="empty">まだ発注がないよ</p>';
+document.getElementById("panel-agg").innerHTML=orders.length?
+'<div class="agg-cols"><table><tr><th>品物</th><th class="n">合計</th></tr>'+
+names.map(function(n){return "<tr><td>"+esc(n)+"</td><td class='n'>"+fmt(total(n))+" "+esc(unitOf(n))+"</td></tr>"}).join("")+"</table></div>":empty;
+document.getElementById("panel-matrix").innerHTML=orders.length?
+'<div class="matrix-wrap"><table class="matrix"><tr><th>品物</th>'+sh.map(function(s){return "<th class='shop'>"+esc(s)+"</th>"}).join("")+"<th>合計</th></tr>"+
+names.map(function(n){return "<tr><td>"+esc(n)+"</td>"+sh.map(function(s){var v=total(n,s);return "<td>"+(v?fmt(v):"")+"</td>"}).join("")+"<td><b>"+fmt(total(n))+" "+esc(unitOf(n))+"</b></td></tr>"}).join("")+"</table></div>":empty;
+document.getElementById("panel-pick").innerHTML=orders.length?sh.map(function(s){
+var os=orders.filter(function(o){return o.shop===s});
+var dates=os.map(function(o){return o.date}).filter(Boolean).join("、");
+var rows=names.filter(function(n){return total(n,s)>0}).map(function(n){
+var key=s+"|"+n,isDone=done[key];
+return "<div class='pick"+(isDone?" done":"")+"' data-key='"+esc(key)+"'><span><span class='box'>"+(isDone?"☑":"☐")+"</span> "+esc(n)+"</span><span>"+fmt(total(n,s))+" "+esc(unitOf(n))+"</span></div>"}).join("");
+return "<div class='store'><h2>"+esc(s)+"</h2><div class='meta'>"+esc(dates)+"</div>"+rows+"</div>"}).join(""):empty;
+document.querySelectorAll(".pick").forEach(function(el){el.addEventListener("click",function(){
+var k=el.getAttribute("data-key");done[k]=!done[k];
+try{localStorage.setItem("seki-shukei-done",JSON.stringify(done))}catch(e){}render();})});
+}
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});t.classList.add("on");
+["agg","matrix","pick"].forEach(function(k){document.getElementById("panel-"+k).classList.toggle("hidden",k!==t.dataset.tab)});})});
+document.getElementById("loadBtn").addEventListener("click",function(){
+var got=parse(document.getElementById("paste").value);
+if(!got.length){alert("読み取れなかったよ。発注メールの本文をそのまま貼ってね。");return}
+orders=orders.concat(got);
+try{localStorage.setItem("seki-shukei-orders",JSON.stringify(orders))}catch(e){}
+document.getElementById("paste").value="";render();});
+document.getElementById("clearBtn").addEventListener("click",function(){
+if(!confirm("集計を全部消す？"))return;orders=[];done={};
+try{localStorage.removeItem("seki-shukei-orders");localStorage.removeItem("seki-shukei-done")}catch(e){}render();});
+document.getElementById("printBtn").addEventListener("click",function(){window.print()});
+document.getElementById("sampleBtn").addEventListener("click",function(){
+document.getElementById("paste").value="関商事\n\n会社名：カレーさやん\n支店名：亀戸店\n店名：カレーさやん／亀戸店\n納品希望日：2026年12月18日（金）\n\n■注文内容\n1. キャベツ　2個\n2. ナス　2.5kg\n3. 小ねぎ　3袋\n\n関商事\n\n店名：カレーさやん／錦糸町店\n納品希望日：2026年12月18日（金）\n\n■注文内容\n1. キャベツ　1個\n2. ナス　1.5kg\n3. レタス　4個\n";});
+render();
+</script></body></html>
