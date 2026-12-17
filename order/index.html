@@ -621,25 +621,9 @@ margin: 0 0 18px;
 <body>
 <div class="wrap">
 
-<div class="lang-switch" role="group" aria-label="Language / 言語 / भाषा">
-<button type="button" class="lang-btn active" data-lang="ja">日本語</button>
-<button type="button" class="lang-btn" data-lang="en">English</button>
-<button type="button" class="lang-btn" data-lang="ne">नेपाली</button>
-</div>
-
-<button type="button" class="history-btn" id="historyBtn" aria-expanded="false">
-<span id="historyBtnLabel">発注履歴</span><span class="history-count hide" id="historyCount"></span>
-</button>
-
-<h1 id="t-title">関商事 ご注文フォーム</h1>
-<p class="lead" id="t-lead">注文する品目の数量を入力して、「この注文内容で発注する」を押してください。</p>
-<p class="company-branch" id="companyBranchDisplay" aria-live="polite"></p>
-
-<div id="formView">
-
 <div class="home-guide" aria-label="ホーム画面への追加方法 / होम स्क्रिनमा थप्ने तरिका">
-<p class="home-guide-title">ホーム画面に追加しよう！<span class="ne" lang="ne">होम स्क्रिनमा थपौं!</span></p>
-<p class="home-guide-note">iPhoneのSafariで開いて、最初に1回だけやってください。<br><span lang="ne">iPhone को Safari मा खोलेर, पहिलो पटक मात्र गर्नुहोस्।</span></p>
+<p class="home-guide-title">まず、この店舗画面をホーム画面に追加しよう！<span class="ne" lang="ne">पहिले यो पसलको पेज होम स्क्रिनमा थपौं!</span></p>
+<p class="home-guide-note">店舗画面を開いたら、iPhoneのSafariで最初に1回だけやってください。<br><span lang="ne">पसलको पेज खुलेपछि, iPhone को Safari मा पहिलो पटक मात्र गर्नुहोस्।</span></p>
 <div class="home-steps">
 <div class="home-step">
 <span class="home-step-num">1</span>
@@ -692,6 +676,22 @@ margin: 0 0 18px;
 </div>
 <p class="home-guide-done">できあがり！次からはアイコンを押すだけです。<span class="ne" lang="ne">भयो! त्यसपछि आइकन थिचे पुग्छ।</span></p>
 </div>
+
+<div class="lang-switch" role="group" aria-label="Language / 言語 / भाषा">
+<button type="button" class="lang-btn active" data-lang="ja">日本語</button>
+<button type="button" class="lang-btn" data-lang="en">English</button>
+<button type="button" class="lang-btn" data-lang="ne">नेपाली</button>
+</div>
+
+<button type="button" class="history-btn" id="historyBtn" aria-expanded="false">
+<span id="historyBtnLabel">発注履歴</span><span class="history-count hide" id="historyCount"></span>
+</button>
+
+<h1 id="t-title">関商事 ご注文フォーム</h1>
+<p class="lead" id="t-lead">注文する品目の数量を入力して、「この注文内容で発注する」を押してください。</p>
+<p class="company-branch" id="companyBranchDisplay" aria-live="polite"></p>
+
+<div id="formView">
 
 <section>
 <input type="hidden" id="companyName" />
