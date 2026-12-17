@@ -24,8 +24,10 @@ td.n,th.n{text-align:right;font-weight:bold;white-space:nowrap}
 .matrix th:first-child,.matrix td:first-child{width:150px}
 .matrix .kei{background:#f6e7b8;color:#a11212;font-weight:bold;width:54px}
 .matrix th.kei{font-size:20px}
-.matrix td.editable{cursor:pointer}
+.matrix td.editable{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .matrix td.changed{background:#fff0a8;color:#a11212;font-weight:bold}
+.matrix td.selected{outline:4px solid #0a6b2d;outline-offset:-4px;background:#dff3e4;color:#111;font-weight:bold}
+@media screen{body.editor-open{padding-bottom:420px}}
 .matrix td .plus{color:#bbb;font-weight:bold}
 .edit-note{font-size:21px;font-weight:bold;line-height:1.55;margin:8px 6px}
 .changed-list{margin:8px 6px}
@@ -151,6 +153,7 @@ var adjust={};try{adjust=JSON.parse(localStorage.getItem("seki-shukei-adjust-v1"
 function adjKey(code,name){return code+"|"+name}
 function saveAdjust(){try{localStorage.setItem("seki-shukei-adjust-v1",JSON.stringify(adjust))}catch(e){}}
 var editTarget=null;
+var savedMatrixScrollLeft=0,savedEditScrollLeft=0;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmt(n){return String(Math.round(n*10)/10)}
 function parse(text){
@@ -210,7 +213,8 @@ var right=RIGHT_CODES.concat(extras);
 function cell(n,c){var v=totalCode(n,c);
 if(!editable)return "<td>"+(v?fmt(v):"")+"</td>";
 var ch=adjust[adjKey(c,n)];
-return "<td class='editable"+(ch?" changed":"")+"' data-code='"+esc(c)+"' data-item='"+esc(n)+"'>"+(v?fmt(v):"<span class='plus'>＋</span>")+"</td>"}
+var sel=editTarget&&editTarget.code===c&&editTarget.item===n;
+return "<td class='editable"+(ch?" changed":"")+(sel?" selected":"")+"' data-code='"+esc(c)+"' data-item='"+esc(n)+"'>"+(v?fmt(v):"<span class='plus'>＋</span>")+"</td>"}
 return '<h2 class="print-title">店舗×品物</h2><div class="matrix-wrap"><table class="matrix"><tr><th>品物</th>'+
 LEFT_CODES.map(function(c){return "<th class='shop'>"+codeHead(c)+"</th>"}).join("")+
 "<th class='kei'>計</th>"+
@@ -229,10 +233,10 @@ return "<div class='changed-item'><span>"+esc(code)+" "+esc(name)+"："+fmt(base
 "<button type='button' class='small' id='resetAllBtn'>変更を全部元に戻す</button>"
 :"<p class='edit-note'>まだ変更はないよ。</p>";
 return "<p class='edit-note'>表のマスを押すと、その店の数量を変えられるよ。黄色いマスが変更した分。集計・一覧・ピッキング全部に反映されるよ（発注データ自体は変わらないよ）。</p>"+
-"<div class='changed-list'>"+list+"</div>"+matrixHTML(true)}
+matrixHTML(true)+"<div class='changed-list'>"+list+"</div>"}
 function renderEditor(){
 var ed=document.getElementById("editor");
-if(!editTarget){ed.classList.add("hidden");ed.innerHTML="";return}
+if(!editTarget){ed.classList.add("hidden");ed.innerHTML="";document.body.classList.remove("editor-open");return}
 var code=editTarget.code,name=editTarget.item;
 var base=baseTotalCode(name,code),cur=totalCode(name,code),step=stepOf(name),unit=unitOf(name);
 ed.innerHTML="<div class='ed-shop'>"+esc(code)+(SHOP_NAMES[code]?" "+esc(SHOP_NAMES[code]):"")+"</div>"+
@@ -243,16 +247,23 @@ ed.innerHTML="<div class='ed-shop'>"+esc(code)+(SHOP_NAMES[code]?" "+esc(SHOP_NA
 "<div class='ed-row'><input id='edInput' type='number' inputmode='decimal' step='"+step+"' min='0' value='"+fmt(cur)+"'><button type='button' class='small' id='edSet'>この数量にする</button></div>"+
 "<div class='ed-row'>"+(adjust[adjKey(code,name)]?"<button type='button' class='small' id='edReset'>元の数量に戻す</button>":"")+
 "<button type='button' class='small primary' id='edClose'>閉じる</button></div>";
-ed.classList.remove("hidden");
+ed.classList.remove("hidden");document.body.classList.add("editor-open");
 document.getElementById("edMinus").addEventListener("click",function(){setQty(code,name,totalCode(name,code)-step)});
 document.getElementById("edPlus").addEventListener("click",function(){setQty(code,name,totalCode(name,code)+step)});
 document.getElementById("edSet").addEventListener("click",function(){
 var v=parseFloat(document.getElementById("edInput").value);if(!isNaN(v))setQty(code,name,v)});
 var rb=document.getElementById("edReset");
 if(rb)rb.addEventListener("click",function(){setQty(code,name,baseTotalCode(name,code))});
-document.getElementById("edClose").addEventListener("click",function(){editTarget=null;renderEditor()});
+document.getElementById("edClose").addEventListener("click",function(){editTarget=null;
+document.querySelectorAll("#panel-edit td.editable.selected").forEach(function(el){el.classList.remove("selected")});
+renderEditor()});
 }
 function render(){
+var pageScrollX=window.scrollX,pageScrollY=window.scrollY;
+var oldMatrixWrap=document.querySelector("#panel-matrix .matrix-wrap");
+var oldEditWrap=document.querySelector("#panel-edit .matrix-wrap");
+if(oldMatrixWrap&&oldMatrixWrap.offsetParent!==null)savedMatrixScrollLeft=oldMatrixWrap.scrollLeft;
+if(oldEditWrap&&oldEditWrap.offsetParent!==null)savedEditScrollLeft=oldEditWrap.scrollLeft;
 var names=itemNames(),sh=shops();
 document.getElementById("summary").textContent=orders.length?("発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):"";
 var empty='<p class="empty">まだ発注がないよ</p>';
@@ -279,11 +290,19 @@ var rows="<div class='pick-cols'><div class='pick-col heavy'><h3>重い</h3>"+pi
 var remain=picked.filter(function(n){return !done[s+"|"+n]}).length;
 var isOpen=!!openShops[s];
 return "<div class='store"+tier+(isOpen?" open":"")+"'><button type='button' class='store-head' data-shop='"+esc(s)+"'><span class='arrow'>"+(isOpen?"▲":"▼")+"</span><span class='print-only'>ピッキング　</span>"+esc(shopLabel(s))+"<span class='sub2'>"+esc(dates)+"　"+picked.length+"品目"+(remain<picked.length?"　残り"+remain+"品目":"")+"</span></button><div class='store-body'>"+rows+"</div></div>"}).join(""):empty;
+var newMatrixWrap=document.querySelector("#panel-matrix .matrix-wrap");
+if(newMatrixWrap){newMatrixWrap.scrollLeft=savedMatrixScrollLeft;
+newMatrixWrap.addEventListener("scroll",function(){savedMatrixScrollLeft=newMatrixWrap.scrollLeft},{passive:true})}
+var newEditWrap=document.querySelector("#panel-edit .matrix-wrap");
+if(newEditWrap){newEditWrap.scrollLeft=savedEditScrollLeft;
+newEditWrap.addEventListener("scroll",function(){savedEditScrollLeft=newEditWrap.scrollLeft},{passive:true})}
+if(window.scrollX!==pageScrollX||window.scrollY!==pageScrollY)window.scrollTo(pageScrollX,pageScrollY);
 document.querySelectorAll(".store-head").forEach(function(el){el.addEventListener("click",function(){
 var sh2=el.getAttribute("data-shop");openShops[sh2]=!openShops[sh2];render();})});
 document.querySelectorAll("#panel-edit td.editable").forEach(function(el){el.addEventListener("click",function(){
-editTarget={code:el.getAttribute("data-code"),item:el.getAttribute("data-item")};renderEditor();
-window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});})});
+editTarget={code:el.getAttribute("data-code"),item:el.getAttribute("data-item")};
+document.querySelectorAll("#panel-edit td.editable.selected").forEach(function(x){x.classList.remove("selected")});
+el.classList.add("selected");renderEditor();})});
 document.querySelectorAll("[data-reset]").forEach(function(el){el.addEventListener("click",function(){
 delete adjust[el.getAttribute("data-reset")];saveAdjust();render();})});
 var ra=document.getElementById("resetAllBtn");
@@ -297,7 +316,11 @@ var currentTab="agg";
 function showTab(k){currentTab=k;
 document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x.dataset.tab===k)});
 ["agg","matrix","pick","edit"].forEach(function(x){document.getElementById("panel-"+x).classList.toggle("hidden",x!==k)});
-if(k!=="edit"&&editTarget){editTarget=null;renderEditor()}}
+var shownWrap=document.querySelector("#panel-"+k+" .matrix-wrap");
+if(shownWrap)shownWrap.scrollLeft=(k==="edit"?savedEditScrollLeft:savedMatrixScrollLeft);
+if(k!=="edit"&&editTarget){editTarget=null;
+document.querySelectorAll("#panel-edit td.editable.selected").forEach(function(el){el.classList.remove("selected")});
+renderEditor()}}
 document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){showTab(t.dataset.tab)})});
 document.getElementById("printBtn").addEventListener("click",function(){
 if(currentTab==="edit")showTab("matrix");
