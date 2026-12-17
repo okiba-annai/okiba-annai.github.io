@@ -430,14 +430,6 @@ font-family: inherit; cursor: pointer; box-shadow: var(--shadow); padding: 14px 
 <span class="label-text"><span id="t-shop">店名</span><span class="req" id="t-req">必須</span></span>
 <input type="text" id="shopName" autocomplete="organization" />
 </label>
-<label class="field">
-<span class="label-text"><span id="t-person">担当者名</span><span class="opt" id="t-opt1">任意</span></span>
-<input type="text" id="personName" autocomplete="name" />
-</label>
-<label class="field">
-<span class="label-text"><span id="t-phone">電話番号</span><span class="opt" id="t-opt2">任意</span></span>
-<input type="tel" id="phone" autocomplete="tel" inputmode="tel" />
-</label>
 <div class="saved-box" id="savedBox">
 <p class="saved-note" id="savedNote">この端末に保存されています。次回から入力不要です</p>
 </div>
@@ -563,9 +555,8 @@ title: "関商事 ご注文フォーム",
 lead: "お店の情報と、注文する品目の数量を入力して、「この注文内容で発注する」を押してください。",
 shopSection: "お店の情報",
 shop: "店名", company: "会社名", branch: "支店名", required: "必須", optional: "任意",
-person: "担当者名", phone: "電話番号", date: "納品希望日",
-shopPh: "例：居酒屋 〇〇", companyPh: "例：DIPWAY JAPAN", branchPh: "例：YOK", personPh: "例：山田", phonePh: "例：03-0000-0000",
-itemsSection: "品目",
+date: "納品希望日",
+shopPh: "例：居酒屋 〇〇", companyPh: "例：DIPWAY JAPAN", branchPh: "例：YOK", itemsSection: "品目",
 hint: "数量だけ入れてください。単位は品目ごとに固定です。数量が0の品目は注文されません。",
 noteSection: "メモ", noteLabel: "ご要望など", notePh: "例：午前中に納品お願いします",
 previewSection: "注文内容の確認",
@@ -588,9 +579,8 @@ title: "Seki Shoji — Order Form",
 lead: "Enter your shop details and the quantity for each item you want, then tap “Place this order”.",
 shopSection: "Shop details",
 shop: "Shop name", company: "Company name", branch: "Branch name", required: "Required", optional: "Optional",
-person: "Contact person", phone: "Phone number", date: "Delivery date",
-shopPh: "e.g. Restaurant ABC", companyPh: "e.g. DIPWAY JAPAN", branchPh: "e.g. YOK", personPh: "e.g. John Smith", phonePh: "e.g. 03-0000-0000",
-itemsSection: "Items",
+date: "Delivery date",
+shopPh: "e.g. Restaurant ABC", companyPh: "e.g. DIPWAY JAPAN", branchPh: "e.g. YOK", itemsSection: "Items",
 hint: "Enter quantities only — the unit is fixed for each item. Items with quantity 0 will not be ordered.",
 noteSection: "Notes", noteLabel: "Requests, etc.", notePh: "e.g. Morning delivery, please",
 previewSection: "Review your order",
@@ -613,9 +603,8 @@ title: "सेकी स्योजी अर्डर फारम",
 lead: "पसलको जानकारी र अर्डर गर्ने सामानको मात्रा हालेर “यो अर्डर पठाउनुहोस्” थिच्नुहोस्।",
 shopSection: "पसलको जानकारी",
 shop: "पसलको नाम", company: "कम्पनीको नाम", branch: "शाखाको नाम", required: "अनिवार्य", optional: "वैकल्पिक",
-person: "सम्पर्क व्यक्ति", phone: "फोन नम्बर", date: "डेलिभरी मिति",
-shopPh: "उदाहरण: रेस्टुरेन्ट ABC", companyPh: "उदाहरण: DIPWAY JAPAN", branchPh: "उदाहरण: YOK", personPh: "उदाहरण: राम शर्मा", phonePh: "उदाहरण: 03-0000-0000",
-itemsSection: "सामानहरू",
+date: "डेलिभरी मिति",
+shopPh: "उदाहरण: रेस्टुरेन्ट ABC", companyPh: "उदाहरण: DIPWAY JAPAN", branchPh: "उदाहरण: YOK", itemsSection: "सामानहरू",
 hint: "मात्रा मात्र हाल्नुहोस्। एकाइ प्रत्येक सामानको लागि निश्चित छ। मात्रा 0 भएको सामान अर्डर हुँदैन।",
 noteSection: "नोट", noteLabel: "अनुरोध आदि", notePh: "उदाहरण: बिहान डेलिभरी गर्नुहोस्",
 previewSection: "अर्डर जाँच गर्नुहोस्",
@@ -637,9 +626,9 @@ savedNote: "यो उपकरणमा सुरक्षित छ। अर�
 
 // プレビュー文のラベル（言語ごと）
 var PREVIEW_LABELS = {
-ja: { head: "関商事", company: "会社名", branch: "支店名", shop: "店名", person: "担当者", phone: "電話", date: "納品希望日", items: "■注文内容", note: "■備考", empty: "（未入力）", noItems: "（数量を入れた品目がありません）", sep: "："},
-en: { head: "[Order] Seki Shoji", company: "Company", branch: "Branch", shop: "Shop", person: "Contact", phone: "Phone", date: "Delivery date", items: "■ Items", note: "■ Notes", empty: "(not entered)", noItems: "(No items selected yet)", sep: ": "},
-ne: { head: "सेकी स्योजी", company: "कम्पनी", branch: "शाखा", shop: "पसल", person: "सम्पर्क", phone: "फोन", date: "डेलिभरी मिति", items: "■ सामानहरू", note: "■ नोट", empty: "(हालिएको छैन)", noItems: "(अहिलेसम्म कुनै सामान छानिएको छैन)", sep: ": "}
+ja: { head: "関商事", company: "会社名", branch: "支店名", shop: "店名", date: "納品希望日", items: "■注文内容", note: "■備考", empty: "（未入力）", noItems: "（数量を入れた品目がありません）", sep: "："},
+en: { head: "[Order] Seki Shoji", company: "Company", branch: "Branch", shop: "Shop", date: "Delivery date", items: "■ Items", note: "■ Notes", empty: "(not entered)", noItems: "(No items selected yet)", sep: ": "},
+ne: { head: "सेकी स्योजी", company: "कम्पनी", branch: "शाखा", shop: "पसल", date: "डेलिभरी मिति", items: "■ सामानहरू", note: "■ नोट", empty: "(हालिएको छैन)", noItems: "(अहिलेसम्म कुनै सामान छानिएको छैन)", sep: ": "}
 };
 
 var currentLang = "ja";
@@ -691,9 +680,7 @@ function updateSavedBox() {
 var hasShopInfo =
 document.getElementById("companyName").value.trim() !== "" ||
 document.getElementById("branchName").value.trim() !== "" ||
-document.getElementById("shopName").value.trim() !== "" ||
-document.getElementById("personName").value.trim() !== "" ||
-document.getElementById("phone").value.trim() !== "";
+document.getElementById("shopName").value.trim() !== "";
 if (hasShopInfo) savedBox.classList.add("show");
 else savedBox.classList.remove("show");
 }
@@ -703,8 +690,6 @@ window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
 company: document.getElementById("companyName").value.trim(),
 branch: document.getElementById("branchName").value.trim(),
 shop: document.getElementById("shopName").value.trim(),
-contact: document.getElementById("personName").value.trim(),
-phone: document.getElementById("phone").value.trim(),
 lang: currentLang
 }));
 } catch (e) { /* 保存できない環境では専用リンクの自動入力だけ使う */}
@@ -839,8 +824,6 @@ return {
 company: document.getElementById("companyName").value.trim(),
 branch: document.getElementById("branchName").value.trim(),
 shop: document.getElementById("shopName").value.trim() || combinedShopName(),
-person: document.getElementById("personName").value.trim(),
-phone: document.getElementById("phone").value.trim(),
 dateISO: document.getElementById("deliveryDate").value,
 items: items,
 note: document.getElementById("note").value.trim()
@@ -857,8 +840,6 @@ lines.push("");
 if (data.company) lines.push(L.company + L.sep + data.company);
 if (data.branch) lines.push(L.branch + L.sep + data.branch);
 lines.push(L.shop + L.sep + (data.shop || L.empty));
-if (data.person) lines.push(L.person + L.sep + data.person);
-if (data.phone) lines.push(L.phone + L.sep + data.phone);
 lines.push(L.date + L.sep + dateStr);
 lines.push("");
 lines.push(L.items);
@@ -882,7 +863,7 @@ return lines.join("\n");
 function updatePreview() {
 var data = collect();
 selectedCountEl.textContent = STRINGS[currentLang].count(data.items.length);
-if (!data.shop && !data.company && !data.branch && data.items.length === 0 &&!data.note &&!data.person &&!data.phone) {
+if (!data.shop && !data.company && !data.branch && data.items.length === 0 &&!data.note) {
 previewEl.innerHTML = "";
 var span = document.createElement("span");
 span.className = "preview-empty";
@@ -893,12 +874,12 @@ return;
 previewEl.textContent = buildText(data, currentLang);
 }
 
-["companyName", "branchName", "shopName", "personName", "phone", "deliveryDate", "note"].forEach(function (id) {
+["companyName", "branchName", "shopName", "deliveryDate", "note"].forEach(function (id) {
 var el = document.getElementById(id);
 el.addEventListener("input", updatePreview);
 el.addEventListener("change", updatePreview);
 });
-["companyName", "branchName", "shopName", "personName", "phone"].forEach(function (id) {
+["companyName", "branchName", "shopName"].forEach(function (id) {
 var el = document.getElementById(id);
 el.addEventListener("input", saveProfile);
 el.addEventListener("change", saveProfile);
@@ -954,8 +935,6 @@ row.appendChild(a); row.appendChild(b); meta.appendChild(row);
 if (lastOrder.company) metaRow(L.company, lastOrder.company);
 if (lastOrder.branch) metaRow(L.branch, lastOrder.branch);
 metaRow(L.shop, lastOrder.shop);
-if (lastOrder.person) metaRow(L.person, lastOrder.person);
-if (lastOrder.phone) metaRow(L.phone, lastOrder.phone);
 metaRow(L.date, formatDate(lastOrder.dateISO, currentLang) || lastOrder.dateISO);
 lastOrder.items.forEach(function (it) {
 var row = document.createElement("div"); row.className = "receipt-item";
@@ -1059,15 +1038,9 @@ document.getElementById("companyName").placeholder = S.companyPh;
 document.getElementById("branchName").placeholder = S.branchPh;
 document.getElementById("t-shop").textContent = S.shop;
 document.getElementById("t-req").textContent = S.required;
-document.getElementById("t-person").textContent = S.person;
-document.getElementById("t-phone").textContent = S.phone;
 document.getElementById("t-date").textContent = S.date;
-document.getElementById("t-opt1").textContent = S.optional;
-document.getElementById("t-opt2").textContent = S.optional;
 document.getElementById("t-opt3").textContent = S.optional;
 document.getElementById("shopName").placeholder = S.shopPh;
-document.getElementById("personName").placeholder = S.personPh;
-document.getElementById("phone").placeholder = S.phonePh;
 document.getElementById("t-items").textContent = S.itemsSection;
 document.getElementById("t-hint").textContent = S.hint;
 document.getElementById("h-note").textContent = S.noteSection;
@@ -1119,11 +1092,11 @@ applyLang(btn.getAttribute("data-lang"));
 });
 });
 
-// 初期表示: 店ごとの専用リンク（shop / contact / phone / lang）を最優先し、
+// 初期表示: 店ごとの専用リンク（shop / lang）を最優先し、
 // なければこの端末に保存された店情報を使う
 var savedProfile = loadSavedProfile();
 var params = new URLSearchParams(window.location.search);
-var hasShopParams = params.has("company") || params.has("branch") || params.has("shop") || params.has("contact") || params.has("phone") || params.has("lang");
+var hasShopParams = params.has("company") || params.has("branch") || params.has("shop") || params.has("lang");
 document.getElementById("companyName").value =
 params.has("company")? (params.get("company") || "").trim(): (savedProfile.company || "");
 document.getElementById("branchName").value =
@@ -1132,16 +1105,12 @@ document.getElementById("shopName").value =
 params.has("shop")? (params.get("shop") || "").trim():
 ((params.has("company") || params.has("branch"))? combinedShopName(): (savedProfile.shop || combinedShopName()));
 updateCompanyBranchDisplay();
-document.getElementById("personName").value =
-params.has("contact")? (params.get("contact") || "").trim(): (savedProfile.contact || "");
-document.getElementById("phone").value =
-params.has("phone")? (params.get("phone") || "").trim(): (savedProfile.phone || "");
 var initialLang = isValidLang(params.get("lang"))? params.get("lang"):
 (isValidLang(savedProfile.lang)? savedProfile.lang: "ja");
 if (hasShopParams) {
 try {
 var cleanParams = new URLSearchParams(window.location.search);
-["company", "branch", "shop", "contact", "phone", "lang"].forEach(function (key) { cleanParams.delete(key);});
+["company", "branch", "shop", "lang"].forEach(function (key) { cleanParams.delete(key);});
 var cleanQuery = cleanParams.toString();
 window.history.replaceState(null, "",
 window.location.pathname + (cleanQuery? "?" + cleanQuery: "") + window.location.hash);
