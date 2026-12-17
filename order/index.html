@@ -276,18 +276,6 @@ font-size: 16px;
 font-weight: 700;
 color: var(--green-dark);
 }
-.btn-clear-shop {
-width: 100%;
-min-height: 52px;
-border: 2px solid var(--red);
-border-radius: 10px;
-background: var(--surface);
-color: var(--red);
-font-size: 17px;
-font-weight: 700;
-font-family: inherit;
-cursor: pointer;
-}
 .hint {
 color: var(--ink-soft);
 font-size: 15px;
@@ -452,7 +440,6 @@ font-family: inherit; cursor: pointer; box-shadow: var(--shadow); padding: 14px 
 </label>
 <div class="saved-box" id="savedBox">
 <p class="saved-note" id="savedNote">この端末に保存されています。次回から入力不要です</p>
-<button type="button" class="btn-clear-shop" id="clearShopBtn">店情報を消す</button>
 </div>
 <label class="field">
 <span class="label-text" id="t-date">納品希望日</span>
@@ -595,7 +582,6 @@ previewEmpty: "入力すると、ここに注文内容が表示されます。",
 qtyLabel: "数量", unitLabel: "単位",
 minusLabel: "数量を減らす", plusLabel: "数量を増やす",
 savedNote: "この端末に保存されています。次回から入力不要です",
-clearShop: "店情報を消す"
 },
 en: {
 title: "Seki Shoji — Order Form",
@@ -621,7 +607,6 @@ previewEmpty: "Your order will appear here as you fill in the form.",
 qtyLabel: "Quantity", unitLabel: "Unit",
 minusLabel: "Decrease quantity", plusLabel: "Increase quantity",
 savedNote: "Saved on this device. You won't need to enter it next time.",
-clearShop: "Clear shop details"
 },
 ne: {
 title: "सेकी स्योजी अर्डर फारम",
@@ -647,7 +632,6 @@ previewEmpty: "फारम भर्दै जाँदा तपाईंक�
 qtyLabel: "मात्रा", unitLabel: "एकाइ",
 minusLabel: "मात्रा घटाउनुहोस्", plusLabel: "मात्रा बढाउनुहोस्",
 savedNote: "यो उपकरणमा सुरक्षित छ। अर्को पटक हाल्नु पर्दैन।",
-clearShop: "पसल विवरण मेटाउनुहोस्"
 }
 };
 
@@ -927,19 +911,6 @@ el.addEventListener("change", function () { syncShopFromCompanyBranch(); savePro
 });
 document.getElementById("shopName").addEventListener("input", updateCompanyBranchDisplay);
 
-// 店情報を消す（この端末の保存を削除し、入力欄も空にする。表示中の言語はそのまま）
-document.getElementById("clearShopBtn").addEventListener("click", function () {
-try { window.localStorage.removeItem(STORAGE_KEY);} catch (e) { /* 保存できない環境では欄を空にするだけ */}
-document.getElementById("companyName").value = "";
-document.getElementById("branchName").value = "";
-document.getElementById("shopName").value = "";
-updateCompanyBranchDisplay();
-document.getElementById("personName").value = "";
-document.getElementById("phone").value = "";
-document.getElementById("shopName").classList.remove("invalid");
-updateSavedBox();
-updatePreview();
-});
 
 // バリデーション
 function validate(data) {
@@ -1113,7 +1084,6 @@ document.getElementById("copyBtn").textContent = S.copyBtn;
 copiedNote.textContent = S.copied;
 document.getElementById("t-foot").textContent = S.foot;
 document.getElementById("savedNote").textContent = S.savedNote;
-document.getElementById("clearShopBtn").textContent = S.clearShop;
 
 // 品目名・単位・ボタンの aria-label を切り替え
 var rows = itemList.querySelectorAll(".item");
