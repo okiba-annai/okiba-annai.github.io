@@ -63,8 +63,9 @@ body.print-all .matrix th.shop{height:auto}
 }
 </style></head><body>
 <h1>発注 集計表</h1>
-<p class="sub">発注は自動で集計されるよ。開くだけで最新が出る。</p>
+<p class="sub">発注は自動で集計されるよ。「更新」を押すと最新を読み直すよ。</p>
 <div class="row">
+<button class="primary" id="refreshBtn">🔄 更新</button>
 <button class="print" id="printBtn">🖨 この表を印刷</button>
 <button class="print-all" id="printAllBtn">🖨 一括プリント</button>
 <button id="junbanBtn" onclick="location.href='../junban/'">品目の順番を変える</button>
@@ -185,9 +186,20 @@ document.body.classList.add("print-all");
 setTimeout(function(){window.print()},50);});
 window.addEventListener("afterprint",function(){document.body.classList.remove("print-all")});
 render();
-// サーバーに置いた発注データ（orders.json）を自動で読み込んで集計する
-fetch("orders.json?v=" + Date.now()).then(function(r){return r.json()}).then(function(d){
-var list=(d&&d.orders)||[];
-if(list.length){orders=list;try{localStorage.setItem("seki-shukei-orders",JSON.stringify(orders))}catch(e){}render()}
-}).catch(function(){});
+// サーバーに置いた発注データ（orders.json）を読み込んで集計する
+function loadOrders(manual){
+var btn=document.getElementById("refreshBtn");
+if(manual&&btn){btn.disabled=true;btn.textContent="読み込み中…"}
+return fetch("orders.json?v=" + Date.now(),{cache:"no-store"}).then(function(r){
+if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+orders=(d&&d.orders)||[];
+try{localStorage.setItem("seki-shukei-orders",JSON.stringify(orders))}catch(e){}
+render();
+if(manual&&btn)btn.textContent="🔄 更新";
+}).catch(function(){
+if(manual&&btn)btn.textContent="もう一度押してね";
+}).then(function(){if(btn)btn.disabled=false});
+}
+document.getElementById("refreshBtn").addEventListener("click",function(){loadOrders(true)});
+loadOrders(false);
 </script></body></html>
