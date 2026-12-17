@@ -195,17 +195,78 @@ document.body.classList.add("print-all");
 setTimeout(function(){window.print()},50);});
 window.addEventListener("afterprint",function(){document.body.classList.remove("print-all")});
 render();
-// サーバーに置いた発注データ（orders.json）を読み込んで集計する
+// === サーバー直接読み（ピピなしで働く形） ===
+// 発注フォームの回答が入るスプレッドシートを、このページが直接読みに行く。
+// 準備: フォームの「回答」タブでスプレッドシートにリンクし、そのシートを
+// 「リンクを知っている全員が閲覧可」にして、シートIDを下の SHEET_ID に入れる。
+// SHEET_ID が空の間は、今まで通り orders.json（ピピ側の取り込み）を読む。
+var SHEET_ID="";
+var ORDER_CUTOFF=new Date("2026-12-17T18:20:00+09:00").getTime(); // これ以前の仮発注は出さない
+function sheetIdFromUrl(){try{var m=location.search.match(/[?&]sheet=([A-Za-z0-9_-]+)/);return m?m[1]:""}catch(e){return""}}
+function jstToday(){var n=new Date(Date.now()+9*3600*1000);return n.getUTCFullYear()*10000+(n.getUTCMonth()+1)*100+n.getUTCDate()}
+function deliveryNum(dateStr){var m=String(dateStr||"").match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);if(!m){m=String(dateStr||"").match(/(\d{4})-(\d{1,2})-(\d{1,2})/)}return m?Number(m[1])*10000+Number(m[2])*100+Number(m[3]):0}
+function cellTime(cell){
+if(!cell)return 0;
+var v=cell.v;
+if(typeof v==="string"){var m=v.match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?\)/);
+if(m)return Date.UTC(Number(m[1]),Number(m[2]),Number(m[3]),Number(m[4]||0)-9,Number(m[5]||0),Number(m[6]||0))}
+var t=Date.parse(cell.f||v);return isNaN(t)?0:t;
+}
+function ordersFromSheet(data){
+var table=(data&&data.table)||{},cols=table.cols||[],rows=table.rows||[];
+var idxText=1,idxShop=2,idxTime=0;
+cols.forEach(function(c,i){var label=(c&&c.label)||"";
+if(label.indexOf("注文内容")>=0)idxText=i;
+else if(label.indexOf("店名")>=0)idxShop=i;
+else if(label.indexOf("タイムスタンプ")>=0||label.toLowerCase().indexOf("timestamp")>=0)idxTime=i;});
+var today=jstToday(),out=[];
+rows.forEach(function(row){
+var c=(row&&row.c)||[];
+var text=c[idxText]&&c[idxText].v?String(c[idxText].v):"";
+if(!text)return;
+var ts=cellTime(c[idxTime]);
+if(ts&&ts<=ORDER_CUTOFF)return; // 仮発注・消した注文は出さない
+parse(text).forEach(function(o){
+if(c[idxShop]&&c[idxShop].v&&(!o.shop||o.shop==="店名なし"))o.shop=String(c[idxShop].v);
+var dn=deliveryNum(o.date);
+if(dn&&dn<today)return; // 納品日が過ぎた発注は自動で消える
+var nm=text.match(/■備考\s*\n([\s\S]+)$/);if(nm)o.note=nm[1].trim();
+out.push(o);});
+});
+return out.filter(function(o){return !isSampleOrder(o)});
+}
+function loadFromSheet(id){
+return new Promise(function(resolve,reject){
+var done=false;
+var timer=setTimeout(function(){if(!done){done=true;reject(new Error("timeout"))}},15000);
+window.__shukeiSheet=function(data){if(done)return;done=true;clearTimeout(timer);
+try{resolve(ordersFromSheet(data))}catch(e){reject(e)}};
+var s=document.createElement("script");
+s.src="https://docs.google.com/spreadsheets/d/"+id+"/gviz/tq?tqx=out:json;responseHandler:__shukeiSheet&headers=1&_="+Date.now();
+s.onerror=function(){if(!done){done=true;clearTimeout(timer);reject(new Error("load"))}};
+document.head.appendChild(s);
+});
+}
+// === サーバー直接読みここまで ===
+// 発注を読み込んで集計する（シート直接読み → ダメなら orders.json）
 function loadOrders(manual){
 var btn=document.getElementById("refreshBtn");
 if(manual&&btn){btn.disabled=true;btn.textContent="読み込み中…"}
-return fetch("orders.json?v=" + Date.now(),{cache:"no-store"}).then(function(r){
-if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
-orders=((d&&d.orders)||[]).filter(function(o){return !isSampleOrder(o)});
+function apply(list){
+orders=list;
 try{localStorage.setItem("seki-shukei-orders",JSON.stringify(orders))}catch(e){}
 render();
 if(manual&&btn)btn.textContent="🔄 更新";
-}).catch(function(){
+}
+function fromJson(){
+return fetch("orders.json?v=" + Date.now(),{cache:"no-store"}).then(function(r){
+if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+apply(((d&&d.orders)||[]).filter(function(o){return !isSampleOrder(o)}));
+});
+}
+var sid=sheetIdFromUrl()||SHEET_ID;
+var p=sid?loadFromSheet(sid).then(apply).catch(fromJson):fromJson();
+return p.catch(function(){
 if(manual&&btn)btn.textContent="もう一度押してね";
 }).then(function(){if(btn)btn.disabled=false});
 }
