@@ -4,6 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<meta http-equiv="Cache-Control" content="no-cache" />
+<meta name="page-version" content="20261217i" />
 <link rel="icon" href="data:," />
 <title>ご注文フォーム（多言語）</title>
 <style>
@@ -583,14 +585,14 @@ margin: 0 0 18px;
 <p class="copied-note" id="copiedNote"></p>
 </div>
 
-<p class="foot-note" id="t-foot">「この注文内容で発注する」を押すと、メール作成画面が開きます。内容を確認して送信してください。</p>
+<p class="foot-note" id="t-foot">「この注文内容で発注する」を押すと、そのまま発注が送られます。</p>
 </div><!-- /formView -->
 
 <div id="doneView" aria-live="polite">
 <div class="done-hero">
 <div class="done-check" aria-hidden="true">✓</div>
 <p class="done-title" id="doneTitle">発注を受け付けました</p>
-<p class="done-lead" id="doneLead">メール作成画面が開きます。内容を確認して送信してください。送信が完了すると発注が確定します。</p>
+<p class="done-lead" id="doneLead">発注をサーバーに送りました。ありがとうございました。</p>
 <p class="done-saved" id="doneSaved"></p>
 </div>
 <section aria-labelledby="h-receipt">
@@ -611,7 +613,6 @@ margin: 0 0 18px;
 </div>
 
 <script>
-var MAIL_TO = "motsuotomo@gmail.com";
 // サーバー受け設定：Googleフォームの formResponse URL と質問の entry 番号を入れると、
 // 発注ボタンでメール画面を開かずサーバーへ直接送信する。空の間は従来のメール送信。
 var SERVER_FORM = {
@@ -709,11 +710,11 @@ noteSection: "メモ", noteLabel: "ご要望など", notePh: "例：オーダー
 previewSection: "注文内容の確認",
 orderBtn: "この注文内容で発注する", copyBtn: "注文内容をコピーする",
 doneTitle: "発注を受け付けました",
-doneLead: "メール作成画面が開きます。内容を確認して送信してください。送信が完了すると発注が確定します。",
+doneLead: "発注をサーバーに送りました。ありがとうございました。",
 doneLeadServer: "発注をサーバーに送りました。ありがとうございました。",
 receiptTitle: "注文内容の控え", addBtn: "追加する",
 copied: "コピーしました。LINEなどに貼り付けて送ってください。",
-foot: "「この注文内容で発注する」を押すと、メール作成画面が開きます。内容を確認して送信してください。",
+foot: "「この注文内容で発注する」を押すと、そのまま発注が送られます。",
 footServer: "「この注文内容で発注する」を押すと、そのまま発注が送られます。",
 count: function (n) { return "選択中 " + n + " 品目";},
 errShop: "店名を入力してください。",
@@ -1350,29 +1351,15 @@ document.getElementById("formView").style.display = "none";
 document.getElementById("doneView").classList.add("show");
 window.scrollTo(0, 0);
 }
-// この注文内容で発注する（既存のメール注文の仕組み。本文は日本語・品目名は日本語）
+// この注文内容で発注する（サーバー直接送信。本文は日本語）
 document.getElementById("orderBtn").addEventListener("click", function () {
 var data = collect();
 if (!showErrors(validate(data))) return;
-// メール作成画面を開く前に、この端末の発注履歴へ1件追加する
+// 送信前に、この端末の発注履歴へ1件追加する
 var savedToHistory = addHistoryEntry(data);
-if (serverReady()) {
+// サーバーへ直接送信する（メール画面は開かない）
 sendToServer(data).then(function () { showDone(data, savedToHistory); })
 .catch(function () { showDone(data, savedToHistory); });
-return;
-}
-var dateJP = formatDate(data.dateISO, "ja") || data.dateISO;
-var subjectName = (data.company && data.branch) ? data.company + "／" + data.branch : data.shop;
-var subject = "【注文】" + subjectName + "・納品" + dateJP;
-var body = buildText(data, "ja");
-var mailto = "mailto:" + MAIL_TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-var link = document.createElement("a");
-link.href = mailto;
-link.style.display = "none";
-document.body.appendChild(link);
-link.click();
-document.body.removeChild(link);
-showDone(data, savedToHistory);
 });
 // 追加する（数量を0に戻し、店情報は保持してフォームへ戻る）
 document.getElementById("addBtn").addEventListener("click", function () {
@@ -1521,6 +1508,24 @@ window.location.pathname + (cleanQuery? "?" + cleanQuery: "") + window.location.
 }
 applyLang(initialLang);
 updatePreview();
+// 古い版のタブが残っていたら、新しい版に読み直す
+(function () {
+  var myVersion = (document.querySelector('meta[name="page-version"]') || {}).content || "";
+  if (!myVersion || !window.fetch) return;
+  fetch(window.location.pathname + "?check=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { return r.text(); })
+    .then(function (html) {
+      var m = html.match(/name="page-version" content="([^"]+)"/);
+      var entered = Array.prototype.some.call(document.querySelectorAll(".item-qty"), function (el) { return Number(el.value) > 0; });
+      if (m && m[1] !== myVersion && !entered) {
+        var u = new URL(window.location.href);
+        u.searchParams.set("v", m[1]);
+        window.location.replace(u.toString());
+      }
+    })
+    .catch(function () {});
+})();
+window.addEventListener("pageshow", function (e) { if (e.persisted) window.location.reload(); });
 </script>
 </body>
 </html>
