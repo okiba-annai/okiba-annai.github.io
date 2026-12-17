@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261218c" />
+<meta name="page-version" content="20261218d" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <link rel="manifest" href="manifest.json?v=20261218c" />
@@ -657,6 +657,25 @@ margin: 0 0 18px;
 </div>
 
 <script>
+// 隠しリセット（?reset=1）: この端末の発注履歴・画面状態・下書きだけを消す。
+// 店情報（seki-shoji-shop-profile）と商品マスタ保存（seki-items-v1）は残す。
+(function () {
+  try {
+    var u = new URL(window.location.href);
+    if (u.searchParams.get("reset") !== "1") return;
+    var ls = window.localStorage;
+    ls.removeItem("seki-shoji-order-history");
+    ls.removeItem("seki-shoji-order-view");
+    var keys = [];
+    for (var i = 0; i < ls.length; i++) {
+      var k = ls.key(i);
+      if (k && k.indexOf("seki-shoji-order-draft:") === 0) keys.push(k);
+    }
+    keys.forEach(function (k) { ls.removeItem(k); });
+    u.searchParams.delete("reset");
+    window.history.replaceState(null, "", u.toString());
+  } catch (e) {}
+})();
 // サーバー受け設定：Googleフォームの formResponse URL と質問の entry 番号を入れると、
 // 発注ボタンでメール画面を開かずサーバーへ直接送信する。空の間は従来のメール送信。
 var SERVER_FORM = {
