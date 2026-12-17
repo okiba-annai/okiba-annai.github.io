@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-17T23:47:00+09:00",
+ "updatedAt": "2026-12-17T16:56:44.631Z",
  "items": [
   {
    "ja": "キャベツ",
@@ -283,14 +283,6 @@
    "heavy": false
   },
   {
-   "ja": "厚揚げ",
-   "en": "Fried tofu (atsuage)",
-   "ne": "तारेको टोफु",
-   "unit": "パック",
-   "step": 1,
-   "heavy": false
-  },
-  {
    "ja": "りんご",
    "en": "Apple",
    "ne": "स्याउ",
@@ -318,6 +310,14 @@
    "ja": "青唐辛子",
    "en": "Green chili pepper",
    "ne": "हरियो खुर्सानी",
+   "unit": "パック",
+   "step": 1,
+   "heavy": false
+  },
+  {
+   "ja": "厚揚げ",
+   "en": "Fried tofu (atsuage)",
+   "ne": "तारेको टोफु",
    "unit": "パック",
    "step": 1,
    "heavy": false
