@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261217o" />
+<meta name="page-version" content="20261217s" />
 <link rel="icon" href="data:," />
 <title>ご注文フォーム（多言語）</title>
 <style>
@@ -548,7 +548,8 @@ margin: 0 0 18px;
 <input type="hidden" id="shopName" />
 <label class="field">
 <span class="label-text" id="t-date">納品希望日</span>
-<input type="date" id="deliveryDate" />
+<select id="deliveryDate"></select>
+<p class="hint" id="t-date-hint">配送は火曜日・木曜日・土曜日です。</p>
 </label>
 </section>
 
@@ -695,7 +696,7 @@ ja: {
 title: "関商事 ご注文フォーム",
 lead: "注文する品目の数量を入力して、「この注文内容で発注する」を押してください。",
 shop: "店名", company: "会社名", branch: "支店名", required: "必須", optional: "任意",
-date: "納品希望日",
+date: "納品希望日", dateHint: "配送は火曜日・木曜日・土曜日です。",
 shopPh: "例：居酒屋 〇〇", companyPh: "例：DIPWAY JAPAN", branchPh: "例：YOK",
 itemsSection: "品目",
 hint: "数量だけ入れてください。単位は品目ごとに固定です。数量が0の品目は注文されません。",
@@ -712,6 +713,7 @@ footServer: "「この注文内容で発注する」を押すと、そのまま�
 count: function (n) { return "選択中 " + n + " 品目";},
 errShop: "店名を入力してください。",
 errItems: "品目を1つ以上選んでください（数量を入れてください）。",
+errDate: "納品希望日は火曜日・木曜日・土曜日から選んでください。",
 previewEmpty: "入力すると、ここに注文内容が表示されます。",
 qtyLabel: "数量", unitLabel: "単位",
 minusLabel: "数量を減らす", plusLabel: "数量を増やす",
@@ -728,7 +730,7 @@ en: {
 title: "Seki Shoji — Order Form",
 lead: "Enter the quantity for each item you want, then tap “Place this order”.",
 shop: "Shop name", company: "Company name", branch: "Branch name", required: "Required", optional: "Optional",
-date: "Delivery date",
+date: "Delivery date", dateHint: "Delivery days are Tuesday, Thursday, and Saturday.",
 shopPh: "e.g. Restaurant ABC", companyPh: "e.g. DIPWAY JAPAN", branchPh: "e.g. YOK",
 itemsSection: "Items",
 hint: "Enter quantities only — the unit is fixed for each item. Items with quantity 0 will not be ordered.",
@@ -745,6 +747,7 @@ footServer: "Tapping “Place this order” sends your order right away.",
 count: function (n) { return n + (n === 1? " item": " items") + " selected";},
 errShop: "Please enter your shop name.",
 errItems: "Please select at least one item (enter a quantity).",
+errDate: "Please choose a Tuesday, Thursday, or Saturday for delivery.",
 previewEmpty: "Your order will appear here as you fill in the form.",
 qtyLabel: "Quantity", unitLabel: "Unit",
 minusLabel: "Decrease quantity", plusLabel: "Increase quantity",
@@ -761,7 +764,7 @@ ne: {
 title: "सेकी स्योजी अर्डर फारम",
 lead: "अर्डर गर्ने सामानको मात्रा हालेर “यो अर्डर पठाउनुहोस्” थिच्नुहोस्।",
 shop: "पसलको नाम", company: "कम्पनीको नाम", branch: "शाखाको नाम", required: "अनिवार्य", optional: "वैकल्पिक",
-date: "डेलिभरी मिति",
+date: "डेलिभरी मिति", dateHint: "डेलिभरी मङ्गलबार, बिहीबार र शनिबार हुन्छ।",
 shopPh: "उदाहरण: रेस्टुरेन्ट ABC", companyPh: "उदाहरण: DIPWAY JAPAN", branchPh: "उदाहरण: YOK",
 itemsSection: "सामानहरू",
 hint: "मात्रा मात्र हाल्नुहोस्। एकाइ प्रत्येक सामानको लागि निश्चित छ। मात्रा 0 भएको सामान अर्डर हुँदैन।",
@@ -778,6 +781,7 @@ footServer: "“यो अर्डर पठाउनुहोस्” थि�
 count: function (n) { return n + " सामान छानिएको छ";},
 errShop: "कृपया पसलको नाम हाल्नुहोस्।",
 errItems: "कृपया कम्तीमा एउटा सामान छान्नुहोस् (मात्रा हाल्नुहोस्)।",
+errDate: "कृपया डेलिभरीका लागि मङ्गलबार, बिहीबार वा शनिबार छान्नुहोस्।",
 previewEmpty: "फारम भर्दै जाँदा तपाईंको अर्डर यहाँ देखिन्छ।",
 qtyLabel: "मात्रा", unitLabel: "एकाइ",
 minusLabel: "मात्रा घटाउनुहोस्", plusLabel: "मात्रा बढाउनुहोस्",
@@ -1059,16 +1063,42 @@ window.scrollTo(0, 0);
 document.getElementById("historyBtn").addEventListener("click", showHistory);
 document.getElementById("historyBackBtn").addEventListener("click", hideHistory);
 
-// 納品希望日の初期値＝翌日
+// 納品希望日は配送曜日の火曜・木曜・土曜だけ選べる
+var DELIVERY_WEEKDAYS = [2, 4, 6];
 function toISODate(d) {
 var y = d.getFullYear();
 var m = String(d.getMonth() + 1).padStart(2, "0");
 var day = String(d.getDate()).padStart(2, "0");
 return y + "-" + m + "-" + day;
 }
-var tomorrow = new Date();
-tomorrow.setDate(tomorrow.getDate() + 1);
-document.getElementById("deliveryDate").value = toISODate(tomorrow);
+function isDeliveryDate(iso) {
+var d = parseISO(iso);
+return !!d && DELIVERY_WEEKDAYS.indexOf(d.getDay()) !== -1;
+}
+function deliveryDateOptions(count) {
+var dates = [];
+var d = new Date();
+d.setHours(0, 0, 0, 0);
+d.setDate(d.getDate() + 1);
+while (dates.length < count) {
+if (DELIVERY_WEEKDAYS.indexOf(d.getDay()) !== -1) dates.push(toISODate(d));
+d.setDate(d.getDate() + 1);
+}
+return dates;
+}
+function populateDeliveryDates() {
+var select = document.getElementById("deliveryDate");
+var selected = select.value;
+var dates = deliveryDateOptions(18);
+select.innerHTML = "";
+dates.forEach(function (iso) {
+var option = document.createElement("option");
+option.value = iso;
+option.textContent = formatDate(iso, currentLang);
+select.appendChild(option);
+});
+select.value = dates.indexOf(selected) !== -1 ? selected : dates[0];
+}
 
 function parseISO(iso) {
 if (!iso) return null;
@@ -1089,6 +1119,7 @@ return d.toLocaleDateString("en-US", { weekday: "short", year: "numeric", month:
 var weekNe = ["आइतबार", "सोमबार", "मङ्गलबार", "बुधबार", "बिहीबार", "शुक्रबार", "शनिबार"][d.getDay()];
 return d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate() + " (" + weekNe + ")";
 }
+populateDeliveryDates();
 
 // 品目の行を作る
 function createItemRow(item, index) {
@@ -1281,6 +1312,7 @@ document.getElementById("shopName").addEventListener("input", updateCompanyBranc
 function validate(data) {
 var errors = [];
 if (!data.shop) errors.push(STRINGS[currentLang].errShop);
+if (!isDeliveryDate(data.dateISO)) errors.push(STRINGS[currentLang].errDate);
 if (data.items.length === 0) errors.push(STRINGS[currentLang].errItems);
 return errors;
 }
@@ -1417,6 +1449,8 @@ document.getElementById("t-lead").textContent = S.lead;
 document.getElementById("companyName").placeholder = S.companyPh;
 document.getElementById("branchName").placeholder = S.branchPh;
 document.getElementById("t-date").textContent = S.date;
+document.getElementById("t-date-hint").textContent = S.dateHint;
+populateDeliveryDates();
 document.getElementById("t-opt3").textContent = S.optional;
 document.getElementById("shopName").placeholder = S.shopPh;
 document.getElementById("t-items").textContent = S.itemsSection;
