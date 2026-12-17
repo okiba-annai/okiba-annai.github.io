@@ -200,7 +200,7 @@ render();
 // 準備: フォームの「回答」タブでスプレッドシートにリンクし、そのシートを
 // 「リンクを知っている全員が閲覧可」にして、シートIDを下の SHEET_ID に入れる。
 // SHEET_ID が空の間は、今まで通り orders.json（ピピ側の取り込み）を読む。
-var SHEET_ID="";
+var SHEET_ID="1R5N5Zxt70Ytz3PGmWEJ18CeDyofHusXiB30SBZQXeaY";
 var ORDER_CUTOFF=new Date("2026-12-17T18:20:00+09:00").getTime(); // これ以前の仮発注は出さない
 function sheetIdFromUrl(){try{var m=location.search.match(/[?&]sheet=([A-Za-z0-9_-]+)/);return m?m[1]:""}catch(e){return""}}
 function jstToday(){var n=new Date(Date.now()+9*3600*1000);return n.getUTCFullYear()*10000+(n.getUTCMonth()+1)*100+n.getUTCDate()}
