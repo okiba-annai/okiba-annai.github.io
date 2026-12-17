@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261217s" />
+<meta name="page-version" content="20261217t" />
 <link rel="icon" href="data:," />
 <title>ご注文フォーム（多言語）</title>
 <style>
@@ -696,7 +696,7 @@ ja: {
 title: "関商事 ご注文フォーム",
 lead: "注文する品目の数量を入力して、「この注文内容で発注する」を押してください。",
 shop: "店名", company: "会社名", branch: "支店名", required: "必須", optional: "任意",
-date: "納品希望日", dateHint: "配送は火曜日・木曜日・土曜日です。",
+date: "納品希望日", dateHint: "配送は火曜日・木曜日・土曜日です。", dateHintOom: "配送は水曜日です。",
 shopPh: "例：居酒屋 〇〇", companyPh: "例：DIPWAY JAPAN", branchPh: "例：YOK",
 itemsSection: "品目",
 hint: "数量だけ入れてください。単位は品目ごとに固定です。数量が0の品目は注文されません。",
@@ -714,6 +714,7 @@ count: function (n) { return "選択中 " + n + " 品目";},
 errShop: "店名を入力してください。",
 errItems: "品目を1つ以上選んでください（数量を入れてください）。",
 errDate: "納品希望日は火曜日・木曜日・土曜日から選んでください。",
+errDateOom: "納品希望日は水曜日から選んでください。",
 previewEmpty: "入力すると、ここに注文内容が表示されます。",
 qtyLabel: "数量", unitLabel: "単位",
 minusLabel: "数量を減らす", plusLabel: "数量を増やす",
@@ -730,7 +731,7 @@ en: {
 title: "Seki Shoji — Order Form",
 lead: "Enter the quantity for each item you want, then tap “Place this order”.",
 shop: "Shop name", company: "Company name", branch: "Branch name", required: "Required", optional: "Optional",
-date: "Delivery date", dateHint: "Delivery days are Tuesday, Thursday, and Saturday.",
+date: "Delivery date", dateHint: "Delivery days are Tuesday, Thursday, and Saturday.", dateHintOom: "Delivery day is Wednesday.",
 shopPh: "e.g. Restaurant ABC", companyPh: "e.g. DIPWAY JAPAN", branchPh: "e.g. YOK",
 itemsSection: "Items",
 hint: "Enter quantities only — the unit is fixed for each item. Items with quantity 0 will not be ordered.",
@@ -748,6 +749,7 @@ count: function (n) { return n + (n === 1? " item": " items") + " selected";},
 errShop: "Please enter your shop name.",
 errItems: "Please select at least one item (enter a quantity).",
 errDate: "Please choose a Tuesday, Thursday, or Saturday for delivery.",
+errDateOom: "Please choose a Wednesday for delivery.",
 previewEmpty: "Your order will appear here as you fill in the form.",
 qtyLabel: "Quantity", unitLabel: "Unit",
 minusLabel: "Decrease quantity", plusLabel: "Increase quantity",
@@ -764,7 +766,7 @@ ne: {
 title: "सेकी स्योजी अर्डर फारम",
 lead: "अर्डर गर्ने सामानको मात्रा हालेर “यो अर्डर पठाउनुहोस्” थिच्नुहोस्।",
 shop: "पसलको नाम", company: "कम्पनीको नाम", branch: "शाखाको नाम", required: "अनिवार्य", optional: "वैकल्पिक",
-date: "डेलिभरी मिति", dateHint: "डेलिभरी मङ्गलबार, बिहीबार र शनिबार हुन्छ।",
+date: "डेलिभरी मिति", dateHint: "डेलिभरी मङ्गलबार, बिहीबार र शनिबार हुन्छ।", dateHintOom: "डेलिभरी बुधबार हुन्छ।",
 shopPh: "उदाहरण: रेस्टुरेन्ट ABC", companyPh: "उदाहरण: DIPWAY JAPAN", branchPh: "उदाहरण: YOK",
 itemsSection: "सामानहरू",
 hint: "मात्रा मात्र हाल्नुहोस्। एकाइ प्रत्येक सामानको लागि निश्चित छ। मात्रा 0 भएको सामान अर्डर हुँदैन।",
@@ -782,6 +784,7 @@ count: function (n) { return n + " सामान छानिएको छ";},
 errShop: "कृपया पसलको नाम हाल्नुहोस्।",
 errItems: "कृपया कम्तीमा एउटा सामान छान्नुहोस् (मात्रा हाल्नुहोस्)।",
 errDate: "कृपया डेलिभरीका लागि मङ्गलबार, बिहीबार वा शनिबार छान्नुहोस्।",
+errDateOom: "कृपया डेलिभरीका लागि बुधबार छान्नुहोस्।",
 previewEmpty: "फारम भर्दै जाँदा तपाईंको अर्डर यहाँ देखिन्छ।",
 qtyLabel: "मात्रा", unitLabel: "एकाइ",
 minusLabel: "मात्रा घटाउनुहोस्", plusLabel: "मात्रा बढाउनुहोस्",
@@ -1063,8 +1066,22 @@ window.scrollTo(0, 0);
 document.getElementById("historyBtn").addEventListener("click", showHistory);
 document.getElementById("historyBackBtn").addEventListener("click", hideHistory);
 
-// 納品希望日は配送曜日の火曜・木曜・土曜だけ選べる
+// 納品希望日は配送曜日だけ選べる（大宮OOMだけ水曜、他は火曜・木曜・土曜）
 var DELIVERY_WEEKDAYS = [2, 4, 6];
+var DELIVERY_WEEKDAYS_OOM = [3];
+function currentBranchCode() {
+var branch = document.getElementById("branchName").value.trim();
+var text = branch || document.getElementById("shopName").value.trim();
+if (!branch && text.indexOf("／") !== -1) text = text.split("／").pop().trim();
+var codeMatch = text.match(/^[A-Za-z0-9]+/);
+return codeMatch ? codeMatch[0].toUpperCase() : "";
+}
+function isOomBranch() {
+return currentBranchCode() === "OOM";
+}
+function deliveryWeekdays() {
+return isOomBranch() ? DELIVERY_WEEKDAYS_OOM : DELIVERY_WEEKDAYS;
+}
 function toISODate(d) {
 var y = d.getFullYear();
 var m = String(d.getMonth() + 1).padStart(2, "0");
@@ -1073,23 +1090,26 @@ return y + "-" + m + "-" + day;
 }
 function isDeliveryDate(iso) {
 var d = parseISO(iso);
-return !!d && DELIVERY_WEEKDAYS.indexOf(d.getDay()) !== -1;
+return !!d && deliveryWeekdays().indexOf(d.getDay()) !== -1;
 }
 function deliveryDateOptions(count) {
+var weekdays = deliveryWeekdays();
 var dates = [];
 var d = new Date();
 d.setHours(0, 0, 0, 0);
 d.setDate(d.getDate() + 1);
 while (dates.length < count) {
-if (DELIVERY_WEEKDAYS.indexOf(d.getDay()) !== -1) dates.push(toISODate(d));
+if (weekdays.indexOf(d.getDay()) !== -1) dates.push(toISODate(d));
 d.setDate(d.getDate() + 1);
 }
 return dates;
 }
 function populateDeliveryDates() {
+var S = STRINGS[currentLang];
+document.getElementById("t-date-hint").textContent = isOomBranch() ? S.dateHintOom : S.dateHint;
 var select = document.getElementById("deliveryDate");
 var selected = select.value;
-var dates = deliveryDateOptions(18);
+var dates = deliveryDateOptions(isOomBranch() ? 6 : 18);
 select.innerHTML = "";
 dates.forEach(function (iso) {
 var option = document.createElement("option");
@@ -1303,16 +1323,16 @@ el.addEventListener("change", saveProfile);
 
 ["companyName", "branchName"].forEach(function (id) {
 var el = document.getElementById(id);
-el.addEventListener("input", function () { syncShopFromCompanyBranch(); saveProfile(); updatePreview();});
-el.addEventListener("change", function () { syncShopFromCompanyBranch(); saveProfile(); updatePreview();});
+el.addEventListener("input", function () { syncShopFromCompanyBranch(); populateDeliveryDates(); saveProfile(); updatePreview();});
+el.addEventListener("change", function () { syncShopFromCompanyBranch(); populateDeliveryDates(); saveProfile(); updatePreview();});
 });
-document.getElementById("shopName").addEventListener("input", updateCompanyBranchDisplay);
+document.getElementById("shopName").addEventListener("input", function () { updateCompanyBranchDisplay(); populateDeliveryDates(); });
 
 // バリデーション
 function validate(data) {
 var errors = [];
 if (!data.shop) errors.push(STRINGS[currentLang].errShop);
-if (!isDeliveryDate(data.dateISO)) errors.push(STRINGS[currentLang].errDate);
+if (!isDeliveryDate(data.dateISO)) errors.push(isOomBranch() ? STRINGS[currentLang].errDateOom : STRINGS[currentLang].errDate);
 if (data.items.length === 0) errors.push(STRINGS[currentLang].errItems);
 return errors;
 }
