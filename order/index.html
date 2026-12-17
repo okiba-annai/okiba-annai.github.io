@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261217i" />
+<meta name="page-version" content="20261217j" />
 <link rel="icon" href="data:," />
 <title>ご注文フォーム（多言語）</title>
 <style>
@@ -943,6 +943,16 @@ return d.toLocaleDateString("en-US", { weekday: "short", year: "numeric", month:
 }
 return d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate() + " " + hh + ":" + mm;
 }
+function formatOrderedAtShort(iso, lang) {
+var d = new Date(iso);
+if (isNaN(d.getTime())) return iso || "";
+var hh = String(d.getHours()).padStart(2, "0");
+var mm = String(d.getMinutes()).padStart(2, "0");
+if (lang === "ja") return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + hh + ":" + mm;
+if (lang === "en") return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) +
+", " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+return (d.getMonth() + 1) + "/" + d.getDate() + " " + hh + ":" + mm;
+}
 function renderHistory() {
 var S = STRINGS[currentLang];
 var L = PREVIEW_LABELS[currentLang];
@@ -968,14 +978,16 @@ head.setAttribute("aria-expanded", expandedHistoryIds[entry.id] ? "true" : "fals
 
 var main = document.createElement("span");
 main.className = "history-head-main";
+var dateText = formatDate(entry.dateISO, currentLang) || entry.dateISO || "";
 var when = document.createElement("span");
 when.className = "history-when";
-when.textContent = formatOrderedAt(entry.orderedAt, currentLang);
+when.textContent = L.date + L.sep + dateText;
 var sub = document.createElement("span");
 sub.className = "history-sub";
-var shopText = (entry.company && entry.branch) ? entry.company + "／" + entry.branch : (entry.shop || "");
-var dateText = formatDate(entry.dateISO, currentLang) || entry.dateISO || "";
-sub.textContent = [shopText, L.date + L.sep + dateText, S.historyItemCount(entry.items.length)]
+// 店はコードだけ（例: YOK）。会社名・支店名・店名の重複表示はしない
+var codeMatch = (entry.branch || "").match(/^[A-Za-z0-9]+/);
+var shopText = codeMatch ? codeMatch[0] : (entry.shop || "");
+sub.textContent = [shopText, S.orderedAt + L.sep + formatOrderedAtShort(entry.orderedAt, currentLang), S.historyItemCount(entry.items.length)]
 .filter(function (part) { return part; }).join("　");
 main.appendChild(when);
 main.appendChild(sub);
@@ -997,18 +1009,6 @@ card.appendChild(head);
 
 var detail = document.createElement("div");
 detail.className = "history-detail";
-function metaRow(label, value) {
-if (!value) return;
-var row = document.createElement("div"); row.className = "receipt-row";
-var a = document.createElement("span"); a.className = "receipt-label"; a.textContent = label;
-var b = document.createElement("span"); b.className = "receipt-value"; b.textContent = value;
-row.appendChild(a); row.appendChild(b); detail.appendChild(row);
-}
-metaRow(S.orderedAt, formatOrderedAt(entry.orderedAt, currentLang));
-metaRow(L.company, entry.company);
-metaRow(L.branch, entry.branch);
-metaRow(L.shop, entry.shop);
-metaRow(L.date, dateText);
 entry.items.forEach(function (it) {
 var row = document.createElement("div"); row.className = "receipt-item";
 var a = document.createElement("span");
