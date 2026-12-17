@@ -615,9 +615,9 @@ var MAIL_TO = "motsuotomo@gmail.com";
 // サーバー受け設定：Googleフォームの formResponse URL と質問の entry 番号を入れると、
 // 発注ボタンでメール画面を開かずサーバーへ直接送信する。空の間は従来のメール送信。
 var SERVER_FORM = {
-  action: "",            // 例: https://docs.google.com/forms/d/e/XXXX/formResponse
-  entryOrderText: "",    // 例: entry.123456789 （注文内容テキスト用の質問）
-  entryShop: ""          // 例: entry.987654321 （店名用の質問。任意）
+  action: "https://docs.google.com/forms/d/e/1FAIpQLScPeN__j0jwh2aqq7SIWtm01tGB-fjvBhtJ6szpY-jBH6IBLw/formResponse",            // 例: https://docs.google.com/forms/d/e/XXXX/formResponse
+  entryOrderText: "entry.967789518",    // 例: entry.123456789 （注文内容テキスト用の質問）
+  entryShop: "entry.55222542"          // 例: entry.987654321 （店名用の質問。任意）
 };
 function serverReady() {
   return !!(SERVER_FORM.action && SERVER_FORM.entryOrderText);
