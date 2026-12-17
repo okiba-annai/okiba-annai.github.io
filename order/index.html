@@ -681,6 +681,7 @@ return data && typeof data === "object"? data: {};
 return {};
 }
 }
+var SHOP_NAMES={"YOK":"ディップパレス新横浜店","NAK":"ディップパレス中目黒店","OMO":"マザーインディア表参道店","ROP":"ディップパレス六本木店","HIV":"ディップガーデン日比谷店","AZA":"マザーインディア麻布十番店","TAM":"ディップマハル溜池山王店","ARI":"ディップガーデンテラス有明ガーデン店","MIT":"ディップパレス三田店","OKA":"ディップパレス御徒町店","MOT":"マザーインディア半蔵門店","SAW":"サワディー麹町店","4CH":"ディップパレス四谷四丁目店","HON":"ディップマハル四谷本店","KAG":"ディップマハル神楽坂店","KOI":"ディップパレス文京ガーデン店","IID":"ディップパレス飯田橋サクラテラス店","OTE":"マザーインディア大手町店","M":"マザーインディア三越前店","CLO":"マザーズキッチンプラス カメイドクロック店","AKB":"ディップパレス秋葉原UDX店"};
 function combinedShopName() {
 var company = document.getElementById("companyName").value.trim();
 var branch = document.getElementById("branchName").value.trim();
@@ -690,6 +691,8 @@ return company || branch || "";
 function updateCompanyBranchDisplay() {
 var el = document.getElementById("companyBranchDisplay");
 var text = combinedShopName();
+var code = document.getElementById("branchName").value.trim().toUpperCase();
+if (SHOP_NAMES[code]) text = code + " " + SHOP_NAMES[code];
 el.textContent = text;
 if (text) el.classList.add("show");
 else el.classList.remove("show");

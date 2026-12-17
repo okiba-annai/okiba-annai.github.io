@@ -16,7 +16,8 @@ button.primary{background:#111;color:#fff}button.print{background:#0a6b2d;color:
 table{border-collapse:collapse;width:100%}th,td{border:1.5px solid #111;padding:8px 6px;font-size:22px;text-align:left}
 td.n,th.n{text-align:right;font-weight:bold;white-space:nowrap}
 .matrix-wrap{overflow-x:auto}.matrix th,.matrix td{font-size:18px;text-align:center;white-space:nowrap;padding:6px 4px}
-.matrix th.shop{writing-mode:vertical-rl;height:130px;text-align:left}
+.matrix th.shop{writing-mode:vertical-rl;height:340px;text-align:left}
+.shop-list{margin-top:22px}.shop-list h2{font-size:28px;margin:0 0 8px}.shop-list td:first-child{font-weight:bold;white-space:nowrap;width:90px}
 .matrix td:first-child,.matrix th:first-child{text-align:left;font-weight:bold;position:sticky;left:0;background:#fff}
 .store{border:3px solid #111;border-radius:14px;padding:12px;margin-bottom:16px}
 .store h2{font-size:30px;margin:0 0 4px}.store.meta{font-size:19px;color:#333;margin-bottom:8px}
@@ -28,7 +29,7 @@ td.n,th.n{text-align:right;font-weight:bold;white-space:nowrap}
 body{padding:0}h1{font-size:24px}.sub,textarea,.row,.tabs,.no-print{display:none!important}
 .panel{border:none;padding:0}.hidden{display:none!important}
 th,td{font-size:15px;padding:4px}.matrix th,.matrix td{font-size:11px;padding:3px 2px}
-.matrix th.shop{height:90px}.store{break-inside:avoid;border:2px solid #111}
+.matrix th.shop{height:190px}.store{break-inside:avoid;border:2px solid #111}
 .store h2{font-size:22px}.pick{font-size:19px;padding:7px 4px}
 .agg-cols{columns:2;column-gap:24px}.agg-cols table{break-inside:avoid}
 }
@@ -51,8 +52,11 @@ th,td{font-size:15px;padding:4px}.matrix th,.matrix td{font-size:11px;padding:3p
 <section class="panel" id="panel-agg"></section>
 <section class="panel hidden" id="panel-matrix"></section>
 <section class="panel hidden" id="panel-pick"></section>
+<section class="shop-list no-print"><h2>店舗一覧（DIPWAY JAPAN 21支店）</h2><table><tr><th>コード</th><th>店舗名</th></tr><tr><td>YOK</td><td>ディップパレス新横浜店</td></tr><tr><td>NAK</td><td>ディップパレス中目黒店</td></tr><tr><td>OMO</td><td>マザーインディア表参道店</td></tr><tr><td>ROP</td><td>ディップパレス六本木店</td></tr><tr><td>HIV</td><td>ディップガーデン日比谷店</td></tr><tr><td>AZA</td><td>マザーインディア麻布十番店</td></tr><tr><td>TAM</td><td>ディップマハル溜池山王店</td></tr><tr><td>ARI</td><td>ディップガーデンテラス有明ガーデン店</td></tr><tr><td>MIT</td><td>ディップパレス三田店</td></tr><tr><td>OKA</td><td>ディップパレス御徒町店</td></tr><tr><td>MOT</td><td>マザーインディア半蔵門店</td></tr><tr><td>SAW</td><td>サワディー麹町店</td></tr><tr><td>4CH</td><td>ディップパレス四谷四丁目店</td></tr><tr><td>HON</td><td>ディップマハル四谷本店</td></tr><tr><td>KAG</td><td>ディップマハル神楽坂店</td></tr><tr><td>KOI</td><td>ディップパレス文京ガーデン店</td></tr><tr><td>IID</td><td>ディップパレス飯田橋サクラテラス店</td></tr><tr><td>OTE</td><td>マザーインディア大手町店</td></tr><tr><td>M</td><td>マザーインディア三越前店</td></tr><tr><td>CLO</td><td>マザーズキッチンプラス カメイドクロック店</td></tr><tr><td>AKB</td><td>ディップパレス秋葉原UDX店</td></tr></table></section>
 <script>
 var ORDER=[["キャベツ", "個"], ["じゃが芋", "kg"], ["ピーマン", "kg"], ["ナス", "kg"], ["大根", "本"], ["人参", "kg"], ["トマト", "ケース"], ["キュウリ", "ケース"], ["生姜", "kg"], ["1kgもやし", "袋"], ["アボカド", "個"], ["パパイヤ", "個"], ["ライム", "個"], ["オレンジ", "個"], ["カボチャ", "個"], ["カリフラワー", "個"], ["レモン", "個"], ["ニンニク", "パック"], ["赤ピーマン", "kg"], ["赤玉ねぎ", "kg"], ["長芋", "本"], ["紫キャベツ", "個"], ["レタス", "個"], ["サニーレタス", "個"], ["セロリー", "本"], ["にら", "パック"], ["スペアミント", "パック"], ["空芯菜", "パック"], ["香菜", "パック"], ["ほうれん草", "パック"], ["水菜", "パック"], ["小ねぎ", "パック"], ["プチトマト", "パック"], ["インゲン", "パック"], ["大葉", "パック"], ["厚揚げ", "パック"], ["りんご", "個"], ["バナナ", "本"], ["タケノコ", "個"], ["青唐辛子", "パック"], ["豆腐", "パック"], ["しめじ", "パック"], ["ズッキーニ", "個"], ["赤パプリカ", "個"], ["黄パプリカ", "個"], ["チンゲン菜", "パック"]];
+var SHOP_NAMES={"YOK":"ディップパレス新横浜店","NAK":"ディップパレス中目黒店","OMO":"マザーインディア表参道店","ROP":"ディップパレス六本木店","HIV":"ディップガーデン日比谷店","AZA":"マザーインディア麻布十番店","TAM":"ディップマハル溜池山王店","ARI":"ディップガーデンテラス有明ガーデン店","MIT":"ディップパレス三田店","OKA":"ディップパレス御徒町店","MOT":"マザーインディア半蔵門店","SAW":"サワディー麹町店","4CH":"ディップパレス四谷四丁目店","HON":"ディップマハル四谷本店","KAG":"ディップマハル神楽坂店","KOI":"ディップパレス文京ガーデン店","IID":"ディップパレス飯田橋サクラテラス店","OTE":"マザーインディア大手町店","M":"マザーインディア三越前店","CLO":"マザーズキッチンプラス カメイドクロック店","AKB":"ディップパレス秋葉原UDX店"};
+function shopLabel(shop){var toks=String(shop).toUpperCase().split(/[^A-Z0-9]+/);for(var i=0;i<toks.length;i++){if(SHOP_NAMES[toks[i]])return toks[i]+" "+SHOP_NAMES[toks[i]]}return shop}
 var orders=[];try{orders=JSON.parse(localStorage.getItem("seki-shukei-orders")||"[]")}catch(e){}
 var done={};try{done=JSON.parse(localStorage.getItem("seki-shukei-done")||"{}")}catch(e){}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -95,7 +99,7 @@ document.getElementById("panel-agg").innerHTML=orders.length?
 '<div class="agg-cols"><table><tr><th>品物</th><th class="n">合計</th></tr>'+
 names.map(function(n){return "<tr><td>"+esc(n)+"</td><td class='n'>"+fmt(total(n))+" "+esc(unitOf(n))+"</td></tr>"}).join("")+"</table></div>":empty;
 document.getElementById("panel-matrix").innerHTML=orders.length?
-'<div class="matrix-wrap"><table class="matrix"><tr><th>品物</th>'+sh.map(function(s){return "<th class='shop'>"+esc(s)+"</th>"}).join("")+"<th>合計</th></tr>"+
+'<div class="matrix-wrap"><table class="matrix"><tr><th>品物</th>'+sh.map(function(s){return "<th class='shop'>"+esc(shopLabel(s))+"</th>"}).join("")+"<th>合計</th></tr>"+
 names.map(function(n){return "<tr><td>"+esc(n)+"</td>"+sh.map(function(s){var v=total(n,s);return "<td>"+(v?fmt(v):"")+"</td>"}).join("")+"<td><b>"+fmt(total(n))+" "+esc(unitOf(n))+"</b></td></tr>"}).join("")+"</table></div>":empty;
 document.getElementById("panel-pick").innerHTML=orders.length?sh.map(function(s){
 var os=orders.filter(function(o){return o.shop===s});
@@ -103,7 +107,7 @@ var dates=os.map(function(o){return o.date}).filter(Boolean).join("、");
 var rows=names.filter(function(n){return total(n,s)>0}).map(function(n){
 var key=s+"|"+n,isDone=done[key];
 return "<div class='pick"+(isDone?" done":"")+"' data-key='"+esc(key)+"'><span><span class='box'>"+(isDone?"☑":"☐")+"</span> "+esc(n)+"</span><span>"+fmt(total(n,s))+" "+esc(unitOf(n))+"</span></div>"}).join("");
-return "<div class='store'><h2>"+esc(s)+"</h2><div class='meta'>"+esc(dates)+"</div>"+rows+"</div>"}).join(""):empty;
+return "<div class='store'><h2>"+esc(shopLabel(s))+"</h2><div class='meta'>"+esc(dates)+"</div>"+rows+"</div>"}).join(""):empty;
 document.querySelectorAll(".pick").forEach(function(el){el.addEventListener("click",function(){
 var k=el.getAttribute("data-key");done[k]=!done[k];
 try{localStorage.setItem("seki-shukei-done",JSON.stringify(done))}catch(e){}render();})});
@@ -122,6 +126,6 @@ if(!confirm("集計を全部消す？"))return;orders=[];done={};
 try{localStorage.removeItem("seki-shukei-orders");localStorage.removeItem("seki-shukei-done")}catch(e){}render();});
 document.getElementById("printBtn").addEventListener("click",function(){window.print()});
 document.getElementById("sampleBtn").addEventListener("click",function(){
-document.getElementById("paste").value="関商事\n\n会社名：カレーさやん\n支店名：亀戸店\n店名：カレーさやん／亀戸店\n納品希望日：2026年12月18日（金）\n\n■注文内容\n1. キャベツ　2個\n2. ナス　2.5kg\n3. 小ねぎ　3袋\n\n関商事\n\n店名：カレーさやん／錦糸町店\n納品希望日：2026年12月18日（金）\n\n■注文内容\n1. キャベツ　1個\n2. ナス　1.5kg\n3. レタス　4個\n";});
+document.getElementById("paste").value="関商事\n\n会社名：DIPWAY JAPAN\n支店名：YOK\n店名：DIPWAY JAPAN／YOK\n納品希望日：2026年12月18日（金）\n\n■注文内容\n1. キャベツ　2個\n2. ナス　2.5kg\n3. 小ねぎ　3袋\n\n関商事\n\n会社名：DIPWAY JAPAN\n支店名：NAK\n店名：DIPWAY JAPAN／NAK\n納品希望日：2026年12月18日（金）\n\n■注文内容\n1. キャベツ　1個\n2. ナス　1.5kg\n3. レタス　4個\n";});
 render();
 </script></body></html>
