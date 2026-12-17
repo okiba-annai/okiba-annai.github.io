@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>ご注文フォーム（多言語）</title>
@@ -38,7 +38,8 @@
 }
 }
 * { box-sizing: border-box;}
-html { -webkit-text-size-adjust: 100%;}
+html { -webkit-text-size-adjust: 100%; touch-action: manipulation;}
+button { touch-action: manipulation; -webkit-tap-highlight-color: transparent;}
 body {
 margin: 0;
 background: var(--bg);
@@ -223,6 +224,10 @@ font-weight: 700;
 line-height: 1;
 cursor: pointer;
 font-family: inherit;
+touch-action: manipulation;
+-webkit-user-select: none;
+user-select: none;
+-webkit-touch-callout: none;
 }
 .step-btn.minus { border-radius: 10px 0 0 10px; border-right: none;}
 .step-btn.plus { border-radius: 0 10px 10px 0; border-left: none;}
@@ -1170,6 +1175,21 @@ window.location.pathname + (cleanQuery? "?" + cleanQuery: "") + window.location.
 }
 applyLang(initialLang);
 updatePreview();
+/* ＋／−連打で画面が拡大しないようにする（iPhone Safariのダブルタップ拡大防止） */
+document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
+document.addEventListener("dblclick", function (e) {
+if (e.target.closest && e.target.closest("button")) { e.preventDefault();}
+}, { passive: false });
+var lastTouchEnd = 0;
+document.addEventListener("touchend", function (e) {
+var now = Date.now();
+var stepBtn = e.target.closest ? e.target.closest(".step-btn") : null;
+if (now - lastTouchEnd <= 350 && stepBtn) {
+e.preventDefault();
+stepBtn.click();
+}
+lastTouchEnd = now;
+}, { passive: false });
 </script>
 </body>
 </html>
