@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261218a" />
-<link rel="icon" href="icon.svg?v=20261218a" type="image/svg+xml" />
+<meta name="page-version" content="20261218b" />
+<link rel="icon" href="icon.svg?v=20261218b" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
-<link rel="manifest" href="manifest.json?v=20261218a" />
+<link rel="manifest" href="manifest.json?v=20261218b" />
 <meta name="apple-mobile-web-app-title" content="ORDER SYSTEM" />
 <meta name="theme-color" content="#256b25" />
 <title>ご注文フォーム（多言語）</title>
@@ -289,34 +289,7 @@ font-size: 16px;
 font-weight: 700;
 color: var(--green-dark);
 }
-.btn-new-order {
-display: block;
-width: auto;
-min-height: 48px;
-padding: 10px 26px;
-border: 1.5px solid var(--line);
-border-radius: 999px;
-background: var(--surface);
-color: var(--ink-soft);
-font-size: 16px;
-font-weight: 700;
-font-family: inherit;
-cursor: pointer;
-margin: 16px auto 8px;
-}
-.btn-new-order:active { background: var(--surface-2);}
-.reset-note {
-display: none;
-text-align: center;
-font-weight: 800;
-color: var(--green-dark);
-background: var(--green-soft);
-border-radius: 10px;
-padding: 10px 12px;
-font-size: 18px;
-margin: 0 0 14px;
-}
-.reset-note.show { display: block;}
+.btn-order-items { margin: 16px 0 8px; }
 .hint {
 color: var(--ink-soft);
 font-size: 15px;
@@ -627,8 +600,7 @@ margin: 0 0 18px;
 <section aria-labelledby="h-items">
 <h2 id="h-items"><span id="t-items">品目</span><span class="count-badge" id="selectedCount"></span></h2>
 <div id="itemList"></div>
-<button type="button" class="btn-new-order" id="resetQtyBtnBottom">新規オーダー</button>
-<p class="reset-note" id="resetNote" aria-live="polite"></p>
+<button type="button" class="btn-order btn-order-items" id="orderBtnItems">オーダーする</button>
 <p class="hint" id="t-hint">注文する品目は、数量を1以上にしてください。数量が0の品目は注文されません。</p>
 </section>
 
@@ -803,7 +775,7 @@ lead: "注文する品目の数量を入力して、「この注文内容で発�
 shop: "店名", company: "会社名", branch: "支店名", required: "必須", optional: "任意",
 date: "納品希望日", dateHint: "配送は火曜日・木曜日・土曜日です。", dateHintOom: "配送は水曜日です。",
 shopPh: "例：居酒屋 〇〇", companyPh: "例：DIPWAY JAPAN", branchPh: "例：YOK",
-itemsSection: "品目", newOrderBtn: "新規オーダー", newOrderConfirm: "入力した数量とメモを消して、新規オーダーを始めますか？", newOrderDone: "新規オーダーの入力に戻しました。",
+itemsSection: "品目", orderBtnItems: "オーダーする",
 hint: "数量だけ入れてください。単位は品目ごとに固定です。数量が0の品目は注文されません。",
 noteSection: "メモ", noteLabel: "ご要望など", notePh: "例：オーダー表にない物記入",
 previewSection: "注文内容の確認",
@@ -842,7 +814,7 @@ lead: "Enter the quantity for each item you want, then tap “Place this order�
 shop: "Shop name", company: "Company name", branch: "Branch name", required: "Required", optional: "Optional",
 date: "Delivery date", dateHint: "Delivery days are Tuesday, Thursday, and Saturday.", dateHintOom: "Delivery day is Wednesday.",
 shopPh: "e.g. Restaurant ABC", companyPh: "e.g. DIPWAY JAPAN", branchPh: "e.g. YOK",
-itemsSection: "Items", newOrderBtn: "New order", newOrderConfirm: "Start a new order? Entered quantities and notes will be cleared.", newOrderDone: "Ready for a new order.",
+itemsSection: "Items", orderBtnItems: "Order",
 hint: "Enter quantities only — the unit is fixed for each item. Items with quantity 0 will not be ordered.",
 noteSection: "Notes", noteLabel: "Requests, etc.", notePh: "e.g. Items not on the order list",
 previewSection: "Review your order",
@@ -881,7 +853,7 @@ lead: "अर्डर गर्ने सामानको मात्रा 
 shop: "पसलको नाम", company: "कम्पनीको नाम", branch: "शाखाको नाम", required: "अनिवार्य", optional: "वैकल्पिक",
 date: "डेलिभरी मिति", dateHint: "डेलिभरी मङ्गलबार, बिहीबार र शनिबार हुन्छ।", dateHintOom: "डेलिभरी बुधबार हुन्छ।",
 shopPh: "उदाहरण: रेस्टुरेन्ट ABC", companyPh: "उदाहरण: DIPWAY JAPAN", branchPh: "उदाहरण: YOK",
-itemsSection: "सामानहरू", newOrderBtn: "नयाँ अर्डर", newOrderConfirm: "हालिएको मात्रा र नोट हटाएर नयाँ अर्डर सुरु गर्ने हो?", newOrderDone: "नयाँ अर्डरको लागि तयार भयो।",
+itemsSection: "सामानहरू", orderBtnItems: "अर्डर गर्नुहोस्",
 hint: "मात्रा मात्र हाल्नुहोस्। एकाइ प्रत्येक सामानको लागि निश्चित छ। मात्रा 0 भएको सामान अर्डर हुँदैन।",
 noteSection: "नोट", noteLabel: "अनुरोध आदि", notePh: "उदाहरण: अर्डर सूचीमा नभएका सामान लेख्नुहोस्",
 previewSection: "अर्डर जाँच गर्नुहोस्",
@@ -1719,8 +1691,8 @@ saveViewState("done", entryId);
 renderOrderedPanel();
 window.scrollTo(0, 0);
 }
-// この注文内容で発注する（サーバー直接送信。本文は日本語）
-document.getElementById("orderBtn").addEventListener("click", function () {
+// 発注送信（品目下の「オーダーする」と下部の「この注文内容で発注する」で共通。サーバー直接送信。本文は日本語）
+function submitOrder() {
 var data = collect();
 if (!showErrors(validate(data))) return;
 // 送信前に、この端末の発注履歴へ1件追加する
@@ -1730,7 +1702,9 @@ clearDraft();
 // サーバーへ直接送信する（メール画面は開かない）
 sendToServer(data).then(function () { showDone(data, !!entry, entry ? entry.id : ""); })
 .catch(function () { showDone(data, !!entry, entry ? entry.id : ""); });
-});
+}
+document.getElementById("orderBtn").addEventListener("click", submitOrder);
+document.getElementById("orderBtnItems").addEventListener("click", submitOrder);
 // 追加する（数量を0に戻し、店情報は保持してフォームへ戻る）
 document.getElementById("addBtn").addEventListener("click", function () {
 itemList.querySelectorAll(".item").forEach(function (row) {
@@ -1749,30 +1723,6 @@ updatePreview();
 window.scrollTo(0, 0);
 });
 
-// 新規オーダー（数量とメモを消して新しい入力に戻す。店情報・納品日・発注履歴・発注済み表示は残す）
-function startNewOrder() {
-var hasQty = Array.prototype.some.call(itemList.querySelectorAll(".item-qty"), function (el) {
-return Number(el.value) > 0;
-});
-var noteEl = document.getElementById("note");
-if (!hasQty && !noteEl.value) return;
-if (!window.confirm(STRINGS[currentLang].newOrderConfirm)) return;
-itemList.querySelectorAll(".item").forEach(function (row) {
-row.querySelector(".item-qty").value = "0";
-row.classList.remove("selected");
-});
-noteEl.value = "";
-errorBox.classList.remove("show");
-copiedNote.classList.remove("show");
-clearDraft();
-updatePreview();
-clearDraft();
-var resetNote = document.getElementById("resetNote");
-resetNote.textContent = STRINGS[currentLang].newOrderDone;
-resetNote.classList.add("show");
-setTimeout(function () { resetNote.classList.remove("show"); }, 4000);
-}
-document.getElementById("resetQtyBtnBottom").addEventListener("click", startNewOrder);
 
 // 注文内容をコピーする（メール本文と同じ日本語の内容）
 document.getElementById("copyBtn").addEventListener("click", function () {
@@ -1820,8 +1770,7 @@ populateDeliveryDates();
 document.getElementById("t-opt3").textContent = S.optional;
 document.getElementById("shopName").placeholder = S.shopPh;
 document.getElementById("t-items").textContent = S.itemsSection;
-document.getElementById("resetQtyBtnBottom").textContent = S.newOrderBtn;
-document.getElementById("resetNote").textContent = S.newOrderDone;
+document.getElementById("orderBtnItems").textContent = S.orderBtnItems;
 document.getElementById("t-hint").textContent = S.hint;
 document.getElementById("h-note").textContent = S.noteSection;
 document.getElementById("t-note-label").textContent = S.noteLabel;
