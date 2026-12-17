@@ -1005,13 +1005,13 @@ document.getElementById("formView").style.display = "none";
 document.getElementById("doneView").classList.add("show");
 window.scrollTo(0, 0);
 }
-// この注文内容で発注する（既存のメール注文の仕組み。本文は日本語・品目名は日本語）
+// この注文内容で発注する（メール送信→サーバー側で受注一覧へ自動登録。本文は日本語・品目名は日本語、件名の【注文】が取り込みの目印）
 document.getElementById("orderBtn").addEventListener("click", function () {
 var data = collect();
 if (!showErrors(validate(data))) return;
 var dateJP = formatDate(data.dateISO, "ja") || data.dateISO;
 var subjectName = (data.company && data.branch) ? data.company + "／" + data.branch : data.shop;
-var subject = "" + subjectName + "・納品" + dateJP;
+var subject = "【注文】" + subjectName + "・納品" + dateJP;
 var body = buildText(data, "ja");
 var mailto = "mailto:" + MAIL_TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 var link = document.createElement("a");
