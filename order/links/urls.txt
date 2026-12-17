@@ -1,4 +1,4 @@
-DIPWAY JAPAN 各店専用 発注URL一覧（21店）
+DIPWAY JAPAN 各店専用 発注URL一覧（22店）
 開くと会社名と支店名が自動で入ります。
 
 YOK：ディップパレス新横浜店
@@ -63,3 +63,6 @@ https://okiba-annai.github.io/order/?company=DIPWAY%20JAPAN&branch=CLO%20%E3%83%
 
 AKB：ディップパレス秋葉原UDX店
 https://okiba-annai.github.io/order/?company=DIPWAY%20JAPAN&branch=AKB%20%E3%83%87%E3%82%A3%E3%83%83%E3%83%97%E3%83%91%E3%83%AC%E3%82%B9%E7%A7%8B%E8%91%89%E5%8E%9FUDX%E5%BA%97
+
+OOM：ディップガーデン大宮店（週1回・火曜受注／水曜発送）
+https://okiba-annai.github.io/order/?company=DIPWAY%20JAPAN&branch=OOM%20%E3%83%87%E3%82%A3%E3%83%83%E3%83%97%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E5%A4%A7%E5%AE%AE%E5%BA%97
