@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-17T16:56:44.631Z",
+ "updatedAt": "2026-12-17T16:58:00.000Z",
  "items": [
   {
    "ja": "キャベツ",
@@ -179,6 +179,14 @@
    "heavy": true
   },
   {
+   "ja": "セロリー",
+   "en": "Celery",
+   "ne": "सेलरी",
+   "unit": "本",
+   "step": 1,
+   "heavy": true
+  },
+  {
    "ja": "レタス",
    "en": "Lettuce",
    "ne": "लेटुस",
@@ -199,14 +207,6 @@
    "en": "Mizuna",
    "ne": "मिजुना",
    "unit": "パック",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "セロリー",
-   "en": "Celery",
-   "ne": "सेलरी",
-   "unit": "本",
    "step": 1,
    "heavy": false
   },
