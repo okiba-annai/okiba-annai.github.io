@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261217x" />
+<meta name="page-version" content="20261217y" />
 <link rel="icon" href="data:," />
 <title>ご注文フォーム（多言語）</title>
 <style>
@@ -109,101 +109,6 @@ margin-top: 2px;
 color: var(--ink-soft);
 font-size: 16px;
 margin: 0 0 20px;
-}
-/* ホーム画面への追加案内（イラスト＋日本語＋ネパール語） */
-.home-guide {
-background: var(--surface);
-border: 3px solid var(--green);
-border-radius: 16px;
-box-shadow: var(--shadow);
-padding: 16px 14px 14px;
-margin: 0 0 18px;
-}
-.home-guide-title {
-font-size: 23px;
-font-weight: 800;
-line-height: 1.35;
-margin: 0;
-text-align: center;
-}
-.home-guide-title .ne {
-display: block;
-font-size: 21px;
-color: var(--green-dark);
-margin-top: 2px;
-}
-.home-guide-note {
-font-size: 17px;
-font-weight: 700;
-text-align: center;
-margin: 8px 0 14px;
-color: var(--ink-soft);
-}
-.home-steps {
-display: grid;
-grid-template-columns: 1fr 1fr 1fr;
-gap: 10px;
-}
-.home-step {
-position: relative;
-background: var(--surface-2);
-border: 2px solid var(--line);
-border-radius: 14px;
-padding: 26px 8px 12px;
-text-align: center;
-}
-.home-step-num {
-position: absolute;
-top: -14px;
-left: 50%;
-transform: translateX(-50%);
-width: 34px;
-height: 34px;
-border-radius: 50%;
-background: #d32f2f;
-color: #fff;
-font-size: 20px;
-font-weight: 800;
-line-height: 34px;
-}
-.home-step svg {
-display: block;
-width: 100%;
-max-width: 110px;
-height: auto;
-margin: 0 auto 10px;
-}
-.home-step .ja {
-display: block;
-font-size: 18px;
-font-weight: 800;
-line-height: 1.4;
-}
-.home-step .ne {
-display: block;
-font-size: 17px;
-font-weight: 700;
-line-height: 1.45;
-color: var(--green-dark);
-margin-top: 6px;
-}
-.home-guide-done {
-font-size: 18px;
-font-weight: 800;
-text-align: center;
-margin: 14px 0 0;
-}
-.home-guide-done .ne {
-display: block;
-font-size: 17px;
-color: var(--green-dark);
-margin-top: 2px;
-}
-@media (max-width: 430px) {
-.home-steps { gap: 7px;}
-.home-step { padding: 24px 5px 10px;}
-.home-step .ja { font-size: 16px;}
-.home-step .ne { font-size: 15px;}
 }
 section {
 background: var(--surface);
@@ -620,62 +525,6 @@ margin: 0 0 18px;
 </head>
 <body>
 <div class="wrap">
-
-<div class="home-guide" aria-label="ホーム画面への追加方法 / होम स्क्रिनमा थप्ने तरिका">
-<p class="home-guide-title">店舗画面に移動した後に、ホーム画面へ登録しよう！<span class="ne" lang="ne">पसलको पेजमा गएपछि होम स्क्रिनमा दर्ता गरौं!</span></p>
-<p class="home-guide-note">この店舗画面を開いた状態で、iPhoneのSafariで最初に1回だけ登録してください。<br><span lang="ne">यो पसलको पेज खुलेको अवस्थामा, iPhone को Safari मा पहिलो पटक मात्र दर्ता गर्नुहोस्।</span></p>
-<div class="home-steps">
-<div class="home-step">
-<span class="home-step-num">1</span>
-<svg viewBox="0 0 100 110" role="img" aria-label="下の共有ボタン">
-<rect x="24" y="4" width="52" height="102" rx="11" fill="#ffffff" stroke="#1d2619" stroke-width="3"/>
-<rect x="32" y="16" width="36" height="8" rx="4" fill="#cfdcc9"/>
-<rect x="32" y="30" width="36" height="8" rx="4" fill="#e3efe0"/>
-<rect x="32" y="44" width="26" height="8" rx="4" fill="#e3efe0"/>
-<line x1="24" y1="82" x2="76" y2="82" stroke="#cfdcc9" stroke-width="3"/>
-<circle cx="50" cy="94" r="12" fill="none" stroke="#d32f2f" stroke-width="4"/>
-<path d="M50 88 v11 M45 92 l5-5 5 5" fill="none" stroke="#1565c0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M43 96 v5 h14 v-5" fill="none" stroke="#1565c0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-<span class="ja">下の共有ボタンを押す</span>
-<span class="ne" lang="ne">तलको सेयर बटन थिच्नुहोस्</span>
-</div>
-<div class="home-step">
-<span class="home-step-num">2</span>
-<svg viewBox="0 0 100 110" role="img" aria-label="ホーム画面に追加">
-<rect x="24" y="4" width="52" height="102" rx="11" fill="#ffffff" stroke="#1d2619" stroke-width="3"/>
-<rect x="30" y="16" width="40" height="13" rx="4" fill="#eef3ea"/>
-<rect x="30" y="34" width="40" height="13" rx="4" fill="#eef3ea"/>
-<rect x="28" y="52" width="44" height="22" rx="5" fill="#e3efe0" stroke="#d32f2f" stroke-width="4"/>
-<path d="M38 58 v10 M33 63 h10" fill="none" stroke="#256b25" stroke-width="3.5" stroke-linecap="round"/>
-<text x="54" y="61" font-size="7.5" font-weight="700" fill="#1d2619" text-anchor="middle">ホーム画面</text>
-<text x="54" y="70" font-size="7.5" font-weight="700" fill="#1d2619" text-anchor="middle">に追加</text>
-<rect x="30" y="80" width="40" height="13" rx="4" fill="#eef3ea"/>
-</svg>
-<span class="ja">「ホーム画面に追加」を押す</span>
-<span class="ne" lang="ne">“होम स्क्रिनमा थप्नुहोस्” थिच्नुहोस्</span>
-</div>
-<div class="home-step">
-<span class="home-step-num">3</span>
-<svg viewBox="0 0 100 110" role="img" aria-label="右上の追加">
-<rect x="24" y="4" width="52" height="102" rx="11" fill="#ffffff" stroke="#1d2619" stroke-width="3"/>
-<text x="33" y="20" font-size="8" fill="#4c5a47">キャンセル</text>
-<rect x="54" y="9" width="19" height="15" rx="4" fill="none" stroke="#d32f2f" stroke-width="3.5"/>
-<text x="63.5" y="20" font-size="9" font-weight="800" fill="#1565c0" text-anchor="middle">追加</text>
-<rect x="32" y="34" width="14" height="14" rx="4" fill="#2f7a2e"/>
-<path d="M39 37 v8 M35 41 h8" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-<rect x="52" y="34" width="14" height="14" rx="4" fill="#cfdcc9"/>
-<rect x="32" y="54" width="14" height="14" rx="4" fill="#cfdcc9"/>
-<rect x="52" y="54" width="14" height="14" rx="4" fill="#cfdcc9"/>
-<rect x="32" y="74" width="14" height="14" rx="4" fill="#cfdcc9"/>
-<rect x="52" y="74" width="14" height="14" rx="4" fill="#cfdcc9"/>
-</svg>
-<span class="ja">右上の「追加」を押す</span>
-<span class="ne" lang="ne">माथि दायाँपट्टि “थप्नुहोस्” थिच्नुहोस्</span>
-</div>
-</div>
-<p class="home-guide-done">できあがり！次からはアイコンを押すだけです。<span class="ne" lang="ne">भयो! त्यसपछि आइकन थिचे पुग्छ।</span></p>
-</div>
 
 <div class="lang-switch" role="group" aria-label="Language / 言語 / भाषा">
 <button type="button" class="lang-btn active" data-lang="ja">日本語</button>
