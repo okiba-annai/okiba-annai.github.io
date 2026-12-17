@@ -5,7 +5,6 @@
 <style>
 *{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans",sans-serif;background:#fff;color:#111;margin:0;padding:16px}
 h1{font-size:34px;margin:0 0 6px}.sub{font-size:20px;color:#333;margin:0 0 14px;line-height:1.5}
-textarea{width:100%;height:150px;font-size:18px;padding:12px;border:3px solid #111;border-radius:12px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 button{font-size:24px;font-weight:bold;padding:16px 20px;border:3px solid #111;border-radius:14px;background:#f7f7f2;color:#111;touch-action:manipulation}
 button.primary{background:#111;color:#fff}button.print{background:#0a6b2d;color:#fff;border-color:#0a6b2d}
@@ -38,7 +37,7 @@ button.print-all{background:#7a1f1f;color:#fff;border-color:#7a1f1f}
 @page{size:A4;margin:10mm}
 @page wide{size:A4 portrait;margin:7mm}
 #panel-matrix{page:wide}
-body{padding:0}h1,.date,.sub,textarea,.row,.tabs,.no-print{display:none!important}
+body{padding:0}h1,.date,.sub,.row,.tabs,.no-print{display:none!important}
 .print-only{display:inline}
 #panel-pick .print-title{display:none}
 .panel{border:none;padding:0}.hidden{display:none!important}
@@ -64,12 +63,8 @@ body.print-all .matrix th.shop{height:auto}
 }
 </style></head><body>
 <h1>発注 集計表</h1>
-<p class="sub">発注は自動で集計されるよ。開くだけで最新が出る。貼り付けは予備だよ。</p>
-<textarea id="paste" placeholder="ここに発注メールを貼り付け"></textarea>
+<p class="sub">発注は自動で集計されるよ。開くだけで最新が出る。</p>
 <div class="row">
-<button class="primary" id="loadBtn">読み込む</button>
-<button id="sampleBtn">見本を入れる</button>
-<button id="clearBtn">全部消す</button>
 <button class="print" id="printBtn">🖨 この表を印刷</button>
 <button class="print-all" id="printAllBtn">🖨 一括プリント</button>
 <button id="junbanBtn" onclick="location.href='../junban/'">品目の順番を変える</button>
@@ -184,22 +179,11 @@ try{localStorage.setItem("seki-shukei-done",JSON.stringify(done))}catch(e){}rend
 document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
 document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});t.classList.add("on");
 ["agg","matrix","pick"].forEach(function(k){document.getElementById("panel-"+k).classList.toggle("hidden",k!==t.dataset.tab)});})});
-document.getElementById("loadBtn").addEventListener("click",function(){
-var got=parse(document.getElementById("paste").value);
-if(!got.length){alert("読み取れなかったよ。発注メールの本文をそのまま貼ってね。");return}
-orders=orders.concat(got);
-try{localStorage.setItem("seki-shukei-orders",JSON.stringify(orders))}catch(e){}
-document.getElementById("paste").value="";render();});
-document.getElementById("clearBtn").addEventListener("click",function(){
-if(!confirm("集計を全部消す？"))return;orders=[];done={};
-try{localStorage.removeItem("seki-shukei-orders");localStorage.removeItem("seki-shukei-done")}catch(e){}render();});
 document.getElementById("printBtn").addEventListener("click",function(){window.print()});
 document.getElementById("printAllBtn").addEventListener("click",function(){
 document.body.classList.add("print-all");
 setTimeout(function(){window.print()},50);});
 window.addEventListener("afterprint",function(){document.body.classList.remove("print-all")});
-document.getElementById("sampleBtn").addEventListener("click",function(){
-document.getElementById("paste").value="関商事\n\n会社名：DIPWAY JAPAN\n支店名：YOK\n店名：DIPWAY JAPAN／YOK\n納品希望日：2026年12月18日（金）\n\n■注文内容\n1. キャベツ　2個\n2. ナス　2.5kg\n3. 小ねぎ　3袋\n\n関商事\n\n会社名：DIPWAY JAPAN\n支店名：NAK\n店名：DIPWAY JAPAN／NAK\n納品希望日：2026年12月18日（金）\n\n■注文内容\n1. キャベツ　1個\n2. ナス　1.5kg\n3. レタス　4個\n";});
 render();
 // サーバーに置いた発注データ（orders.json）を自動で読み込んで集計する
 fetch("orders.json?v=" + Date.now()).then(function(r){return r.json()}).then(function(d){
