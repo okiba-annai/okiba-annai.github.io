@@ -24,14 +24,22 @@ td.n,th.n{text-align:right;font-weight:bold;white-space:nowrap}
 .pick{display:flex;justify-content:space-between;gap:12px;font-size:28px;font-weight:bold;padding:14px 8px;border-top:2px solid #ccc;cursor:pointer}
 .pick.done{color:#888;text-decoration:line-through;background:#f2f2f2}.pick.box{flex:none}
 .date{font-size:22px;font-weight:bold;margin:0 0 10px}
+.print-title{display:none}
+button.print-all{background:#7a1f1f;color:#fff;border-color:#7a1f1f}
 @media print{
 @page{size:A4;margin:10mm}
+@page wide{size:A4 landscape;margin:8mm}
+#panel-matrix{page:wide}
 body{padding:0}h1{font-size:24px}.sub,textarea,.row,.tabs,.no-print{display:none!important}
 .panel{border:none;padding:0}.hidden{display:none!important}
 th,td{font-size:15px;padding:4px}.matrix th,.matrix td{font-size:11px;padding:3px 2px}
 .matrix th.shop{height:190px}.store{break-inside:avoid;border:2px solid #111}
 .store h2{font-size:22px}.pick{font-size:19px;padding:7px 4px}
 .agg-cols{columns:2;column-gap:24px}.agg-cols table{break-inside:avoid}
+.print-title{display:block;font-size:24px;margin:0 0 10px}
+body.print-all .panel{display:block!important;page-break-after:always;break-after:page}
+body.print-all #panel-pick{page-break-after:auto;break-after:auto}
+body.print-all .matrix th.shop{height:150px}
 }
 </style></head><body>
 <h1>発注 集計表</h1>
@@ -41,7 +49,8 @@ th,td{font-size:15px;padding:4px}.matrix th,.matrix td{font-size:11px;padding:3p
 <button class="primary" id="loadBtn">読み込む</button>
 <button id="sampleBtn">見本を入れる</button>
 <button id="clearBtn">全部消す</button>
-<button class="print" id="printBtn">🖨 印刷する</button>
+<button class="print" id="printBtn">🖨 この表を印刷</button>
+<button class="print-all" id="printAllBtn">🖨 一括プリント</button>
 <button id="junbanBtn" onclick="location.href='../junban/'">品目の順番を変える</button>
 </div>
 <p class="date" id="summary"></p>
@@ -109,12 +118,12 @@ var names=itemNames(),sh=shops();
 document.getElementById("summary").textContent=orders.length?("発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):"";
 var empty='<p class="empty">まだ発注がないよ</p>';
 document.getElementById("panel-agg").innerHTML=orders.length?
-'<div class="agg-cols"><table><tr><th>品物</th><th class="n">合計</th></tr>'+
+'<h2 class="print-title">品物集計</h2><div class="agg-cols"><table><tr><th>品物</th><th class="n">合計</th></tr>'+
 names.map(function(n){return "<tr><td>"+esc(n)+"</td><td class='n'>"+fmt(total(n))+" "+esc(unitOf(n))+"</td></tr>"}).join("")+"</table></div>":empty;
 document.getElementById("panel-matrix").innerHTML=orders.length?
-'<div class="matrix-wrap"><table class="matrix"><tr><th>品物</th>'+sh.map(function(s){return "<th class='shop'>"+esc(shopLabel(s))+"</th>"}).join("")+"<th>合計</th></tr>"+
+'<h2 class="print-title">店舗×品物</h2><div class="matrix-wrap"><table class="matrix"><tr><th>品物</th>'+sh.map(function(s){return "<th class='shop'>"+esc(shopLabel(s))+"</th>"}).join("")+"<th>合計</th></tr>"+
 names.map(function(n){return "<tr><td>"+esc(n)+"</td>"+sh.map(function(s){var v=total(n,s);return "<td>"+(v?fmt(v):"")+"</td>"}).join("")+"<td><b>"+fmt(total(n))+" "+esc(unitOf(n))+"</b></td></tr>"}).join("")+"</table></div>":empty;
-document.getElementById("panel-pick").innerHTML=orders.length?sh.map(function(s){
+document.getElementById("panel-pick").innerHTML=orders.length?'<h2 class="print-title">ピッキング</h2>'+sh.map(function(s){
 var os=orders.filter(function(o){return o.shop===s});
 var dates=os.map(function(o){return o.date}).filter(Boolean).join("、");
 var rows=names.filter(function(n){return total(n,s)>0}).map(function(n){
@@ -138,6 +147,10 @@ document.getElementById("clearBtn").addEventListener("click",function(){
 if(!confirm("集計を全部消す？"))return;orders=[];done={};
 try{localStorage.removeItem("seki-shukei-orders");localStorage.removeItem("seki-shukei-done")}catch(e){}render();});
 document.getElementById("printBtn").addEventListener("click",function(){window.print()});
+document.getElementById("printAllBtn").addEventListener("click",function(){
+document.body.classList.add("print-all");
+setTimeout(function(){window.print()},50);});
+window.addEventListener("afterprint",function(){document.body.classList.remove("print-all")});
 document.getElementById("sampleBtn").addEventListener("click",function(){
 document.getElementById("paste").value="関商事\n\n会社名：DIPWAY JAPAN\n支店名：YOK\n店名：DIPWAY JAPAN／YOK\n納品希望日：2026年12月18日（金）\n\n■注文内容\n1. キャベツ　2個\n2. ナス　2.5kg\n3. 小ねぎ　3袋\n\n関商事\n\n会社名：DIPWAY JAPAN\n支店名：NAK\n店名：DIPWAY JAPAN／NAK\n納品希望日：2026年12月18日（金）\n\n■注文内容\n1. キャベツ　1個\n2. ナス　1.5kg\n3. レタス　4個\n";});
 render();
