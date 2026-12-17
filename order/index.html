@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261217ak" />
-<link rel="icon" href="icon.svg?v=20261217ak" type="image/svg+xml" />
+<meta name="page-version" content="20261217al" />
+<link rel="icon" href="icon.svg?v=20261217al" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
-<link rel="manifest" href="manifest.json?v=20261217ak" />
+<link rel="manifest" href="manifest.json?v=20261217al" />
 <meta name="apple-mobile-web-app-title" content="ORDER SYSTEM" />
 <meta name="theme-color" content="#256b25" />
 <title>ご注文フォーム（多言語）</title>
@@ -399,12 +399,40 @@ font-size: 19px;
 .receipt-label { color: var(--ink-soft); font-weight: 700; flex: 0 0 auto;}
 .receipt-value { font-weight: 700; text-align: right; word-break: break-word;}
 .receipt-item {
-display: flex; justify-content: space-between; gap: 16px;
-padding: 10px 0; border-bottom: 1px solid var(--line);
-font-size: 20px;
+display: flex; justify-content: space-between; align-items: center; gap: 16px;
+padding: 12px 0; border-bottom: 1px solid var(--line);
+font-size: 23px; font-weight: 700;
 }
 .receipt-item:last-child { border-bottom: none;}
-.receipt-qty { font-weight: 800; color: var(--green-dark); white-space: nowrap;}
+.receipt-qty {
+font-weight: 800; color: var(--green-dark); white-space: nowrap;
+background: var(--green-soft); border: 2px solid var(--green);
+border-radius: 999px; padding: 2px 16px; font-size: 23px;
+}
+
+/* 発注済みパネル（フォーム上部・開き直しても残る） */
+#orderedPanel { display: none; border: 3px solid var(--green); background: var(--green-soft);}
+#orderedPanel.show { display: block;}
+.ordered-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px;}
+.ordered-stamp {
+background: var(--green); color: #fff; font-size: 22px; font-weight: 800;
+border-radius: 10px; padding: 4px 16px; letter-spacing: 0.06em;
+}
+.ordered-date { font-size: 24px; font-weight: 800;}
+.ordered-meta { color: var(--ink-soft); font-size: 17px; font-weight: 700; margin: 0 0 8px;}
+.ordered-lead { font-size: 18px; font-weight: 700; margin: 10px 0 0;}
+#orderedPanel .receipt-item { border-bottom-color: var(--line);}
+.history-items-summary {
+display: block; font-size: 18px; font-weight: 700; margin-top: 6px; line-height: 1.5;
+word-break: break-word;
+}
+.history-badge {
+display: inline-block; background: var(--green); color: #fff;
+font-size: 15px; font-weight: 800; border-radius: 999px;
+padding: 1px 12px; margin-right: 8px; vertical-align: 2px;
+}
+#combinedWrap { display: none;}
+#combinedWrap.show { display: block;}
 .receipt-note { white-space: pre-wrap; word-break: break-word; font-size: 18px; margin: 0;}
 .btn-add {
 width: 100%; min-height: 72px; border: none; border-radius: 16px;
@@ -546,6 +574,17 @@ margin: 0 0 18px;
 
 <div id="formView">
 
+<section id="orderedPanel" aria-live="polite">
+<div class="ordered-head">
+<span class="ordered-stamp" id="orderedStamp">✓ 発注済み</span>
+<span class="ordered-date" id="orderedDate"></span>
+</div>
+<p class="ordered-meta" id="orderedMeta"></p>
+<div id="orderedItems"></div>
+<div id="orderedNoteWrap"></div>
+<p class="ordered-lead" id="orderedLead">この納品日は発注済みです。追加する分だけ、下に入力してください。</p>
+</section>
+
 <section>
 <input type="hidden" id="companyName" />
 <input type="hidden" id="branchName" />
@@ -600,7 +639,11 @@ margin: 0 0 18px;
 <div id="receiptItems"></div>
 <div id="receiptNoteWrap"></div>
 </section>
-<button type="button" class="btn-add" id="addBtn">追加する</button>
+<section id="combinedWrap" aria-labelledby="h-combined">
+<h2 id="h-combined">この納品日の合計</h2>
+<div id="combinedItems"></div>
+</section>
+<button type="button" class="btn-add" id="addBtn">追加で発注する</button>
 </div>
 
 <div id="historyView" aria-live="polite">
@@ -710,7 +753,7 @@ orderBtn: "この注文内容で発注する", copyBtn: "注文内容をコピ�
 doneTitle: "発注を受け付けました",
 doneLead: "発注をサーバーに送りました。ありがとうございました。",
 doneLeadServer: "発注をサーバーに送りました。ありがとうございました。",
-receiptTitle: "注文内容の控え", addBtn: "追加する",
+receiptTitle: "注文内容の控え", addBtn: "追加で発注する",
 copied: "コピーしました。LINEなどに貼り付けて送ってください。",
 foot: "「この注文内容で発注する」を押すと、そのまま発注が送られます。",
 footServer: "「この注文内容で発注する」を押すと、そのまま発注が送られます。",
@@ -724,12 +767,16 @@ qtyLabel: "数量", unitLabel: "単位",
 minusLabel: "数量を減らす", plusLabel: "数量を増やす",
 historyBtn: "発注履歴",
 historyTitle: "発注履歴",
-historyLead: "この端末で発注した内容が、新しい順に表示されます。タップすると品目と数量が見られます。",
+historyLead: "この端末で発注した内容が、新しい順に表示されます。品目と数量はそのまま見られます。",
 historyEmpty: "まだ発注履歴はありません。発注すると、ここに残ります。",
 historyBack: "注文フォームに戻る",
 orderedAt: "発注日時",
 doneSaved: "この発注は「発注履歴」に保存しました。",
-historyItemCount: function (n) { return n + "品目";}
+historyItemCount: function (n) { return n + "品目";},
+orderedStamp: "✓ 発注済み",
+orderedLead: "この納品日は発注済みです。追加する分だけ、下に入力してください。",
+orderedMeta: function (times, n, when) { return times + "回発注・合計" + n + "品目（最後の発注 " + when + "）";},
+combinedTitle: function (times) { return "この納品日の合計（" + times + "回分）";}
 },
 en: {
 title: "Seki Shoji — Order Form",
@@ -745,7 +792,7 @@ orderBtn: "Place this order", copyBtn: "Copy order details",
 doneTitle: "Order received",
 doneLead: "Your mail app will open. Please check the contents and send the email to confirm your order.",
 doneLeadServer: "Your order has been sent. Thank you.",
-receiptTitle: "Copy of your order", addBtn: "Add another order",
+receiptTitle: "Copy of your order", addBtn: "Place an additional order",
 copied: "Copied. You can paste it into LINE or another app and send it.",
 foot: "Tapping “Place this order” opens your mail app. Please check the contents and send.",
 footServer: "Tapping “Place this order” sends your order right away.",
@@ -759,12 +806,16 @@ qtyLabel: "Quantity", unitLabel: "Unit",
 minusLabel: "Decrease quantity", plusLabel: "Increase quantity",
 historyBtn: "Order history",
 historyTitle: "Order history",
-historyLead: "Orders placed on this device, newest first. Tap an order to see its items and quantities.",
+historyLead: "Orders placed on this device, newest first. Items and quantities are shown right away.",
 historyEmpty: "No orders yet. Orders you place will be kept here.",
 historyBack: "Back to order form",
 orderedAt: "Ordered",
 doneSaved: "This order was saved to your order history.",
-historyItemCount: function (n) { return n + (n === 1 ? " item" : " items");}
+historyItemCount: function (n) { return n + (n === 1 ? " item" : " items");},
+orderedStamp: "✓ Ordered",
+orderedLead: "This delivery date is already ordered. Enter only the additional items below.",
+orderedMeta: function (times, n, when) { return times + (times === 1 ? " order" : " orders") + " · " + n + (n === 1 ? " item" : " items") + " total (last ordered " + when + ")";},
+combinedTitle: function (times) { return "Total for this delivery date (" + times + (times === 1 ? " order" : " orders") + ")";}
 },
 ne: {
 title: "सेकी स्योजी अर्डर फारम",
@@ -794,12 +845,16 @@ qtyLabel: "मात्रा", unitLabel: "एकाइ",
 minusLabel: "मात्रा घटाउनुहोस्", plusLabel: "मात्रा बढाउनुहोस्",
 historyBtn: "अर्डर इतिहास",
 historyTitle: "अर्डर इतिहास",
-historyLead: "यो उपकरणबाट गरेको अर्डर नयाँदेखि पुरानो क्रममा देखिन्छ। सामान र मात्रा हेर्न अर्डरमा थिच्नुहोस्।",
+historyLead: "यो उपकरणबाट गरेको अर्डर नयाँदेखि पुरानो क्रममा देखिन्छ। सामान र मात्रा तुरुन्तै देखिन्छ।",
 historyEmpty: "अहिलेसम्म कुनै अर्डर छैन। अर्डर गरेपछि यहाँ रहन्छ।",
 historyBack: "अर्डर फारममा फर्कनुहोस्",
 orderedAt: "अर्डर गरेको समय",
 doneSaved: "यो अर्डर अर्डर इतिहासमा सुरक्षित भयो।",
-historyItemCount: function (n) { return n + " सामान";}
+historyItemCount: function (n) { return n + " सामान";},
+orderedStamp: "✓ अर्डर भइसकेको छ",
+orderedLead: "यो डेलिभरी मितिको अर्डर भइसकेको छ। थप्ने सामान मात्र तल हाल्नुहोस्।",
+orderedMeta: function (times, n, when) { return times + " पटक अर्डर · जम्मा " + n + " सामान (अन्तिम अर्डर " + when + ")";},
+combinedTitle: function (times) { return "यो डेलिभरी मितिको जम्मा (" + times + " पटक)";}
 }
 };
 
@@ -927,9 +982,9 @@ window.localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
 expandedHistoryIds = {};
 expandedHistoryIds[entry.id] = true;
 updateHistoryButton();
-return true;
+return entry;
 } catch (e) {
-return false;
+return null;
 }
 }
 function updateHistoryButton() {
@@ -1000,8 +1055,21 @@ var codeMatch = (entry.branch || "").match(/^[A-Za-z0-9]+/);
 var shopText = codeMatch ? codeMatch[0] : (entry.shop || "");
 sub.textContent = [shopText, S.orderedAt + L.sep + formatOrderedAtShort(entry.orderedAt, currentLang), S.historyItemCount(entry.items.length)]
 .filter(function (part) { return part; }).join("　");
+if (entry.dateISO && entry.dateISO >= todayISO()) {
+var badge = document.createElement("span");
+badge.className = "history-badge";
+badge.textContent = S.orderedStamp;
+when.insertBefore(badge, when.firstChild);
+}
+var summary = document.createElement("span");
+summary.className = "history-items-summary";
+summary.textContent = entry.items.map(function (it) {
+var unit = UNITS[it.unitIdx] ? UNITS[it.unitIdx][currentLang] : "";
+return (it[currentLang] || it.ja || "") + " " + String(it.qty) + (currentLang === "ja" ? "" : " ") + unit;
+}).join("、");
 main.appendChild(when);
 main.appendChild(sub);
+main.appendChild(summary);
 
 var chevron = document.createElement("span");
 chevron.className = "history-chevron";
@@ -1069,6 +1137,171 @@ window.scrollTo(0, 0);
 }
 document.getElementById("historyBtn").addEventListener("click", showHistory);
 document.getElementById("historyBackBtn").addEventListener("click", hideHistory);
+
+// 発注済みの表示と、アプリを落としても残る状態（この端末のブラウザ保存）
+function todayISO() {
+var d = new Date();
+return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" +
+String(d.getDate()).padStart(2, "0");
+}
+function entryBranchCode(entry) {
+var m = (entry.branch || "").match(/^[A-Za-z0-9]+/);
+return m ? m[0].toUpperCase() : "";
+}
+function entryMatchesCurrentShop(entry) {
+var code = currentBranchCode();
+if (code) return entryBranchCode(entry) === code;
+var shop = document.getElementById("shopName").value.trim();
+if (shop) return (entry.shop || "") === shop;
+return true;
+}
+// 納品日が今日以降の、この店の発注（新しい順）
+function upcomingOrders() {
+var today = todayISO();
+return loadHistory().filter(function (entry) {
+return entry.dateISO && entry.dateISO >= today && entryMatchesCurrentShop(entry);
+});
+}
+// 同じ納品日の発注を品目ごとに合計する
+function aggregateOrders(entries) {
+var byJa = {};
+var order = [];
+var notes = [];
+entries.forEach(function (entry) {
+if (entry.note) notes.push(entry.note);
+entry.items.forEach(function (it) {
+if (!byJa[it.ja]) {
+byJa[it.ja] = { ja: it.ja, en: it.en, ne: it.ne, qty: 0, unitIdx: it.unitIdx };
+order.push(byJa[it.ja]);
+}
+byJa[it.ja].qty = Math.round((byJa[it.ja].qty + Number(it.qty || 0)) * 10) / 10;
+});
+});
+order.sort(function (a, b) {
+var ia = ITEMS.findIndex(function (x) { return x.ja === a.ja; });
+var ib = ITEMS.findIndex(function (x) { return x.ja === b.ja; });
+return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+});
+return {
+dateISO: entries[0].dateISO,
+times: entries.length,
+items: order,
+notes: notes,
+lastOrderedAt: entries[0].orderedAt
+};
+}
+function renderItemRows(container, items) {
+container.innerHTML = "";
+items.forEach(function (it) {
+var row = document.createElement("div"); row.className = "receipt-item";
+var a = document.createElement("span");
+a.textContent = it[currentLang] || it.ja || "";
+var b = document.createElement("span"); b.className = "receipt-qty";
+var unit = UNITS[it.unitIdx] ? UNITS[it.unitIdx][currentLang] : "";
+b.textContent = String(it.qty) + (currentLang === "ja" ? "" : " ") + unit;
+row.appendChild(a); row.appendChild(b); container.appendChild(row);
+});
+}
+// フォーム上部の「発注済み」パネル（直近の納品日の合計を大きく表示）
+function renderOrderedPanel() {
+var panel = document.getElementById("orderedPanel");
+var upcoming = upcomingOrders();
+if (upcoming.length === 0) { panel.classList.remove("show"); return; }
+var sameDate = upcoming.filter(function (e) { return e.dateISO === upcoming[0].dateISO; });
+var agg = aggregateOrders(sameDate);
+var S = STRINGS[currentLang];
+var L = PREVIEW_LABELS[currentLang];
+document.getElementById("orderedStamp").textContent = S.orderedStamp;
+document.getElementById("orderedDate").textContent =
+L.date + L.sep + (formatDate(agg.dateISO, currentLang) || agg.dateISO);
+document.getElementById("orderedMeta").textContent =
+S.orderedMeta(agg.times, agg.items.length, formatOrderedAtShort(agg.lastOrderedAt, currentLang));
+renderItemRows(document.getElementById("orderedItems"), agg.items);
+var noteWrap = document.getElementById("orderedNoteWrap");
+noteWrap.innerHTML = "";
+agg.notes.forEach(function (note) {
+var row = document.createElement("div"); row.className = "receipt-row";
+var a = document.createElement("span"); a.className = "receipt-label";
+a.textContent = S.noteSection;
+var b = document.createElement("span"); b.className = "receipt-value receipt-note";
+b.textContent = note;
+row.appendChild(a); row.appendChild(b); noteWrap.appendChild(row);
+});
+document.getElementById("orderedLead").textContent = S.orderedLead;
+panel.classList.add("show");
+}
+// 画面の状態（発注済み画面かフォームか）を残し、開き直したら同じ画面に戻す
+var VIEW_KEY = "seki-shoji-order-view";
+function saveViewState(view, entryId) {
+try {
+window.localStorage.setItem(VIEW_KEY, JSON.stringify({
+view: view, entryId: entryId || "", code: currentBranchCode(),
+savedAt: new Date().toISOString()
+}));
+} catch (e) { /* 保存できない環境では履歴表示だけ使う */ }
+}
+function loadViewState() {
+try {
+var raw = window.localStorage.getItem(VIEW_KEY);
+var data = raw ? JSON.parse(raw) : null;
+return data && typeof data === "object" ? data : null;
+} catch (e) { return null; }
+}
+function entryToOrder(entry) {
+return {
+company: entry.company || "", branch: entry.branch || "", shop: entry.shop || "",
+dateISO: entry.dateISO, note: entry.note || "", orderedAt: entry.orderedAt,
+items: entry.items.map(function (it) {
+return { item: { ja: it.ja, en: it.en, ne: it.ne }, qty: it.qty, unitIdx: it.unitIdx };
+})
+};
+}
+// 入力途中の下書き（アプリを落としても数量が残る。納品日が過ぎたら捨てる）
+var draftReady = false;
+function draftKey() {
+return "seki-shoji-order-draft:" + (currentBranchCode() ||
+document.getElementById("shopName").value.trim() || "shop");
+}
+function saveDraft(data) {
+if (!draftReady) return;
+try {
+if (data.items.length === 0 && !data.note) {
+window.localStorage.removeItem(draftKey());
+return;
+}
+var qtys = {};
+data.items.forEach(function (it) { qtys[it.item.ja] = it.qty; });
+window.localStorage.setItem(draftKey(), JSON.stringify({
+savedAt: new Date().toISOString(), dateISO: data.dateISO,
+note: data.note, qtys: qtys
+}));
+} catch (e) { /* 保存できない環境ではそのまま */ }
+}
+function clearDraft() {
+try { window.localStorage.removeItem(draftKey()); } catch (e) {}
+}
+function restoreDraft() {
+var draft = null;
+try {
+var raw = window.localStorage.getItem(draftKey());
+draft = raw ? JSON.parse(raw) : null;
+} catch (e) { draft = null; }
+if (!draft || typeof draft !== "object" || !draft.qtys) return;
+if (!draft.dateISO || draft.dateISO < todayISO()) { clearDraft(); return; }
+var select = document.getElementById("deliveryDate");
+if (Array.prototype.some.call(select.options, function (o) { return o.value === draft.dateISO; })) {
+select.value = draft.dateISO;
+}
+itemList.querySelectorAll(".item").forEach(function (row) {
+var idx = Number(row.getAttribute("data-index"));
+var qty = Number(draft.qtys[ITEMS[idx].ja] || 0);
+if (qty > 0) {
+row.querySelector(".item-qty").value = String(qty);
+refreshRow(row);
+}
+});
+if (draft.note) document.getElementById("note").value = draft.note;
+}
 
 // 納品希望日は配送曜日だけ選べる（大宮OOMだけ水曜、他は火曜・木曜・土曜）
 var DELIVERY_WEEKDAYS = [2, 4, 6];
@@ -1302,6 +1535,7 @@ return lines.join("\n");
 
 function updatePreview() {
 var data = collect();
+saveDraft(data);
 selectedCountEl.textContent = STRINGS[currentLang].count(data.items.length);
 if (!data.shop && !data.company && !data.branch && data.items.length === 0 &&!data.note) {
 previewEl.innerHTML = "";
@@ -1381,6 +1615,9 @@ if (lastOrder.company) metaRow(L.company, lastOrder.company);
 if (lastOrder.branch) metaRow(L.branch, lastOrder.branch);
 metaRow(L.shop, lastOrder.shop);
 metaRow(L.date, formatDate(lastOrder.dateISO, currentLang) || lastOrder.dateISO);
+if (lastOrder.orderedAt) {
+metaRow(STRINGS[currentLang].orderedAt, formatOrderedAt(lastOrder.orderedAt, currentLang));
+}
 lastOrder.items.forEach(function (it) {
 var row = document.createElement("div"); row.className = "receipt-item";
 var a = document.createElement("span"); a.textContent = it.item[currentLang];
@@ -1396,8 +1633,22 @@ var b = document.createElement("span"); b.className = "receipt-value receipt-not
 b.textContent = lastOrder.note;
 row.appendChild(a); row.appendChild(b); noteWrap.appendChild(row);
 }
+// 同じ納品日に複数回発注していたら、合計も大きく出す
+var combinedWrap = document.getElementById("combinedWrap");
+var sameDate = loadHistory().filter(function (e) {
+return e.dateISO === lastOrder.dateISO && entryMatchesCurrentShop(e);
+});
+if (sameDate.length > 1) {
+var agg = aggregateOrders(sameDate);
+document.getElementById("h-combined").textContent =
+STRINGS[currentLang].combinedTitle(agg.times);
+renderItemRows(document.getElementById("combinedItems"), agg.items);
+combinedWrap.classList.add("show");
+} else {
+combinedWrap.classList.remove("show");
 }
-function showDone(data, savedToHistory) {
+}
+function showDone(data, savedToHistory, entryId) {
 lastOrder = data;
 lastOrderSaved = !!savedToHistory;
 renderDone();
@@ -1405,6 +1656,9 @@ document.getElementById("historyView").classList.remove("show");
 document.getElementById("historyBtn").setAttribute("aria-expanded", "false");
 document.getElementById("formView").style.display = "none";
 document.getElementById("doneView").classList.add("show");
+// アプリを落として開き直しても、この発注済み画面に戻る
+saveViewState("done", entryId);
+renderOrderedPanel();
 window.scrollTo(0, 0);
 }
 // この注文内容で発注する（サーバー直接送信。本文は日本語）
@@ -1412,10 +1666,12 @@ document.getElementById("orderBtn").addEventListener("click", function () {
 var data = collect();
 if (!showErrors(validate(data))) return;
 // 送信前に、この端末の発注履歴へ1件追加する
-var savedToHistory = addHistoryEntry(data);
+var entry = addHistoryEntry(data);
+if (entry) data.orderedAt = entry.orderedAt;
+clearDraft();
 // サーバーへ直接送信する（メール画面は開かない）
-sendToServer(data).then(function () { showDone(data, savedToHistory); })
-.catch(function () { showDone(data, savedToHistory); });
+sendToServer(data).then(function () { showDone(data, !!entry, entry ? entry.id : ""); })
+.catch(function () { showDone(data, !!entry, entry ? entry.id : ""); });
 });
 // 追加する（数量を0に戻し、店情報は保持してフォームへ戻る）
 document.getElementById("addBtn").addEventListener("click", function () {
@@ -1428,6 +1684,9 @@ errorBox.classList.remove("show");
 copiedNote.classList.remove("show");
 document.getElementById("doneView").classList.remove("show");
 document.getElementById("formView").style.display = "";
+saveViewState("form", "");
+clearDraft();
+renderOrderedPanel();
 updatePreview();
 window.scrollTo(0, 0);
 });
@@ -1497,6 +1756,7 @@ document.getElementById("historyTitle").textContent = S.historyTitle;
 document.getElementById("historyLead").textContent = S.historyLead;
 document.getElementById("historyBackBtn").textContent = S.historyBack;
 renderHistory();
+renderOrderedPanel();
 
 // 品目名・単位・ボタンの aria-label を切り替え
 var rows = itemList.querySelectorAll(".item");
@@ -1557,7 +1817,29 @@ window.location.pathname + (cleanQuery? "?" + cleanQuery: "") + window.location.
 } catch (e) { /* URLを書き換えられない環境ではそのまま表示する */}
 }
 applyLang(initialLang);
+restoreDraft();
+draftReady = true;
+renderOrderedPanel();
 updatePreview();
+// 発注済み画面でアプリが切れていたら、開き直した時にその画面へ戻す
+(function () {
+var state = loadViewState();
+var upcoming = upcomingOrders();
+if (upcoming.length === 0) return;
+var entry = null;
+if (state && state.view === "done" && state.entryId) {
+entry = upcoming.filter(function (e) { return e.id === state.entryId; })[0] || null;
+} else if (!state) {
+// この仕組みが入る前に今日発注していた分も、発注済み画面から始める
+var ordered = new Date(upcoming[0].orderedAt);
+if (!isNaN(ordered.getTime()) &&
+ordered.getFullYear() + "-" + String(ordered.getMonth() + 1).padStart(2, "0") + "-" +
+String(ordered.getDate()).padStart(2, "0") === todayISO()) {
+entry = upcoming[0];
+}
+}
+if (entry) showDone(entryToOrder(entry), true, entry.id);
+})();
 // 古い版のタブが残っていたら、新しい版に読み直す
 (function () {
   var myVersion = (document.querySelector('meta[name="page-version"]') || {}).content || "";
