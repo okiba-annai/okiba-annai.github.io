@@ -35,7 +35,7 @@ th,td{font-size:15px;padding:4px}.matrix th,.matrix td{font-size:11px;padding:3p
 }
 </style></head><body>
 <h1>発注 集計表</h1>
-<p class="sub">発注メールの本文を貼り付けて「読み込む」を押してね。何通でも続けて貼って大丈夫。</p>
+<p class="sub">発注は自動で集計されるよ。開くだけで最新が出る。貼り付けは予備だよ。</p>
 <textarea id="paste" placeholder="ここに発注メールを貼り付け"></textarea>
 <div class="row">
 <button class="primary" id="loadBtn">読み込む</button>
@@ -141,4 +141,9 @@ document.getElementById("printBtn").addEventListener("click",function(){window.p
 document.getElementById("sampleBtn").addEventListener("click",function(){
 document.getElementById("paste").value="関商事\n\n会社名：DIPWAY JAPAN\n支店名：YOK\n店名：DIPWAY JAPAN／YOK\n納品希望日：2026年12月18日（金）\n\n■注文内容\n1. キャベツ　2個\n2. ナス　2.5kg\n3. 小ねぎ　3袋\n\n関商事\n\n会社名：DIPWAY JAPAN\n支店名：NAK\n店名：DIPWAY JAPAN／NAK\n納品希望日：2026年12月18日（金）\n\n■注文内容\n1. キャベツ　1個\n2. ナス　1.5kg\n3. レタス　4個\n";});
 render();
+// サーバーに置いた発注データ（orders.json）を自動で読み込んで集計する
+fetch("orders.json?v=" + Date.now()).then(function(r){return r.json()}).then(function(d){
+var list=(d&&d.orders)||[];
+if(list.length){orders=list;try{localStorage.setItem("seki-shukei-orders",JSON.stringify(orders))}catch(e){}render()}
+}).catch(function(){});
 </script></body></html>

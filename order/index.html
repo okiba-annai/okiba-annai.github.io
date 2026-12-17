@@ -612,6 +612,26 @@ margin: 0 0 18px;
 
 <script>
 var MAIL_TO = "motsuotomo@gmail.com";
+// サーバー受け設定：Googleフォームの formResponse URL と質問の entry 番号を入れると、
+// 発注ボタンでメール画面を開かずサーバーへ直接送信する。空の間は従来のメール送信。
+var SERVER_FORM = {
+  action: "",            // 例: https://docs.google.com/forms/d/e/XXXX/formResponse
+  entryOrderText: "",    // 例: entry.123456789 （注文内容テキスト用の質問）
+  entryShop: ""          // 例: entry.987654321 （店名用の質問。任意）
+};
+function serverReady() {
+  return !!(SERVER_FORM.action && SERVER_FORM.entryOrderText);
+}
+function sendToServer(data) {
+  var fd = new FormData();
+  fd.append(SERVER_FORM.entryOrderText, buildText(data, "ja"));
+  if (SERVER_FORM.entryShop) {
+    fd.append(SERVER_FORM.entryShop,
+      (data.company && data.branch) ? data.company + "／" + data.branch : data.shop);
+  }
+  // GoogleフォームはCORSで応答を読めないため no-cors で送る（送信自体は届く）
+  return fetch(SERVER_FORM.action, { method: "POST", mode: "no-cors", body: fd });
+}
 
 // 単位（表示は言語ごとに切り替える。メール本文では必ず日本語）
 var UNITS = [
@@ -690,9 +710,11 @@ previewSection: "注文内容の確認",
 orderBtn: "この注文内容で発注する", copyBtn: "注文内容をコピーする",
 doneTitle: "発注を受け付けました",
 doneLead: "メール作成画面が開きます。内容を確認して送信してください。送信が完了すると発注が確定します。",
+doneLeadServer: "発注をサーバーに送りました。ありがとうございました。",
 receiptTitle: "注文内容の控え", addBtn: "追加する",
 copied: "コピーしました。LINEなどに貼り付けて送ってください。",
 foot: "「この注文内容で発注する」を押すと、メール作成画面が開きます。内容を確認して送信してください。",
+footServer: "「この注文内容で発注する」を押すと、そのまま発注が送られます。",
 count: function (n) { return "選択中 " + n + " 品目";},
 errShop: "店名を入力してください。",
 errItems: "品目を1つ以上選んでください（数量を入れてください）。",
@@ -723,9 +745,11 @@ previewSection: "Review your order",
 orderBtn: "Place this order", copyBtn: "Copy order details",
 doneTitle: "Order received",
 doneLead: "Your mail app will open. Please check the contents and send the email to confirm your order.",
+doneLeadServer: "Your order has been sent. Thank you.",
 receiptTitle: "Copy of your order", addBtn: "Add another order",
 copied: "Copied. You can paste it into LINE or another app and send it.",
 foot: "Tapping “Place this order” opens your mail app. Please check the contents and send.",
+footServer: "Tapping “Place this order” sends your order right away.",
 count: function (n) { return n + (n === 1? " item": " items") + " selected";},
 errShop: "Please enter your shop name.",
 errItems: "Please select at least one item (enter a quantity).",
@@ -756,9 +780,11 @@ previewSection: "अर्डर जाँच गर्नुहोस्",
 orderBtn: "यो अर्डर पठाउनुहोस्", copyBtn: "अर्डर विवरण कपी गर्नुहोस्",
 doneTitle: "अर्डर प्राप्त भयो",
 doneLead: "मेल एप खुल्छ। विवरण जाँच गरेर मेल पठाउनुहोस्। पठाएपछि अर्डर निश्चित हुन्छ।",
+doneLeadServer: "तपाईंको अर्डर पठाइयो। धन्यवाद।",
 receiptTitle: "तपाईंको अर्डरको प्रति", addBtn: "थप अर्डर गर्नुहोस्",
 copied: "कपी भयो। LINE आदिमा टाँसेर पठाउन सक्नुहुन्छ।",
 foot: "“यो अर्डर पठाउनुहोस्” थिच्दा मेल एप खुल्छ। विवरण जाँच गरेर पठाउनुहोस्।",
+footServer: "“यो अर्डर पठाउनुहोस्” थिच्दा अर्डर तुरुन्तै पठाइन्छ।",
 count: function (n) { return n + " सामान छानिएको छ";},
 errShop: "कृपया पसलको नाम हाल्नुहोस्।",
 errItems: "कृपया कम्तीमा एउटा सामान छान्नुहोस् (मात्रा हाल्नुहोस्)।",
@@ -1330,6 +1356,11 @@ var data = collect();
 if (!showErrors(validate(data))) return;
 // メール作成画面を開く前に、この端末の発注履歴へ1件追加する
 var savedToHistory = addHistoryEntry(data);
+if (serverReady()) {
+sendToServer(data).then(function () { showDone(data, savedToHistory); })
+.catch(function () { showDone(data, savedToHistory); });
+return;
+}
 var dateJP = formatDate(data.dateISO, "ja") || data.dateISO;
 var subjectName = (data.company && data.branch) ? data.company + "／" + data.branch : data.shop;
 var subject = "【注文】" + subjectName + "・納品" + dateJP;
@@ -1416,13 +1447,13 @@ document.getElementById("note").placeholder = S.notePh;
 document.getElementById("h-preview").textContent = S.previewSection;
 document.getElementById("orderBtn").textContent = S.orderBtn;
 document.getElementById("doneTitle").textContent = S.doneTitle;
-document.getElementById("doneLead").textContent = S.doneLead;
+document.getElementById("doneLead").textContent = serverReady() ? S.doneLeadServer : S.doneLead;
 document.getElementById("h-receipt").textContent = S.receiptTitle;
 document.getElementById("addBtn").textContent = S.addBtn;
 if (document.getElementById("doneView").classList.contains("show")) renderDone();
 document.getElementById("copyBtn").textContent = S.copyBtn;
 copiedNote.textContent = S.copied;
-document.getElementById("t-foot").textContent = S.foot;
+document.getElementById("t-foot").textContent = serverReady() ? S.footServer : S.foot;
 document.getElementById("savedNote").textContent = S.savedNote;
 document.getElementById("historyBtnLabel").textContent = S.historyBtn;
 document.getElementById("historyTitle").textContent = S.historyTitle;
