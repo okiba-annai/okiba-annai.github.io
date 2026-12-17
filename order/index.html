@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261218h" />
+<meta name="page-version" content="20261218i" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <link rel="manifest" href="manifest.json?v=20261218c" />
@@ -651,7 +651,6 @@ margin: 0 0 18px;
 <p class="history-lead" id="historyLead">この端末で発注した内容が、新しい順に表示されます。タップすると品目と数量が見られます。</p>
 <div id="historyList"></div>
 <button type="button" class="btn-back" id="historyBackBtn">注文フォームに戻る</button>
-<button type="button" class="btn-back" id="historyResetBtn" style="margin-top:14px;color:#b3261e;border-color:#e3b7b3">この端末の発注履歴を消す</button>
 </div>
 </div>
 
@@ -1201,16 +1200,6 @@ window.scrollTo(0, 0);
 }
 document.getElementById("historyBtn").addEventListener("click", showHistory);
 document.getElementById("historyBackBtn").addEventListener("click", hideHistory);
-document.getElementById("historyResetBtn").addEventListener("click", function () {
-  if (!window.confirm("この端末の発注履歴と発注済み表示を消しますか？\n店情報は残ります。")) return;
-  clearOrderLocalData();
-  expandedHistoryIds = {};
-  renderHistory();
-  renderOrderedPanel();
-  hideHistory();
-  showResetBanner();
-  window.scrollTo(0, 0);
-});
 
 // 発注済みの表示と、アプリを落としても残る状態（この端末のブラウザ保存）
 function todayISO() {
