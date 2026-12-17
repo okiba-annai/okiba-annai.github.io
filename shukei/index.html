@@ -28,8 +28,16 @@ td.n,th.n{text-align:right;font-weight:bold;white-space:nowrap}
 .store-head .sub2{display:none;font-size:20px;font-weight:bold;color:#444;margin-top:2px}
 .store.open .store-head .sub2{display:block}
 .store:not(.open) .store-body{display:none}
-.pick{display:flex;justify-content:space-between;gap:12px;font-size:28px;font-weight:bold;padding:14px 8px;border-top:2px solid #ccc;cursor:pointer}
-.pick.done{color:#888;text-decoration:line-through;background:#f2f2f2}.pick.box{flex:none}
+.pick-cols{display:grid;grid-template-columns:1fr 1fr}
+.pick-col{min-width:0;padding:0 8px}
+.pick-col.heavy{border-right:3px solid #111;padding-left:0}
+.pick-col.light{padding-right:0}
+.pick-col h3{font-size:26px;margin:10px 0 2px;text-align:center;border-radius:10px;padding:7px 2px;background:#111;color:#fff}
+.pick-col.light h3{background:#e6f2e6;color:#0a6b2d;border:3px solid #0a6b2d}
+.pick-col .none{font-size:22px;font-weight:bold;color:#777;text-align:center;padding:18px 0}
+.pick{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;font-size:23px;font-weight:bold;line-height:1.25;padding:13px 2px;border-top:2px solid #ccc;cursor:pointer}
+.pick .qty{white-space:nowrap}
+.pick.done{color:#888;text-decoration:line-through;background:#f2f2f2}.pick .box{flex:none}
 .date{font-size:22px;font-weight:bold;margin:0 0 10px}
 .print-title{display:none}.print-only{display:none}
 button.print-all{background:#7a1f1f;color:#fff;border-color:#7a1f1f}
@@ -53,6 +61,8 @@ th,td{font-size:15px;padding:4px}.matrix{min-width:0;width:100%}.matrix th,.matr
 .store.many3 .pick{font-size:12.5px;padding:2.5px 4px}
 .store.many3 h2{font-size:19px}
 .store h2{font-size:22px}.pick{font-size:19px;padding:7px 4px}
+.pick-col h3{font-size:18px;margin:6px 0 2px;padding:4px 2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pick-col .none{font-size:16px;padding:10px 0}
 .store:not(.open) .store-body{display:block!important}
 .store-head{font-size:22px;padding:0}.store-head .arrow{display:none}.store-head .sub2{display:block!important;font-size:16px}
 .agg-cols{columns:2;column-gap:24px}.agg-cols table{break-inside:avoid}
@@ -173,10 +183,17 @@ document.getElementById("panel-pick").innerHTML=orders.length?'<h2 class="print-
 var os=orders.filter(function(o){return o.shop===s});
 var dates=os.map(function(o){return o.date}).filter(Boolean).join("、");
 var picked=names.filter(function(n){return total(n,s)>0});
-var tier=picked.length>40?" many3":picked.length>30?" many2":picked.length>20?" many1":"";
-var rows=picked.map(function(n){
+var heavyNames=ORDER.slice(0,23).map(function(o){return o[0]});
+var heavyPicked=picked.filter(function(n){return heavyNames.indexOf(n)>=0});
+var lightPicked=picked.filter(function(n){return heavyNames.indexOf(n)<0});
+var colMax=Math.max(heavyPicked.length,lightPicked.length);
+var tier=colMax>23?" many3":colMax>19?" many2":colMax>15?" many1":"";
+function pickRows(list){
+if(!list.length)return "<p class='none'>なし</p>";
+return list.map(function(n){
 var key=s+"|"+n,isDone=done[key];
-return "<div class='pick"+(isDone?" done":"")+"' data-key='"+esc(key)+"'><span><span class='box'>"+(isDone?"☑":"☐")+"</span> "+esc(n)+"</span><span>"+fmt(total(n,s))+" "+esc(unitOf(n))+"</span></div>"}).join("");
+return "<div class='pick"+(isDone?" done":"")+"' data-key='"+esc(key)+"'><span><span class='box'>"+(isDone?"☑":"☐")+"</span> "+esc(n)+"</span><span class='qty'>"+fmt(total(n,s))+" "+esc(unitOf(n))+"</span></div>"}).join("")}
+var rows="<div class='pick-cols'><div class='pick-col heavy'><h3>重い</h3>"+pickRows(heavyPicked)+"</div><div class='pick-col light'><h3>軽い</h3>"+pickRows(lightPicked)+"</div></div>";
 var remain=picked.filter(function(n){return !done[s+"|"+n]}).length;
 var isOpen=!!openShops[s];
 return "<div class='store"+tier+(isOpen?" open":"")+"'><button type='button' class='store-head' data-shop='"+esc(s)+"'><span class='arrow'>"+(isOpen?"▲":"▼")+"</span><span class='print-only'>ピッキング　</span>"+esc(shopLabel(s))+"<span class='sub2'>"+esc(dates)+"　"+picked.length+"品目"+(remain<picked.length?"　残り"+remain+"品目":"")+"</span></button><div class='store-body'>"+rows+"</div></div>"}).join(""):empty;
