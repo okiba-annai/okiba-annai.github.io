@@ -203,6 +203,10 @@
     transform: translate(-50%, -50%);
   }
   #mapNote { font-size: 16px; color: #555; font-weight: 600; margin-top: 10px; text-align: center; }
+  #outsideMsg {
+    display: none; text-align: center; font-size: 72px; font-weight: 900;
+    color: #b3261e; padding: 56px 8px; line-height: 1.2;
+  }
 </style>
 </head>
 <body>
@@ -255,6 +259,7 @@
         <div id="mapPin"></div>
       </div>
     </div>
+    <div id="outsideMsg">市場外</div>
     <div id="mapNote">赤いピンが置場の場所です</div>
   </div>
 </div>
@@ -450,12 +455,27 @@ var MAP_IMAGES = {
 };
 var mapCurrent = null;
 
+var OUTSIDE_OKIBA = { "8320": true };  // 市場外の置場（2026-12-18本人）
 function openMap(okiba) {
-  var c = OKIBA_COORDS[String(okiba).trim()];
+  var code = String(okiba).trim();
+  if (OUTSIDE_OKIBA[code]) {
+    showMsg("");
+    mapCurrent = null;
+    $("mapTitle").textContent = "置場" + code;
+    $("mapView").style.display = "none";
+    $("outsideMsg").style.display = "block";
+    $("mapNote").textContent = "市場外の置場です";
+    $("mapOverlay").classList.add("open");
+    return;
+  }
+  var c = OKIBA_COORDS[code];
   if (!c) { showMsg("置場" + okiba + "は地図未登録です。"); return; }
   showMsg("");
   mapCurrent = c;
   $("mapTitle").textContent = "置場" + okiba + "（" + c.floor + "階）";
+  $("mapView").style.display = "";
+  $("outsideMsg").style.display = "none";
+  $("mapNote").textContent = "赤いピンが置場の場所です";
   $("mapImg").src = MAP_IMAGES[c.floor];
   $("mapOverlay").classList.add("open");
   positionMap();
