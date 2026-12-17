@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261218g" />
+<meta name="page-version" content="20261218h" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <link rel="manifest" href="manifest.json?v=20261218c" />
@@ -651,27 +651,44 @@ margin: 0 0 18px;
 <p class="history-lead" id="historyLead">この端末で発注した内容が、新しい順に表示されます。タップすると品目と数量が見られます。</p>
 <div id="historyList"></div>
 <button type="button" class="btn-back" id="historyBackBtn">注文フォームに戻る</button>
+<button type="button" class="btn-back" id="historyResetBtn" style="margin-top:14px;color:#b3261e;border-color:#e3b7b3">この端末の発注履歴を消す</button>
 </div>
 </div>
 
 <script>
 // 隠しリセット（?reset=1）: この端末の発注履歴・画面状態・下書きだけを消す。
 // 店情報（seki-shoji-shop-profile）と商品マスタ保存（seki-items-v1）は残す。
+function clearOrderLocalData() {
+  [window.localStorage, window.sessionStorage].forEach(function (ls) {
+    try {
+      ls.removeItem("seki-shoji-order-history");
+      ls.removeItem("seki-shoji-order-view");
+      var keys = [];
+      for (var i = 0; i < ls.length; i++) {
+        var k = ls.key(i);
+        if (k && k.indexOf("seki-shoji-order-draft:") === 0) keys.push(k);
+      }
+      keys.forEach(function (k) { ls.removeItem(k); });
+    } catch (e) {}
+  });
+}
+function showResetBanner() {
+  var b = document.createElement("div");
+  b.id = "resetBanner";
+  b.textContent = "✓ この端末の発注履歴をリセットしました";
+  b.style.cssText = "background:#256b25;color:#fff;font-size:22px;font-weight:800;" +
+    "text-align:center;padding:16px 12px;border-radius:14px;margin:0 0 16px;line-height:1.4";
+  var wrap = document.querySelector(".wrap") || document.body;
+  wrap.insertBefore(b, wrap.firstChild);
+}
 (function () {
   try {
     var u = new URL(window.location.href);
     if (u.searchParams.get("reset") !== "1") return;
-    var ls = window.localStorage;
-    ls.removeItem("seki-shoji-order-history");
-    ls.removeItem("seki-shoji-order-view");
-    var keys = [];
-    for (var i = 0; i < ls.length; i++) {
-      var k = ls.key(i);
-      if (k && k.indexOf("seki-shoji-order-draft:") === 0) keys.push(k);
-    }
-    keys.forEach(function (k) { ls.removeItem(k); });
+    clearOrderLocalData();
     u.searchParams.delete("reset");
     window.history.replaceState(null, "", u.toString());
+    showResetBanner();
   } catch (e) {}
 })();
 // サーバー受け設定：Googleフォームの formResponse URL と質問の entry 番号を入れると、
@@ -1184,6 +1201,16 @@ window.scrollTo(0, 0);
 }
 document.getElementById("historyBtn").addEventListener("click", showHistory);
 document.getElementById("historyBackBtn").addEventListener("click", hideHistory);
+document.getElementById("historyResetBtn").addEventListener("click", function () {
+  if (!window.confirm("この端末の発注履歴と発注済み表示を消しますか？\n店情報は残ります。")) return;
+  clearOrderLocalData();
+  expandedHistoryIds = {};
+  renderHistory();
+  renderOrderedPanel();
+  hideHistory();
+  showResetBanner();
+  window.scrollTo(0, 0);
+});
 
 // 発注済みの表示と、アプリを落としても残る状態（この端末のブラウザ保存）
 function todayISO() {
