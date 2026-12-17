@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>ご注文フォーム（多言語）</title>
@@ -38,8 +38,7 @@
 }
 }
 * { box-sizing: border-box;}
-html { -webkit-text-size-adjust: 100%; touch-action: manipulation;}
-button { touch-action: manipulation; -webkit-tap-highlight-color: transparent;}
+html { -webkit-text-size-adjust: 100%;}
 body {
 margin: 0;
 background: var(--bg);
@@ -154,7 +153,6 @@ font-weight: 400;
 margin-left: 6px;
 }
 input[type="text"],
-input[type="tel"],
 input[type="date"],
 input[type="number"],
 select,
@@ -224,10 +222,12 @@ font-weight: 700;
 line-height: 1;
 cursor: pointer;
 font-family: inherit;
+/* 連打してもダブルタップ拡大にならないようにする（ピンチ拡大はそのまま使える） */
 touch-action: manipulation;
 -webkit-user-select: none;
 user-select: none;
 -webkit-touch-callout: none;
+-webkit-tap-highlight-color: transparent;
 }
 .step-btn.minus { border-radius: 10px 0 0 10px; border-right: none;}
 .step-btn.plus { border-radius: 0 10px 10px 0; border-left: none;}
@@ -271,7 +271,7 @@ margin-bottom: 16px;
 }
 .saved-box.show { display: block;}
 .saved-note {
-margin: 0 0 10px;
+margin: 0;
 font-size: 16px;
 font-weight: 700;
 color: var(--green-dark);
@@ -399,6 +399,119 @@ background: var(--green); color: #fff; font-size: 23px; font-weight: 800;
 font-family: inherit; cursor: pointer; box-shadow: var(--shadow); padding: 14px 12px;
 }
 .btn-add:active { background: var(--green-dark);}
+
+/* 発注履歴 */
+.history-btn {
+width: 100%;
+min-height: 56px;
+border: 2px solid var(--green);
+border-radius: 12px;
+background: var(--surface);
+color: var(--green-dark);
+font-size: 20px;
+font-weight: 800;
+font-family: inherit;
+cursor: pointer;
+margin-bottom: 18px;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+}
+.history-btn:active { background: var(--green-soft);}
+.history-count {
+font-size: 16px;
+font-weight: 800;
+color: #fff;
+background: var(--green);
+border-radius: 999px;
+padding: 2px 12px;
+min-width: 36px;
+text-align: center;
+}
+.history-count.hide { display: none;}
+#historyView { display: none;}
+#historyView.show { display: block;}
+.history-title { font-size: 26px; font-weight: 800; margin: 4px 0 6px;}
+.history-lead { color: var(--ink-soft); font-size: 16px; margin: 0 0 18px;}
+.history-empty {
+background: var(--surface);
+border: 1px solid var(--line);
+border-radius: 14px;
+box-shadow: var(--shadow);
+padding: 28px 16px;
+text-align: center;
+color: var(--ink-soft);
+font-size: 18px;
+margin-bottom: 18px;
+}
+.history-card {
+background: var(--surface);
+border: 2px solid var(--line);
+border-radius: 14px;
+box-shadow: var(--shadow);
+margin-bottom: 14px;
+overflow: hidden;
+}
+.history-card.open { border-color: var(--green);}
+.history-head {
+width: 100%;
+border: none;
+background: none;
+color: var(--ink);
+font-family: inherit;
+text-align: left;
+cursor: pointer;
+padding: 16px;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.history-head:active { background: var(--surface-2);}
+.history-head-main { flex: 1 1 auto; min-width: 0;}
+.history-when { display: block; font-size: 21px; font-weight: 800; line-height: 1.35;}
+.history-sub {
+display: block;
+color: var(--ink-soft);
+font-size: 16px;
+margin-top: 4px;
+word-break: break-word;
+}
+.history-chevron {
+flex: 0 0 auto;
+font-size: 24px;
+font-weight: 800;
+color: var(--green-dark);
+transition: transform 0.15s ease;
+}
+.history-card.open .history-chevron { transform: rotate(180deg);}
+.history-detail {
+display: none;
+border-top: 1px solid var(--line);
+padding: 6px 16px 14px;
+}
+.history-card.open .history-detail { display: block;}
+.btn-back {
+width: 100%; min-height: 64px; border: none; border-radius: 16px;
+background: var(--green); color: #fff; font-size: 22px; font-weight: 800;
+font-family: inherit; cursor: pointer; box-shadow: var(--shadow); padding: 14px 12px;
+}
+.btn-back:active { background: var(--green-dark);}
+.done-saved {
+display: none;
+text-align: center;
+font-weight: 800;
+color: var(--green-dark);
+background: var(--green-soft);
+border-radius: 10px;
+padding: 10px 12px;
+font-size: 17px;
+margin: 0 0 18px;
+}
+.done-saved.show { display: block;}
+@media (prefers-reduced-motion: reduce) {
+.history-chevron { transition: none;}
+}
 </style>
 </head>
 <body>
@@ -409,6 +522,10 @@ font-family: inherit; cursor: pointer; box-shadow: var(--shadow); padding: 14px 
 <button type="button" class="lang-btn" data-lang="en">English</button>
 <button type="button" class="lang-btn" data-lang="ne">नेपाली</button>
 </div>
+
+<button type="button" class="history-btn" id="historyBtn" aria-expanded="false">
+<span id="historyBtnLabel">発注履歴</span><span class="history-count hide" id="historyCount"></span>
+</button>
 
 <h1 id="t-title">関商事 ご注文フォーム</h1>
 <p class="lead" id="t-lead">お店の情報と、注文する品目の数量を入力して、「この注文内容で発注する」を押してください。</p>
@@ -474,6 +591,7 @@ font-family: inherit; cursor: pointer; box-shadow: var(--shadow); padding: 14px 
 <div class="done-check" aria-hidden="true">✓</div>
 <p class="done-title" id="doneTitle">発注を受け付けました</p>
 <p class="done-lead" id="doneLead">メール作成画面が開きます。内容を確認して送信してください。送信が完了すると発注が確定します。</p>
+<p class="done-saved" id="doneSaved"></p>
 </div>
 <section aria-labelledby="h-receipt">
 <h2 id="h-receipt">注文内容の控え</h2>
@@ -482,6 +600,13 @@ font-family: inherit; cursor: pointer; box-shadow: var(--shadow); padding: 14px 
 <div id="receiptNoteWrap"></div>
 </section>
 <button type="button" class="btn-add" id="addBtn">追加する</button>
+</div>
+
+<div id="historyView" aria-live="polite">
+<p class="history-title" id="historyTitle">発注履歴</p>
+<p class="history-lead" id="historyLead">この端末で発注した内容が、新しい順に表示されます。タップすると品目と数量が見られます。</p>
+<div id="historyList"></div>
+<button type="button" class="btn-back" id="historyBackBtn">注文フォームに戻る</button>
 </div>
 </div>
 
@@ -547,29 +672,8 @@ var ITEMS = [
 { ja: "赤パプリカ", en: "Red bell pepper (paprika)", ne: "रातो भेडे खुर्सानी (पाप्रिका)", unit: 0, step: 1},
 { ja: "黄パプリカ", en: "Yellow bell pepper (paprika)", ne: "पहेँलो भेडे खुर्सानी (पाप्रिका)", unit: 0, step: 1},
 { ja: "チンゲン菜", en: "Bok choy", ne: "चिनियाँ साग (बोक चोय)", unit: 5, step: 1}
-];
 
-// 順番ページ（../junban/）で保存した並びを反映する。重い23品目→軽い24品目の順。
-(function () {
-var HEAVY_NAMES = ITEMS.slice(0, 23).map(function (it) { return it.ja; });
-var saved = null;
-try { saved = JSON.parse(window.localStorage.getItem("seki-item-order-v2") || "null"); } catch (e) {}
-if (!saved) return;
-function pick(names, pool) {
-var out = [], seen = {};
-(names || []).forEach(function (n) {
-var hit = pool.filter(function (it) { return it.ja === n; })[0];
-if (hit && !seen[n]) { seen[n] = 1; out.push(hit); }
-});
-pool.forEach(function (it) { if (!seen[it.ja]) out.push(it); });
-return out;
-}
-var heavy = ITEMS.filter(function (it) { return HEAVY_NAMES.indexOf(it.ja) >= 0; });
-var light = ITEMS.filter(function (it) { return HEAVY_NAMES.indexOf(it.ja) < 0; });
-var reordered = pick(saved.heavy, heavy).concat(pick(saved.light, light));
-ITEMS.length = 0;
-reordered.forEach(function (it) { ITEMS.push(it); });
-})();
+];
 
 var STRINGS = {
 ja: {
@@ -578,7 +682,8 @@ lead: "お店の情報と、注文する品目の数量を入力して、「こ�
 shopSection: "お店の情報",
 shop: "店名", company: "会社名", branch: "支店名", required: "必須", optional: "任意",
 date: "納品希望日",
-shopPh: "例：居酒屋 〇〇", companyPh: "例：DIPWAY JAPAN", branchPh: "例：YOK", itemsSection: "品目",
+shopPh: "例：居酒屋 〇〇", companyPh: "例：DIPWAY JAPAN", branchPh: "例：YOK",
+itemsSection: "品目",
 hint: "数量だけ入れてください。単位は品目ごとに固定です。数量が0の品目は注文されません。",
 noteSection: "メモ", noteLabel: "ご要望など", notePh: "例：午前中に納品お願いします",
 previewSection: "注文内容の確認",
@@ -595,6 +700,14 @@ previewEmpty: "入力すると、ここに注文内容が表示されます。",
 qtyLabel: "数量", unitLabel: "単位",
 minusLabel: "数量を減らす", plusLabel: "数量を増やす",
 savedNote: "この端末に保存されています。次回から入力不要です",
+historyBtn: "発注履歴",
+historyTitle: "発注履歴",
+historyLead: "この端末で発注した内容が、新しい順に表示されます。タップすると品目と数量が見られます。",
+historyEmpty: "まだ発注履歴はありません。発注すると、ここに残ります。",
+historyBack: "注文フォームに戻る",
+orderedAt: "発注日時",
+doneSaved: "この発注は「発注履歴」に保存しました。",
+historyItemCount: function (n) { return n + "品目";}
 },
 en: {
 title: "Seki Shoji — Order Form",
@@ -602,7 +715,8 @@ lead: "Enter your shop details and the quantity for each item you want, then tap
 shopSection: "Shop details",
 shop: "Shop name", company: "Company name", branch: "Branch name", required: "Required", optional: "Optional",
 date: "Delivery date",
-shopPh: "e.g. Restaurant ABC", companyPh: "e.g. DIPWAY JAPAN", branchPh: "e.g. YOK", itemsSection: "Items",
+shopPh: "e.g. Restaurant ABC", companyPh: "e.g. DIPWAY JAPAN", branchPh: "e.g. YOK",
+itemsSection: "Items",
 hint: "Enter quantities only — the unit is fixed for each item. Items with quantity 0 will not be ordered.",
 noteSection: "Notes", noteLabel: "Requests, etc.", notePh: "e.g. Morning delivery, please",
 previewSection: "Review your order",
@@ -619,6 +733,14 @@ previewEmpty: "Your order will appear here as you fill in the form.",
 qtyLabel: "Quantity", unitLabel: "Unit",
 minusLabel: "Decrease quantity", plusLabel: "Increase quantity",
 savedNote: "Saved on this device. You won't need to enter it next time.",
+historyBtn: "Order history",
+historyTitle: "Order history",
+historyLead: "Orders placed on this device, newest first. Tap an order to see its items and quantities.",
+historyEmpty: "No orders yet. Orders you place will be kept here.",
+historyBack: "Back to order form",
+orderedAt: "Ordered",
+doneSaved: "This order was saved to your order history.",
+historyItemCount: function (n) { return n + (n === 1 ? " item" : " items");}
 },
 ne: {
 title: "सेकी स्योजी अर्डर फारम",
@@ -626,7 +748,8 @@ lead: "पसलको जानकारी र अर्डर गर्ने
 shopSection: "पसलको जानकारी",
 shop: "पसलको नाम", company: "कम्पनीको नाम", branch: "शाखाको नाम", required: "अनिवार्य", optional: "वैकल्पिक",
 date: "डेलिभरी मिति",
-shopPh: "उदाहरण: रेस्टुरेन्ट ABC", companyPh: "उदाहरण: DIPWAY JAPAN", branchPh: "उदाहरण: YOK", itemsSection: "सामानहरू",
+shopPh: "उदाहरण: रेस्टुरेन्ट ABC", companyPh: "उदाहरण: DIPWAY JAPAN", branchPh: "उदाहरण: YOK",
+itemsSection: "सामानहरू",
 hint: "मात्रा मात्र हाल्नुहोस्। एकाइ प्रत्येक सामानको लागि निश्चित छ। मात्रा 0 भएको सामान अर्डर हुँदैन।",
 noteSection: "नोट", noteLabel: "अनुरोध आदि", notePh: "उदाहरण: बिहान डेलिभरी गर्नुहोस्",
 previewSection: "अर्डर जाँच गर्नुहोस्",
@@ -643,6 +766,14 @@ previewEmpty: "फारम भर्दै जाँदा तपाईंक�
 qtyLabel: "मात्रा", unitLabel: "एकाइ",
 minusLabel: "मात्रा घटाउनुहोस्", plusLabel: "मात्रा बढाउनुहोस्",
 savedNote: "यो उपकरणमा सुरक्षित छ। अर्को पटक हाल्नु पर्दैन।",
+historyBtn: "अर्डर इतिहास",
+historyTitle: "अर्डर इतिहास",
+historyLead: "यो उपकरणबाट गरेको अर्डर नयाँदेखि पुरानो क्रममा देखिन्छ। सामान र मात्रा हेर्न अर्डरमा थिच्नुहोस्।",
+historyEmpty: "अहिलेसम्म कुनै अर्डर छैन। अर्डर गरेपछि यहाँ रहन्छ।",
+historyBack: "अर्डर फारममा फर्कनुहोस्",
+orderedAt: "अर्डर गरेको समय",
+doneSaved: "यो अर्डर अर्डर इतिहासमा सुरक्षित भयो।",
+historyItemCount: function (n) { return n + " सामान";}
 }
 };
 
@@ -677,7 +808,6 @@ return data && typeof data === "object"? data: {};
 return {};
 }
 }
-var SHOP_NAMES={"YOK":"ディップパレス新横浜店","NAK":"ディップパレス中目黒店","OMO":"マザーインディア表参道店","ROP":"ディップパレス六本木店","HIV":"ディップガーデン日比谷店","AZA":"マザーインディア麻布十番店","TAM":"ディップマハル溜池山王店","ARI":"ディップガーデンテラス有明ガーデン店","MIT":"ディップパレス三田店","OKA":"ディップパレス御徒町店","MOT":"マザーインディア半蔵門店","SAW":"サワディー麹町店","4CH":"ディップパレス四谷四丁目店","HON":"ディップマハル四谷本店","KAG":"ディップマハル神楽坂店","KOI":"ディップパレス文京ガーデン店","IID":"ディップパレス飯田橋サクラテラス店","OTE":"マザーインディア大手町店","M":"マザーインディア三越前店","CLO":"マザーズキッチンプラス カメイドクロック店","AKB":"ディップパレス秋葉原UDX店","OOM":"ディップガーデン大宮店"};
 function combinedShopName() {
 var company = document.getElementById("companyName").value.trim();
 var branch = document.getElementById("branchName").value.trim();
@@ -687,8 +817,6 @@ return company || branch || "";
 function updateCompanyBranchDisplay() {
 var el = document.getElementById("companyBranchDisplay");
 var text = combinedShopName();
-var code = document.getElementById("branchName").value.trim().toUpperCase();
-if (SHOP_NAMES[code]) text = code + " " + SHOP_NAMES[code];
 el.textContent = text;
 if (text) el.classList.add("show");
 else el.classList.remove("show");
@@ -717,6 +845,192 @@ lang: currentLang
 } catch (e) { /* 保存できない環境では専用リンクの自動入力だけ使う */}
 updateSavedBox();
 }
+
+// 発注履歴（この端末のブラウザ保存。発注ボタンを押すたびに1件追加する）
+var HISTORY_KEY = "seki-shoji-order-history";
+var HISTORY_MAX = 100;
+var expandedHistoryIds = {};
+var viewBeforeHistory = "form";
+
+function loadHistory() {
+try {
+var raw = window.localStorage.getItem(HISTORY_KEY);
+if (!raw) return [];
+var data = JSON.parse(raw);
+if (!Array.isArray(data)) return [];
+return data.filter(function (entry) {
+return entry && typeof entry === "object" && Array.isArray(entry.items);
+});
+} catch (e) {
+return [];
+}
+}
+function addHistoryEntry(data) {
+var entry = {
+id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 8),
+orderedAt: new Date().toISOString(),
+dateISO: data.dateISO,
+company: data.company,
+branch: data.branch,
+shop: data.shop,
+note: data.note,
+items: data.items.map(function (it) {
+return {
+ja: it.item.ja, en: it.item.en, ne: it.item.ne,
+qty: it.qty, unitIdx: it.unitIdx
+};
+})
+};
+try {
+var history = loadHistory();
+history.unshift(entry);
+if (history.length > HISTORY_MAX) history = history.slice(0, HISTORY_MAX);
+window.localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+expandedHistoryIds = {};
+expandedHistoryIds[entry.id] = true;
+updateHistoryButton();
+return true;
+} catch (e) {
+return false;
+}
+}
+function updateHistoryButton() {
+var countEl = document.getElementById("historyCount");
+var n = loadHistory().length;
+countEl.textContent = String(n);
+if (n > 0) countEl.classList.remove("hide");
+else countEl.classList.add("hide");
+}
+function formatOrderedAt(iso, lang) {
+var d = new Date(iso);
+if (isNaN(d.getTime())) return iso || "";
+var hh = String(d.getHours()).padStart(2, "0");
+var mm = String(d.getMinutes()).padStart(2, "0");
+if (lang === "ja") {
+var week = ["日", "月", "火", "水", "木", "金", "土"][d.getDay()];
+return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + week + "）" + hh + ":" + mm;
+}
+if (lang === "en") {
+return d.toLocaleDateString("en-US", { weekday: "short", year: "numeric", month: "short", day: "numeric" }) +
+", " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+}
+return d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate() + " " + hh + ":" + mm;
+}
+function renderHistory() {
+var S = STRINGS[currentLang];
+var L = PREVIEW_LABELS[currentLang];
+var listEl = document.getElementById("historyList");
+listEl.innerHTML = "";
+var history = loadHistory();
+updateHistoryButton();
+if (history.length === 0) {
+var empty = document.createElement("p");
+empty.className = "history-empty";
+empty.textContent = S.historyEmpty;
+listEl.appendChild(empty);
+return;
+}
+history.forEach(function (entry) {
+var card = document.createElement("div");
+card.className = "history-card" + (expandedHistoryIds[entry.id] ? " open" : "");
+
+var head = document.createElement("button");
+head.type = "button";
+head.className = "history-head";
+head.setAttribute("aria-expanded", expandedHistoryIds[entry.id] ? "true" : "false");
+
+var main = document.createElement("span");
+main.className = "history-head-main";
+var when = document.createElement("span");
+when.className = "history-when";
+when.textContent = formatOrderedAt(entry.orderedAt, currentLang);
+var sub = document.createElement("span");
+sub.className = "history-sub";
+var shopText = (entry.company && entry.branch) ? entry.company + "／" + entry.branch : (entry.shop || "");
+var dateText = formatDate(entry.dateISO, currentLang) || entry.dateISO || "";
+sub.textContent = [shopText, L.date + L.sep + dateText, S.historyItemCount(entry.items.length)]
+.filter(function (part) { return part; }).join("　");
+main.appendChild(when);
+main.appendChild(sub);
+
+var chevron = document.createElement("span");
+chevron.className = "history-chevron";
+chevron.setAttribute("aria-hidden", "true");
+chevron.textContent = "▾";
+
+head.appendChild(main);
+head.appendChild(chevron);
+head.addEventListener("click", function () {
+if (expandedHistoryIds[entry.id]) delete expandedHistoryIds[entry.id];
+else expandedHistoryIds[entry.id] = true;
+card.classList.toggle("open", !!expandedHistoryIds[entry.id]);
+head.setAttribute("aria-expanded", expandedHistoryIds[entry.id] ? "true" : "false");
+});
+card.appendChild(head);
+
+var detail = document.createElement("div");
+detail.className = "history-detail";
+function metaRow(label, value) {
+if (!value) return;
+var row = document.createElement("div"); row.className = "receipt-row";
+var a = document.createElement("span"); a.className = "receipt-label"; a.textContent = label;
+var b = document.createElement("span"); b.className = "receipt-value"; b.textContent = value;
+row.appendChild(a); row.appendChild(b); detail.appendChild(row);
+}
+metaRow(S.orderedAt, formatOrderedAt(entry.orderedAt, currentLang));
+metaRow(L.company, entry.company);
+metaRow(L.branch, entry.branch);
+metaRow(L.shop, entry.shop);
+metaRow(L.date, dateText);
+entry.items.forEach(function (it) {
+var row = document.createElement("div"); row.className = "receipt-item";
+var a = document.createElement("span");
+a.textContent = it[currentLang] || it.ja || "";
+var b = document.createElement("span"); b.className = "receipt-qty";
+var unit = UNITS[it.unitIdx] ? UNITS[it.unitIdx][currentLang] : "";
+b.textContent = String(it.qty) + (currentLang === "ja" ? "" : " ") + unit;
+row.appendChild(a); row.appendChild(b); detail.appendChild(row);
+});
+if (entry.note) {
+var noteRow = document.createElement("div"); noteRow.className = "receipt-row";
+var na = document.createElement("span"); na.className = "receipt-label";
+na.textContent = S.noteSection;
+var nb = document.createElement("span"); nb.className = "receipt-value receipt-note";
+nb.textContent = entry.note;
+noteRow.appendChild(na); noteRow.appendChild(nb); detail.appendChild(noteRow);
+}
+card.appendChild(detail);
+listEl.appendChild(card);
+});
+}
+function showHistory() {
+var historyView = document.getElementById("historyView");
+if (historyView.classList.contains("show")) { hideHistory(); return; }
+viewBeforeHistory =
+document.getElementById("doneView").classList.contains("show") ? "done" : "form";
+var history = loadHistory();
+if (history.length > 0 && Object.keys(expandedHistoryIds).length === 0) {
+expandedHistoryIds[history[0].id] = true;
+}
+renderHistory();
+document.getElementById("formView").style.display = "none";
+document.getElementById("doneView").classList.remove("show");
+historyView.classList.add("show");
+document.getElementById("historyBtn").setAttribute("aria-expanded", "true");
+window.scrollTo(0, 0);
+}
+function hideHistory() {
+document.getElementById("historyView").classList.remove("show");
+document.getElementById("historyBtn").setAttribute("aria-expanded", "false");
+if (viewBeforeHistory === "done" && lastOrder) {
+document.getElementById("doneView").classList.add("show");
+} else {
+document.getElementById("formView").style.display = "";
+}
+window.scrollTo(0, 0);
+}
+document.getElementById("historyBtn").addEventListener("click", showHistory);
+document.getElementById("historyBackBtn").addEventListener("click", hideHistory);
 
 // 納品希望日の初期値＝翌日
 function toISODate(d) {
@@ -794,6 +1108,28 @@ updatePreview();
 }
 minusBtn.addEventListener("click", function () { step(-item.step);});
 plusBtn.addEventListener("click", function () { step(item.step);});
+// ＋／−を連打したときのダブルタップ拡大を防ぐ。
+// 2回目以降の速いタップは拡大を止め、クリックの代わりにここで数量を変える。
+var lastTapEnd = 0;
+function guardRapidTap(btn, delta) {
+var startX = 0, startY = 0, startT = 0;
+btn.addEventListener("touchstart", function (e) {
+var t = e.changedTouches[0];
+startX = t.clientX; startY = t.clientY; startT = Date.now();
+}, { passive: true});
+btn.addEventListener("touchend", function (e) {
+var now = Date.now();
+var t = e.changedTouches[0];
+var moved = Math.abs(t.clientX - startX) > 10 || Math.abs(t.clientY - startY) > 10;
+if (!moved && now - startT < 500 && now - lastTapEnd < 350) {
+e.preventDefault();
+step(delta);
+}
+if (!moved) lastTapEnd = now;
+}, { passive: false});
+}
+guardRapidTap(minusBtn, -item.step);
+guardRapidTap(plusBtn, item.step);
 qtyInput.addEventListener("input", function () { refreshRow(row); updatePreview();});
 qtyInput.addEventListener("change", function () {
 var v = parseFloat(qtyInput.value);
@@ -914,7 +1250,6 @@ el.addEventListener("change", function () { syncShopFromCompanyBranch(); savePro
 });
 document.getElementById("shopName").addEventListener("input", updateCompanyBranchDisplay);
 
-
 // バリデーション
 function validate(data) {
 var errors = [];
@@ -941,8 +1276,13 @@ return false;
 
 // 発注後の画面（控え）
 var lastOrder = null;
+var lastOrderSaved = false;
 function renderDone() {
 if (!lastOrder) return;
+var savedEl = document.getElementById("doneSaved");
+savedEl.textContent = STRINGS[currentLang].doneSaved;
+if (lastOrderSaved) savedEl.classList.add("show");
+else savedEl.classList.remove("show");
 var L = PREVIEW_LABELS[currentLang];
 var meta = document.getElementById("receiptMeta");
 var itemsEl = document.getElementById("receiptItems");
@@ -974,17 +1314,22 @@ b.textContent = lastOrder.note;
 row.appendChild(a); row.appendChild(b); noteWrap.appendChild(row);
 }
 }
-function showDone(data) {
+function showDone(data, savedToHistory) {
 lastOrder = data;
+lastOrderSaved = !!savedToHistory;
 renderDone();
+document.getElementById("historyView").classList.remove("show");
+document.getElementById("historyBtn").setAttribute("aria-expanded", "false");
 document.getElementById("formView").style.display = "none";
 document.getElementById("doneView").classList.add("show");
 window.scrollTo(0, 0);
 }
-// この注文内容で発注する（メール送信→サーバー側で受注一覧へ自動登録。本文は日本語・品目名は日本語、件名の【注文】が取り込みの目印）
+// この注文内容で発注する（既存のメール注文の仕組み。本文は日本語・品目名は日本語）
 document.getElementById("orderBtn").addEventListener("click", function () {
 var data = collect();
 if (!showErrors(validate(data))) return;
+// メール作成画面を開く前に、この端末の発注履歴へ1件追加する
+var savedToHistory = addHistoryEntry(data);
 var dateJP = formatDate(data.dateISO, "ja") || data.dateISO;
 var subjectName = (data.company && data.branch) ? data.company + "／" + data.branch : data.shop;
 var subject = "【注文】" + subjectName + "・納品" + dateJP;
@@ -996,7 +1341,7 @@ link.style.display = "none";
 document.body.appendChild(link);
 link.click();
 document.body.removeChild(link);
-showDone(data);
+showDone(data, savedToHistory);
 });
 // 追加する（数量を0に戻し、店情報は保持してフォームへ戻る）
 document.getElementById("addBtn").addEventListener("click", function () {
@@ -1079,6 +1424,11 @@ document.getElementById("copyBtn").textContent = S.copyBtn;
 copiedNote.textContent = S.copied;
 document.getElementById("t-foot").textContent = S.foot;
 document.getElementById("savedNote").textContent = S.savedNote;
+document.getElementById("historyBtnLabel").textContent = S.historyBtn;
+document.getElementById("historyTitle").textContent = S.historyTitle;
+document.getElementById("historyLead").textContent = S.historyLead;
+document.getElementById("historyBackBtn").textContent = S.historyBack;
+renderHistory();
 
 // 品目名・単位・ボタンの aria-label を切り替え
 var rows = itemList.querySelectorAll(".item");
@@ -1114,11 +1464,11 @@ applyLang(btn.getAttribute("data-lang"));
 });
 });
 
-// 初期表示: 店ごとの専用リンク（shop / lang）を最優先し、
+// 初期表示: 店ごとの専用リンク（company / branch / shop / lang）を最優先し、
 // なければこの端末に保存された店情報を使う
 var savedProfile = loadSavedProfile();
 var params = new URLSearchParams(window.location.search);
-var hasShopParams = params.has("company") || params.has("branch") || params.has("shop") || params.has("lang");
+var hasShopParams = params.has("company") || params.has("branch") || params.has("shop") || params.has("contact") || params.has("phone") || params.has("lang");
 document.getElementById("companyName").value =
 params.has("company")? (params.get("company") || "").trim(): (savedProfile.company || "");
 document.getElementById("branchName").value =
@@ -1132,7 +1482,7 @@ var initialLang = isValidLang(params.get("lang"))? params.get("lang"):
 if (hasShopParams) {
 try {
 var cleanParams = new URLSearchParams(window.location.search);
-["company", "branch", "shop", "lang"].forEach(function (key) { cleanParams.delete(key);});
+["company", "branch", "shop", "contact", "phone", "lang"].forEach(function (key) { cleanParams.delete(key);});
 var cleanQuery = cleanParams.toString();
 window.history.replaceState(null, "",
 window.location.pathname + (cleanQuery? "?" + cleanQuery: "") + window.location.hash);
@@ -1140,21 +1490,6 @@ window.location.pathname + (cleanQuery? "?" + cleanQuery: "") + window.location.
 }
 applyLang(initialLang);
 updatePreview();
-/* ＋／−連打で画面が拡大しないようにする（iPhone Safariのダブルタップ拡大防止） */
-document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
-document.addEventListener("dblclick", function (e) {
-if (e.target.closest && e.target.closest("button")) { e.preventDefault();}
-}, { passive: false });
-var lastTouchEnd = 0;
-document.addEventListener("touchend", function (e) {
-var now = Date.now();
-var stepBtn = e.target.closest ? e.target.closest(".step-btn") : null;
-if (now - lastTouchEnd <= 350 && stepBtn) {
-e.preventDefault();
-stepBtn.click();
-}
-lastTouchEnd = now;
-}, { passive: false });
 </script>
 </body>
 </html>
