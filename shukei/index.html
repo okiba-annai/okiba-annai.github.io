@@ -392,7 +392,7 @@ parse(text).forEach(function(o){
 if(c[idxShop]&&c[idxShop].v&&(!o.shop||o.shop==="店名なし"))o.shop=String(c[idxShop].v);
 var dn=deliveryNum(o.date);
 if(dn&&dn<today)return; // 納品日が過ぎた発注は自動で消える
-var nm=text.match(/■備考\s*\n([\s\S]+)$/);if(nm)o.note=nm[1].trim();
+var nm=text.match(/■(?:メモ|備考)\s*\n([\s\S]+)$/);if(nm)o.note=nm[1].trim();
 out.push(o);});
 });
 return out.filter(function(o){return !isSampleOrder(o)});
