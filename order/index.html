@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261217j" />
+<meta name="page-version" content="20261217l" />
 <link rel="icon" href="data:," />
 <title>ご注文フォーム（多言語）</title>
 <style>
@@ -530,28 +530,15 @@ margin: 0 0 18px;
 </button>
 
 <h1 id="t-title">関商事 ご注文フォーム</h1>
-<p class="lead" id="t-lead">お店の情報と、注文する品目の数量を入力して、「この注文内容で発注する」を押してください。</p>
+<p class="lead" id="t-lead">注文する品目の数量を入力して、「この注文内容で発注する」を押してください。</p>
 <p class="company-branch" id="companyBranchDisplay" aria-live="polite"></p>
 
 <div id="formView">
 
-<section aria-labelledby="h-shop">
-<h2 id="h-shop">お店の情報</h2>
-<label class="field">
-<span class="label-text"><span id="t-company">会社名</span><span class="opt" id="t-opt-company">任意</span></span>
-<input type="text" id="companyName" autocomplete="organization" />
-</label>
-<label class="field">
-<span class="label-text"><span id="t-branch">支店名</span><span class="opt" id="t-opt-branch">任意</span></span>
-<input type="text" id="branchName" autocomplete="off" />
-</label>
-<label class="field">
-<span class="label-text"><span id="t-shop">店名</span><span class="req" id="t-req">必須</span></span>
-<input type="text" id="shopName" autocomplete="organization" />
-</label>
-<div class="saved-box" id="savedBox">
-<p class="saved-note" id="savedNote">この端末に保存されています。次回から入力不要です</p>
-</div>
+<section>
+<input type="hidden" id="companyName" />
+<input type="hidden" id="branchName" />
+<input type="hidden" id="shopName" />
 <label class="field">
 <span class="label-text" id="t-date">納品希望日</span>
 <input type="date" id="deliveryDate" />
@@ -699,8 +686,7 @@ var ITEMS = [
 var STRINGS = {
 ja: {
 title: "関商事 ご注文フォーム",
-lead: "お店の情報と、注文する品目の数量を入力して、「この注文内容で発注する」を押してください。",
-shopSection: "お店の情報",
+lead: "注文する品目の数量を入力して、「この注文内容で発注する」を押してください。",
 shop: "店名", company: "会社名", branch: "支店名", required: "必須", optional: "任意",
 date: "納品希望日",
 shopPh: "例：居酒屋 〇〇", companyPh: "例：DIPWAY JAPAN", branchPh: "例：YOK",
@@ -722,7 +708,6 @@ errItems: "品目を1つ以上選んでください（数量を入れてくだ�
 previewEmpty: "入力すると、ここに注文内容が表示されます。",
 qtyLabel: "数量", unitLabel: "単位",
 minusLabel: "数量を減らす", plusLabel: "数量を増やす",
-savedNote: "この端末に保存されています。次回から入力不要です",
 historyBtn: "発注履歴",
 historyTitle: "発注履歴",
 historyLead: "この端末で発注した内容が、新しい順に表示されます。タップすると品目と数量が見られます。",
@@ -734,8 +719,7 @@ historyItemCount: function (n) { return n + "品目";}
 },
 en: {
 title: "Seki Shoji — Order Form",
-lead: "Enter your shop details and the quantity for each item you want, then tap “Place this order”.",
-shopSection: "Shop details",
+lead: "Enter the quantity for each item you want, then tap “Place this order”.",
 shop: "Shop name", company: "Company name", branch: "Branch name", required: "Required", optional: "Optional",
 date: "Delivery date",
 shopPh: "e.g. Restaurant ABC", companyPh: "e.g. DIPWAY JAPAN", branchPh: "e.g. YOK",
@@ -757,7 +741,6 @@ errItems: "Please select at least one item (enter a quantity).",
 previewEmpty: "Your order will appear here as you fill in the form.",
 qtyLabel: "Quantity", unitLabel: "Unit",
 minusLabel: "Decrease quantity", plusLabel: "Increase quantity",
-savedNote: "Saved on this device. You won't need to enter it next time.",
 historyBtn: "Order history",
 historyTitle: "Order history",
 historyLead: "Orders placed on this device, newest first. Tap an order to see its items and quantities.",
@@ -769,8 +752,7 @@ historyItemCount: function (n) { return n + (n === 1 ? " item" : " items");}
 },
 ne: {
 title: "सेकी स्योजी अर्डर फारम",
-lead: "पसलको जानकारी र अर्डर गर्ने सामानको मात्रा हालेर “यो अर्डर पठाउनुहोस्” थिच्नुहोस्।",
-shopSection: "पसलको जानकारी",
+lead: "अर्डर गर्ने सामानको मात्रा हालेर “यो अर्डर पठाउनुहोस्” थिच्नुहोस्।",
 shop: "पसलको नाम", company: "कम्पनीको नाम", branch: "शाखाको नाम", required: "अनिवार्य", optional: "वैकल्पिक",
 date: "डेलिभरी मिति",
 shopPh: "उदाहरण: रेस्टुरेन्ट ABC", companyPh: "उदाहरण: DIPWAY JAPAN", branchPh: "उदाहरण: YOK",
@@ -792,7 +774,6 @@ errItems: "कृपया कम्तीमा एउटा सामान �
 previewEmpty: "फारम भर्दै जाँदा तपाईंको अर्डर यहाँ देखिन्छ।",
 qtyLabel: "मात्रा", unitLabel: "एकाइ",
 minusLabel: "मात्रा घटाउनुहोस्", plusLabel: "मात्रा बढाउनुहोस्",
-savedNote: "यो उपकरणमा सुरक्षित छ। अर्को पटक हाल्नु पर्दैन।",
 historyBtn: "अर्डर इतिहास",
 historyTitle: "अर्डर इतिहास",
 historyLead: "यो उपकरणबाट गरेको अर्डर नयाँदेखि पुरानो क्रममा देखिन्छ। सामान र मात्रा हेर्न अर्डरमा थिच्नुहोस्।",
@@ -818,7 +799,6 @@ var previewEl = document.getElementById("preview");
 var errorBox = document.getElementById("errorBox");
 var copiedNote = document.getElementById("copiedNote");
 var selectedCountEl = document.getElementById("selectedCount");
-var savedBox = document.getElementById("savedBox");
 
 var STORAGE_KEY = "seki-shoji-shop-profile";
 
@@ -853,14 +833,7 @@ var combined = combinedShopName();
 if (combined) document.getElementById("shopName").value = combined;
 updateCompanyBranchDisplay();
 }
-function updateSavedBox() {
-var hasShopInfo =
-document.getElementById("companyName").value.trim() !== "" ||
-document.getElementById("branchName").value.trim() !== "" ||
-document.getElementById("shopName").value.trim() !== "";
-if (hasShopInfo) savedBox.classList.add("show");
-else savedBox.classList.remove("show");
-}
+function updateSavedBox() {}
 function saveProfile() {
 try {
 window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -1414,15 +1387,8 @@ document.title = lang === "ja"? "ご注文フォーム（多言語）": S.title;
 
 document.getElementById("t-title").textContent = S.title;
 document.getElementById("t-lead").textContent = S.lead;
-document.getElementById("h-shop").textContent = S.shopSection;
-document.getElementById("t-company").textContent = S.company;
-document.getElementById("t-branch").textContent = S.branch;
-document.getElementById("t-opt-company").textContent = S.optional;
-document.getElementById("t-opt-branch").textContent = S.optional;
 document.getElementById("companyName").placeholder = S.companyPh;
 document.getElementById("branchName").placeholder = S.branchPh;
-document.getElementById("t-shop").textContent = S.shop;
-document.getElementById("t-req").textContent = S.required;
 document.getElementById("t-date").textContent = S.date;
 document.getElementById("t-opt3").textContent = S.optional;
 document.getElementById("shopName").placeholder = S.shopPh;
@@ -1441,7 +1407,6 @@ if (document.getElementById("doneView").classList.contains("show")) renderDone()
 document.getElementById("copyBtn").textContent = S.copyBtn;
 copiedNote.textContent = S.copied;
 document.getElementById("t-foot").textContent = serverReady() ? S.footServer : S.foot;
-document.getElementById("savedNote").textContent = S.savedNote;
 document.getElementById("historyBtnLabel").textContent = S.historyBtn;
 document.getElementById("historyTitle").textContent = S.historyTitle;
 document.getElementById("historyLead").textContent = S.historyLead;
