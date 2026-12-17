@@ -24,16 +24,23 @@ td.n,th.n{text-align:right;font-weight:bold;white-space:nowrap}
 .pick{display:flex;justify-content:space-between;gap:12px;font-size:28px;font-weight:bold;padding:14px 8px;border-top:2px solid #ccc;cursor:pointer}
 .pick.done{color:#888;text-decoration:line-through;background:#f2f2f2}.pick.box{flex:none}
 .date{font-size:22px;font-weight:bold;margin:0 0 10px}
-.print-title{display:none}
+.print-title{display:none}.print-only{display:none}
 button.print-all{background:#7a1f1f;color:#fff;border-color:#7a1f1f}
 @media print{
 @page{size:A4;margin:10mm}
 @page wide{size:A4 landscape;margin:8mm}
 #panel-matrix{page:wide}
-body{padding:0}h1{font-size:24px}.sub,textarea,.row,.tabs,.no-print{display:none!important}
+body{padding:0}h1,.date,.sub,textarea,.row,.tabs,.no-print{display:none!important}
+.print-only{display:inline}
+#panel-pick .print-title{display:none}
 .panel{border:none;padding:0}.hidden{display:none!important}
 th,td{font-size:15px;padding:4px}.matrix th,.matrix td{font-size:11px;padding:3px 2px}
-.matrix th.shop{height:190px}.store{break-inside:avoid;border:2px solid #111}
+.matrix th.shop{height:190px}.store{break-inside:avoid;border:2px solid #111;margin:0;page-break-after:always;break-after:page}
+.store:last-child{page-break-after:auto;break-after:auto}
+.store.many1 .pick{font-size:16px;padding:5px 4px}
+.store.many2 .pick{font-size:14px;padding:3.5px 4px}
+.store.many3 .pick{font-size:12.5px;padding:2.5px 4px}
+.store.many3 h2{font-size:19px}
 .store h2{font-size:22px}.pick{font-size:19px;padding:7px 4px}
 .agg-cols{columns:2;column-gap:24px}.agg-cols table{break-inside:avoid}
 .print-title{display:block;font-size:24px;margin:0 0 10px}
@@ -126,10 +133,12 @@ names.map(function(n){return "<tr><td>"+esc(n)+"</td>"+sh.map(function(s){var v=
 document.getElementById("panel-pick").innerHTML=orders.length?'<h2 class="print-title">ピッキング</h2>'+sh.map(function(s){
 var os=orders.filter(function(o){return o.shop===s});
 var dates=os.map(function(o){return o.date}).filter(Boolean).join("、");
-var rows=names.filter(function(n){return total(n,s)>0}).map(function(n){
+var picked=names.filter(function(n){return total(n,s)>0});
+var tier=picked.length>40?" many3":picked.length>30?" many2":picked.length>20?" many1":"";
+var rows=picked.map(function(n){
 var key=s+"|"+n,isDone=done[key];
 return "<div class='pick"+(isDone?" done":"")+"' data-key='"+esc(key)+"'><span><span class='box'>"+(isDone?"☑":"☐")+"</span> "+esc(n)+"</span><span>"+fmt(total(n,s))+" "+esc(unitOf(n))+"</span></div>"}).join("");
-return "<div class='store'><h2>"+esc(shopLabel(s))+"</h2><div class='meta'>"+esc(dates)+"</div>"+rows+"</div>"}).join(""):empty;
+return "<div class='store"+tier+"'><h2><span class='print-only'>ピッキング　</span>"+esc(shopLabel(s))+"</h2><div class='meta'>"+esc(dates)+"</div>"+rows+"</div>"}).join(""):empty;
 document.querySelectorAll(".pick").forEach(function(el){el.addEventListener("click",function(){
 var k=el.getAttribute("data-key");done[k]=!done[k];
 try{localStorage.setItem("seki-shukei-done",JSON.stringify(done))}catch(e){}render();})});
