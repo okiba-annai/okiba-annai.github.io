@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219sougou1";
+var PAGE_VERSION="20261219nounit1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -183,7 +183,7 @@ function render(){
       +`<td class="kei">${fmt(kei)}</td>`
       +matrixCodes.slice(9).map(c=>`<td>${fmt((perStore[c]||{})[it.ja])}</td>`).join("");
     const sep=idx===heavy.length?' class="sep"':"";
-    return `<tr${sep}><td class="nm">${esc(it.ja)} <span class="unit">${esc(it.unit)}</span></td><td class="sougoukei">${fmt(kei)}</td>${cells}</tr>`;
+    return `<tr${sep}><td class="nm">${esc(it.ja)}</td><td class="sougoukei">${fmt(kei)}</td>${cells}</tr>`;
   }).join("");
   html+=`<section class="sheet ichiran"><h2>一覧　納品日 ${dateLabel(curDate)}${mode==="dummy"?"（見本）":""}</h2><table><tr><th class="nm"></th><th class="sougoukei">総<br>合<br>計</th>${head}</tr>${rows}</table></section>`;
   html+=memoSheet();
