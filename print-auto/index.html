@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>紙ベース印刷（商品合計・メモ・一覧・メモ・ピッキング）</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;background:#eee;color:#000;margin:0}
+.controls{padding:16px;background:#fff}
+.controls h1{font-size:30px;margin:0 0 8px}
+.controls p{font-size:20px;line-height:1.5;margin:6px 0}
+.controls .row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.controls button{font-size:24px;padding:16px 20px;border:2px solid #000;border-radius:14px;background:#fff}
+.controls button.primary{background:#000;color:#fff}
+.controls button.on{outline:4px solid #888}
+.controls select{font-size:24px;padding:14px;border:2px solid #000;border-radius:14px;background:#fff}
+.sheet{background:#fff;width:210mm;min-height:296mm;margin:12px auto;padding:8mm;page-break-after:always;overflow:hidden}
+.sheet:last-child{page-break-after:auto}
+/* 商品合計 */
+.goukei h2{text-align:center;font-size:17pt;font-weight:normal;margin:2mm 0 1mm}
+.goukei .date{text-align:right;font-size:11pt}
+.goukei .cols{display:flex;gap:10mm;margin-top:4mm}
+.goukei .col{flex:1}
+.goukei .line{display:flex;align-items:baseline;font-size:12.5pt;line-height:1.85}
+.goukei .nm{width:38mm}
+.goukei .qt{width:20mm;text-align:right}
+.goukei .un{width:14mm;font-size:10.5pt;padding-left:1mm}
+.goukei .shiwake{text-align:right;font-size:12.5pt;margin-top:6mm}
+/* 店舗別メモ */
+.memolist h2{font-size:16pt;font-weight:normal;margin:0 0 1mm}
+.memolist .date{text-align:right;font-size:11pt;margin-bottom:3mm}
+.memolist .mline{display:flex;align-items:baseline;border-bottom:0.4pt dotted #000;padding:1.6mm 0;font-size:13pt;line-height:1.45}
+.memolist .mcode{width:16mm;font-size:15pt}
+.memolist .mname{width:62mm;font-size:11pt}
+.memolist .mnote{flex:1;white-space:pre-wrap}
+.memolist .none{font-size:14pt;padding:6mm 0}
+/* 一覧 */
+.ichiran h2{font-size:14pt;font-weight:normal;margin:0 0 2mm}
+.ichiran table{border-collapse:collapse;width:100%;table-layout:fixed}
+.ichiran th,.ichiran td{border:0.4pt dotted #000;font-size:8.5pt;text-align:center;padding:0.55mm 0;line-height:1.25}
+.ichiran th{font-weight:normal;font-size:8pt;word-break:break-all}
+.ichiran td.nm,.ichiran th.nm{text-align:left;width:30mm;font-size:9pt;padding-left:1mm}
+.ichiran td.kei,.ichiran th.kei{width:10mm}
+.ichiran .unit{font-size:7pt;color:#444}
+.ichiran tr.sep td{border-top:0.8pt solid #000}
+/* ピッキング */
+.picking .head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:0.6pt solid #000;padding-bottom:2mm}
+.picking .code{font-size:30pt;line-height:1}
+.picking .sname{font-size:15pt;margin-top:1mm}
+.picking .meta{text-align:right;font-size:11pt;line-height:1.5}
+.picking .cols{display:flex;gap:8mm;margin-top:3mm}
+.picking .col{flex:1}
+.picking .col h3{font-size:12pt;font-weight:normal;margin:0 0 1mm;border-bottom:0.4pt dotted #000}
+.picking .line{display:flex;align-items:center;font-size:11.5pt;line-height:1.72}
+.picking .cb{width:6mm}
+.picking .nm{flex:1}
+.picking .qt{width:13mm;text-align:center;border:0.4pt dotted #000;line-height:1.35}
+.picking .un{width:13mm;font-size:10pt;padding-left:1mm}
+.picking .none{color:#999}
+.picking .none .qt{border-color:#bbb}
+.picking .memo{margin-top:4mm;border:0.6pt solid #000;padding:2mm 3mm;font-size:11pt}
+.picking .memo .shopmemo{min-height:12mm;border-bottom:0.4pt dotted #000;padding-bottom:2mm}
+.picking .memo .ordermemo{min-height:14mm;padding-top:2mm}
+@media print{
+  body{background:#fff}
+  .controls{display:none}
+  .sheet{margin:0;width:auto;min-height:auto;padding:0}
+  body.only-goukei .sheet:not(.goukei):not(.memolist),
+  body.only-ichiran .sheet:not(.ichiran):not(.memolist),
+  body.only-memo .sheet:not(.memolist),
+  body.only-picking .sheet:not(.picking){display:none}
+}
+@page{size:A4 portrait;margin:8mm}
+</style></head>
+<body>
+<div class="controls">
+  <h1>紙ベース印刷</h1>
+  <p>商品合計・一覧・ピッキングをA4で印刷します。全部まとめて印刷すると、商品合計→メモ→一覧→メモ→ピッキング（全店）の順に出ます。店舗別メモは商品合計と一覧の両方に1枚ずつ付きます。PDFにしたい時は印刷画面でピンチ／共有からPDF保存してください。</p>
+  <div class="row">
+    <button id="btnReal" class="on">実データ</button>
+    <button id="btnDummy">見本（ダミー）</button>
+    <select id="dateSel"></select>
+  </div>
+  <div class="row">
+    <button class="primary" onclick="printMode('')">全部まとめて印刷</button>
+    <button onclick="printMode('only-goukei')">商品合計＋メモ</button>
+    <button onclick="printMode('only-ichiran')">一覧＋メモ</button>
+    <button onclick="printMode('only-memo')">メモだけ</button>
+    <button onclick="printMode('only-picking')">ピッキングだけ</button>
+  </div>
+  <p id="status"></p>
+</div>
+<div id="pages"></div>
+<script>
+const MATRIX_CODES=["YOK","NAK","OMO","ROP","HIV","AZA","TAM","ARI","MIT","OKA","MOT","SAW","4CH","HON","KAG","KOI","IID","OTE","M","CLO","UDX"];
+let ITEMS=[],STORES=[],ORDERS=[],mode="real",curDate="";
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fmt(q){return q==null||q===0?"":(Math.round(q*100)/100).toString()}
+function codeOf(shop){const m=String(shop).match(/／([A-Za-z0-9]+)\s/);let c=m?m[1]:"";if(c==="AKB")c="UDX";return c}
+function storeOf(code){return STORES.find(s=>s.code===code||(code==="UDX"&&s.code==="AKB"))||{code,name:"",phone:""}}
+function aggregate(orders){
+  const perStore={},totals={},notes={};
+  for(const o of orders){
+    const c=codeOf(o.shop); if(!c)continue;
+    perStore[c]=perStore[c]||{};
+    if(o.note)notes[c]=(notes[c]?notes[c]+"\n":"")+o.note;
+    for(const it of o.items||[]){
+      perStore[c][it.name]=(perStore[c][it.name]||0)+Number(it.qty||0);
+      totals[it.name]=(totals[it.name]||0)+Number(it.qty||0);
+    }
+  }
+  return{perStore,totals,notes};
+}
+function dummyOrders(date){
+  const codes=[...MATRIX_CODES,"OOM"];const orders=[];
+  codes.forEach((c,si)=>{
+    const items=[];
+    const missing=2+(si%6); // 各店41〜46品目（ほぼフル）
+    ITEMS.forEach((it,ii)=>{
+      if((ii*13+si*17)%ITEMS.length>=missing){const mult=1+(si*7+ii*11)%10;items.push({name:it.ja,qty:Math.round(it.step*mult*100)/100,unit:it.unit})}
+    });
+    const st=storeOf(c);
+    const dummyNotes=["スペアミントは一番上へ","キャベツは大きめ希望","レタスは傷みのないものを","アボカドは固めで","大葉はパックのまま","トマトは赤いものを","きゅうりは太め希望","バナナは青めで","なすは張りのあるものを","ほうれん草は葉が厚いものを","レモンは大きめ希望","香菜は根付きで","ピーマンは肉厚なものを","大根はまっすぐなものを","水菜はシャキッとしたものを","にらは太め希望","プチトマトは甘いものを","セロリーは香りの強いものを","りんごは蜜入りのものを","サニーレタスは色の濃いものを","ブロッコリーは締まったものを","かぼちゃは重いものを"];
+    orders.push({shop:"DIPWAY JAPAN／"+(c==="UDX"?"AKB":c)+" "+st.name,date,items,note:"【見本メモ】"+(dummyNotes[si]||"")});
+  });
+  return orders;
+}
+function dateLabel(d){if(!d)return"";const dt=new Date(d+"T00:00:00");const w="日月火水木金土"[dt.getDay()];return (dt.getMonth()+1)+"月"+dt.getDate()+"日（"+w+"）"}
+function render(){
+  const orders=mode==="dummy"?dummyOrders(curDate):ORDERS.filter(o=>o.date===curDate);
+  const{perStore,totals,notes}=aggregate(orders);
+  const heavy=ITEMS.filter(i=>i.heavy),light=ITEMS.filter(i=>!i.heavy);
+  let html="";
+  // 商品合計
+  const gline=it=>`<div class="line"><span class="nm">${esc(it.ja)}</span><span class="qt">${fmt(totals[it.ja])}</span><span class="un">${totals[it.ja]?esc(it.unit):""}</span></div>`;
+  html+=`<section class="sheet goukei"><h2>DIPWAY JAPAN 殿</h2><div class="date">納品日 ${dateLabel(curDate)}${mode==="dummy"?"（見本）":""}</div>
+  <div class="cols"><div class="col">${heavy.map(gline).join("")}</div><div class="col">${light.map(gline).join("")}<div class="shiwake">仕分け作業　1,000</div></div></div></section>`;
+  // 店舗別メモ（商品合計と一覧の両方に1枚ずつ）
+  const memoCodes=[...MATRIX_CODES,"OOM"].filter(c=>notes[c]);
+  const memoSheet=()=>`<section class="sheet memolist"><h2>店舗別メモ</h2><div class="date">納品日 ${dateLabel(curDate)}${mode==="dummy"?"（見本）":""}</div>${
+    memoCodes.length?memoCodes.map(c=>{const st=storeOf(c);return `<div class="mline"><span class="mcode">${esc(c)}</span><span class="mname">${esc(st.name)}</span><span class="mnote">${esc(notes[c])}</span></div>`}).join("")
+    :`<div class="none">メモなし</div>`}</section>`;
+  html+=memoSheet();
+  // 一覧
+  const matrixCodes=[...MATRIX_CODES,...(perStore.OOM?["OOM"]:[])]; // OOM発注がある日だけ列を足し、計を商品合計と一致させる
+  const head=matrixCodes.slice(0,9).map(c=>`<th>${c.split("").join("<br>")}</th>`).join("")+`<th class="kei">計</th>`+matrixCodes.slice(9).map(c=>`<th>${c.split("").join("<br>")}</th>`).join("");
+  const rows=ITEMS.map((it,idx)=>{
+    const kei=matrixCodes.reduce((a,c)=>a+((perStore[c]||{})[it.ja]||0),0);
+    const cells=matrixCodes.slice(0,9).map(c=>`<td>${fmt((perStore[c]||{})[it.ja])}</td>`).join("")
+      +`<td class="kei">${fmt(kei)}</td>`
+      +matrixCodes.slice(9).map(c=>`<td>${fmt((perStore[c]||{})[it.ja])}</td>`).join("");
+    const sep=idx===heavy.length?' class="sep"':"";
+    return `<tr${sep}><td class="nm">${esc(it.ja)} <span class="unit">${esc(it.unit)}</span></td>${cells}</tr>`;
+  }).join("");
+  html+=`<section class="sheet ichiran"><h2>一覧　納品日 ${dateLabel(curDate)}${mode==="dummy"?"（見本）":""}</h2><table><tr><th class="nm"></th>${head}</tr>${rows}</table></section>`;
+  html+=memoSheet();
+  // ピッキング（発注のある店）
+  const codes=[...MATRIX_CODES,"OOM"].filter(c=>perStore[c]&&Object.keys(perStore[c]).length);
+  for(const c of codes){
+    const st=storeOf(c);
+    const pline=it=>{const q=(perStore[c]||{})[it.ja];return `<div class="line${q?"":" none"}"><span class="cb">□</span><span class="nm">${esc(it.ja)}</span><span class="qt">${fmt(q)||"－"}</span><span class="un">${esc(it.unit)}</span></div>`};
+    html+=`<section class="sheet picking"><div class="head"><div><div class="code">${esc(c)}</div><div class="sname">${esc(st.name)}</div></div>
+    <div class="meta">DIPWAY JAPAN　TEL ${esc(st.phone)}<br>納品日 ${dateLabel(curDate)}${mode==="dummy"?"（見本）":""}</div></div>
+    <div class="cols"><div class="col"><h3>重い</h3>${heavy.map(pline).join("")}</div><div class="col"><h3>軽い</h3>${light.map(pline).join("")}</div></div>
+    <div class="memo"><div class="shopmemo">店舗からのメモ<br>${esc(notes[c]||"")}</div><div class="ordermemo">メモ発注欄</div></div></section>`;
+  }
+  document.getElementById("pages").innerHTML=html;
+  document.getElementById("status").textContent=(mode==="dummy"?"見本ダミー":"実データ")+"："+orders.length+"件の発注、ピッキング"+codes.length+"店分";
+  window.__agg={perStore,totals};
+}
+function printMode(cls){document.body.className=cls;window.print()}
+// 試作：シート直接読み＋リセット用カットオフ（../shukei-auto/reset.json）
+async function loadOrdersAuto(){
+  const cfg=await fetch("../shukei-auto/reset.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json());
+  const cutoff=Date.parse(cfg.cutoff);
+  const txt=await fetch("https://docs.google.com/spreadsheets/d/1R5N5Zxt70Ytz3PGmWEJ18CeDyofHusXiB30SBZQXeaY/gviz/tq?tqx=out:json&headers=1&_="+Date.now()).then(r=>r.text());
+  const data=JSON.parse(txt.slice(txt.indexOf("{"),txt.lastIndexOf("}")+1));
+  const rows=(data.table&&data.table.rows)||[];const out=[];
+  const today=new Date(Date.now()+9*3600*1000);const tnum=today.getUTCFullYear()*10000+(today.getUTCMonth()+1)*100+today.getUTCDate();
+  for(const row of rows){const c=row.c||[];const text=c[1]&&c[1].v?String(c[1].v):"";if(!text)continue;
+    let ts=0;const tv=c[0]&&c[0].v;const m=typeof tv==="string"&&tv.match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?\)/);
+    if(m)ts=Date.UTC(+m[1],+m[2],+m[3],+(m[4]||0)-9,+(m[5]||0),+(m[6]||0));
+    if(ts&&ts<=cutoff)continue;
+    const shop=(text.match(/店名：(.+)/)||[])[1]||(c[2]&&c[2].v)||"店名なし";
+    const dm=text.match(/納品希望日：(\d{4})年(\d{1,2})月(\d{1,2})日/);if(!dm)continue;
+    const date=dm[1]+"-"+String(dm[2]).padStart(2,"0")+"-"+String(dm[3]).padStart(2,"0");
+    if(+dm[1]*10000+ +dm[2]*100+ +dm[3]<tnum)continue;
+    const items=[];for(const line of text.split("\n")){const im=line.match(/^\s*\d+[.．]\s*(.+?)[　\s—-]+(\d+(?:\.\d+)?)\s*(個|kg|本|ケース|袋|パック)?\s*$/);
+      if(im)items.push({name:im[1].trim()==="万能ねぎ"?"小ねぎ":im[1].trim(),qty:parseFloat(im[2]),unit:im[3]||""});}
+    const nm=text.match(/■(?:メモ|備考)\s*\n([\s\S]+)$/);
+    if(items.length)out.push({shop:shop.trim(),date,items,note:nm?nm[1].trim():""});}
+  return {orders:out};
+}
+async function load(){
+  const [items,stores,orders]=await Promise.all([
+    fetch("../items.json").then(r=>r.json()),
+    fetch("../dipway-stores.json").then(r=>r.json()),
+    loadOrdersAuto().catch(()=>fetch("../shukei/orders.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>({orders:[]})))
+  ]);
+  ITEMS=items.items;STORES=stores.stores;ORDERS=orders.orders||[];
+  const dates=[...new Set(ORDERS.map(o=>o.date))].sort();
+  const today=new Date();const t=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+  if(!dates.includes(t))dates.push(t);
+  curDate=dates.filter(d=>d>=t)[0]||dates[dates.length-1]||t;
+  const sel=document.getElementById("dateSel");
+  sel.innerHTML=dates.map(d=>`<option value="${d}"${d===curDate?" selected":""}>${dateLabel(d)}</option>`).join("");
+  sel.onchange=()=>{curDate=sel.value;render()};
+  if(!ORDERS.some(o=>o.date===curDate)){mode="dummy";document.getElementById("btnDummy").classList.add("on");document.getElementById("btnReal").classList.remove("on")}
+  render();
+}
+document.getElementById("btnReal").onclick=()=>{mode="real";btnReal.classList.add("on");btnDummy.classList.remove("on");render()};
+document.getElementById("btnDummy").onclick=()=>{mode="dummy";btnDummy.classList.add("on");btnReal.classList.remove("on");render()};
+load();
+</script></body></html>

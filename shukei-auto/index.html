@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>発注 集計表</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="集計">
+<meta name="theme-color" content="#111111">
+<style>
+*{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans",sans-serif;background:#fff;color:#111;margin:0;padding:10px 2px}
+h1{font-size:34px;margin:0 0 6px}.sub{font-size:20px;color:#333;margin:0 0 14px;line-height:1.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+button{font-size:24px;font-weight:bold;padding:16px 20px;border:3px solid #111;border-radius:14px;background:#f7f7f2;color:#111;touch-action:manipulation}
+button.primary{background:#111;color:#fff}button.print{background:#0a6b2d;color:#fff;border-color:#0a6b2d}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 0}.tab{font-size:24px;padding:16px 4px;border-radius:14px;background:#eee}
+.tab.on{background:#111;color:#fff}
+.panel{border:3px solid #111;border-radius:14px;padding:8px 2px;min-height:200px;margin-top:10px}
+.hidden{display:none}.empty{font-size:26px;font-weight:bold;padding:30px 0;text-align:center}
+table{border-collapse:collapse;width:100%}th,td{border:1.5px solid #111;padding:8px 6px;font-size:22px;text-align:left}
+td.n,th.n{text-align:right;font-weight:bold;white-space:nowrap}
+.matrix-wrap{overflow-x:auto}.matrix{table-layout:fixed;min-width:980px}.matrix th,.matrix td{font-size:18px;text-align:center;white-space:nowrap;padding:5px 2px}
+.matrix th.shop{line-height:1.15;padding:6px 1px}
+.matrix th:first-child,.matrix td:first-child{width:150px}
+.matrix .kei{background:#f6e7b8;color:#a11212;font-weight:bold;width:54px}
+.matrix th.kei{font-size:20px}
+.matrix td.editable{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.matrix td.changed{background:#fff0a8;color:#a11212;font-weight:bold}
+.matrix td.selected{outline:4px solid #0a6b2d;outline-offset:-4px;background:#dff3e4;color:#111;font-weight:bold}
+.matrix th.shop:nth-child(even),.matrix td:nth-child(even):not(.kei):not(.changed):not(.selected){background:#e9f0e9}
+@media screen{body.editor-open{padding-bottom:420px}}
+.matrix td .plus{color:#bbb;font-weight:bold}
+.edit-note{font-size:21px;font-weight:bold;line-height:1.55;margin:8px 6px}
+.changed-list{margin:8px 6px}
+.changed-item{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:22px;font-weight:bold;border:2px solid #111;border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff8d6}
+button.small{font-size:20px;padding:10px 16px;flex:none}
+#editor{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:4px solid #111;padding:14px 14px 24px;z-index:50;box-shadow:0 -6px 24px rgba(0,0,0,.3)}
+#editor.hidden{display:none}
+#editor .ed-shop{font-size:24px;font-weight:bold;color:#333}
+#editor .ed-item{font-size:36px;font-weight:bold;margin:2px 0}
+#editor .ed-qty{font-size:60px;font-weight:bold;text-align:center;margin:4px 0;line-height:1.1}
+#editor .ed-qty small{font-size:28px}
+#editor .ed-sub{font-size:20px;color:#a11212;font-weight:bold;text-align:center;margin:0 0 8px}
+#editor .ed-row{display:flex;gap:10px;margin-top:10px}
+#editor .ed-row button{flex:1;font-size:32px;padding:18px 4px}
+#editor .ed-row button.small{font-size:22px;padding:14px 4px}
+#editor input{font-size:30px;font-weight:bold;width:140px;text-align:center;border:3px solid #111;border-radius:14px;padding:10px 4px}
+.shop-list{margin-top:22px}.shop-list h2{font-size:28px;margin:0 0 8px}.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.shop-cell{border:2px solid #111;border-radius:12px;padding:10px 12px}.shop-cell b{display:block;font-size:24px;line-height:1.2}.shop-cell .shop-name{display:block;font-size:22px;font-weight:bold;margin-top:2px;line-height:1.35}.shop-cell .shop-romaji{display:block;font-size:20px;font-weight:600;color:#444;margin-top:2px}
+.matrix td:first-child,.matrix th:first-child{text-align:left;font-weight:bold;position:sticky;left:0;background:#fff}
+.store{border:3px solid #111;border-radius:14px;padding:10px 6px;margin-bottom:16px}
+.store h2{font-size:30px;margin:0 0 4px}.store .meta{font-size:20px;color:#333;margin:2px 0 8px}
+.store-head{display:block;width:100%;text-align:left;border:none;background:none;padding:6px 2px;font-size:30px;line-height:1.3}
+.store-head .arrow{float:right;font-size:28px}
+.store-head .sub2{display:none;font-size:20px;font-weight:bold;color:#444;margin-top:2px}
+.store.open .store-head .sub2{display:block}
+.store:not(.open) .store-body{display:none}
+.pick-cols{display:grid;grid-template-columns:1fr 1fr}
+.pick-col{min-width:0;padding:0 8px}
+.pick-col.heavy{border-right:3px solid #111;padding-left:0}
+.pick-col.light{padding-right:0}
+.pick-col h3{font-size:26px;margin:10px 0 2px;text-align:center;border-radius:10px;padding:7px 2px;background:#111;color:#fff}
+.pick-col.light h3{background:#e6f2e6;color:#0a6b2d;border:3px solid #0a6b2d}
+.pick-col .none{font-size:22px;font-weight:bold;color:#777;text-align:center;padding:18px 0}
+.pick{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;font-size:23px;font-weight:bold;line-height:1.25;padding:13px 2px;border-top:2px solid #ccc;cursor:pointer}
+.pick .qty{white-space:nowrap}
+.pick.done{color:#888;text-decoration:line-through;background:#f2f2f2}.pick .box{flex:none}
+.date{font-size:22px;font-weight:bold;margin:0 0 10px}
+.date-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.date-tab{font-size:26px}.date-tab.on{background:#111;color:#fff}
+.print-title{display:none}.print-only{display:none}
+button.print-all{background:#7a1f1f;color:#fff;border-color:#7a1f1f}
+@media print{
+@page{size:A4;margin:10mm}
+@page wide{size:A4 portrait;margin:7mm}
+#panel-matrix{page:wide}
+body{padding:0}h1,.date,.date-tabs,.sub,.row,.tabs,.no-print{display:none!important}
+.print-only{display:inline}
+#panel-pick .print-title{display:none}
+.panel{border:none;padding:0}.hidden{display:none!important}
+th,td{font-size:15px;padding:4px}.matrix{min-width:0;width:100%}.matrix th,.matrix td{font-size:10.5px;line-height:1.2;padding:2.2px 1px;border-width:1px}
+.matrix th:first-child,.matrix td:first-child{width:27mm;font-size:10.5px}
+.matrix th.shop:nth-child(even),.matrix td:nth-child(even):not(.kei),.matrix .kei{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.matrix .kei{width:10mm}
+.matrix th.shop{height:auto;line-height:1.1;padding:2px 0}
+#panel-matrix .print-title{font-size:18px;margin:0 0 4px}
+#panel-matrix{break-inside:avoid;page-break-inside:avoid}.store{break-inside:avoid;border:2px solid #111;margin:0;page-break-after:always;break-after:page}
+.store:last-child{page-break-after:auto;break-after:auto}
+.store.many1 .pick{font-size:16px;padding:5px 4px}
+.store.many2 .pick{font-size:14px;padding:3.5px 4px}
+.store.many3 .pick{font-size:12.5px;padding:2.5px 4px}
+.store.many3 h2{font-size:19px}
+.store h2{font-size:22px}.pick{font-size:19px;padding:7px 4px}
+.pick-col h3{font-size:18px;margin:6px 0 2px;padding:4px 2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pick-col .none{font-size:16px;padding:10px 0}
+.store:not(.open) .store-body{display:block!important}
+.store-head{font-size:22px;padding:0}.store-head .arrow{display:none}.store-head .sub2{display:block!important;font-size:16px}
+.agg-cols{columns:2;column-gap:24px}.agg-cols table{break-inside:avoid}
+.print-title{display:block;font-size:24px;margin:0 0 10px}
+body.print-all .panel{display:block!important;page-break-after:always;break-after:page}
+body.print-all #panel-pick{page-break-after:auto;break-after:auto}
+#panel-edit,#editor,body.print-all #panel-edit{display:none!important}
+body.print-all .matrix th.shop{height:auto}
+}
+</style></head><body>
+<h1>発注 集計表</h1>
+<p class="sub">発注は自動で集計されるよ。「更新」を押すと最新を読み直すよ。</p>
+<div class="row">
+<button class="primary" id="refreshBtn">🔄 更新</button>
+<button class="print" id="printBtn">🖨 この表を印刷</button>
+<button class="print-all" id="printAllBtn">🖨 一括プリント</button>
+<button id="junbanBtn" onclick="location.href='../junban/'">品目の順番を変える</button>
+<button id="kanriBtn" onclick="location.href='../kanri/'">商品管理</button>
+</div>
+<div class="date-tabs" id="dateTabs"></div>
+<p class="date" id="summary"></p>
+<div class="tabs">
+<button class="tab on" data-tab="agg">品物集計</button>
+<button class="tab" data-tab="matrix">店舗×品物</button>
+<button class="tab" data-tab="pick">ピッキング</button>
+<button class="tab" data-tab="edit">数量変更</button>
+</div>
+<section class="panel" id="panel-agg"></section>
+<section class="panel hidden" id="panel-matrix"></section>
+<section class="panel hidden" id="panel-pick"></section>
+<section class="panel hidden" id="panel-edit"></section>
+<div id="editor" class="hidden"></div>
+<section class="shop-list no-print"><h2>店舗一覧（DIPWAY JAPAN 22支店）</h2><div class="shop-grid"><div class="shop-cell"><b>YOK</b><span class="shop-name">ディップパレス新横浜店</span><span class="shop-romaji">Shin-Yokohama</span></div><div class="shop-cell"><b>NAK</b><span class="shop-name">ディップパレス中目黒店</span><span class="shop-romaji">Nakameguro</span></div><div class="shop-cell"><b>OMO</b><span class="shop-name">マザーインディア表参道店</span><span class="shop-romaji">Omotesando</span></div><div class="shop-cell"><b>ROP</b><span class="shop-name">ディップパレス六本木店</span><span class="shop-romaji">Roppongi</span></div><div class="shop-cell"><b>HIV</b><span class="shop-name">ディップガーデン日比谷店</span><span class="shop-romaji">Hibiya</span></div><div class="shop-cell"><b>AZA</b><span class="shop-name">マザーインディア麻布十番店</span><span class="shop-romaji">Azabu-Juban</span></div><div class="shop-cell"><b>TAM</b><span class="shop-name">ディップマハル溜池山王店</span><span class="shop-romaji">Tameike-Sanno</span></div><div class="shop-cell"><b>ARI</b><span class="shop-name">ディップガーデンテラス有明ガーデン店</span><span class="shop-romaji">Ariake</span></div><div class="shop-cell"><b>MIT</b><span class="shop-name">ディップパレス三田店</span><span class="shop-romaji">Mita</span></div><div class="shop-cell"><b>OKA</b><span class="shop-name">ディップパレス御徒町店</span><span class="shop-romaji">Okachimachi</span></div><div class="shop-cell"><b>MOT</b><span class="shop-name">マザーインディア半蔵門店</span><span class="shop-romaji">Hanzomon</span></div><div class="shop-cell"><b>SAW</b><span class="shop-name">サワディー麹町店</span><span class="shop-romaji">Kojimachi</span></div><div class="shop-cell"><b>4CH</b><span class="shop-name">ディップパレス四谷四丁目店</span><span class="shop-romaji">Yotsuya-Yonchome</span></div><div class="shop-cell"><b>HON</b><span class="shop-name">ディップマハル四谷本店</span><span class="shop-romaji">Yotsuya</span></div><div class="shop-cell"><b>KAG</b><span class="shop-name">ディップマハル神楽坂店</span><span class="shop-romaji">Kagurazaka</span></div><div class="shop-cell"><b>KOI</b><span class="shop-name">ディップパレス文京ガーデン店</span><span class="shop-romaji">Bunkyo Garden</span></div><div class="shop-cell"><b>IID</b><span class="shop-name">ディップパレス飯田橋サクラテラス店</span><span class="shop-romaji">Iidabashi</span></div><div class="shop-cell"><b>OTE</b><span class="shop-name">マザーインディア大手町店</span><span class="shop-romaji">Otemachi</span></div><div class="shop-cell"><b>M</b><span class="shop-name">マザーインディア三越前店</span><span class="shop-romaji">Mitsukoshimae</span></div><div class="shop-cell"><b>CLO</b><span class="shop-name">マザーズキッチンプラス カメイドクロック店</span><span class="shop-romaji">Kameido</span></div><div class="shop-cell"><b>AKB</b><span class="shop-name">ディップパレス秋葉原UDX店</span><span class="shop-romaji">Akihabara</span></div><div class="shop-cell"><b>OOM</b><span class="shop-name">ディップガーデン大宮店</span><span class="shop-romaji">Omiya</span></div></div></section>
+<script>
+var ORDER=[["キャベツ", "個"], ["紫キャベツ", "個"], ["大根", "本"], ["赤玉ねぎ", "kg"], ["じゃが芋", "kg"], ["人参", "kg"], ["ピーマン", "kg"], ["赤ピーマン", "kg"], ["ナス", "kg"], ["生姜", "kg"], ["レモン", "個"], ["ニンニク", "パック"], ["アボカド", "個"], ["ライム", "個"], ["パパイヤ", "個"], ["カボチャ", "個"], ["カリフラワー", "個"], ["長芋", "本"], ["ブロッコリー", "個"], ["1kgもやし", "袋"], ["トマト", "ケース"], ["キュウリ", "ケース"], ["レタス", "個"], ["サニーレタス", "個"], ["水菜", "パック"], ["セロリー", "本"], ["にら", "パック"], ["小ねぎ", "パック"], ["香菜", "パック"], ["空芯菜", "パック"], ["ほうれん草", "パック"], ["スペアミント", "パック"], ["プチトマト", "パック"], ["インゲン", "パック"], ["大葉", "パック"], ["厚揚げ", "パック"], ["りんご", "個"], ["バナナ", "本"], ["タケノコ", "個"], ["青唐辛子", "パック"], ["豆腐", "パック"], ["しめじ", "パック"], ["ズッキーニ", "個"], ["赤パプリカ", "個"], ["黄パプリカ", "個"], ["チンゲン菜", "パック"]];
+var HEAVY_NAMES=ORDER.slice(0,22).map(function(o){return o[0]});
+var STEPS={};
+var ORDER_UPDATED_AT="2026-12-17T23:47:00+09:00";
+function applyItemMaster(data){
+if(!data||!Array.isArray(data.items)||!data.items.length)return false;
+var out=[],seen={},heavy=[],steps={};
+data.items.forEach(function(it){
+if(!it)return;var ja=String(it.ja||"").trim();
+if(!ja||seen[ja])return;seen[ja]=1;
+out.push({ja:ja,unit:String(it.unit||"個"),heavy:!!it.heavy});
+if(it.heavy)heavy.push(ja);
+steps[ja]=Number(it.step)===0.5?0.5:1;
+});
+if(!out.length)return false;
+out=out.filter(function(x){return x.heavy}).concat(out.filter(function(x){return !x.heavy}));
+ORDER=out.map(function(x){return [x.ja,x.unit]});
+HEAVY_NAMES=heavy;STEPS=steps;
+ORDER_UPDATED_AT=String(data.updatedAt||ORDER_UPDATED_AT);
+return true;
+}
+(function(){try{var local=JSON.parse(localStorage.getItem("seki-items-v1")||"null");
+if(local&&String(local.updatedAt||"")>ORDER_UPDATED_AT)applyItemMaster(local);}catch(e){}})();
+
+
+// 順番ページ（../junban/）で保存した並びを反映する。重い22品目→軽い24品目の順。
+function applyJunbanOrder(){var heavyNames=HEAVY_NAMES;
+var saved=null;try{saved=JSON.parse(localStorage.getItem("seki-item-order-v2")||"null")}catch(e){}
+if(!saved)return;
+function pick(names,pool){var out=[],seen={};(names||[]).forEach(function(n){
+var hit=pool.filter(function(o){return o[0]===n})[0];
+if(hit&&!seen[n]){seen[n]=1;out.push(hit)}});
+pool.forEach(function(o){if(!seen[o[0]])out.push(o)});return out}
+var heavy=ORDER.filter(function(o){return heavyNames.indexOf(o[0])>=0});
+var light=ORDER.filter(function(o){return heavyNames.indexOf(o[0])<0});
+ORDER=pick(saved.heavy,heavy).concat(pick(saved.light,light));}
+applyJunbanOrder();
+var SHOP_NAMES={"YOK":"ディップパレス新横浜店","NAK":"ディップパレス中目黒店","OMO":"マザーインディア表参道店","ROP":"ディップパレス六本木店","HIV":"ディップガーデン日比谷店","AZA":"マザーインディア麻布十番店","TAM":"ディップマハル溜池山王店","ARI":"ディップガーデンテラス有明ガーデン店","MIT":"ディップパレス三田店","OKA":"ディップパレス御徒町店","MOT":"マザーインディア半蔵門店","SAW":"サワディー麹町店","4CH":"ディップパレス四谷四丁目店","HON":"ディップマハル四谷本店","KAG":"ディップマハル神楽坂店","KOI":"ディップパレス文京ガーデン店","IID":"ディップパレス飯田橋サクラテラス店","OTE":"マザーインディア大手町店","M":"マザーインディア三越前店","CLO":"マザーズキッチンプラス カメイドクロック店","AKB":"ディップパレス秋葉原UDX店","OOM":"ディップガーデン大宮店"};
+function shopLabel(shop){var toks=String(shop).toUpperCase().split(/[^A-Z0-9]+/);for(var i=0;i<toks.length;i++){if(SHOP_NAMES[toks[i]])return toks[i]+" "+SHOP_NAMES[toks[i]]}return shop}
+// 発注はサーバーの orders.json だけを表示する。端末に残った古い発注は足さない。
+var orders=[];try{localStorage.removeItem("seki-shukei-orders")}catch(e){}
+var allOrders=[],selectedDate="";
+function normDate(d){var m=String(d||"").match(/(\d{4})[-年](\d{1,2})[-月](\d{1,2})/);return m?m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2):""}
+function dateLabel(d){if(!d)return"";var dt=new Date(d+"T00:00:00");return (dt.getMonth()+1)+"月"+dt.getDate()+"日（"+"日月火水木金土"[dt.getDay()]+"）納品"}
+function applyDateFilter(){
+var dates=[];allOrders.forEach(function(o){var d=normDate(o.date);o.date=d;if(d&&dates.indexOf(d)<0)dates.push(d)});dates.sort();
+if(dates.indexOf(selectedDate)<0){var t=new Date();var today=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);
+selectedDate=dates.filter(function(d){return d>=today})[0]||dates[dates.length-1]||""}
+orders=selectedDate?allOrders.filter(function(o){return o.date===selectedDate}):allOrders.slice();
+var box=document.getElementById("dateTabs");
+if(box)box.innerHTML=dates.map(function(d){return "<button type='button' class='date-tab"+(d===selectedDate?" on":"")+"' data-date='"+d+"'>"+dateLabel(d)+"</button>"}).join("");
+if(box)box.querySelectorAll(".date-tab").forEach(function(el){el.addEventListener("click",function(){selectedDate=el.getAttribute("data-date");editTarget=null;applyDateFilter();render()})});
+}
+// 見本の仮発注は端末に残っていても表示しない（本物の発注はそのまま）
+function isSampleOrder(o){
+var code=codeOf(o.shop||"");
+var sig=(o.items||[]).map(function(it){return it.name+":"+it.qty}).sort().join(",");
+return (code==="YOK"&&sig==="キャベツ:2,ナス:2.5,小ねぎ:3")||
+(code==="NAK"&&sig==="キャベツ:1,ナス:1.5,レタス:4");
+}
+var done={};try{done=JSON.parse(localStorage.getItem("seki-shukei-done")||"{}")}catch(e){}
+var openShops={};
+// 数量変更（こっち側で直した分）。発注データ自体は変えず、差分だけ端末に保存して
+// 集計・一覧・ピッキング全部に反映する。追加発注が来ても差分はそのまま効く。
+var adjust={};try{adjust=JSON.parse(localStorage.getItem("seki-shukei-adjust-v1")||"{}")}catch(e){}
+function adjKey(code,name){return selectedDate+"|"+code+"|"+name}
+function saveAdjust(){try{localStorage.setItem("seki-shukei-adjust-v1",JSON.stringify(adjust))}catch(e){}}
+var editTarget=null;
+var savedMatrixScrollLeft=0,savedEditScrollLeft=0;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(n){return String(Math.round(n*10)/10)}
+function parse(text){
+var chunks=text.split(/(?=^関商事\s*$)/m).filter(function(c){return c.trim()});
+if(!chunks.length)chunks=[text];
+var out=[];
+chunks.forEach(function(c){
+function grab(labels){for(var i=0;i<labels.length;i++){var m=c.match(new RegExp(labels[i]+"[：:]\\s*(.+)"));if(m)return m[1].trim()}return""}
+var shop=grab(["店名","Shop","पसल"])||[grab(["会社名","Company"]),grab(["支店名","Branch"])].filter(Boolean).join("／")||"店名なし";
+var date=grab(["納品希望日","Delivery date","डेलिभरी मिति"]);
+var items=[];
+c.split("\n").forEach(function(line){
+var m=line.match(/^\s*\d+[.．]\s*(.+?)[　\s—-]+(\d+(?:\.\d+)?)\s*(個|kg|本|ケース|袋|パック|piece|case|bag|pack)?\s*$/);
+if(!m)return;
+var name=m[1].trim(); if(name==="万能ねぎ"||name==="万能ネギ")name="小ねぎ";
+var known=ORDER.filter(function(o){return o[0]===name})[0];
+items.push({name:name,qty:parseFloat(m[2]),unit:m[3]||(known?known[1]:"")});
+});
+if(items.length)out.push({shop:shop,date:date,items:items});
+});
+return out;
+}
+function itemNames(){
+var seen={},names=[];
+ORDER.forEach(function(o){names.push(o[0]);seen[o[0]]=1});
+orders.forEach(function(o){o.items.forEach(function(it){if(!seen[it.name]){seen[it.name]=1;names.push(it.name)}})});
+Object.keys(adjust).forEach(function(k){if(k.indexOf(selectedDate+"|")!==0)return;var n=k.split("|").slice(2).join("|");if(!seen[n]){seen[n]=1;names.push(n)}});
+return names.filter(function(n){return total(n)>0});
+}
+function unitOf(name){var k=ORDER.filter(function(o){return o[0]===name})[0];if(k)return k[1];
+for(var i=0;i<orders.length;i++)for(var j=0;j<orders[i].items.length;j++)if(orders[i].items[j].name===name)return orders[i].items[j].unit;return""}
+function total(name,shop){
+if(shop)return totalCode(name,codeOf(shop));
+var s=0;allCodes().forEach(function(c){s+=totalCode(name,c)});return Math.round(s*10)/10}
+function shops(){var s=[];orders.forEach(function(o){if(s.indexOf(o.shop)<0)s.push(o.shop)});return s}
+var LEFT_CODES=["YOK","NAK","OMO","ROP","HIV","AZA","TAM","ARI","MIT"];
+var RIGHT_CODES=["OKA","MOT","SAW","4CH","HON","KAG","KOI","IID","OTE","M","CLO","AKB","OOM"];
+function codeOf(shop){var toks=String(shop).toUpperCase().split(/[^A-Z0-9]+/);for(var i=0;i<toks.length;i++){if(SHOP_NAMES[toks[i]])return toks[i]}return shop}
+function baseTotalCode(name,code){var s=0;orders.forEach(function(o){if(codeOf(o.shop)!==code)return;o.items.forEach(function(it){if(it.name===name)s+=it.qty})});return Math.round(s*10)/10}
+function totalCode(name,code){var v=baseTotalCode(name,code)+(adjust[adjKey(code,name)]||0);return v>0?Math.round(v*10)/10:0}
+function allCodes(){var cs=LEFT_CODES.concat(RIGHT_CODES);
+shops().forEach(function(s){var c=codeOf(s);if(cs.indexOf(c)<0)cs.push(c)});
+Object.keys(adjust).forEach(function(k){if(k.indexOf(selectedDate+"|")!==0)return;var c=k.split("|")[1];if(cs.indexOf(c)<0)cs.push(c)});
+return cs}
+function stepOf(name){if(STEPS[name])return STEPS[name];if(name==="人参"||name==="じゃが芋")return 1;var u=unitOf(name);return (u==="kg"||u==="ケース")?0.5:1}
+function setQty(code,name,newVal){
+newVal=Math.max(0,Math.round(newVal*10)/10);
+var delta=Math.round((newVal-baseTotalCode(name,code))*10)/10;
+if(delta===0)delete adjust[adjKey(code,name)];else adjust[adjKey(code,name)]=delta;
+saveAdjust();render()}
+function codeHead(code){return esc(String(code).split("").join("\n")).replace(/\n/g,"<br>")}
+function matrixHTML(editable){
+var all=ORDER.map(function(o){return o[0]});
+orders.forEach(function(o){o.items.forEach(function(it){if(all.indexOf(it.name)<0)all.push(it.name)})});
+var extras=[];shops().forEach(function(s){var c=codeOf(s);if(LEFT_CODES.indexOf(c)<0&&RIGHT_CODES.indexOf(c)<0&&extras.indexOf(c)<0)extras.push(c)});
+var right=RIGHT_CODES.concat(extras);
+function cell(n,c){var v=totalCode(n,c);
+if(!editable)return "<td>"+(v?fmt(v):"")+"</td>";
+var ch=adjust[adjKey(c,n)];
+var sel=editTarget&&editTarget.code===c&&editTarget.item===n;
+return "<td class='editable"+(ch?" changed":"")+(sel?" selected":"")+"' data-code='"+esc(c)+"' data-item='"+esc(n)+"'>"+(v?fmt(v):"<span class='plus'>＋</span>")+"</td>"}
+return '<h2 class="print-title">店舗×品物　'+esc(dateLabel(selectedDate))+'</h2><div class="matrix-wrap"><table class="matrix"><tr><th>品物</th>'+
+LEFT_CODES.map(function(c){return "<th class='shop'>"+codeHead(c)+"</th>"}).join("")+
+"<th class='kei'>計</th>"+
+right.map(function(c){return "<th class='shop'>"+codeHead(c)+"</th>"}).join("")+"</tr>"+
+all.map(function(n){
+var kei=0;right.forEach(function(c){kei+=totalCode(n,c)});
+return "<tr><td>"+esc(n)+"</td>"+LEFT_CODES.map(function(c){return cell(n,c)}).join("")+
+"<td class='kei'>"+(kei?fmt(kei):"")+"</td>"+
+right.map(function(c){return cell(n,c)}).join("")+"</tr>"}).join("")+
+"</table></div>"}
+function editHTML(){
+var keys=Object.keys(adjust).filter(function(k){return k.indexOf(selectedDate+"|")===0});
+var list=keys.length?keys.map(function(k){
+var code=k.split("|")[1],name=k.split("|").slice(2).join("|");
+return "<div class='changed-item'><span>"+esc(code)+" "+esc(name)+"："+fmt(baseTotalCode(name,code))+" → "+fmt(totalCode(name,code))+" "+esc(unitOf(name))+"</span><button type='button' class='small' data-reset='"+esc(k)+"'>元に戻す</button></div>"}).join("")+
+"<button type='button' class='small' id='resetAllBtn'>変更を全部元に戻す</button>"
+:"<p class='edit-note'>まだ変更はないよ。</p>";
+return "<p class='edit-note'>表のマスを押すと、その店の数量を変えられるよ。黄色いマスが変更した分。集計・一覧・ピッキング全部に反映されるよ（発注データ自体は変わらないよ）。</p>"+
+matrixHTML(true)+"<div class='changed-list'>"+list+"</div>"}
+function renderEditor(){
+var ed=document.getElementById("editor");
+if(!editTarget){ed.classList.add("hidden");ed.innerHTML="";document.body.classList.remove("editor-open");return}
+var code=editTarget.code,name=editTarget.item;
+var base=baseTotalCode(name,code),cur=totalCode(name,code),step=stepOf(name),unit=unitOf(name);
+ed.innerHTML="<div class='ed-shop'>"+esc(code)+(SHOP_NAMES[code]?" "+esc(SHOP_NAMES[code]):"")+"</div>"+
+"<div class='ed-item'>"+esc(name)+"</div>"+
+"<div class='ed-qty'>"+fmt(cur)+" <small>"+esc(unit)+"</small></div>"+
+(adjust[adjKey(code,name)]?"<p class='ed-sub'>元の数量は "+fmt(base)+" "+esc(unit)+"</p>":"")+
+"<div class='ed-row'><button type='button' id='edMinus'>− "+fmt(step)+"</button><button type='button' id='edPlus'>＋ "+fmt(step)+"</button></div>"+
+"<div class='ed-row'><input id='edInput' type='number' inputmode='decimal' step='"+step+"' min='0' value='"+fmt(cur)+"'><button type='button' class='small' id='edSet'>この数量にする</button></div>"+
+"<div class='ed-row'>"+(adjust[adjKey(code,name)]?"<button type='button' class='small' id='edReset'>元の数量に戻す</button>":"")+
+"<button type='button' class='small primary' id='edClose'>閉じる</button></div>";
+ed.classList.remove("hidden");document.body.classList.add("editor-open");
+document.getElementById("edMinus").addEventListener("click",function(){setQty(code,name,totalCode(name,code)-step)});
+document.getElementById("edPlus").addEventListener("click",function(){setQty(code,name,totalCode(name,code)+step)});
+document.getElementById("edSet").addEventListener("click",function(){
+var v=parseFloat(document.getElementById("edInput").value);if(!isNaN(v))setQty(code,name,v)});
+var rb=document.getElementById("edReset");
+if(rb)rb.addEventListener("click",function(){setQty(code,name,baseTotalCode(name,code))});
+document.getElementById("edClose").addEventListener("click",function(){editTarget=null;
+document.querySelectorAll("#panel-edit td.editable.selected").forEach(function(el){el.classList.remove("selected")});
+renderEditor()});
+}
+function render(){
+var pageScrollX=window.scrollX,pageScrollY=window.scrollY;
+var oldMatrixWrap=document.querySelector("#panel-matrix .matrix-wrap");
+var oldEditWrap=document.querySelector("#panel-edit .matrix-wrap");
+if(oldMatrixWrap&&oldMatrixWrap.offsetParent!==null)savedMatrixScrollLeft=oldMatrixWrap.scrollLeft;
+if(oldEditWrap&&oldEditWrap.offsetParent!==null)savedEditScrollLeft=oldEditWrap.scrollLeft;
+var names=itemNames(),sh=shops();
+document.getElementById("summary").textContent=orders.length?((selectedDate?dateLabel(selectedDate)+"　":"")+"発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):"";
+var empty='<p class="empty">まだ発注がないよ</p>';
+document.getElementById("panel-agg").innerHTML=orders.length?
+'<h2 class="print-title">品物集計　'+esc(dateLabel(selectedDate))+'</h2><div class="agg-cols"><table><tr><th>品物</th><th class="n">合計</th></tr>'+
+names.map(function(n){return "<tr><td>"+esc(n)+"</td><td class='n'>"+fmt(total(n))+" "+esc(unitOf(n))+"</td></tr>"}).join("")+"</table></div>":empty;
+document.getElementById("panel-matrix").innerHTML=matrixHTML(false);
+document.getElementById("panel-edit").innerHTML=editHTML();
+document.getElementById("panel-pick").innerHTML=orders.length?'<h2 class="print-title">ピッキング　'+esc(dateLabel(selectedDate))+'</h2>'+sh.map(function(s){
+var os=orders.filter(function(o){return o.shop===s});
+var dates=os.map(function(o){return o.date}).filter(Boolean).join("、");
+var picked=names.filter(function(n){return total(n,s)>0});
+var heavyNames=HEAVY_NAMES;
+var heavyPicked=picked.filter(function(n){return heavyNames.indexOf(n)>=0});
+var lightPicked=picked.filter(function(n){return heavyNames.indexOf(n)<0});
+var colMax=Math.max(heavyPicked.length,lightPicked.length);
+var tier=colMax>23?" many3":colMax>19?" many2":colMax>15?" many1":"";
+function pickRows(list){
+if(!list.length)return "<p class='none'>なし</p>";
+return list.map(function(n){
+var key=selectedDate+"|"+s+"|"+n,isDone=done[key];
+return "<div class='pick"+(isDone?" done":"")+"' data-key='"+esc(key)+"'><span><span class='box'>"+(isDone?"☑":"☐")+"</span> "+esc(n)+"</span><span class='qty'>"+fmt(total(n,s))+" "+esc(unitOf(n))+"</span></div>"}).join("")}
+var rows="<div class='pick-cols'><div class='pick-col heavy'><h3>重い</h3>"+pickRows(heavyPicked)+"</div><div class='pick-col light'><h3>軽い</h3>"+pickRows(lightPicked)+"</div></div>";
+var remain=picked.filter(function(n){return !done[selectedDate+"|"+s+"|"+n]}).length;
+var isOpen=!!openShops[s];
+return "<div class='store"+tier+(isOpen?" open":"")+"'><button type='button' class='store-head' data-shop='"+esc(s)+"'><span class='arrow'>"+(isOpen?"▲":"▼")+"</span><span class='print-only'>ピッキング　</span>"+esc(shopLabel(s))+"<span class='sub2'>"+esc(dates)+"　"+picked.length+"品目"+(remain<picked.length?"　残り"+remain+"品目":"")+"</span></button><div class='store-body'>"+rows+"</div></div>"}).join(""):empty;
+var newMatrixWrap=document.querySelector("#panel-matrix .matrix-wrap");
+if(newMatrixWrap){newMatrixWrap.scrollLeft=savedMatrixScrollLeft;
+newMatrixWrap.addEventListener("scroll",function(){savedMatrixScrollLeft=newMatrixWrap.scrollLeft},{passive:true})}
+var newEditWrap=document.querySelector("#panel-edit .matrix-wrap");
+if(newEditWrap){newEditWrap.scrollLeft=savedEditScrollLeft;
+newEditWrap.addEventListener("scroll",function(){savedEditScrollLeft=newEditWrap.scrollLeft},{passive:true})}
+if(window.scrollX!==pageScrollX||window.scrollY!==pageScrollY)window.scrollTo(pageScrollX,pageScrollY);
+document.querySelectorAll(".store-head").forEach(function(el){el.addEventListener("click",function(){
+var sh2=el.getAttribute("data-shop");openShops[sh2]=!openShops[sh2];render();})});
+document.querySelectorAll("#panel-edit td.editable").forEach(function(el){el.addEventListener("click",function(){
+editTarget={code:el.getAttribute("data-code"),item:el.getAttribute("data-item")};
+document.querySelectorAll("#panel-edit td.editable.selected").forEach(function(x){x.classList.remove("selected")});
+el.classList.add("selected");renderEditor();})});
+document.querySelectorAll("[data-reset]").forEach(function(el){el.addEventListener("click",function(){
+delete adjust[el.getAttribute("data-reset")];saveAdjust();render();})});
+var ra=document.getElementById("resetAllBtn");
+if(ra)ra.addEventListener("click",function(){if(confirm("数量の変更を全部元に戻す？")){Object.keys(adjust).forEach(function(k){if(k.indexOf(selectedDate+"|")===0)delete adjust[k]});saveAdjust();render()}});
+renderEditor();
+document.querySelectorAll(".pick").forEach(function(el){el.addEventListener("click",function(){
+var k=el.getAttribute("data-key");done[k]=!done[k];
+try{localStorage.setItem("seki-shukei-done",JSON.stringify(done))}catch(e){}render();})});
+}
+var currentTab="agg";
+function showTab(k){currentTab=k;
+document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x.dataset.tab===k)});
+["agg","matrix","pick","edit"].forEach(function(x){document.getElementById("panel-"+x).classList.toggle("hidden",x!==k)});
+var shownWrap=document.querySelector("#panel-"+k+" .matrix-wrap");
+if(shownWrap)shownWrap.scrollLeft=(k==="edit"?savedEditScrollLeft:savedMatrixScrollLeft);
+if(k!=="edit"&&editTarget){editTarget=null;
+document.querySelectorAll("#panel-edit td.editable.selected").forEach(function(el){el.classList.remove("selected")});
+renderEditor()}}
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){showTab(t.dataset.tab)})});
+document.getElementById("printBtn").addEventListener("click",function(){
+if(currentTab==="edit")showTab("matrix");
+setTimeout(function(){window.print()},50)});
+document.getElementById("printAllBtn").addEventListener("click",function(){
+document.body.classList.add("print-all");
+setTimeout(function(){window.print()},50);});
+window.addEventListener("afterprint",function(){document.body.classList.remove("print-all")});
+render();
+// === サーバー直接読み（ピピなしで働く形） ===
+// 発注フォームの回答が入るスプレッドシートを、このページが直接読みに行く。
+// 準備: フォームの「回答」タブでスプレッドシートにリンクし、そのシートを
+// 「リンクを知っている全員が閲覧可」にして、シートIDを下の SHEET_ID に入れる。
+// SHEET_ID が空の間は、今まで通り orders.json（ピピ側の取り込み）を読む。
+var SHEET_ID="1R5N5Zxt70Ytz3PGmWEJ18CeDyofHusXiB30SBZQXeaY";
+var ORDER_CUTOFF=new Date("2026-12-17T18:20:00+09:00").getTime(); // これ以前の仮発注は出さない
+function sheetIdFromUrl(){try{var m=location.search.match(/[?&]sheet=([A-Za-z0-9_-]+)/);return m?m[1]:""}catch(e){return""}}
+function jstToday(){var n=new Date(Date.now()+9*3600*1000);return n.getUTCFullYear()*10000+(n.getUTCMonth()+1)*100+n.getUTCDate()}
+function deliveryNum(dateStr){var m=String(dateStr||"").match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);if(!m){m=String(dateStr||"").match(/(\d{4})-(\d{1,2})-(\d{1,2})/)}return m?Number(m[1])*10000+Number(m[2])*100+Number(m[3]):0}
+function cellTime(cell){
+if(!cell)return 0;
+var v=cell.v;
+if(typeof v==="string"){var m=v.match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?\)/);
+if(m)return Date.UTC(Number(m[1]),Number(m[2]),Number(m[3]),Number(m[4]||0)-9,Number(m[5]||0),Number(m[6]||0))}
+var t=Date.parse(cell.f||v);return isNaN(t)?0:t;
+}
+function ordersFromSheet(data){
+var table=(data&&data.table)||{},cols=table.cols||[],rows=table.rows||[];
+var idxText=1,idxShop=2,idxTime=0;
+cols.forEach(function(c,i){var label=(c&&c.label)||"";
+if(label.indexOf("注文内容")>=0)idxText=i;
+else if(label.indexOf("店名")>=0)idxShop=i;
+else if(label.indexOf("タイムスタンプ")>=0||label.toLowerCase().indexOf("timestamp")>=0)idxTime=i;});
+var today=jstToday(),out=[];
+rows.forEach(function(row){
+var c=(row&&row.c)||[];
+var text=c[idxText]&&c[idxText].v?String(c[idxText].v):"";
+if(!text)return;
+var ts=cellTime(c[idxTime]);
+if(ts&&ts<=ORDER_CUTOFF)return; // 仮発注・消した注文は出さない
+parse(text).forEach(function(o){
+if(c[idxShop]&&c[idxShop].v&&(!o.shop||o.shop==="店名なし"))o.shop=String(c[idxShop].v);
+var dn=deliveryNum(o.date);
+if(dn&&dn<today)return; // 納品日が過ぎた発注は自動で消える
+var nm=text.match(/■(?:メモ|備考)\s*\n([\s\S]+)$/);if(nm)o.note=nm[1].trim();
+out.push(o);});
+});
+return out.filter(function(o){return !isSampleOrder(o)});
+}
+function loadFromSheet(id){
+return new Promise(function(resolve,reject){
+var done=false;
+var timer=setTimeout(function(){if(!done){done=true;reject(new Error("timeout"))}},15000);
+window.__shukeiSheet=function(data){if(done)return;done=true;clearTimeout(timer);
+try{resolve(ordersFromSheet(data))}catch(e){reject(e)}};
+var s=document.createElement("script");
+s.src="https://docs.google.com/spreadsheets/d/"+id+"/gviz/tq?tqx=out:json;responseHandler:__shukeiSheet&headers=1&_="+Date.now();
+s.onerror=function(){if(!done){done=true;clearTimeout(timer);reject(new Error("load"))}};
+document.head.appendChild(s);
+});
+}
+// === サーバー直接読みここまで ===
+// 発注を読み込んで集計する（シート直接読み → ダメなら orders.json）
+function loadOrders(manual){
+var btn=document.getElementById("refreshBtn");
+if(manual&&btn){btn.disabled=true;btn.textContent="読み込み中…"}
+function apply(list){
+allOrders=list;applyDateFilter();
+render();
+if(manual&&btn)btn.textContent="🔄 更新";
+}
+function fromJson(){
+return fetch("../shukei/orders.json?v=" + Date.now(),{cache:"no-store"}).then(function(r){
+if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+apply(((d&&d.orders)||[]).filter(function(o){return !isSampleOrder(o)}));
+});
+}
+// 試作：シート直接読み＋リセット用カットオフ（reset.json）。ピピの取り込みなしで即反映。
+var p=fetch("reset.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(cfg){
+var t=Date.parse(cfg.cutoff);if(!isNaN(t))ORDER_CUTOFF=t;
+return loadFromSheet(sheetIdFromUrl()||SHEET_ID);
+}).then(function(list){apply(list)}).catch(function(){return fromJson()});
+return p.catch(function(){
+if(manual&&btn)btn.textContent="もう一度押してね";
+}).then(function(){if(btn)btn.disabled=false});
+}
+document.getElementById("refreshBtn").addEventListener("click",function(){loadOrders(true)});
+loadOrders(false);
+// 公開中の商品マスタが新しければ読み直す
+(function(){if(!window.fetch)return;
+fetch("../items.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(data){
+if(!data||String(data.updatedAt||"")<=ORDER_UPDATED_AT)return;
+if(!applyItemMaster(data))return;
+try{var local=JSON.parse(localStorage.getItem("seki-items-v1")||"null");
+if(local&&String(local.updatedAt||"")<=ORDER_UPDATED_AT)localStorage.removeItem("seki-items-v1");}catch(e){}
+applyJunbanOrder();render();
+}).catch(function(){});})();
+</script></body></html>
