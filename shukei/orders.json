@@ -1,1 +1,6169 @@
-{"orders": [{"shop": "DIPWAY JAPAN／YOK ディップパレス新横浜店", "date": "2026-12-19", "items": [{"name": "紫キャベツ", "qty": 5, "unit": "個"}, {"name": "大根", "qty": 6, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 7, "unit": "kg"}, {"name": "じゃが芋", "qty": 8, "unit": "kg"}, {"name": "人参", "qty": 9, "unit": "kg"}, {"name": "ピーマン", "qty": 5, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 1, "unit": "kg"}, {"name": "生姜", "qty": 1.5, "unit": "kg"}, {"name": "レモン", "qty": 4, "unit": "個"}, {"name": "アボカド", "qty": 6, "unit": "個"}, {"name": "ライム", "qty": 7, "unit": "個"}, {"name": "パパイヤ", "qty": 8, "unit": "個"}, {"name": "カボチャ", "qty": 9, "unit": "個"}, {"name": "カリフラワー", "qty": 10, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 2, "unit": "個"}, {"name": "1kgもやし", "qty": 3, "unit": "袋"}, {"name": "トマト", "qty": 2, "unit": "ケース"}, {"name": "キュウリ", "qty": 2.5, "unit": "ケース"}, {"name": "セロリー", "qty": 6, "unit": "本"}, {"name": "レタス", "qty": 7, "unit": "個"}, {"name": "サニーレタス", "qty": 8, "unit": "個"}, {"name": "水菜", "qty": 9, "unit": "パック"}, {"name": "にら", "qty": 10, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 2, "unit": "パック"}, {"name": "空芯菜", "qty": 3, "unit": "パック"}, {"name": "ほうれん草", "qty": 4, "unit": "パック"}, {"name": "スペアミント", "qty": 5, "unit": "パック"}, {"name": "プチトマト", "qty": 6, "unit": "パック"}, {"name": "ラディッシュ", "qty": 7, "unit": "パック"}, {"name": "インゲン", "qty": 8, "unit": "パック"}, {"name": "アスパラガス", "qty": 9, "unit": "個"}, {"name": "大葉", "qty": 10, "unit": "パック"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 2, "unit": "本"}, {"name": "タケノコ", "qty": 3, "unit": "個"}, {"name": "青唐辛子", "qty": 4, "unit": "パック"}, {"name": "厚揚げ", "qty": 5, "unit": "パック"}, {"name": "豆腐", "qty": 6, "unit": "パック"}, {"name": "しめじ", "qty": 7, "unit": "パック"}, {"name": "ズッキーニ", "qty": 8, "unit": "個"}, {"name": "赤パプリカ", "qty": 9, "unit": "個"}, {"name": "黄パプリカ", "qty": 10, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】スペアミントは一番上へ"}, {"shop": "DIPWAY JAPAN／NAK ディップパレス中目黒店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 7, "unit": "個"}, {"name": "紫キャベツ", "qty": 9, "unit": "個"}, {"name": "大根", "qty": 1, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 3, "unit": "kg"}, {"name": "じゃが芋", "qty": 5, "unit": "kg"}, {"name": "人参", "qty": 7, "unit": "kg"}, {"name": "ピーマン", "qty": 4.5, "unit": "kg"}, {"name": "ナス", "qty": 1.5, "unit": "kg"}, {"name": "生姜", "qty": 2.5, "unit": "kg"}, {"name": "レモン", "qty": 7, "unit": "個"}, {"name": "ニンニク", "qty": 9, "unit": "パック"}, {"name": "アボカド", "qty": 1, "unit": "個"}, {"name": "ライム", "qty": 3, "unit": "個"}, {"name": "パパイヤ", "qty": 5, "unit": "個"}, {"name": "カボチャ", "qty": 7, "unit": "個"}, {"name": "カリフラワー", "qty": 9, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "1kgもやし", "qty": 5, "unit": "袋"}, {"name": "トマト", "qty": 3.5, "unit": "ケース"}, {"name": "キュウリ", "qty": 4.5, "unit": "ケース"}, {"name": "セロリー", "qty": 1, "unit": "本"}, {"name": "レタス", "qty": 3, "unit": "個"}, {"name": "サニーレタス", "qty": 5, "unit": "個"}, {"name": "水菜", "qty": 7, "unit": "パック"}, {"name": "にら", "qty": 9, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 3, "unit": "パック"}, {"name": "ほうれん草", "qty": 7, "unit": "パック"}, {"name": "スペアミント", "qty": 9, "unit": "パック"}, {"name": "プチトマト", "qty": 1, "unit": "パック"}, {"name": "ラディッシュ", "qty": 3, "unit": "パック"}, {"name": "インゲン", "qty": 5, "unit": "パック"}, {"name": "アスパラガス", "qty": 7, "unit": "個"}, {"name": "大葉", "qty": 9, "unit": "パック"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 3, "unit": "本"}, {"name": "タケノコ", "qty": 5, "unit": "個"}, {"name": "青唐辛子", "qty": 7, "unit": "パック"}, {"name": "厚揚げ", "qty": 9, "unit": "パック"}, {"name": "豆腐", "qty": 1, "unit": "パック"}, {"name": "しめじ", "qty": 3, "unit": "パック"}, {"name": "ズッキーニ", "qty": 5, "unit": "個"}, {"name": "赤パプリカ", "qty": 7, "unit": "個"}, {"name": "黄パプリカ", "qty": 9, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】キャベツは大きめ希望"}, {"shop": "DIPWAY JAPAN／OMO マザーインディア表参道店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 10, "unit": "個"}, {"name": "紫キャベツ", "qty": 3, "unit": "個"}, {"name": "大根", "qty": 6, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 9, "unit": "kg"}, {"name": "じゃが芋", "qty": 2, "unit": "kg"}, {"name": "人参", "qty": 5, "unit": "kg"}, {"name": "ピーマン", "qty": 4, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 2, "unit": "kg"}, {"name": "生姜", "qty": 3.5, "unit": "kg"}, {"name": "レモン", "qty": 10, "unit": "個"}, {"name": "ニンニク", "qty": 3, "unit": "パック"}, {"name": "アボカド", "qty": 6, "unit": "個"}, {"name": "ライム", "qty": 9, "unit": "個"}, {"name": "カボチャ", "qty": 5, "unit": "個"}, {"name": "カリフラワー", "qty": 8, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 4, "unit": "個"}, {"name": "1kgもやし", "qty": 7, "unit": "袋"}, {"name": "トマト", "qty": 5, "unit": "ケース"}, {"name": "キュウリ", "qty": 1.5, "unit": "ケース"}, {"name": "セロリー", "qty": 6, "unit": "本"}, {"name": "レタス", "qty": 9, "unit": "個"}, {"name": "サニーレタス", "qty": 2, "unit": "個"}, {"name": "にら", "qty": 8, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 4, "unit": "パック"}, {"name": "空芯菜", "qty": 7, "unit": "パック"}, {"name": "ほうれん草", "qty": 10, "unit": "パック"}, {"name": "スペアミント", "qty": 3, "unit": "パック"}, {"name": "プチトマト", "qty": 6, "unit": "パック"}, {"name": "ラディッシュ", "qty": 9, "unit": "パック"}, {"name": "インゲン", "qty": 2, "unit": "パック"}, {"name": "アスパラガス", "qty": 5, "unit": "個"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 4, "unit": "本"}, {"name": "タケノコ", "qty": 7, "unit": "個"}, {"name": "青唐辛子", "qty": 10, "unit": "パック"}, {"name": "厚揚げ", "qty": 3, "unit": "パック"}, {"name": "豆腐", "qty": 6, "unit": "パック"}, {"name": "しめじ", "qty": 9, "unit": "パック"}, {"name": "ズッキーニ", "qty": 2, "unit": "個"}, {"name": "赤パプリカ", "qty": 5, "unit": "個"}, {"name": "黄パプリカ", "qty": 8, "unit": "個"}], "note": "【テスト発注】レタスは傷みのないものを"}, {"shop": "DIPWAY JAPAN／ROP ディップパレス六本木店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 3, "unit": "個"}, {"name": "紫キャベツ", "qty": 7, "unit": "個"}, {"name": "大根", "qty": 1, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 5, "unit": "kg"}, {"name": "じゃが芋", "qty": 9, "unit": "kg"}, {"name": "人参", "qty": 3, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 2.5, "unit": "kg"}, {"name": "生姜", "qty": 4.5, "unit": "kg"}, {"name": "レモン", "qty": 3, "unit": "個"}, {"name": "ニンニク", "qty": 7, "unit": "パック"}, {"name": "アボカド", "qty": 1, "unit": "個"}, {"name": "ライム", "qty": 5, "unit": "個"}, {"name": "パパイヤ", "qty": 9, "unit": "個"}, {"name": "カボチャ", "qty": 3, "unit": "個"}, {"name": "カリフラワー", "qty": 7, "unit": "個"}, {"name": "ブロッコリー", "qty": 5, "unit": "個"}, {"name": "1kgもやし", "qty": 9, "unit": "袋"}, {"name": "トマト", "qty": 1.5, "unit": "ケース"}, {"name": "セロリー", "qty": 1, "unit": "本"}, {"name": "レタス", "qty": 5, "unit": "個"}, {"name": "サニーレタス", "qty": 9, "unit": "個"}, {"name": "水菜", "qty": 3, "unit": "パック"}, {"name": "にら", "qty": 7, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 5, "unit": "パック"}, {"name": "空芯菜", "qty": 9, "unit": "パック"}, {"name": "ほうれん草", "qty": 3, "unit": "パック"}, {"name": "スペアミント", "qty": 7, "unit": "パック"}, {"name": "ラディッシュ", "qty": 5, "unit": "パック"}, {"name": "インゲン", "qty": 9, "unit": "パック"}, {"name": "アスパラガス", "qty": 3, "unit": "個"}, {"name": "大葉", "qty": 7, "unit": "パック"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 5, "unit": "本"}, {"name": "タケノコ", "qty": 9, "unit": "個"}, {"name": "青唐辛子", "qty": 3, "unit": "パック"}, {"name": "厚揚げ", "qty": 7, "unit": "パック"}, {"name": "豆腐", "qty": 1, "unit": "パック"}, {"name": "ズッキーニ", "qty": 9, "unit": "個"}, {"name": "赤パプリカ", "qty": 3, "unit": "個"}, {"name": "黄パプリカ", "qty": 7, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】アボカドは固めで"}, {"shop": "DIPWAY JAPAN／AZA マザーインディア麻布十番店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 9, "unit": "個"}, {"name": "紫キャベツ", "qty": 5, "unit": "個"}, {"name": "大根", "qty": 1, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 7, "unit": "kg"}, {"name": "じゃが芋", "qty": 3, "unit": "kg"}, {"name": "ピーマン", "qty": 2.5, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 3.5, "unit": "kg"}, {"name": "レモン", "qty": 9, "unit": "個"}, {"name": "ニンニク", "qty": 5, "unit": "パック"}, {"name": "アボカド", "qty": 1, "unit": "個"}, {"name": "ライム", "qty": 7, "unit": "個"}, {"name": "パパイヤ", "qty": 3, "unit": "個"}, {"name": "カボチャ", "qty": 9, "unit": "個"}, {"name": "カリフラワー", "qty": 5, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 7, "unit": "個"}, {"name": "1kgもやし", "qty": 3, "unit": "袋"}, {"name": "キュウリ", "qty": 2.5, "unit": "ケース"}, {"name": "セロリー", "qty": 1, "unit": "本"}, {"name": "レタス", "qty": 7, "unit": "個"}, {"name": "サニーレタス", "qty": 3, "unit": "個"}, {"name": "水菜", "qty": 9, "unit": "パック"}, {"name": "にら", "qty": 5, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 7, "unit": "パック"}, {"name": "空芯菜", "qty": 3, "unit": "パック"}, {"name": "ほうれん草", "qty": 9, "unit": "パック"}, {"name": "プチトマト", "qty": 1, "unit": "パック"}, {"name": "ラディッシュ", "qty": 7, "unit": "パック"}, {"name": "インゲン", "qty": 3, "unit": "パック"}, {"name": "大葉", "qty": 5, "unit": "パック"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 7, "unit": "本"}, {"name": "タケノコ", "qty": 3, "unit": "個"}, {"name": "青唐辛子", "qty": 9, "unit": "パック"}, {"name": "厚揚げ", "qty": 5, "unit": "パック"}, {"name": "しめじ", "qty": 7, "unit": "パック"}, {"name": "ズッキーニ", "qty": 3, "unit": "個"}, {"name": "赤パプリカ", "qty": 9, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】トマトは赤いものを"}, {"shop": "DIPWAY JAPAN／HIV ディップガーデン日比谷店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 6, "unit": "個"}, {"name": "紫キャベツ", "qty": 1, "unit": "個"}, {"name": "赤玉ねぎ", "qty": 1, "unit": "kg"}, {"name": "じゃが芋", "qty": 6, "unit": "kg"}, {"name": "人参", "qty": 1, "unit": "kg"}, {"name": "ピーマン", "qty": 3, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 3, "unit": "kg"}, {"name": "生姜", "qty": 0.5, "unit": "kg"}, {"name": "レモン", "qty": 6, "unit": "個"}, {"name": "ニンニク", "qty": 1, "unit": "パック"}, {"name": "アボカド", "qty": 6, "unit": "個"}, {"name": "パパイヤ", "qty": 6, "unit": "個"}, {"name": "カボチャ", "qty": 1, "unit": "個"}, {"name": "カリフラワー", "qty": 6, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 6, "unit": "個"}, {"name": "1kgもやし", "qty": 1, "unit": "袋"}, {"name": "トマト", "qty": 3, "unit": "ケース"}, {"name": "キュウリ", "qty": 0.5, "unit": "ケース"}, {"name": "セロリー", "qty": 6, "unit": "本"}, {"name": "レタス", "qty": 1, "unit": "個"}, {"name": "水菜", "qty": 1, "unit": "パック"}, {"name": "にら", "qty": 6, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "空芯菜", "qty": 1, "unit": "パック"}, {"name": "ほうれん草", "qty": 6, "unit": "パック"}, {"name": "スペアミント", "qty": 1, "unit": "パック"}, {"name": "プチトマト", "qty": 6, "unit": "パック"}, {"name": "ラディッシュ", "qty": 1, "unit": "パック"}, {"name": "インゲン", "qty": 6, "unit": "パック"}, {"name": "大葉", "qty": 6, "unit": "パック"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 6, "unit": "本"}, {"name": "青唐辛子", "qty": 6, "unit": "パック"}, {"name": "厚揚げ", "qty": 1, "unit": "パック"}, {"name": "豆腐", "qty": 6, "unit": "パック"}, {"name": "しめじ", "qty": 1, "unit": "パック"}, {"name": "ズッキーニ", "qty": 6, "unit": "個"}, {"name": "赤パプリカ", "qty": 1, "unit": "個"}, {"name": "黄パプリカ", "qty": 6, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】大葉はパックのまま"}, {"shop": "DIPWAY JAPAN／TAM ディップマハル溜池山王店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 2, "unit": "個"}, {"name": "紫キャベツ", "qty": 9, "unit": "個"}, {"name": "大根", "qty": 6, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 3, "unit": "kg"}, {"name": "じゃが芋", "qty": 10, "unit": "kg"}, {"name": "ピーマン", "qty": 2, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 4, "unit": "kg"}, {"name": "生姜", "qty": 2.5, "unit": "kg"}, {"name": "レモン", "qty": 2, "unit": "個"}, {"name": "ニンニク", "qty": 9, "unit": "パック"}, {"name": "アボカド", "qty": 6, "unit": "個"}, {"name": "ライム", "qty": 3, "unit": "個"}, {"name": "パパイヤ", "qty": 10, "unit": "個"}, {"name": "カボチャ", "qty": 7, "unit": "個"}, {"name": "カリフラワー", "qty": 4, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 8, "unit": "個"}, {"name": "1kgもやし", "qty": 5, "unit": "袋"}, {"name": "トマト", "qty": 1, "unit": "ケース"}, {"name": "キュウリ", "qty": 4.5, "unit": "ケース"}, {"name": "セロリー", "qty": 6, "unit": "本"}, {"name": "レタス", "qty": 3, "unit": "個"}, {"name": "サニーレタス", "qty": 10, "unit": "個"}, {"name": "水菜", "qty": 7, "unit": "パック"}, {"name": "にら", "qty": 4, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 8, "unit": "パック"}, {"name": "空芯菜", "qty": 5, "unit": "パック"}, {"name": "ほうれん草", "qty": 2, "unit": "パック"}, {"name": "スペアミント", "qty": 9, "unit": "パック"}, {"name": "プチトマト", "qty": 6, "unit": "パック"}, {"name": "ラディッシュ", "qty": 3, "unit": "パック"}, {"name": "インゲン", "qty": 10, "unit": "パック"}, {"name": "アスパラガス", "qty": 7, "unit": "個"}, {"name": "大葉", "qty": 4, "unit": "パック"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 8, "unit": "本"}, {"name": "タケノコ", "qty": 5, "unit": "個"}, {"name": "青唐辛子", "qty": 2, "unit": "パック"}, {"name": "厚揚げ", "qty": 9, "unit": "パック"}, {"name": "しめじ", "qty": 3, "unit": "パック"}, {"name": "ズッキーニ", "qty": 10, "unit": "個"}, {"name": "赤パプリカ", "qty": 7, "unit": "個"}, {"name": "黄パプリカ", "qty": 4, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】きゅうりは太め希望"}, {"shop": "DIPWAY JAPAN／ARI ディップガーデンテラス有明ガーデン店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 5, "unit": "個"}, {"name": "大根", "qty": 1, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 9, "unit": "kg"}, {"name": "じゃが芋", "qty": 7, "unit": "kg"}, {"name": "人参", "qty": 5, "unit": "kg"}, {"name": "ピーマン", "qty": 1.5, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 4.5, "unit": "kg"}, {"name": "生姜", "qty": 3.5, "unit": "kg"}, {"name": "レモン", "qty": 5, "unit": "個"}, {"name": "ニンニク", "qty": 3, "unit": "パック"}, {"name": "ライム", "qty": 9, "unit": "個"}, {"name": "パパイヤ", "qty": 7, "unit": "個"}, {"name": "カボチャ", "qty": 5, "unit": "個"}, {"name": "カリフラワー", "qty": 3, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 9, "unit": "個"}, {"name": "1kgもやし", "qty": 7, "unit": "袋"}, {"name": "トマト", "qty": 2.5, "unit": "ケース"}, {"name": "キュウリ", "qty": 1.5, "unit": "ケース"}, {"name": "セロリー", "qty": 1, "unit": "本"}, {"name": "サニーレタス", "qty": 7, "unit": "個"}, {"name": "水菜", "qty": 5, "unit": "パック"}, {"name": "にら", "qty": 3, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 9, "unit": "パック"}, {"name": "空芯菜", "qty": 7, "unit": "パック"}, {"name": "ほうれん草", "qty": 5, "unit": "パック"}, {"name": "スペアミント", "qty": 3, "unit": "パック"}, {"name": "プチトマト", "qty": 1, "unit": "パック"}, {"name": "ラディッシュ", "qty": 9, "unit": "パック"}, {"name": "インゲン", "qty": 7, "unit": "パック"}, {"name": "アスパラガス", "qty": 5, "unit": "個"}, {"name": "大葉", "qty": 3, "unit": "パック"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 9, "unit": "本"}, {"name": "タケノコ", "qty": 7, "unit": "個"}, {"name": "青唐辛子", "qty": 5, "unit": "パック"}, {"name": "厚揚げ", "qty": 3, "unit": "パック"}, {"name": "豆腐", "qty": 1, "unit": "パック"}, {"name": "しめじ", "qty": 9, "unit": "パック"}, {"name": "ズッキーニ", "qty": 7, "unit": "個"}, {"name": "赤パプリカ", "qty": 5, "unit": "個"}, {"name": "黄パプリカ", "qty": 3, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】バナナは青めで"}, {"shop": "DIPWAY JAPAN／MIT ディップパレス三田店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 8, "unit": "個"}, {"name": "紫キャベツ", "qty": 7, "unit": "個"}, {"name": "大根", "qty": 6, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 5, "unit": "kg"}, {"name": "じゃが芋", "qty": 4, "unit": "kg"}, {"name": "人参", "qty": 3, "unit": "kg"}, {"name": "ピーマン", "qty": 1, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "生姜", "qty": 4.5, "unit": "kg"}, {"name": "レモン", "qty": 8, "unit": "個"}, {"name": "ニンニク", "qty": 7, "unit": "パック"}, {"name": "アボカド", "qty": 6, "unit": "個"}, {"name": "ライム", "qty": 5, "unit": "個"}, {"name": "パパイヤ", "qty": 4, "unit": "個"}, {"name": "カボチャ", "qty": 3, "unit": "個"}, {"name": "カリフラワー", "qty": 2, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 10, "unit": "個"}, {"name": "トマト", "qty": 4, "unit": "ケース"}, {"name": "キュウリ", "qty": 3.5, "unit": "ケース"}, {"name": "セロリー", "qty": 6, "unit": "本"}, {"name": "レタス", "qty": 5, "unit": "個"}, {"name": "サニーレタス", "qty": 4, "unit": "個"}, {"name": "水菜", "qty": 3, "unit": "パック"}, {"name": "にら", "qty": 2, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 10, "unit": "パック"}, {"name": "空芯菜", "qty": 9, "unit": "パック"}, {"name": "スペアミント", "qty": 7, "unit": "パック"}, {"name": "プチトマト", "qty": 6, "unit": "パック"}, {"name": "ラディッシュ", "qty": 5, "unit": "パック"}, {"name": "インゲン", "qty": 4, "unit": "パック"}, {"name": "アスパラガス", "qty": 3, "unit": "個"}, {"name": "大葉", "qty": 2, "unit": "パック"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 10, "unit": "本"}, {"name": "タケノコ", "qty": 9, "unit": "個"}, {"name": "青唐辛子", "qty": 8, "unit": "パック"}, {"name": "豆腐", "qty": 6, "unit": "パック"}, {"name": "しめじ", "qty": 5, "unit": "パック"}, {"name": "ズッキーニ", "qty": 4, "unit": "個"}, {"name": "赤パプリカ", "qty": 3, "unit": "個"}, {"name": "黄パプリカ", "qty": 2, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】りんごは蜜入り希望"}, {"shop": "DIPWAY JAPAN／OKA ディップパレス御徒町店", "date": "2026-12-19", "items": [{"name": "紫キャベツ", "qty": 1, "unit": "個"}, {"name": "大根", "qty": 1, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 1, "unit": "kg"}, {"name": "じゃが芋", "qty": 1, "unit": "kg"}, {"name": "人参", "qty": 1, "unit": "kg"}, {"name": "ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 0.5, "unit": "kg"}, {"name": "生姜", "qty": 0.5, "unit": "kg"}, {"name": "レモン", "qty": 1, "unit": "個"}, {"name": "アボカド", "qty": 1, "unit": "個"}, {"name": "ライム", "qty": 1, "unit": "個"}, {"name": "パパイヤ", "qty": 1, "unit": "個"}, {"name": "カリフラワー", "qty": 1, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 1, "unit": "個"}, {"name": "1kgもやし", "qty": 1, "unit": "袋"}, {"name": "トマト", "qty": 0.5, "unit": "ケース"}, {"name": "キュウリ", "qty": 0.5, "unit": "ケース"}, {"name": "セロリー", "qty": 1, "unit": "本"}, {"name": "レタス", "qty": 1, "unit": "個"}, {"name": "サニーレタス", "qty": 1, "unit": "個"}, {"name": "水菜", "qty": 1, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 1, "unit": "パック"}, {"name": "空芯菜", "qty": 1, "unit": "パック"}, {"name": "ほうれん草", "qty": 1, "unit": "パック"}, {"name": "スペアミント", "qty": 1, "unit": "パック"}, {"name": "プチトマト", "qty": 1, "unit": "パック"}, {"name": "ラディッシュ", "qty": 1, "unit": "パック"}, {"name": "インゲン", "qty": 1, "unit": "パック"}, {"name": "アスパラガス", "qty": 1, "unit": "個"}, {"name": "大葉", "qty": 1, "unit": "パック"}, {"name": "バナナ", "qty": 1, "unit": "本"}, {"name": "タケノコ", "qty": 1, "unit": "個"}, {"name": "青唐辛子", "qty": 1, "unit": "パック"}, {"name": "厚揚げ", "qty": 1, "unit": "パック"}, {"name": "豆腐", "qty": 1, "unit": "パック"}, {"name": "しめじ", "qty": 1, "unit": "パック"}, {"name": "ズッキーニ", "qty": 1, "unit": "個"}, {"name": "赤パプリカ", "qty": 1, "unit": "個"}, {"name": "黄パプリカ", "qty": 1, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】にらは束のまま"}, {"shop": "DIPWAY JAPAN／MOT マザーインディア半蔵門店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 4, "unit": "個"}, {"name": "紫キャベツ", "qty": 5, "unit": "個"}, {"name": "大根", "qty": 6, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 7, "unit": "kg"}, {"name": "じゃが芋", "qty": 8, "unit": "kg"}, {"name": "人参", "qty": 9, "unit": "kg"}, {"name": "ピーマン", "qty": 5, "unit": "kg"}, {"name": "ナス", "qty": 1, "unit": "kg"}, {"name": "生姜", "qty": 1.5, "unit": "kg"}, {"name": "レモン", "qty": 4, "unit": "個"}, {"name": "ニンニク", "qty": 5, "unit": "パック"}, {"name": "アボカド", "qty": 6, "unit": "個"}, {"name": "ライム", "qty": 7, "unit": "個"}, {"name": "パパイヤ", "qty": 8, "unit": "個"}, {"name": "カボチャ", "qty": 9, "unit": "個"}, {"name": "カリフラワー", "qty": 10, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "1kgもやし", "qty": 3, "unit": "袋"}, {"name": "トマト", "qty": 2, "unit": "ケース"}, {"name": "キュウリ", "qty": 2.5, "unit": "ケース"}, {"name": "レタス", "qty": 7, "unit": "個"}, {"name": "サニーレタス", "qty": 8, "unit": "個"}, {"name": "水菜", "qty": 9, "unit": "パック"}, {"name": "にら", "qty": 10, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 2, "unit": "パック"}, {"name": "ほうれん草", "qty": 4, "unit": "パック"}, {"name": "スペアミント", "qty": 5, "unit": "パック"}, {"name": "プチトマト", "qty": 6, "unit": "パック"}, {"name": "インゲン", "qty": 8, "unit": "パック"}, {"name": "アスパラガス", "qty": 9, "unit": "個"}, {"name": "大葉", "qty": 10, "unit": "パック"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 2, "unit": "本"}, {"name": "タケノコ", "qty": 3, "unit": "個"}, {"name": "青唐辛子", "qty": 4, "unit": "パック"}, {"name": "厚揚げ", "qty": 5, "unit": "パック"}, {"name": "豆腐", "qty": 6, "unit": "パック"}, {"name": "しめじ", "qty": 7, "unit": "パック"}, {"name": "赤パプリカ", "qty": 9, "unit": "個"}, {"name": "黄パプリカ", "qty": 10, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】レモンは大きめで"}, {"shop": "DIPWAY JAPAN／4CH ディップパレス四谷四丁目店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 10, "unit": "個"}, {"name": "紫キャベツ", "qty": 3, "unit": "個"}, {"name": "大根", "qty": 6, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 9, "unit": "kg"}, {"name": "じゃが芋", "qty": 2, "unit": "kg"}, {"name": "人参", "qty": 5, "unit": "kg"}, {"name": "ピーマン", "qty": 4, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 2, "unit": "kg"}, {"name": "生姜", "qty": 3.5, "unit": "kg"}, {"name": "レモン", "qty": 10, "unit": "個"}, {"name": "ニンニク", "qty": 3, "unit": "パック"}, {"name": "アボカド", "qty": 6, "unit": "個"}, {"name": "ライム", "qty": 9, "unit": "個"}, {"name": "パパイヤ", "qty": 2, "unit": "個"}, {"name": "カボチャ", "qty": 5, "unit": "個"}, {"name": "カリフラワー", "qty": 8, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 4, "unit": "個"}, {"name": "1kgもやし", "qty": 7, "unit": "袋"}, {"name": "トマト", "qty": 5, "unit": "ケース"}, {"name": "キュウリ", "qty": 1.5, "unit": "ケース"}, {"name": "セロリー", "qty": 6, "unit": "本"}, {"name": "レタス", "qty": 9, "unit": "個"}, {"name": "サニーレタス", "qty": 2, "unit": "個"}, {"name": "水菜", "qty": 5, "unit": "パック"}, {"name": "にら", "qty": 8, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 4, "unit": "パック"}, {"name": "空芯菜", "qty": 7, "unit": "パック"}, {"name": "ほうれん草", "qty": 10, "unit": "パック"}, {"name": "スペアミント", "qty": 3, "unit": "パック"}, {"name": "プチトマト", "qty": 6, "unit": "パック"}, {"name": "ラディッシュ", "qty": 9, "unit": "パック"}, {"name": "インゲン", "qty": 2, "unit": "パック"}, {"name": "アスパラガス", "qty": 5, "unit": "個"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 4, "unit": "本"}, {"name": "タケノコ", "qty": 7, "unit": "個"}, {"name": "青唐辛子", "qty": 10, "unit": "パック"}, {"name": "厚揚げ", "qty": 3, "unit": "パック"}, {"name": "豆腐", "qty": 6, "unit": "パック"}, {"name": "しめじ", "qty": 9, "unit": "パック"}, {"name": "ズッキーニ", "qty": 2, "unit": "個"}, {"name": "赤パプリカ", "qty": 5, "unit": "個"}, {"name": "黄パプリカ", "qty": 8, "unit": "個"}], "note": "【テスト発注】プチトマトは割れなしで"}, {"shop": "DIPWAY JAPAN／SAW サワディー麹町店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 7, "unit": "個"}, {"name": "紫キャベツ", "qty": 9, "unit": "個"}, {"name": "大根", "qty": 1, "unit": "本"}, {"name": "じゃが芋", "qty": 5, "unit": "kg"}, {"name": "人参", "qty": 7, "unit": "kg"}, {"name": "ピーマン", "qty": 4.5, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 1.5, "unit": "kg"}, {"name": "生姜", "qty": 2.5, "unit": "kg"}, {"name": "レモン", "qty": 7, "unit": "個"}, {"name": "ニンニク", "qty": 9, "unit": "パック"}, {"name": "アボカド", "qty": 1, "unit": "個"}, {"name": "ライム", "qty": 3, "unit": "個"}, {"name": "カボチャ", "qty": 7, "unit": "個"}, {"name": "カリフラワー", "qty": 9, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 3, "unit": "個"}, {"name": "1kgもやし", "qty": 5, "unit": "袋"}, {"name": "トマト", "qty": 3.5, "unit": "ケース"}, {"name": "キュウリ", "qty": 4.5, "unit": "ケース"}, {"name": "セロリー", "qty": 1, "unit": "本"}, {"name": "レタス", "qty": 3, "unit": "個"}, {"name": "サニーレタス", "qty": 5, "unit": "個"}, {"name": "にら", "qty": 9, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 3, "unit": "パック"}, {"name": "ほうれん草", "qty": 7, "unit": "パック"}, {"name": "スペアミント", "qty": 9, "unit": "パック"}, {"name": "プチトマト", "qty": 1, "unit": "パック"}, {"name": "ラディッシュ", "qty": 3, "unit": "パック"}, {"name": "インゲン", "qty": 5, "unit": "パック"}, {"name": "アスパラガス", "qty": 7, "unit": "個"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 3, "unit": "本"}, {"name": "タケノコ", "qty": 5, "unit": "個"}, {"name": "厚揚げ", "qty": 9, "unit": "パック"}, {"name": "豆腐", "qty": 1, "unit": "パック"}, {"name": "しめじ", "qty": 3, "unit": "パック"}, {"name": "ズッキーニ", "qty": 5, "unit": "個"}, {"name": "赤パプリカ", "qty": 7, "unit": "個"}, {"name": "黄パプリカ", "qty": 9, "unit": "個"}], "note": "【テスト発注】生姜は辛いものを"}, {"shop": "DIPWAY JAPAN／HON ディップマハル四谷本店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 3, "unit": "個"}, {"name": "紫キャベツ", "qty": 7, "unit": "個"}, {"name": "大根", "qty": 1, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 5, "unit": "kg"}, {"name": "じゃが芋", "qty": 9, "unit": "kg"}, {"name": "人参", "qty": 3, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 2.5, "unit": "kg"}, {"name": "生姜", "qty": 4.5, "unit": "kg"}, {"name": "レモン", "qty": 3, "unit": "個"}, {"name": "ニンニク", "qty": 7, "unit": "パック"}, {"name": "アボカド", "qty": 1, "unit": "個"}, {"name": "ライム", "qty": 5, "unit": "個"}, {"name": "パパイヤ", "qty": 9, "unit": "個"}, {"name": "カボチャ", "qty": 3, "unit": "個"}, {"name": "カリフラワー", "qty": 7, "unit": "個"}, {"name": "ブロッコリー", "qty": 5, "unit": "個"}, {"name": "1kgもやし", "qty": 9, "unit": "袋"}, {"name": "トマト", "qty": 1.5, "unit": "ケース"}, {"name": "キュウリ", "qty": 3.5, "unit": "ケース"}, {"name": "セロリー", "qty": 1, "unit": "本"}, {"name": "レタス", "qty": 5, "unit": "個"}, {"name": "サニーレタス", "qty": 9, "unit": "個"}, {"name": "水菜", "qty": 3, "unit": "パック"}, {"name": "にら", "qty": 7, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 5, "unit": "パック"}, {"name": "空芯菜", "qty": 9, "unit": "パック"}, {"name": "ほうれん草", "qty": 3, "unit": "パック"}, {"name": "スペアミント", "qty": 7, "unit": "パック"}, {"name": "プチトマト", "qty": 1, "unit": "パック"}, {"name": "ラディッシュ", "qty": 5, "unit": "パック"}, {"name": "インゲン", "qty": 9, "unit": "パック"}, {"name": "アスパラガス", "qty": 3, "unit": "個"}, {"name": "大葉", "qty": 7, "unit": "パック"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 5, "unit": "本"}, {"name": "タケノコ", "qty": 9, "unit": "個"}, {"name": "青唐辛子", "qty": 3, "unit": "パック"}, {"name": "厚揚げ", "qty": 7, "unit": "パック"}, {"name": "豆腐", "qty": 1, "unit": "パック"}, {"name": "ズッキーニ", "qty": 9, "unit": "個"}, {"name": "赤パプリカ", "qty": 3, "unit": "個"}, {"name": "黄パプリカ", "qty": 7, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】水菜はシャキッとしたものを"}, {"shop": "DIPWAY JAPAN／KAG ディップマハル神楽坂店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 6, "unit": "個"}, {"name": "紫キャベツ", "qty": 1, "unit": "個"}, {"name": "赤玉ねぎ", "qty": 1, "unit": "kg"}, {"name": "じゃが芋", "qty": 6, "unit": "kg"}, {"name": "人参", "qty": 1, "unit": "kg"}, {"name": "ピーマン", "qty": 3, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 3, "unit": "kg"}, {"name": "生姜", "qty": 0.5, "unit": "kg"}, {"name": "レモン", "qty": 6, "unit": "個"}, {"name": "ニンニク", "qty": 1, "unit": "パック"}, {"name": "アボカド", "qty": 6, "unit": "個"}, {"name": "パパイヤ", "qty": 6, "unit": "個"}, {"name": "カボチャ", "qty": 1, "unit": "個"}, {"name": "カリフラワー", "qty": 6, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 6, "unit": "個"}, {"name": "1kgもやし", "qty": 1, "unit": "袋"}, {"name": "トマト", "qty": 3, "unit": "ケース"}, {"name": "キュウリ", "qty": 0.5, "unit": "ケース"}, {"name": "セロリー", "qty": 6, "unit": "本"}, {"name": "レタス", "qty": 1, "unit": "個"}, {"name": "水菜", "qty": 1, "unit": "パック"}, {"name": "にら", "qty": 6, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 6, "unit": "パック"}, {"name": "空芯菜", "qty": 1, "unit": "パック"}, {"name": "ほうれん草", "qty": 6, "unit": "パック"}, {"name": "スペアミント", "qty": 1, "unit": "パック"}, {"name": "プチトマト", "qty": 6, "unit": "パック"}, {"name": "ラディッシュ", "qty": 1, "unit": "パック"}, {"name": "インゲン", "qty": 6, "unit": "パック"}, {"name": "大葉", "qty": 6, "unit": "パック"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 6, "unit": "本"}, {"name": "タケノコ", "qty": 1, "unit": "個"}, {"name": "青唐辛子", "qty": 6, "unit": "パック"}, {"name": "厚揚げ", "qty": 1, "unit": "パック"}, {"name": "豆腐", "qty": 6, "unit": "パック"}, {"name": "しめじ", "qty": 1, "unit": "パック"}, {"name": "ズッキーニ", "qty": 6, "unit": "個"}, {"name": "赤パプリカ", "qty": 1, "unit": "個"}, {"name": "黄パプリカ", "qty": 6, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】香菜は香りの強いものを"}, {"shop": "DIPWAY JAPAN／KOI ディップパレス文京ガーデン店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 9, "unit": "個"}, {"name": "紫キャベツ", "qty": 5, "unit": "個"}, {"name": "大根", "qty": 1, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 7, "unit": "kg"}, {"name": "じゃが芋", "qty": 3, "unit": "kg"}, {"name": "ピーマン", "qty": 2.5, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 3.5, "unit": "kg"}, {"name": "レモン", "qty": 9, "unit": "個"}, {"name": "ニンニク", "qty": 5, "unit": "パック"}, {"name": "アボカド", "qty": 1, "unit": "個"}, {"name": "ライム", "qty": 7, "unit": "個"}, {"name": "パパイヤ", "qty": 3, "unit": "個"}, {"name": "カボチャ", "qty": 9, "unit": "個"}, {"name": "カリフラワー", "qty": 5, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 7, "unit": "個"}, {"name": "1kgもやし", "qty": 3, "unit": "袋"}, {"name": "キュウリ", "qty": 2.5, "unit": "ケース"}, {"name": "セロリー", "qty": 1, "unit": "本"}, {"name": "レタス", "qty": 7, "unit": "個"}, {"name": "サニーレタス", "qty": 3, "unit": "個"}, {"name": "水菜", "qty": 9, "unit": "パック"}, {"name": "にら", "qty": 5, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 7, "unit": "パック"}, {"name": "空芯菜", "qty": 3, "unit": "パック"}, {"name": "ほうれん草", "qty": 9, "unit": "パック"}, {"name": "プチトマト", "qty": 1, "unit": "パック"}, {"name": "ラディッシュ", "qty": 7, "unit": "パック"}, {"name": "インゲン", "qty": 3, "unit": "パック"}, {"name": "アスパラガス", "qty": 9, "unit": "個"}, {"name": "大葉", "qty": 5, "unit": "パック"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 7, "unit": "本"}, {"name": "タケノコ", "qty": 3, "unit": "個"}, {"name": "青唐辛子", "qty": 9, "unit": "パック"}, {"name": "厚揚げ", "qty": 5, "unit": "パック"}, {"name": "しめじ", "qty": 7, "unit": "パック"}, {"name": "ズッキーニ", "qty": 3, "unit": "個"}, {"name": "赤パプリカ", "qty": 9, "unit": "個"}, {"name": "黄パプリカ", "qty": 5, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】インゲンは細め希望"}, {"shop": "DIPWAY JAPAN／IID ディップパレス飯田橋サクラテラス店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 2, "unit": "個"}, {"name": "大根", "qty": 6, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 3, "unit": "kg"}, {"name": "じゃが芋", "qty": 10, "unit": "kg"}, {"name": "人参", "qty": 7, "unit": "kg"}, {"name": "ピーマン", "qty": 2, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 4, "unit": "kg"}, {"name": "生姜", "qty": 2.5, "unit": "kg"}, {"name": "レモン", "qty": 2, "unit": "個"}, {"name": "ニンニク", "qty": 9, "unit": "パック"}, {"name": "ライム", "qty": 3, "unit": "個"}, {"name": "パパイヤ", "qty": 10, "unit": "個"}, {"name": "カボチャ", "qty": 7, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 8, "unit": "個"}, {"name": "1kgもやし", "qty": 5, "unit": "袋"}, {"name": "トマト", "qty": 1, "unit": "ケース"}, {"name": "キュウリ", "qty": 4.5, "unit": "ケース"}, {"name": "セロリー", "qty": 6, "unit": "本"}, {"name": "サニーレタス", "qty": 10, "unit": "個"}, {"name": "水菜", "qty": 7, "unit": "パック"}, {"name": "にら", "qty": 4, "unit": "パック"}, {"name": "香菜", "qty": 8, "unit": "パック"}, {"name": "空芯菜", "qty": 5, "unit": "パック"}, {"name": "ほうれん草", "qty": 2, "unit": "パック"}, {"name": "スペアミント", "qty": 9, "unit": "パック"}, {"name": "プチトマト", "qty": 6, "unit": "パック"}, {"name": "ラディッシュ", "qty": 3, "unit": "パック"}, {"name": "インゲン", "qty": 10, "unit": "パック"}, {"name": "アスパラガス", "qty": 7, "unit": "個"}, {"name": "大葉", "qty": 4, "unit": "パック"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "タケノコ", "qty": 5, "unit": "個"}, {"name": "青唐辛子", "qty": 2, "unit": "パック"}, {"name": "厚揚げ", "qty": 9, "unit": "パック"}, {"name": "豆腐", "qty": 6, "unit": "パック"}, {"name": "しめじ", "qty": 3, "unit": "パック"}, {"name": "ズッキーニ", "qty": 10, "unit": "個"}, {"name": "赤パプリカ", "qty": 7, "unit": "個"}, {"name": "黄パプリカ", "qty": 4, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】長芋は太めで"}, {"shop": "DIPWAY JAPAN／OTE マザーインディア大手町店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 5, "unit": "個"}, {"name": "紫キャベツ", "qty": 3, "unit": "個"}, {"name": "大根", "qty": 1, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 9, "unit": "kg"}, {"name": "じゃが芋", "qty": 7, "unit": "kg"}, {"name": "人参", "qty": 5, "unit": "kg"}, {"name": "ピーマン", "qty": 1.5, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "生姜", "qty": 3.5, "unit": "kg"}, {"name": "レモン", "qty": 5, "unit": "個"}, {"name": "ニンニク", "qty": 3, "unit": "パック"}, {"name": "アボカド", "qty": 1, "unit": "個"}, {"name": "ライム", "qty": 9, "unit": "個"}, {"name": "パパイヤ", "qty": 7, "unit": "個"}, {"name": "カボチャ", "qty": 5, "unit": "個"}, {"name": "カリフラワー", "qty": 3, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 9, "unit": "個"}, {"name": "トマト", "qty": 2.5, "unit": "ケース"}, {"name": "キュウリ", "qty": 1.5, "unit": "ケース"}, {"name": "セロリー", "qty": 1, "unit": "本"}, {"name": "サニーレタス", "qty": 7, "unit": "個"}, {"name": "水菜", "qty": 5, "unit": "パック"}, {"name": "にら", "qty": 3, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 9, "unit": "パック"}, {"name": "空芯菜", "qty": 7, "unit": "パック"}, {"name": "スペアミント", "qty": 3, "unit": "パック"}, {"name": "プチトマト", "qty": 1, "unit": "パック"}, {"name": "ラディッシュ", "qty": 9, "unit": "パック"}, {"name": "アスパラガス", "qty": 5, "unit": "個"}, {"name": "大葉", "qty": 3, "unit": "パック"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 9, "unit": "本"}, {"name": "タケノコ", "qty": 7, "unit": "個"}, {"name": "青唐辛子", "qty": 5, "unit": "パック"}, {"name": "豆腐", "qty": 1, "unit": "パック"}, {"name": "しめじ", "qty": 9, "unit": "パック"}, {"name": "ズッキーニ", "qty": 7, "unit": "個"}, {"name": "黄パプリカ", "qty": 3, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】カボチャは重いものを"}, {"shop": "DIPWAY JAPAN／M マザーインディア三越前店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 8, "unit": "個"}, {"name": "紫キャベツ", "qty": 7, "unit": "個"}, {"name": "大根", "qty": 6, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 5, "unit": "kg"}, {"name": "じゃが芋", "qty": 4, "unit": "kg"}, {"name": "人参", "qty": 3, "unit": "kg"}, {"name": "ピーマン", "qty": 1, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 5, "unit": "kg"}, {"name": "生姜", "qty": 4.5, "unit": "kg"}, {"name": "レモン", "qty": 8, "unit": "個"}, {"name": "ニンニク", "qty": 7, "unit": "パック"}, {"name": "アボカド", "qty": 6, "unit": "個"}, {"name": "ライム", "qty": 5, "unit": "個"}, {"name": "パパイヤ", "qty": 4, "unit": "個"}, {"name": "カボチャ", "qty": 3, "unit": "個"}, {"name": "カリフラワー", "qty": 2, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 10, "unit": "個"}, {"name": "1kgもやし", "qty": 9, "unit": "袋"}, {"name": "トマト", "qty": 4, "unit": "ケース"}, {"name": "キュウリ", "qty": 3.5, "unit": "ケース"}, {"name": "セロリー", "qty": 6, "unit": "本"}, {"name": "レタス", "qty": 5, "unit": "個"}, {"name": "サニーレタス", "qty": 4, "unit": "個"}, {"name": "水菜", "qty": 3, "unit": "パック"}, {"name": "にら", "qty": 2, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 10, "unit": "パック"}, {"name": "空芯菜", "qty": 9, "unit": "パック"}, {"name": "スペアミント", "qty": 7, "unit": "パック"}, {"name": "プチトマト", "qty": 6, "unit": "パック"}, {"name": "ラディッシュ", "qty": 5, "unit": "パック"}, {"name": "インゲン", "qty": 4, "unit": "パック"}, {"name": "アスパラガス", "qty": 3, "unit": "個"}, {"name": "大葉", "qty": 2, "unit": "パック"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 10, "unit": "本"}, {"name": "タケノコ", "qty": 9, "unit": "個"}, {"name": "青唐辛子", "qty": 8, "unit": "パック"}, {"name": "豆腐", "qty": 6, "unit": "パック"}, {"name": "しめじ", "qty": 5, "unit": "パック"}, {"name": "ズッキーニ", "qty": 4, "unit": "個"}, {"name": "赤パプリカ", "qty": 3, "unit": "個"}, {"name": "黄パプリカ", "qty": 2, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】ブロッコリーは締まったものを"}, {"shop": "DIPWAY JAPAN／CLO マザーズキッチンプラス カメイドクロック店", "date": "2026-12-19", "items": [{"name": "紫キャベツ", "qty": 1, "unit": "個"}, {"name": "大根", "qty": 1, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 1, "unit": "kg"}, {"name": "じゃが芋", "qty": 1, "unit": "kg"}, {"name": "人参", "qty": 1, "unit": "kg"}, {"name": "ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 0.5, "unit": "kg"}, {"name": "生姜", "qty": 0.5, "unit": "kg"}, {"name": "レモン", "qty": 1, "unit": "個"}, {"name": "アボカド", "qty": 1, "unit": "個"}, {"name": "ライム", "qty": 1, "unit": "個"}, {"name": "パパイヤ", "qty": 1, "unit": "個"}, {"name": "カボチャ", "qty": 1, "unit": "個"}, {"name": "カリフラワー", "qty": 1, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 1, "unit": "個"}, {"name": "1kgもやし", "qty": 1, "unit": "袋"}, {"name": "トマト", "qty": 0.5, "unit": "ケース"}, {"name": "キュウリ", "qty": 0.5, "unit": "ケース"}, {"name": "セロリー", "qty": 1, "unit": "本"}, {"name": "レタス", "qty": 1, "unit": "個"}, {"name": "サニーレタス", "qty": 1, "unit": "個"}, {"name": "水菜", "qty": 1, "unit": "パック"}, {"name": "にら", "qty": 1, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 1, "unit": "パック"}, {"name": "空芯菜", "qty": 1, "unit": "パック"}, {"name": "ほうれん草", "qty": 1, "unit": "パック"}, {"name": "スペアミント", "qty": 1, "unit": "パック"}, {"name": "プチトマト", "qty": 1, "unit": "パック"}, {"name": "ラディッシュ", "qty": 1, "unit": "パック"}, {"name": "インゲン", "qty": 1, "unit": "パック"}, {"name": "アスパラガス", "qty": 1, "unit": "個"}, {"name": "大葉", "qty": 1, "unit": "パック"}, {"name": "バナナ", "qty": 1, "unit": "本"}, {"name": "タケノコ", "qty": 1, "unit": "個"}, {"name": "青唐辛子", "qty": 1, "unit": "パック"}, {"name": "厚揚げ", "qty": 1, "unit": "パック"}, {"name": "豆腐", "qty": 1, "unit": "パック"}, {"name": "しめじ", "qty": 1, "unit": "パック"}, {"name": "ズッキーニ", "qty": 1, "unit": "個"}, {"name": "赤パプリカ", "qty": 1, "unit": "個"}, {"name": "黄パプリカ", "qty": 1, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】セロリーは葉付きで"}, {"shop": "DIPWAY JAPAN／OOM ディップガーデン大宮店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 7, "unit": "個"}, {"name": "紫キャベツ", "qty": 9, "unit": "個"}, {"name": "大根", "qty": 1, "unit": "本"}, {"name": "じゃが芋", "qty": 5, "unit": "kg"}, {"name": "人参", "qty": 7, "unit": "kg"}, {"name": "ピーマン", "qty": 4.5, "unit": "kg"}, {"name": "赤ピーマン", "qty": 0.5, "unit": "kg"}, {"name": "ナス", "qty": 1.5, "unit": "kg"}, {"name": "生姜", "qty": 2.5, "unit": "kg"}, {"name": "レモン", "qty": 7, "unit": "個"}, {"name": "ニンニク", "qty": 9, "unit": "パック"}, {"name": "アボカド", "qty": 1, "unit": "個"}, {"name": "ライム", "qty": 3, "unit": "個"}, {"name": "カボチャ", "qty": 7, "unit": "個"}, {"name": "カリフラワー", "qty": 9, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "ブロッコリー", "qty": 3, "unit": "個"}, {"name": "1kgもやし", "qty": 5, "unit": "袋"}, {"name": "トマト", "qty": 3.5, "unit": "ケース"}, {"name": "キュウリ", "qty": 4.5, "unit": "ケース"}, {"name": "セロリー", "qty": 1, "unit": "本"}, {"name": "レタス", "qty": 3, "unit": "個"}, {"name": "サニーレタス", "qty": 5, "unit": "個"}, {"name": "にら", "qty": 9, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 3, "unit": "パック"}, {"name": "空芯菜", "qty": 5, "unit": "パック"}, {"name": "ほうれん草", "qty": 7, "unit": "パック"}, {"name": "スペアミント", "qty": 9, "unit": "パック"}, {"name": "プチトマト", "qty": 1, "unit": "パック"}, {"name": "ラディッシュ", "qty": 3, "unit": "パック"}, {"name": "インゲン", "qty": 5, "unit": "パック"}, {"name": "アスパラガス", "qty": 7, "unit": "個"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 3, "unit": "本"}, {"name": "タケノコ", "qty": 5, "unit": "個"}, {"name": "青唐辛子", "qty": 7, "unit": "パック"}, {"name": "厚揚げ", "qty": 9, "unit": "パック"}, {"name": "豆腐", "qty": 1, "unit": "パック"}, {"name": "しめじ", "qty": 3, "unit": "パック"}, {"name": "ズッキーニ", "qty": 5, "unit": "個"}, {"name": "赤パプリカ", "qty": 7, "unit": "個"}, {"name": "黄パプリカ", "qty": 9, "unit": "個"}], "note": "【テスト発注】チンゲン菜は株のまま"}, {"shop": "DIPWAY JAPAN／AKB ディップパレス秋葉原UDX店", "date": "2026-12-19", "items": [{"name": "キャベツ", "qty": 4, "unit": "個"}, {"name": "紫キャベツ", "qty": 5, "unit": "個"}, {"name": "大根", "qty": 6, "unit": "本"}, {"name": "赤玉ねぎ", "qty": 7, "unit": "kg"}, {"name": "じゃが芋", "qty": 8, "unit": "kg"}, {"name": "人参", "qty": 9, "unit": "kg"}, {"name": "ピーマン", "qty": 5, "unit": "kg"}, {"name": "ナス", "qty": 1, "unit": "kg"}, {"name": "生姜", "qty": 1.5, "unit": "kg"}, {"name": "レモン", "qty": 4, "unit": "個"}, {"name": "ニンニク", "qty": 5, "unit": "パック"}, {"name": "アボカド", "qty": 6, "unit": "個"}, {"name": "ライム", "qty": 7, "unit": "個"}, {"name": "パパイヤ", "qty": 8, "unit": "個"}, {"name": "カボチャ", "qty": 9, "unit": "個"}, {"name": "カリフラワー", "qty": 10, "unit": "個"}, {"name": "長芋", "qty": 1, "unit": "本"}, {"name": "1kgもやし", "qty": 3, "unit": "袋"}, {"name": "トマト", "qty": 2, "unit": "ケース"}, {"name": "キュウリ", "qty": 2.5, "unit": "ケース"}, {"name": "セロリー", "qty": 6, "unit": "本"}, {"name": "レタス", "qty": 7, "unit": "個"}, {"name": "サニーレタス", "qty": 8, "unit": "個"}, {"name": "水菜", "qty": 9, "unit": "パック"}, {"name": "にら", "qty": 10, "unit": "パック"}, {"name": "小ねぎ", "qty": 1, "unit": "パック"}, {"name": "香菜", "qty": 2, "unit": "パック"}, {"name": "ほうれん草", "qty": 4, "unit": "パック"}, {"name": "スペアミント", "qty": 5, "unit": "パック"}, {"name": "プチトマト", "qty": 6, "unit": "パック"}, {"name": "ラディッシュ", "qty": 7, "unit": "パック"}, {"name": "インゲン", "qty": 8, "unit": "パック"}, {"name": "アスパラガス", "qty": 9, "unit": "個"}, {"name": "大葉", "qty": 10, "unit": "パック"}, {"name": "りんご", "qty": 1, "unit": "個"}, {"name": "バナナ", "qty": 2, "unit": "本"}, {"name": "タケノコ", "qty": 3, "unit": "個"}, {"name": "青唐辛子", "qty": 4, "unit": "パック"}, {"name": "厚揚げ", "qty": 5, "unit": "パック"}, {"name": "豆腐", "qty": 6, "unit": "パック"}, {"name": "しめじ", "qty": 7, "unit": "パック"}, {"name": "赤パプリカ", "qty": 9, "unit": "個"}, {"name": "黄パプリカ", "qty": 10, "unit": "個"}, {"name": "チンゲン菜", "qty": 1, "unit": "パック"}], "note": "【テスト発注】ラディッシュは赤いものを"}]}
+{
+  "orders": [
+    {
+      "shop": "DIPWAY JAPAN／YOK ディップパレス新横浜店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 3,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 1,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 1,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】YOK"
+    },
+    {
+      "shop": "DIPWAY JAPAN／KOI ディップパレス文京ガーデン店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】KOI"
+    },
+    {
+      "shop": "DIPWAY JAPAN／TAM ディップマハル溜池山王店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】TAM"
+    },
+    {
+      "shop": "DIPWAY JAPAN／SAW サワディー麹町店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】SAW"
+    },
+    {
+      "shop": "DIPWAY JAPAN／NAK ディップパレス中目黒店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】NAK"
+    },
+    {
+      "shop": "DIPWAY JAPAN／ARI ディップガーデンテラス有明ガーデン店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】ARI"
+    },
+    {
+      "shop": "DIPWAY JAPAN／IID ディップパレス飯田橋サクラテラス店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】IID"
+    },
+    {
+      "shop": "DIPWAY JAPAN／4CH ディップパレス四谷四丁目店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】4CH"
+    },
+    {
+      "shop": "DIPWAY JAPAN／OMO マザーインディア表参道店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】OMO"
+    },
+    {
+      "shop": "DIPWAY JAPAN／MIT ディップパレス三田店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】MIT"
+    },
+    {
+      "shop": "DIPWAY JAPAN／OTE マザーインディア大手町店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】OTE"
+    },
+    {
+      "shop": "DIPWAY JAPAN／ROP ディップパレス六本木店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】ROP"
+    },
+    {
+      "shop": "DIPWAY JAPAN／OKA ディップパレス御徒町店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】OKA"
+    },
+    {
+      "shop": "DIPWAY JAPAN／M マザーインディア三越前店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】M"
+    },
+    {
+      "shop": "DIPWAY JAPAN／HIV ディップガーデン日比谷店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】HIV"
+    },
+    {
+      "shop": "DIPWAY JAPAN／MOT マザーインディア半蔵門店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】MOT"
+    },
+    {
+      "shop": "DIPWAY JAPAN／CLO マザーズキッチンプラス カメイドクロック店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】CLO"
+    },
+    {
+      "shop": "DIPWAY JAPAN／HON ディップマハル四谷本店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】HON"
+    },
+    {
+      "shop": "DIPWAY JAPAN／AZA マザーインディア麻布十番店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】AZA"
+    },
+    {
+      "shop": "DIPWAY JAPAN／KAG ディップマハル神楽坂店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 2,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 3,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 5,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 5,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】KAG"
+    },
+    {
+      "shop": "DIPWAY JAPAN／AKB ディップパレス秋葉原UDX店",
+      "date": "2026-12-19",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】AKB"
+    },
+    {
+      "shop": "DIPWAY JAPAN／HON ディップマハル四谷本店",
+      "date": "2026-12-22",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 21,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 13,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】HON"
+    },
+    {
+      "shop": "DIPWAY JAPAN／HON ディップマハル四谷本店",
+      "date": "2026-12-22",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 21,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 13,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】HON"
+    },
+    {
+      "shop": "DIPWAY JAPAN／SAW サワディー麹町店",
+      "date": "2026-12-22",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 21,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 13,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】SAW"
+    },
+    {
+      "shop": "DIPWAY JAPAN／OOM ディップガーデン大宮店",
+      "date": "2026-12-23",
+      "items": [
+        {
+          "name": "キャベツ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "紫キャベツ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "大根",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "赤玉ねぎ",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "じゃが芋",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "人参",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "ピーマン",
+          "qty": 1,
+          "unit": "kg"
+        },
+        {
+          "name": "赤ピーマン",
+          "qty": 3,
+          "unit": "kg"
+        },
+        {
+          "name": "ナス",
+          "qty": 2,
+          "unit": "kg"
+        },
+        {
+          "name": "生姜",
+          "qty": 5,
+          "unit": "kg"
+        },
+        {
+          "name": "レモン",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ニンニク",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "アボカド",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "ライム",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "パパイヤ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "カボチャ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "カリフラワー",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "長芋",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "ブロッコリー",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "1kgもやし",
+          "qty": 5,
+          "unit": "袋"
+        },
+        {
+          "name": "トマト",
+          "qty": 2,
+          "unit": "ケース"
+        },
+        {
+          "name": "キュウリ",
+          "qty": 1,
+          "unit": "ケース"
+        },
+        {
+          "name": "レタス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "サニーレタス",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "水菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "セロリー",
+          "qty": 3,
+          "unit": "本"
+        },
+        {
+          "name": "にら",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "小ねぎ",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "香菜",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "空芯菜",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "ほうれん草",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "スペアミント",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "プチトマト",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "インゲン",
+          "qty": 5,
+          "unit": "パック"
+        },
+        {
+          "name": "大葉",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "厚揚げ",
+          "qty": 1,
+          "unit": "パック"
+        },
+        {
+          "name": "りんご",
+          "qty": 3,
+          "unit": "個"
+        },
+        {
+          "name": "バナナ",
+          "qty": 2,
+          "unit": "本"
+        },
+        {
+          "name": "タケノコ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "青唐辛子",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "豆腐",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "しめじ",
+          "qty": 2,
+          "unit": "パック"
+        },
+        {
+          "name": "ズッキーニ",
+          "qty": 5,
+          "unit": "個"
+        },
+        {
+          "name": "赤パプリカ",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "黄パプリカ",
+          "qty": 1,
+          "unit": "個"
+        },
+        {
+          "name": "チンゲン菜",
+          "qty": 3,
+          "unit": "パック"
+        },
+        {
+          "name": "アスパラガス",
+          "qty": 2,
+          "unit": "個"
+        },
+        {
+          "name": "ラディッシュ",
+          "qty": 2,
+          "unit": "パック"
+        }
+      ],
+      "note": "【テスト発注】OOM"
+    }
+  ]
+}
