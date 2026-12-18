@@ -1,6 +1,35 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<script>
+/* キャッシュ対策：サーバーの同じページと版を比べて、古ければ自動で読み直す。
+   ページを更新したら PAGE_VERSION を必ず変えること。 */
+var PAGE_VERSION="20261219faxmerge1";
+(function(){
+  var lastCheck=0;
+  function checkVersion(){
+    var now=Date.now();
+    if(now-lastCheck<30000)return;
+    lastCheck=now;
+    try{
+      var key="page-version-reloaded-"+location.pathname;
+      fetch(location.pathname+"?check="+now,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+        var m=t.match(/PAGE_VERSION="([^"]+)"/);
+        if(m && m[1]!==PAGE_VERSION && sessionStorage.getItem(key)!==m[1]){
+          sessionStorage.setItem(key,m[1]);
+          location.replace(location.pathname+"?v="+m[1]);
+        }
+      }).catch(function(){});
+    }catch(e){}
+  }
+  checkVersion();
+  window.addEventListener("pageshow",checkVersion);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)checkVersion();});
+})();
+</script>
 <title>紙ベース印刷（商品合計・メモ・一覧・メモ・ピッキング）</title>
 <style>
 *{box-sizing:border-box}
@@ -95,7 +124,7 @@ const MATRIX_CODES=["YOK","NAK","OMO","ROP","HIV","AZA","TAM","ARI","MIT","OKA",
 let ITEMS=[],STORES=[],ORDERS=[],mode="real",curDate="";
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function fmt(q){return q==null||q===0?"":(Math.round(q*100)/100).toString()}
-function codeOf(shop){const m=String(shop).match(/／([A-Za-z0-9]+)\s/);let c=m?m[1]:"";if(c==="AKB")c="UDX";return c}
+function codeOf(shop){const t=String(shop);const m=t.match(/／([A-Za-z0-9]+)\s/)||t.match(/^([A-Za-z0-9]+)\s/);let c=m?m[1]:"";if(c==="AKB")c="UDX";return c} // 会社名ありでもなしでも店コードを取る
 function storeOf(code){return STORES.find(s=>s.code===code||(code==="UDX"&&s.code==="AKB"))||{code,name:"",phone:""}}
 function aggregate(orders){
   const perStore={},totals={},notes={};
@@ -168,9 +197,55 @@ function render(){
   window.__agg={perStore,totals};
 }
 function printMode(cls){document.body.className=cls;window.print()}
-// 試作：シート直接読み＋リセット用カットオフ（../shukei-auto/reset.json）
-async function loadOrdersAuto(){
-  const cfg=await fetch("../shukei-auto/reset.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json());
+// 本作：シート＋orders.json統合（集計ページと同じ）＋リセット用カットオフ（../shukei/reset.json）
+// 重複発注の統合: reset.jsonのadjustmentsで受信時刻を指定した発注群をreplaceWith 1件に置き換える（集計ページと同じ）
+function applyAdjustments(list,adjustments){
+  let out=list.slice();
+  for(const adj of (adjustments||[])){
+    const times=(adj.receivedAt||[]).map(t=>Date.parse(t));
+    const matched=out.filter(o=>(o.shop===adj.shop||adj.shop.includes(o.shop)||o.shop.includes(adj.shop))&&String(o.date).slice(0,10)===adj.date&&o._ts&&times.some(t=>Math.abs(o._ts-t)<=2000));
+    if(matched.length){out=out.filter(o=>!matched.includes(o));out.push(JSON.parse(JSON.stringify(adj.replaceWith)));}
+    else{const same=out.filter(o=>(o.shop===adj.shop||adj.shop.includes(o.shop)||o.shop.includes(adj.shop))&&String(o.date).slice(0,10)===adj.date&&!o._ts);
+      if(same.length===times.length&&times.length>1){out=out.filter(o=>!same.includes(o));out.push(JSON.parse(JSON.stringify(adj.replaceWith)));}}
+  }
+  out.forEach(o=>delete o._ts);return out;
+}
+
+// シート（フォーム発注）と orders.json（FAX・手修正・統合済み）を統合する（集計ページと同じ）。
+// 店コード＋納品日でグループ化し、件数が同じなら orders.json 側（修正が効く）、
+// シートが多い時はシート全部＋FAX分だけ追加、orders.json が多い時はそちら全部。
+function isSampleOrder(o){
+  const c=codeOf(o.shop||"");
+  const sig=(o.items||[]).map(it=>it.name+":"+it.qty).sort().join(",");
+  return (c==="YOK"&&sig==="キャベツ:2,ナス:2.5,小ねぎ:3")||
+         (c==="NAK"&&sig==="キャベツ:1,ナス:1.5,レタス:4");
+}
+function mergeOrders(sheetList,jsonList){
+  if(!sheetList)return jsonList||[];
+  if(!jsonList)return sheetList;
+  const keyOf=o=>{const shop=String(o.shop||"");let c=codeOf(shop);
+    if(!c)c=shop.replace(/[\s　]+/g,"").toUpperCase();
+    return c+"|"+String(o.date||"").slice(0,10)};
+  const group=list=>{const g={},order=[];
+    for(const o of list){const k=keyOf(o);if(!g[k]){g[k]=[];order.push(k)}g[k].push(o)}
+    return{g,order}};
+  const sg=group(sheetList),jg=group(jsonList),out=[],seen={};
+  for(const k of sg.order.concat(jg.order)){
+    if(seen[k])continue;seen[k]=1;
+    const s=sg.g[k]||[],j=jg.g[k]||[];
+    if(!s.length)out.push(...j);
+    else if(!j.length)out.push(...s);
+    else if(s.length===j.length)out.push(...j);
+    else if(s.length>j.length)out.push(...s,...j.filter(o=>String(o.note||"").indexOf("FAX")>=0));
+    else out.push(...j);
+  }
+  return out;
+}
+async function loadJsonOrders(cfg){
+  const d=await fetch("../shukei/orders.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+  return applyAdjustments((d.orders||[]).filter(o=>!isSampleOrder(o)),cfg.adjustments);
+}
+async function loadSheetOrders(cfg){
   const cutoff=Date.parse(cfg.cutoff);
   const txt=await fetch("https://docs.google.com/spreadsheets/d/1R5N5Zxt70Ytz3PGmWEJ18CeDyofHusXiB30SBZQXeaY/gviz/tq?tqx=out:json&headers=1&_="+Date.now()).then(r=>r.text());
   const data=JSON.parse(txt.slice(txt.indexOf("{"),txt.lastIndexOf("}")+1));
@@ -187,14 +262,20 @@ async function loadOrdersAuto(){
     const items=[];for(const line of text.split("\n")){const im=line.match(/^\s*\d+[.．]\s*(.+?)[　\s—-]+(\d+(?:\.\d+)?)\s*(個|kg|本|ケース|袋|パック)?\s*$/);
       if(im)items.push({name:im[1].trim()==="万能ねぎ"?"小ねぎ":im[1].trim(),qty:parseFloat(im[2]),unit:im[3]||""});}
     const nm=text.match(/■(?:メモ|備考)\s*\n([\s\S]+)$/);
-    if(items.length)out.push({shop:shop.trim(),date,items,note:nm?nm[1].trim():""});}
-  return {orders:out};
+    if(items.length)out.push({shop:shop.trim(),date,items,note:nm?nm[1].trim():"",_ts:ts});}
+  return applyAdjustments(out.filter(o=>!isSampleOrder(o)),cfg.adjustments);
+}
+async function loadOrdersAuto(){
+  const cfg=await fetch("../shukei/reset.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>({}));
+  const pair=await Promise.all([loadSheetOrders(cfg).catch(()=>null),loadJsonOrders(cfg).catch(()=>null)]);
+  if(!pair[0]&&!pair[1])throw new Error("both failed");
+  return {orders:mergeOrders(pair[0],pair[1])};
 }
 async function load(){
   const [items,stores,orders]=await Promise.all([
     fetch("../items.json").then(r=>r.json()),
     fetch("../dipway-stores.json").then(r=>r.json()),
-    loadOrdersAuto().catch(()=>fetch("../shukei/orders.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>({orders:[]})))
+    loadOrdersAuto().catch(()=>({orders:[]}))
   ]);
   ITEMS=items.items;STORES=stores.stores;ORDERS=orders.orders||[];
   const dates=[...new Set(ORDERS.map(o=>o.date))].sort();

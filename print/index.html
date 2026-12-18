@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219nocompany1";
+var PAGE_VERSION="20261219faxmerge1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -142,7 +142,7 @@ const FIXED_PICK_STORES={"YOK": ["ディップパレス新横浜店", "045-620-2
 let ITEMS=[],STORES=[],ORDERS=[],mode="real",curDate="";
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function fmt(q){return q==null||q===0?"":(Math.round(q*100)/100).toString()}
-function codeOf(shop){const m=String(shop).match(/／([A-Za-z0-9]+)\s/);return m?m[1]:""}
+function codeOf(shop){const t=String(shop);const m=t.match(/／([A-Za-z0-9]+)\s/)||t.match(/^([A-Za-z0-9]+)\s/);return m?m[1]:""} // 会社名あり（DIPWAY JAPAN／KAG …）でもなし（KAG …）でも店コードを取る
 function storeOf(code){return STORES.find(s=>s.code===code)||{code,name:"",phone:""}}
 function aggregate(orders){
   const perStore={},totals={},notes={};
@@ -227,8 +227,42 @@ function applyAdjustments(list,adjustments){
   }
   out.forEach(o=>delete o._ts);return out;
 }
-async function loadOrdersAuto(){
-  const cfg=await fetch("../shukei/reset.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json());
+
+// シート（フォーム発注）と orders.json（FAX・手修正・統合済み）を統合する（集計ページと同じ）。
+// 店コード＋納品日でグループ化し、件数が同じなら orders.json 側（修正が効く）、
+// シートが多い時はシート全部＋FAX分だけ追加、orders.json が多い時はそちら全部。
+function isSampleOrder(o){
+  const c=codeOf(o.shop||"");
+  const sig=(o.items||[]).map(it=>it.name+":"+it.qty).sort().join(",");
+  return (c==="YOK"&&sig==="キャベツ:2,ナス:2.5,小ねぎ:3")||
+         (c==="NAK"&&sig==="キャベツ:1,ナス:1.5,レタス:4");
+}
+function mergeOrders(sheetList,jsonList){
+  if(!sheetList)return jsonList||[];
+  if(!jsonList)return sheetList;
+  const keyOf=o=>{const shop=String(o.shop||"");let c=codeOf(shop);
+    if(!c)c=shop.replace(/[\s　]+/g,"").toUpperCase();
+    return c+"|"+String(o.date||"").slice(0,10)};
+  const group=list=>{const g={},order=[];
+    for(const o of list){const k=keyOf(o);if(!g[k]){g[k]=[];order.push(k)}g[k].push(o)}
+    return{g,order}};
+  const sg=group(sheetList),jg=group(jsonList),out=[],seen={};
+  for(const k of sg.order.concat(jg.order)){
+    if(seen[k])continue;seen[k]=1;
+    const s=sg.g[k]||[],j=jg.g[k]||[];
+    if(!s.length)out.push(...j);
+    else if(!j.length)out.push(...s);
+    else if(s.length===j.length)out.push(...j);
+    else if(s.length>j.length)out.push(...s,...j.filter(o=>String(o.note||"").indexOf("FAX")>=0));
+    else out.push(...j);
+  }
+  return out;
+}
+async function loadJsonOrders(cfg){
+  const d=await fetch("../shukei/orders.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+  return applyAdjustments((d.orders||[]).filter(o=>!isSampleOrder(o)),cfg.adjustments);
+}
+async function loadSheetOrders(cfg){
   const cutoff=Date.parse(cfg.cutoff);
   const txt=await fetch("https://docs.google.com/spreadsheets/d/1R5N5Zxt70Ytz3PGmWEJ18CeDyofHusXiB30SBZQXeaY/gviz/tq?tqx=out:json&headers=1&_="+Date.now()).then(r=>r.text());
   const data=JSON.parse(txt.slice(txt.indexOf("{"),txt.lastIndexOf("}")+1));
@@ -246,13 +280,20 @@ async function loadOrdersAuto(){
       if(im)items.push({name:im[1].trim()==="万能ねぎ"?"小ねぎ":im[1].trim(),qty:parseFloat(im[2]),unit:im[3]||""});}
     const nm=text.match(/■(?:メモ|備考)\s*\n([\s\S]+)$/);
     if(items.length)out.push({shop:shop.trim(),date,items,note:nm?nm[1].trim():"",_ts:ts});}
-  return {orders:applyAdjustments(out,cfg.adjustments)};
+  return applyAdjustments(out.filter(o=>!isSampleOrder(o)),cfg.adjustments);
+}
+// 本作：シート＋orders.json統合（集計ページと同じ）。片方失敗時はもう片方だけ。
+async function loadOrdersAuto(){
+  const cfg=await fetch("../shukei/reset.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>({}));
+  const pair=await Promise.all([loadSheetOrders(cfg).catch(()=>null),loadJsonOrders(cfg).catch(()=>null)]);
+  if(!pair[0]&&!pair[1])throw new Error("both failed");
+  return {orders:mergeOrders(pair[0],pair[1])};
 }
 async function load(){
   const [items,stores,orders]=await Promise.all([
     fetch("../items.json").then(r=>r.json()),
     fetch("../dipway-stores.json").then(r=>r.json()),
-    loadOrdersAuto().catch(async()=>{const cfg=await fetch("../shukei/reset.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>({}));const d=await fetch("../shukei/orders.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>({orders:[]}));return {orders:applyAdjustments(d.orders||[],cfg.adjustments)}})
+    loadOrdersAuto().catch(()=>({orders:[]}))
   ]);
   ITEMS=items.items;STORES=stores.stores;ORDERS=orders.orders||[];
   const dates=[...new Set(ORDERS.map(o=>o.date))].sort();
