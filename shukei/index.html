@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219print1";
+var PAGE_VERSION="20261219sougou1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -50,15 +50,18 @@ button.primary{background:#111;color:#fff}button.print{background:#0a6b2d;color:
 .hidden{display:none}.empty{font-size:26px;font-weight:bold;padding:30px 0;text-align:center}
 table{border-collapse:collapse;width:100%}th,td{border:1.5px solid #111;padding:8px 6px;font-size:22px;text-align:left}
 td.n,th.n{text-align:right;font-weight:bold;white-space:nowrap}
-.matrix-wrap{overflow-x:auto}.matrix{table-layout:fixed;min-width:980px}.matrix th,.matrix td{font-size:18px;text-align:center;white-space:nowrap;padding:5px 2px}
+.matrix-wrap{overflow-x:auto}.matrix{table-layout:fixed;min-width:1044px}.matrix th,.matrix td{font-size:18px;text-align:center;white-space:nowrap;padding:5px 2px}
 .matrix th.shop{line-height:1.15;padding:6px 1px}
 .matrix th:first-child,.matrix td:first-child{width:150px}
+.matrix .sougoukei{background:#111;color:#fff;font-weight:bold;width:64px;position:sticky;left:150px;z-index:1}
+.matrix th.sougoukei{font-size:18px;line-height:1.15}
+.matrix td.sougoukei{font-size:21px}
 .matrix .kei{background:#f6e7b8;color:#a11212;font-weight:bold;width:54px}
 .matrix th.kei{font-size:20px}
 .matrix td.editable{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .matrix td.changed{background:#fff0a8;color:#a11212;font-weight:bold}
 .matrix td.selected{outline:4px solid #0a6b2d;outline-offset:-4px;background:#dff3e4;color:#111;font-weight:bold}
-.matrix th.shop:nth-child(even),.matrix td:nth-child(even):not(.kei):not(.changed):not(.selected){background:#e9f0e9}
+.matrix th.shop:nth-child(even),.matrix td:nth-child(even):not(.kei):not(.sougoukei):not(.changed):not(.selected){background:#e9f0e9}
 @media screen{body.editor-open{padding-bottom:420px}}
 .matrix td .plus{color:#bbb;font-weight:bold}
 .edit-note{font-size:21px;font-weight:bold;line-height:1.55;margin:8px 6px}
@@ -77,7 +80,7 @@ button.small{font-size:20px;padding:10px 16px;flex:none}
 #editor .ed-row button.small{font-size:22px;padding:14px 4px}
 #editor input{font-size:30px;font-weight:bold;width:140px;text-align:center;border:3px solid #111;border-radius:14px;padding:10px 4px}
 .shop-list{margin-top:22px}.shop-list h2{font-size:28px;margin:0 0 8px}.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.shop-cell{border:2px solid #111;border-radius:12px;padding:10px 12px}.shop-cell b{display:block;font-size:24px;line-height:1.2}.shop-cell .shop-name{display:block;font-size:22px;font-weight:bold;margin-top:2px;line-height:1.35}.shop-cell .shop-romaji{display:block;font-size:20px;font-weight:600;color:#444;margin-top:2px}
-.matrix td:first-child,.matrix th:first-child{text-align:left;font-weight:bold;position:sticky;left:0;background:#fff}
+.matrix td:first-child,.matrix th:first-child{text-align:left;font-weight:bold;position:sticky;left:0;background:#fff;z-index:2}
 .store{border:3px solid #111;border-radius:14px;padding:10px 6px;margin-bottom:16px}
 .store h2{font-size:30px;margin:0 0 4px}.store .meta{font-size:20px;color:#333;margin:2px 0 8px}
 .store-head{display:block;width:100%;text-align:left;border:none;background:none;padding:6px 2px;font-size:30px;line-height:1.3}
@@ -130,7 +133,8 @@ body{padding:0}h1,.date,.date-tabs,.sub,.row,.tabs,.no-print{display:none!import
 .panel{border:none;padding:0}.hidden{display:none!important}
 th,td{font-size:15px;padding:4px}.matrix{min-width:0;width:100%}.matrix th,.matrix td{font-size:10.5px;line-height:1.2;padding:2.2px 1px;border-width:1px}
 .matrix th:first-child,.matrix td:first-child{width:27mm;font-size:10.5px}
-.matrix th.shop:nth-child(even),.matrix td:nth-child(even):not(.kei),.matrix .kei{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.matrix th.shop:nth-child(even),.matrix td:nth-child(even):not(.kei):not(.sougoukei),.matrix .kei{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.matrix .sougoukei{display:none}
 .matrix .kei{width:10mm}
 .matrix th.shop{height:auto;line-height:1.1;padding:2px 0}
 #panel-matrix .print-title{font-size:18px;margin:0 0 4px}
@@ -306,13 +310,13 @@ if(!editable)return "<td>"+(v?fmt(v):"")+"</td>";
 var ch=adjust[adjKey(c,n)];
 var sel=editTarget&&editTarget.code===c&&editTarget.item===n;
 return "<td class='editable"+(ch?" changed":"")+(sel?" selected":"")+"' data-code='"+esc(c)+"' data-item='"+esc(n)+"'>"+(v?fmt(v):"<span class='plus'>＋</span>")+"</td>"}
-return '<h2 class="print-title">店舗×品物　'+esc(dateLabel(selectedDate))+'</h2><div class="matrix-wrap"><table class="matrix"><tr><th>品物</th>'+
+return '<h2 class="print-title">店舗×品物　'+esc(dateLabel(selectedDate))+'</h2><div class="matrix-wrap"><table class="matrix"><tr><th>品物</th><th class="sougoukei">総<br>合<br>計</th>'+
 LEFT_CODES.map(function(c){return "<th class='shop'>"+codeHead(c)+"</th>"}).join("")+
 "<th class='kei'>計</th>"+
 right.map(function(c){return "<th class='shop'>"+codeHead(c)+"</th>"}).join("")+"</tr>"+
 all.map(function(n){
 var kei=0;LEFT_CODES.concat(right).forEach(function(c){kei+=totalCode(n,c)});kei=Math.round(kei*10)/10;
-return "<tr><td>"+esc(n)+"</td>"+LEFT_CODES.map(function(c){return cell(n,c)}).join("")+
+return "<tr><td>"+esc(n)+"</td><td class='sougoukei'>"+(kei?fmt(kei):"")+"</td>"+LEFT_CODES.map(function(c){return cell(n,c)}).join("")+
 "<td class='kei'>"+(kei?fmt(kei):"")+"</td>"+
 right.map(function(c){return cell(n,c)}).join("")+"</tr>"}).join("")+
 "</table></div>"}
