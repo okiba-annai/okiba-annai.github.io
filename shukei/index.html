@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219nocompany1";
+var PAGE_VERSION="20261219tabnum1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -175,10 +175,10 @@ body.print-all .matrix th.shop{height:auto}
 <div class="date-tabs" id="dateTabs"></div>
 <p class="date" id="summary"></p>
 <div class="tabs">
-<button class="tab on" data-tab="agg">受注集計</button>
-<button class="tab" data-tab="matrix">店舗×品物</button>
-<button class="tab" data-tab="pick">ピッキング</button>
-<button class="tab" data-tab="edit">数量変更</button>
+<button class="tab on" data-tab="agg">1 受注集計</button>
+<button class="tab" data-tab="matrix">2 店舗×品物</button>
+<button class="tab" data-tab="pick">3 ピッキング</button>
+<button class="tab" data-tab="edit">4 数量変更</button>
 </div>
 <section class="panel" id="panel-agg"></section>
 <section class="panel hidden" id="panel-memo1"></section>
