@@ -162,7 +162,8 @@ ORDER=pick(saved.heavy,heavy).concat(pick(saved.light,light));}
 applyJunbanOrder();
 var SHOP_NAMES={"YOK":"ディップパレス新横浜店","NAK":"ディップパレス中目黒店","OMO":"マザーインディア表参道店","ROP":"ディップパレス六本木店","HIV":"ディップガーデン日比谷店","AZA":"マザーインディア麻布十番店","TAM":"ディップマハル溜池山王店","ARI":"ディップガーデンテラス有明ガーデン店","MIT":"ディップパレス三田店","OKA":"ディップパレス御徒町店","MOT":"マザーインディア半蔵門店","SAW":"サワディー麹町店","4CH":"ディップパレス四谷四丁目店","HON":"ディップマハル四谷本店","KAG":"ディップマハル神楽坂店","KOI":"ディップパレス文京ガーデン店","IID":"ディップパレス飯田橋サクラテラス店","OTE":"マザーインディア大手町店","M":"マザーインディア三越前店","CLO":"マザーズキッチンプラス カメイドクロック店","AKB":"ディップパレス秋葉原UDX店","OOM":"ディップガーデン大宮店"};
 function shopLabel(shop){var toks=String(shop).toUpperCase().split(/[^A-Z0-9]+/);for(var i=0;i<toks.length;i++){if(SHOP_NAMES[toks[i]])return toks[i]+" "+SHOP_NAMES[toks[i]]}return shop}
-var orders=[];try{orders=JSON.parse(localStorage.getItem("seki-shukei-orders")||"[]")}catch(e){}
+// 発注はサーバーの orders.json だけを表示する。端末に残った古い発注は足さない。
+var orders=[];try{localStorage.removeItem("seki-shukei-orders")}catch(e){}
 // 見本の仮発注は端末に残っていても表示しない（本物の発注はそのまま）
 function isSampleOrder(o){
 var code=codeOf(o.shop||"");
@@ -170,8 +171,6 @@ var sig=(o.items||[]).map(function(it){return it.name+":"+it.qty}).sort().join("
 return (code==="YOK"&&sig==="キャベツ:2,ナス:2.5,小ねぎ:3")||
 (code==="NAK"&&sig==="キャベツ:1,ナス:1.5,レタス:4");
 }
-orders=orders.filter(function(o){return !isSampleOrder(o)});
-try{localStorage.setItem("seki-shukei-orders",JSON.stringify(orders))}catch(e){}
 var done={};try{done=JSON.parse(localStorage.getItem("seki-shukei-done")||"{}")}catch(e){}
 var openShops={};
 // 数量変更（こっち側で直した分）。発注データ自体は変えず、差分だけ端末に保存して
@@ -416,7 +415,6 @@ var btn=document.getElementById("refreshBtn");
 if(manual&&btn){btn.disabled=true;btn.textContent="読み込み中…"}
 function apply(list){
 orders=list;
-try{localStorage.setItem("seki-shukei-orders",JSON.stringify(orders))}catch(e){}
 render();
 if(manual&&btn)btn.textContent="🔄 更新";
 }
@@ -426,8 +424,8 @@ if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
 apply(((d&&d.orders)||[]).filter(function(o){return !isSampleOrder(o)}));
 });
 }
-var sid=sheetIdFromUrl()||SHEET_ID;
-var p=sid?loadFromSheet(sid).then(apply).catch(fromJson):fromJson();
+// シート直接読みは使わない（消した発注まで拾ってしまうため）。orders.jsonだけが正。
+var p=fromJson();
 return p.catch(function(){
 if(manual&&btn)btn.textContent="もう一度押してね";
 }).then(function(){if(btn)btn.disabled=false});
