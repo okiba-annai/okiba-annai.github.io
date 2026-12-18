@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219kei1";
+var PAGE_VERSION="20261219kei2";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -57,7 +57,7 @@ td.n,th.n{text-align:right;font-weight:bold;white-space:nowrap}
 .matrix th.sougoukei{font-size:16px;line-height:1.25;padding:8px 1px;vertical-align:middle;overflow:hidden}
 .matrix td.sougoukei{font-size:21px}
 .matrix .kei{background:#f6e7b8;color:#a11212;font-weight:bold;width:54px}
-.matrix th.kei{font-size:20px}
+.matrix th.kei{font-size:20px;text-align:center;vertical-align:middle;padding-left:0;padding-right:0}
 .matrix td.editable{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .matrix td.changed{background:#fff0a8;color:#a11212;font-weight:bold}
 .matrix td.selected{outline:4px solid #0a6b2d;outline-offset:-4px;background:#dff3e4;color:#111;font-weight:bold}
@@ -137,7 +137,7 @@ th,td{font-size:15px;padding:4px}.matrix{min-width:0;width:100%}.matrix th,.matr
 .matrix .sougoukei{display:table-cell;background:#fff;color:#000;font-weight:bold;width:10mm;position:static}
 .matrix th.sougoukei{font-size:8px;line-height:1.3;padding:3px 0;vertical-align:middle;overflow:hidden}
 .matrix td.sougoukei{font-size:11px}
-.matrix .kei{width:10mm}
+.matrix .kei{width:10mm}.matrix th.kei{text-align:center;vertical-align:middle;padding-left:0;padding-right:0}
 .matrix th.shop{height:auto;font-size:9px;line-height:1.3;padding:3px 0;vertical-align:middle;overflow:hidden}
 #panel-matrix .print-title{font-size:18px;margin:0 0 4px}
 #panel-matrix{break-inside:avoid;page-break-inside:avoid}.store{break-inside:avoid;border:2px solid #111;margin:0;page-break-after:always;break-after:page}
@@ -287,8 +287,8 @@ if(shop)return totalCode(name,codeOf(shop));
 var s=0;allCodes().forEach(function(c){s+=totalCode(name,c)});return Math.round(s*10)/10}
 function shops(){var s=[];orders.forEach(function(o){if(s.indexOf(o.shop)<0)s.push(o.shop)});return s}
 /* 21店は固定表示（来てない店も空欄列）。大宮OOMは注文がある日だけ末尾に追加 */
-var LEFT_CODES=["YOK","NAK","OMO","ROP","HIV","AZA","TAM","ARI"];
-var RIGHT_CODES=["MIT","OKA","MOT","SAW","4CH","HON","KAG","KOI","IID","OTE","M","CLO","AKB"];
+var LEFT_CODES=["YOK","NAK","OMO","ROP","HIV","AZA","TAM","ARI","MIT"];
+var RIGHT_CODES=["OKA","MOT","SAW","4CH","HON","KAG","KOI","IID","OTE","M","CLO","AKB"];
 function codeOf(shop){var toks=String(shop).toUpperCase().split(/[^A-Z0-9]+/);for(var i=0;i<toks.length;i++){if(SHOP_NAMES[toks[i]])return toks[i]}return shop}
 function baseTotalCode(name,code){var s=0;orders.forEach(function(o){if(codeOf(o.shop)!==code)return;o.items.forEach(function(it){if(it.name===name)s+=it.qty})});return Math.round(s*10)/10}
 function totalCode(name,code){var v=baseTotalCode(name,code)+(adjust[adjKey(code,name)]||0);return v>0?Math.round(v*10)/10:0}
