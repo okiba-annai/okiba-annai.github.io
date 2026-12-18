@@ -1,6 +1,37 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<script>
+/* キャッシュ対策：ホーム画面の元のURLで開いても最新版になるよう、
+   サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
+   ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
+   ページを更新したら PAGE_VERSION を必ず変えること。 */
+var PAGE_VERSION="20261218cache1";
+(function(){
+  var lastCheck=0;
+  function checkVersion(){
+    var now=Date.now();
+    if(now-lastCheck<30000)return;
+    lastCheck=now;
+    try{
+      var key="page-version-reloaded-"+location.pathname;
+      fetch(location.pathname+"?check="+now,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+        var m=t.match(/PAGE_VERSION="([^"]+)"/);
+        if(m && m[1]!==PAGE_VERSION && sessionStorage.getItem(key)!==m[1]){
+          sessionStorage.setItem(key,m[1]);
+          location.replace(location.pathname+"?v="+m[1]);
+        }
+      }).catch(function(){});
+    }catch(e){}
+  }
+  checkVersion();
+  window.addEventListener("pageshow",checkVersion);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)checkVersion();});
+})();
+</script>
 <title>発注 集計表</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
