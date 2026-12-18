@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219juchu2";
+var PAGE_VERSION="20261219print1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -97,12 +97,33 @@ button.small{font-size:20px;padding:10px 16px;flex:none}
 .pick.done{color:#888;text-decoration:line-through;background:#f2f2f2}.pick .box{flex:none}
 .date{font-size:22px;font-weight:bold;margin:0 0 10px}
 .date-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.date-tab{font-size:26px}.date-tab.on{background:#111;color:#fff}
-.print-title{display:none}.print-only{display:none}
+.print-title{display:none}.print-only{display:none}.print-sheet{display:none}
 button.print-all{background:#7a1f1f;color:#fff;border-color:#7a1f1f}
 @media print{
-@page{size:A4;margin:10mm}
+@page{size:A4 portrait;margin:8mm}
 @page wide{size:A4 portrait;margin:7mm}
 #panel-matrix{page:wide}
+#panel-agg,#panel-memo1,#panel-memo2{break-inside:avoid;page-break-inside:avoid}
+/* 受注集計の印刷＝商品合計の形（A4 1枚、白黒・最小トナー） */
+#panel-agg .agg-screen{display:none}
+.print-sheet{display:block;color:#000}
+.goukei h2{text-align:center;font-size:17pt;font-weight:normal;margin:2mm 0 1mm}
+.goukei .gdate{text-align:right;font-size:11pt}
+.goukei .gcols{display:flex;gap:10mm;margin-top:4mm}
+.goukei .gcol{flex:1}
+.goukei .gline{display:flex;align-items:baseline;font-size:12.5pt;line-height:1.85}
+.goukei .gnm{width:38mm}
+.goukei .gqt{width:20mm;text-align:right}
+.goukei .gun{width:14mm;font-size:10.5pt;padding-left:1mm}
+.goukei .shiwake{text-align:right;font-size:12.5pt;margin-top:6mm}
+/* 店舗別メモ（一括プリントで商品合計と一覧の後に1枚ずつ） */
+.memolist h2{font-size:16pt;font-weight:normal;margin:0 0 1mm}
+.memolist .gdate{text-align:right;font-size:11pt;margin-bottom:3mm}
+.memolist .mline{display:flex;align-items:baseline;border-bottom:0.4pt dotted #000;padding:1.6mm 0;font-size:13pt;line-height:1.45}
+.memolist .mcode{width:16mm;font-size:15pt}
+.memolist .mname{width:62mm;font-size:11pt}
+.memolist .mnote{flex:1;white-space:pre-wrap}
+.memolist .none{font-size:14pt;padding:6mm 0}
 body{padding:0}h1,.date,.date-tabs,.sub,.row,.tabs,.no-print{display:none!important}
 .print-only{display:inline}
 #panel-pick .print-title{display:none}
@@ -124,9 +145,8 @@ th,td{font-size:15px;padding:4px}.matrix{min-width:0;width:100%}.matrix th,.matr
 .pick-col .none{font-size:16px;padding:10px 0}
 .store:not(.open) .store-body{display:block!important}
 .store-head{font-size:22px;padding:0}.store-head .arrow{display:none}.store-head .sub2{display:block!important;font-size:16px}
-.agg-cols{columns:2;column-gap:24px}.agg-cols table{break-inside:avoid}
 .print-title{display:block;font-size:24px;margin:0 0 10px}
-body.print-all .panel{display:block!important;page-break-after:always;break-after:page}
+body.print-all .panel,body.print-all .panel.hidden{display:block!important;page-break-after:always;break-after:page}
 body.print-all #panel-pick{page-break-after:auto;break-after:auto}
 #panel-edit,#editor,body.print-all #panel-edit{display:none!important}
 body.print-all .matrix th.shop{height:auto}
@@ -148,7 +168,9 @@ body.print-all .matrix th.shop{height:auto}
 <button class="tab" data-tab="edit">数量変更</button>
 </div>
 <section class="panel" id="panel-agg"></section>
+<section class="panel hidden" id="panel-memo1"></section>
 <section class="panel hidden" id="panel-matrix"></section>
+<section class="panel hidden" id="panel-memo2"></section>
 <section class="panel hidden" id="panel-pick"></section>
 <section class="panel hidden" id="panel-edit"></section>
 <div id="editor" class="hidden"></div>
@@ -289,7 +311,7 @@ LEFT_CODES.map(function(c){return "<th class='shop'>"+codeHead(c)+"</th>"}).join
 "<th class='kei'>計</th>"+
 right.map(function(c){return "<th class='shop'>"+codeHead(c)+"</th>"}).join("")+"</tr>"+
 all.map(function(n){
-var kei=0;right.forEach(function(c){kei+=totalCode(n,c)});
+var kei=0;LEFT_CODES.concat(right).forEach(function(c){kei+=totalCode(n,c)});kei=Math.round(kei*10)/10;
 return "<tr><td>"+esc(n)+"</td>"+LEFT_CODES.map(function(c){return cell(n,c)}).join("")+
 "<td class='kei'>"+(kei?fmt(kei):"")+"</td>"+
 right.map(function(c){return cell(n,c)}).join("")+"</tr>"}).join("")+
@@ -336,9 +358,23 @@ if(oldEditWrap&&oldEditWrap.offsetParent!==null)savedEditScrollLeft=oldEditWrap.
 var names=itemNames(),sh=shops();
 document.getElementById("summary").textContent=orders.length?((selectedDate?dateLabel(selectedDate)+"　":"")+"発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):"";
 var empty='<p class="empty">まだ発注がないよ</p>';
+function goukeiLine(o){var q=total(o[0]);return "<div class='gline'><span class='gnm'>"+esc(o[0])+"</span><span class='gqt'>"+(q?fmt(q):"")+"</span><span class='gun'>"+(q?esc(o[1]):"")+"</span></div>"}
+var heavyItems=ORDER.filter(function(o){return HEAVY_NAMES.indexOf(o[0])>=0});
+var lightItems=ORDER.filter(function(o){return HEAVY_NAMES.indexOf(o[0])<0});
+names.forEach(function(n){if(!ORDER.some(function(o){return o[0]===n}))lightItems.push([n,unitOf(n)])});
 document.getElementById("panel-agg").innerHTML=orders.length?
-'<h2 class="print-title">受注集計　'+esc(dateLabel(selectedDate))+'</h2><div class="agg-cols"><table><tr><th>品物</th><th class="n">合計</th></tr>'+
+"<div class='print-sheet goukei'><h2>DIPWAY JAPAN 殿</h2><div class='gdate'>納品日 "+esc(dateLabel(selectedDate))+"</div><div class='gcols'><div class='gcol'>"+
+heavyItems.map(goukeiLine).join("")+"</div><div class='gcol'>"+lightItems.map(goukeiLine).join("")+
+"<div class='shiwake'>仕分け作業　1,000</div></div></div></div>"+
+'<div class="agg-screen"><table><tr><th>品物</th><th class="n">合計</th></tr>'+
 names.map(function(n){return "<tr><td>"+esc(n)+"</td><td class='n'>"+fmt(total(n))+" "+esc(unitOf(n))+"</td></tr>"}).join("")+"</table></div>":empty;
+var memoNotes={};
+orders.forEach(function(o){if(o.note){var c=codeOf(o.shop);memoNotes[c]=(memoNotes[c]?memoNotes[c]+"\n":"")+o.note}});
+var memoCodes=Object.keys(memoNotes);
+var memoHTML="<div class='print-sheet memolist'><h2>店舗別メモ</h2><div class='gdate'>納品日 "+esc(dateLabel(selectedDate))+"</div>"+
+(memoCodes.length?memoCodes.map(function(c){return "<div class='mline'><span class='mcode'>"+esc(c)+"</span><span class='mname'>"+esc(SHOP_NAMES[c]||"")+"</span><span class='mnote'>"+esc(memoNotes[c])+"</span></div>"}).join(""):"<div class='none'>メモなし</div>")+"</div>";
+document.getElementById("panel-memo1").innerHTML=memoHTML;
+document.getElementById("panel-memo2").innerHTML=memoHTML;
 document.getElementById("panel-matrix").innerHTML=matrixHTML(false);
 document.getElementById("panel-edit").innerHTML=editHTML();
 document.getElementById("panel-pick").innerHTML=orders.length?'<h2 class="print-title">ピッキング　'+esc(dateLabel(selectedDate))+'</h2>'+sh.map(function(s){
@@ -392,12 +428,23 @@ document.querySelectorAll("#panel-edit td.editable.selected").forEach(function(e
 renderEditor()}}
 document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){showTab(t.dataset.tab)})});
 document.getElementById("printBtn").addEventListener("click",function(){
+document.body.classList.remove("print-all");
 if(currentTab==="edit")showTab("matrix");
 setTimeout(function(){window.print()},50)});
+// 一括プリント：どのタブからでも 商品合計→メモ→一覧→メモ→ピッキング全店
+// 隠れているパネルを印刷前に明示的に開く（タブ状態に依存させない）
+var printAllPanels=["panel-agg","panel-memo1","panel-matrix","panel-memo2","panel-pick"];
+function restoreAfterPrintAll(){
+document.body.classList.remove("print-all");
+document.getElementById("panel-memo1").classList.add("hidden");
+document.getElementById("panel-memo2").classList.add("hidden");
+showTab(currentTab)}
 document.getElementById("printAllBtn").addEventListener("click",function(){
+printAllPanels.forEach(function(id){document.getElementById(id).classList.remove("hidden")});
+document.getElementById("panel-edit").classList.add("hidden");
 document.body.classList.add("print-all");
 setTimeout(function(){window.print()},50);});
-window.addEventListener("afterprint",function(){document.body.classList.remove("print-all")});
+window.addEventListener("afterprint",restoreAfterPrintAll);
 render();
 // === サーバー直接読み（ピピなしで働く形） ===
 // 発注フォームの回答が入るスプレッドシートを、このページが直接読みに行く。
