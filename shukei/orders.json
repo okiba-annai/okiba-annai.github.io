@@ -60,6 +60,11 @@
      "unit": "袋"
     },
     {
+     "name": "トマト",
+     "qty": 0.5,
+     "unit": "ケース"
+    },
+    {
      "name": "レタス",
      "qty": 5,
      "unit": "個"
@@ -130,7 +135,7 @@
      "unit": "パック"
     }
    ],
-   "note": "Tomoto 6pes"
+   "note": ""
   },
   {
    "shop": "DIPWAY JAPAN／AKB ディップパレス秋葉原UDX店",
