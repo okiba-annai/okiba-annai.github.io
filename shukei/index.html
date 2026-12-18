@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219nooom1";
+var PAGE_VERSION="20261219tate1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -51,7 +51,7 @@ button.primary{background:#111;color:#fff}button.print{background:#0a6b2d;color:
 table{border-collapse:collapse;width:100%}th,td{border:1.5px solid #111;padding:8px 6px;font-size:22px;text-align:left}
 td.n,th.n{text-align:right;font-weight:bold;white-space:nowrap}
 .matrix-wrap{overflow-x:auto}.matrix{table-layout:fixed;min-width:1044px}.matrix th,.matrix td{font-size:18px;text-align:center;white-space:nowrap;padding:5px 2px}
-.matrix th.shop{line-height:1.15;padding:6px 1px}
+.matrix th.shop{line-height:1.1;padding:6px 1px}/* 店コードは1文字ずつ縦（Y/O/K） */
 .matrix th:first-child,.matrix td:first-child{width:150px}
 .matrix .sougoukei{background:#111;color:#fff;font-weight:bold;width:64px;position:sticky;left:150px;z-index:1}
 .matrix th.sougoukei{font-size:18px;line-height:1.15}
