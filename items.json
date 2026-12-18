@@ -1,382 +1,390 @@
 {
- "version": 1,
- "updatedAt": "2026-12-17T17:01:00.000Z",
- "items": [
-  {
-   "ja": "キャベツ",
-   "en": "Cabbage",
-   "ne": "बन्दा",
-   "unit": "個",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "紫キャベツ",
-   "en": "Purple cabbage",
-   "ne": "रातो बन्दा",
-   "unit": "個",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "大根",
-   "en": "Daikon radish",
-   "ne": "मुला",
-   "unit": "本",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "赤玉ねぎ",
-   "en": "Red onion",
-   "ne": "रातो प्याज",
-   "unit": "kg",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "じゃが芋",
-   "en": "Potato",
-   "ne": "आलु",
-   "unit": "kg",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "人参",
-   "en": "Carrot",
-   "ne": "गाजर",
-   "unit": "kg",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "ピーマン",
-   "en": "Green bell pepper",
-   "ne": "हरियो भेडे खुर्सानी",
-   "unit": "kg",
-   "step": 0.5,
-   "heavy": true
-  },
-  {
-   "ja": "赤ピーマン",
-   "en": "Red bell pepper",
-   "ne": "रातो भेडे खुर्सानी",
-   "unit": "kg",
-   "step": 0.5,
-   "heavy": true
-  },
-  {
-   "ja": "ナス",
-   "en": "Eggplant",
-   "ne": "भण्टा",
-   "unit": "kg",
-   "step": 0.5,
-   "heavy": true
-  },
-  {
-   "ja": "生姜",
-   "en": "Ginger",
-   "ne": "अदुवा",
-   "unit": "kg",
-   "step": 0.5,
-   "heavy": true
-  },
-  {
-   "ja": "レモン",
-   "en": "Lemon",
-   "ne": "लेमन",
-   "unit": "個",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "ニンニク",
-   "en": "Garlic",
-   "ne": "लसुन",
-   "unit": "パック",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "アボカド",
-   "en": "Avocado",
-   "ne": "एभोकाडो",
-   "unit": "個",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "ライム",
-   "en": "Lime",
-   "ne": "कागती (हरियो)",
-   "unit": "個",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "パパイヤ",
-   "en": "Papaya",
-   "ne": "मेवा",
-   "unit": "個",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "カボチャ",
-   "en": "Pumpkin",
-   "ne": "फर्सी",
-   "unit": "個",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "カリフラワー",
-   "en": "Cauliflower",
-   "ne": "काउली",
-   "unit": "個",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "長芋",
-   "en": "Nagaimo yam",
-   "ne": "लामो तरुल",
-   "unit": "本",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "ブロッコリー",
-   "en": "Broccoli",
-   "ne": "ब्रोकाउली (हरियो काउली)",
-   "unit": "個",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "1kgもやし",
-   "en": "Bean sprouts (1kg)",
-   "ne": "क्वाँटी टुसा (1kg)",
-   "unit": "袋",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "トマト",
-   "en": "Tomato",
-   "ne": "गोलभेडा",
-   "unit": "ケース",
-   "step": 0.5,
-   "heavy": true
-  },
-  {
-   "ja": "キュウリ",
-   "en": "Cucumber",
-   "ne": "काँक्रो",
-   "unit": "ケース",
-   "step": 0.5,
-   "heavy": true
-  },
-  {
-   "ja": "セロリー",
-   "en": "Celery",
-   "ne": "सेलरी",
-   "unit": "本",
-   "step": 1,
-   "heavy": true
-  },
-  {
-   "ja": "レタス",
-   "en": "Lettuce",
-   "ne": "लेटुस",
-   "unit": "個",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "サニーレタス",
-   "en": "Sunny lettuce",
-   "ne": "सनी लेटुस",
-   "unit": "個",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "水菜",
-   "en": "Mizuna",
-   "ne": "मिजुना",
-   "unit": "パック",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "にら",
-   "en": "Garlic chives",
-   "ne": "निरा (लसुन पात)",
-   "unit": "パック",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "小ねぎ",
-   "en": "Small green onion (scallion)",
-   "ne": "सानो हरियो प्याज",
-   "unit": "パック",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "香菜",
-   "en": "Cilantro",
-   "ne": "धनियाँ",
-   "unit": "パック",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "空芯菜",
-   "en": "Water spinach",
-   "ne": "पानी पालुङ्गो",
-   "unit": "パック",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "ほうれん草",
-   "en": "Spinach",
-   "ne": "पालुङ्गो",
-   "unit": "パック",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "スペアミント",
-   "en": "Spearmint",
-   "ne": "पुदिना",
-   "unit": "パック",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "プチトマト",
-   "en": "Cherry tomato",
-   "ne": "सानो गोलभेडा",
-   "unit": "パック",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "インゲン",
-   "en": "Green beans",
-   "ne": "हरियो सिमी",
-   "unit": "パック",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "アスパラガス",
-   "en": "Asparagus",
-   "ne": "कुरिलो",
-   "unit": "個",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "大葉",
-   "en": "Shiso leaves",
-   "ne": "सिसो पात",
-   "unit": "パック",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "りんご",
-   "en": "Apple",
-   "ne": "स्याउ",
-   "unit": "個",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "バナナ",
-   "en": "Banana",
-   "ne": "केरा",
-   "unit": "本",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "タケノコ",
-   "en": "Bamboo shoot",
-   "ne": "तामा (बाँसको टुसा)",
-   "unit": "個",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "青唐辛子",
-   "en": "Green chili pepper",
-   "ne": "हरियो खुर्सानी",
-   "unit": "パック",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "厚揚げ",
-   "en": "Fried tofu (atsuage)",
-   "ne": "तारेको टोफु",
-   "unit": "パック",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "豆腐",
-   "en": "Tofu",
-   "ne": "टोफु",
-   "unit": "パック",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "しめじ",
-   "en": "Shimeji mushrooms",
-   "ne": "सिमेजी च्याउ",
-   "unit": "パック",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "ズッキーニ",
-   "en": "Zucchini",
-   "ne": "जुकेनी",
-   "unit": "個",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "赤パプリカ",
-   "en": "Red bell pepper (paprika)",
-   "ne": "रातो भेडे खुर्सानी (पाप्रिका)",
-   "unit": "個",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "黄パプリカ",
-   "en": "Yellow bell pepper (paprika)",
-   "ne": "पहेँलो भेडे खुर्सानी (पाप्रिका)",
-   "unit": "個",
-   "step": 1,
-   "heavy": false
-  },
-  {
-   "ja": "チンゲン菜",
-   "en": "Bok choy",
-   "ne": "चिनियाँ साग (बोक चोय)",
-   "unit": "パック",
-   "step": 1,
-   "heavy": false
-  }
- ]
+  "version": 1,
+  "updatedAt": "2026-12-18T02:10:00.000Z",
+  "items": [
+    {
+      "ja": "キャベツ",
+      "en": "Cabbage",
+      "ne": "बन्दा",
+      "unit": "個",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "紫キャベツ",
+      "en": "Purple cabbage",
+      "ne": "रातो बन्दा",
+      "unit": "個",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "大根",
+      "en": "Daikon radish",
+      "ne": "मुला",
+      "unit": "本",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "赤玉ねぎ",
+      "en": "Red onion",
+      "ne": "रातो प्याज",
+      "unit": "kg",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "じゃが芋",
+      "en": "Potato",
+      "ne": "आलु",
+      "unit": "kg",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "人参",
+      "en": "Carrot",
+      "ne": "गाजर",
+      "unit": "kg",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "ピーマン",
+      "en": "Green bell pepper",
+      "ne": "हरियो भेडे खुर्सानी",
+      "unit": "kg",
+      "step": 0.5,
+      "heavy": true
+    },
+    {
+      "ja": "赤ピーマン",
+      "en": "Red bell pepper",
+      "ne": "रातो भेडे खुर्सानी",
+      "unit": "kg",
+      "step": 0.5,
+      "heavy": true
+    },
+    {
+      "ja": "ナス",
+      "en": "Eggplant",
+      "ne": "भण्टा",
+      "unit": "kg",
+      "step": 0.5,
+      "heavy": true
+    },
+    {
+      "ja": "生姜",
+      "en": "Ginger",
+      "ne": "अदुवा",
+      "unit": "kg",
+      "step": 0.5,
+      "heavy": true
+    },
+    {
+      "ja": "レモン",
+      "en": "Lemon",
+      "ne": "लेमन",
+      "unit": "個",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "ニンニク",
+      "en": "Garlic",
+      "ne": "लसुन",
+      "unit": "パック",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "アボカド",
+      "en": "Avocado",
+      "ne": "एभोकाडो",
+      "unit": "個",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "ライム",
+      "en": "Lime",
+      "ne": "कागती (हरियो)",
+      "unit": "個",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "パパイヤ",
+      "en": "Papaya",
+      "ne": "मेवा",
+      "unit": "個",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "カボチャ",
+      "en": "Pumpkin",
+      "ne": "फर्सी",
+      "unit": "個",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "カリフラワー",
+      "en": "Cauliflower",
+      "ne": "काउली",
+      "unit": "個",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "長芋",
+      "en": "Nagaimo yam",
+      "ne": "लामो तरुल",
+      "unit": "本",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "ブロッコリー",
+      "en": "Broccoli",
+      "ne": "ब्रोकाउली (हरियो काउली)",
+      "unit": "個",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "1kgもやし",
+      "en": "Bean sprouts (1kg)",
+      "ne": "क्वाँटी टुसा (1kg)",
+      "unit": "袋",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "トマト",
+      "en": "Tomato",
+      "ne": "गोलभेडा",
+      "unit": "ケース",
+      "step": 0.5,
+      "heavy": true
+    },
+    {
+      "ja": "キュウリ",
+      "en": "Cucumber",
+      "ne": "काँक्रो",
+      "unit": "ケース",
+      "step": 0.5,
+      "heavy": true
+    },
+    {
+      "ja": "セロリー",
+      "en": "Celery",
+      "ne": "सेलरी",
+      "unit": "本",
+      "step": 1,
+      "heavy": true
+    },
+    {
+      "ja": "レタス",
+      "en": "Lettuce",
+      "ne": "लेटुस",
+      "unit": "個",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "サニーレタス",
+      "en": "Sunny lettuce",
+      "ne": "सनी लेटुस",
+      "unit": "個",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "水菜",
+      "en": "Mizuna",
+      "ne": "मिजुना",
+      "unit": "パック",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "にら",
+      "en": "Garlic chives",
+      "ne": "निरा (लसुन पात)",
+      "unit": "パック",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "小ねぎ",
+      "en": "Small green onion (scallion)",
+      "ne": "सानो हरियो प्याज",
+      "unit": "パック",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "香菜",
+      "en": "Cilantro",
+      "ne": "धनियाँ",
+      "unit": "パック",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "空芯菜",
+      "en": "Water spinach",
+      "ne": "पानी पालुङ्गो",
+      "unit": "パック",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "ほうれん草",
+      "en": "Spinach",
+      "ne": "पालुङ्गो",
+      "unit": "パック",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "スペアミント",
+      "en": "Spearmint",
+      "ne": "पुदिना",
+      "unit": "パック",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "プチトマト",
+      "en": "Cherry tomato",
+      "ne": "सानो गोलभेडा",
+      "unit": "パック",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "ラディッシュ",
+      "en": "Radish",
+      "ne": "सानो मूला",
+      "unit": "パック",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "インゲン",
+      "en": "Green beans",
+      "ne": "हरियो सिमी",
+      "unit": "パック",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "アスパラガス",
+      "en": "Asparagus",
+      "ne": "कुरिलो",
+      "unit": "個",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "大葉",
+      "en": "Shiso leaves",
+      "ne": "सिसो पात",
+      "unit": "パック",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "りんご",
+      "en": "Apple",
+      "ne": "स्याउ",
+      "unit": "個",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "バナナ",
+      "en": "Banana",
+      "ne": "केरा",
+      "unit": "本",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "タケノコ",
+      "en": "Bamboo shoot",
+      "ne": "तामा (बाँसको टुसा)",
+      "unit": "個",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "青唐辛子",
+      "en": "Green chili pepper",
+      "ne": "हरियो खुर्सानी",
+      "unit": "パック",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "厚揚げ",
+      "en": "Fried tofu (atsuage)",
+      "ne": "तारेको टोफु",
+      "unit": "パック",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "豆腐",
+      "en": "Tofu",
+      "ne": "टोफु",
+      "unit": "パック",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "しめじ",
+      "en": "Shimeji mushrooms",
+      "ne": "सिमेजी च्याउ",
+      "unit": "パック",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "ズッキーニ",
+      "en": "Zucchini",
+      "ne": "जुकेनी",
+      "unit": "個",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "赤パプリカ",
+      "en": "Red bell pepper (paprika)",
+      "ne": "रातो भेडे खुर्सानी (पाप्रिका)",
+      "unit": "個",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "黄パプリカ",
+      "en": "Yellow bell pepper (paprika)",
+      "ne": "पहेँलो भेडे खुर्सानी (पाप्रिका)",
+      "unit": "個",
+      "step": 1,
+      "heavy": false
+    },
+    {
+      "ja": "チンゲン菜",
+      "en": "Bok choy",
+      "ne": "चिनियाँ साग (बोक चोय)",
+      "unit": "パック",
+      "step": 1,
+      "heavy": false
+    }
+  ]
 }
