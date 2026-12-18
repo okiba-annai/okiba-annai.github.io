@@ -159,7 +159,7 @@ function render(){
     const st=storeOf(c);
     const pline=it=>{const q=(perStore[c]||{})[it.ja];return `<div class="line${q?"":" none"}"><span class="cb">□</span><span class="nm">${esc(it.ja)}</span><span class="qt">${fmt(q)||"－"}</span><span class="un">${esc(it.unit)}</span></div>`};
     html+=`<section class="sheet picking"><div class="head"><div><div class="code">${esc(c)}</div><div class="sname">${esc(st.name)}</div></div>
-    <div class="meta">DIPWAY JAPAN　TEL ${esc(st.phone)}<br>納品日 ${dateLabel(curDate)}${mode==="dummy"?"（見本）":""}</div></div>
+    <div class="meta">TEL ${esc(st.phone)}<br>納品日 ${dateLabel(curDate)}${mode==="dummy"?"（見本）":""}</div></div>
     <div class="cols"><div class="col"><h3>重い</h3>${heavy.map(pline).join("")}</div><div class="col"><h3>軽い</h3>${light.map(pline).join("")}</div></div>
     <div class="memo"><div class="shopmemo">店舗からのメモ<br>${esc(notes[c]||"")}</div><div class="ordermemo">メモ発注欄</div></div></section>`;
   }

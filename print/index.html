@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219pickkotei1";
+var PAGE_VERSION="20261219nocompany1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -131,7 +131,7 @@ body{font-family:-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;bac
 const FIXED_ITEMS=["キャベツ", "紫キャベツ", "大根", "赤玉ねぎ", "じゃが芋", "人参", "ピーマン", "赤ピーマン", "ナス", "生姜", "レモン", "ニンニク", "アボカド", "ライム", "パパイヤ", "カボチャ", "カリフラワー", "長芋", "ブロッコリー", "1kgもやし", "トマト", "キュウリ", "セロリー", "レタス", "サニーレタス", "水菜", "にら", "小ねぎ", "香菜", "空芯菜", "ほうれん草", "スペアミント", "プチトマト", "ラディッシュ", "インゲン", "アスパラガス", "大葉", "りんご", "バナナ", "タケノコ", "青唐辛子", "厚揚げ", "豆腐", "しめじ", "ズッキーニ", "赤パプリカ", "黄パプリカ", "チンゲン菜"];
 const MATRIX_CODES=["YOK","NAK","OMO","ROP","HIV","AZA","TAM","ARI","MIT","OKA","MOT","SAW","4CH","HON","KAG","KOI","IID","OTE","M","CLO","AKB"];
 /* 【ピッキング 固定仕様 2026-12-19】数値以外は固定。確定イメージ picking-akb-real-20261219-bold-noframe.png。
-   店舗: 21店固定順（発注のある店だけ表示、大宮OOMは注文がある日だけ末尾）、店コード大・店名・DIPWAY JAPAN TEL電話・納品日。
+   店舗: 21店固定順（発注のある店だけ表示、大宮OOMは注文がある日だけ末尾）、店コード大・店名・TEL電話・納品日。
    品目: 全48品目固定順（左重い23・右軽い25）、品目名・単位固定、注文なしも行を残す。発注データで名前・順番・行数は変わらない。
    表示: 受注品目名と数量は濃く太く、注文なしは薄字ダッシュ。数量枠なし、各行に薄い横罫線、チェック欄あり。
    下部: 「店舗からのメモ」一枠だけ低め（メモ発注欄なし）。印刷: A4 1店1枚・白黒。
@@ -207,7 +207,7 @@ function render(){
     const st={name:FIXED_PICK_STORES[c][0],phone:FIXED_PICK_STORES[c][1]};
     const pline=it=>{const q=(perStore[c]||{})[it[0]];return `<div class="line${q?"":" none"}"><span class="cb">□</span><span class="nm">${esc(it[0])}</span><span class="qt">${fmt(q)||"－"}</span><span class="un">${esc(it[1])}</span></div>`};
     html+=`<section class="sheet picking"><div class="head"><div><div class="code">${esc(c)}</div><div class="sname">${esc(st.name)}</div></div>
-    <div class="meta">DIPWAY JAPAN　TEL ${esc(st.phone)}<br>納品日 ${dateLabel(curDate)}${mode==="dummy"?"（見本）":""}</div></div>
+    <div class="meta">TEL ${esc(st.phone)}<br>納品日 ${dateLabel(curDate)}${mode==="dummy"?"（見本）":""}</div></div>
     <div class="cols"><div class="col"><h3>重い</h3>${pickHeavy.map(pline).join("")}</div><div class="col"><h3>軽い</h3>${pickLight.map(pline).join("")}</div></div>
     <div class="memo">店舗からのメモ${notes[c]?"\n"+esc(notes[c]):""}</div></section>`;
   }

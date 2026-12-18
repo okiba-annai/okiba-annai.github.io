@@ -1768,9 +1768,8 @@ var a = document.createElement("span"); a.className = "receipt-label"; a.textCon
 var b = document.createElement("span"); b.className = "receipt-value"; b.textContent = value;
 row.appendChild(a); row.appendChild(b); meta.appendChild(row);
 }
-if (lastOrder.company) metaRow(L.company, lastOrder.company);
 if (lastOrder.branch) metaRow(L.branch, lastOrder.branch);
-metaRow(L.shop, lastOrder.shop);
+metaRow(L.shop, String(lastOrder.shop||"").split("／").pop().split("/").pop().trim());
 metaRow(L.date, formatDate(lastOrder.dateISO, currentLang) || lastOrder.dateISO);
 if (lastOrder.orderedAt) {
 metaRow(STRINGS[currentLang].orderedAt, formatOrderedAt(lastOrder.orderedAt, currentLang));
