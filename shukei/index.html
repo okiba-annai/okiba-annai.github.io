@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219sougou1";
+var PAGE_VERSION="20261219sougou2";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -132,9 +132,11 @@ body{padding:0}h1,.date,.date-tabs,.sub,.row,.tabs,.no-print{display:none!import
 #panel-pick .print-title{display:none}
 .panel{border:none;padding:0}.hidden{display:none!important}
 th,td{font-size:15px;padding:4px}.matrix{min-width:0;width:100%}.matrix th,.matrix td{font-size:10.5px;line-height:1.2;padding:2.2px 1px;border-width:1px}
-.matrix th:first-child,.matrix td:first-child{width:27mm;font-size:10.5px}
+.matrix th:first-child,.matrix td:first-child{width:25mm;font-size:10.5px}
 .matrix th.shop:nth-child(even),.matrix td:nth-child(even):not(.kei):not(.sougoukei),.matrix .kei{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.matrix .sougoukei{display:none}
+.matrix .sougoukei{display:table-cell;background:#fff;color:#000;font-weight:bold;width:10mm;position:static}
+.matrix th.sougoukei{font-size:9px;line-height:1.1}
+.matrix td.sougoukei{font-size:11px}
 .matrix .kei{width:10mm}
 .matrix th.shop{height:auto;line-height:1.1;padding:2px 0}
 #panel-matrix .print-title{font-size:18px;margin:0 0 4px}
