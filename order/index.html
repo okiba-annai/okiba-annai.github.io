@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261218photo14" />
+<meta name="page-version" content="20261219addonly1" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <link rel="manifest" href="manifest.json?v=20261218c" />
@@ -448,7 +448,7 @@ border-radius: 10px; padding: 4px 16px; letter-spacing: 0.06em;
 }
 .ordered-date { font-size: 24px; font-weight: 800;}
 .ordered-meta { color: var(--ink-soft); font-size: 17px; font-weight: 700; margin: 0 0 8px;}
-.ordered-lead { font-size: 18px; font-weight: 700; margin: 10px 0 0;}
+.ordered-lead { font-size: 21px; font-weight: 800; line-height: 1.45; margin: 12px 0 0; padding: 12px 14px; border: 3px solid var(--green); border-radius: 12px; background: var(--surface);}
 #orderedPanel .receipt-item { border-bottom-color: var(--line);}
 .history-items-summary {
 display: block; font-size: 18px; font-weight: 700; margin-top: 6px; line-height: 1.5;
@@ -610,7 +610,7 @@ margin: 0 0 18px;
 <p class="ordered-meta" id="orderedMeta"></p>
 <div id="orderedItems"></div>
 <div id="orderedNoteWrap"></div>
-<p class="ordered-lead" id="orderedLead">この納品日は発注済みです。追加する分だけ、下に入力してください。</p>
+<p class="ordered-lead" id="orderedLead">⚠ 追加発注は、追加する商品だけ入力してください。発注済みの商品をもう一度入れると二重になります。</p>
 </section>
 
 <section>
@@ -865,7 +865,7 @@ orderedAt: "発注日時",
 doneSaved: "この発注は「発注履歴」に保存しました。",
 historyItemCount: function (n) { return n + "品目";},
 orderedStamp: "✓ 発注済み",
-orderedLead: "この納品日は発注済みです。追加する分だけ、下に入力してください。",
+orderedLead: "⚠ 追加発注は、追加する商品だけ入力してください。発注済みの商品をもう一度入れると二重になります。",
 orderedMeta: function (times, n, when) { return times + "回発注・合計" + n + "品目（最後の発注 " + when + "）";},
 combinedTitle: function (times) { return "この納品日の合計（" + times + "回分）";}
 },
@@ -904,7 +904,7 @@ orderedAt: "Ordered",
 doneSaved: "This order was saved to your order history.",
 historyItemCount: function (n) { return n + (n === 1 ? " item" : " items");},
 orderedStamp: "✓ Ordered",
-orderedLead: "This delivery date is already ordered. Enter only the additional items below.",
+orderedLead: "⚠ For an additional order, enter ONLY the items you are adding. Entering already-ordered items again will double them.",
 orderedMeta: function (times, n, when) { return times + (times === 1 ? " order" : " orders") + " · " + n + (n === 1 ? " item" : " items") + " total (last ordered " + when + ")";},
 combinedTitle: function (times) { return "Total for this delivery date (" + times + (times === 1 ? " order" : " orders") + ")";}
 },
@@ -943,7 +943,7 @@ orderedAt: "अर्डर गरेको समय",
 doneSaved: "यो अर्डर अर्डर इतिहासमा सुरक्षित भयो।",
 historyItemCount: function (n) { return n + " सामान";},
 orderedStamp: "✓ अर्डर भइसकेको छ",
-orderedLead: "यो डेलिभरी मितिको अर्डर भइसकेको छ। थप्ने सामान मात्र तल हाल्नुहोस्।",
+orderedLead: "⚠ थप अर्डरमा थप्ने सामान मात्र हाल्नुहोस्। अर्डर भइसकेको सामान फेरि हाल्दा दोहोरो हुन्छ।",
 orderedMeta: function (times, n, when) { return times + " पटक अर्डर · जम्मा " + n + " सामान (अन्तिम अर्डर " + when + ")";},
 combinedTitle: function (times) { return "यो डेलिभरी मितिको जम्मा (" + times + " पटक)";}
 }

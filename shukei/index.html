@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261218cache1";
+var PAGE_VERSION="20261219hon1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -408,6 +408,25 @@ render();
 // SHEET_ID が空の間は、今まで通り orders.json（ピピ側の取り込み）を読む。
 var SHEET_ID="1R5N5Zxt70Ytz3PGmWEJ18CeDyofHusXiB30SBZQXeaY";
 var ORDER_CUTOFF=new Date("2026-12-17T18:20:00+09:00").getTime(); // これ以前の仮発注は出さない
+var ORDER_ADJUSTMENTS=[];
+// 重複発注の統合: reset.jsonのadjustmentsで受信時刻を指定した発注群をreplaceWith 1件に置き換える
+function applyAdjustments(list){
+var out=list.slice();
+ORDER_ADJUSTMENTS.forEach(function(adj){
+var times=(adj.receivedAt||[]).map(function(t){return Date.parse(t)});
+var matched=out.filter(function(o){return (o.shop===adj.shop||adj.shop.indexOf(o.shop)>=0||o.shop.indexOf(adj.shop)>=0)&&normDate(o.date)===adj.date&&o._ts&&times.some(function(t){return Math.abs(o._ts-t)<=2000})});
+if(matched.length){
+out=out.filter(function(o){return matched.indexOf(o)<0});
+out.push(JSON.parse(JSON.stringify(adj.replaceWith)));
+}else{
+ // 予備データ(orders.json)には受信時刻がない。統合前の件数だけ残っている時だけ置き換え、統合後の追加発注は消さない
+ var same=out.filter(function(o){return (o.shop===adj.shop||adj.shop.indexOf(o.shop)>=0||o.shop.indexOf(adj.shop)>=0)&&normDate(o.date)===adj.date&&!o._ts});
+ if(same.length===times.length&&times.length>1){out=out.filter(function(o){return same.indexOf(o)<0});out.push(JSON.parse(JSON.stringify(adj.replaceWith)));}
+}
+});
+out.forEach(function(o){delete o._ts});
+return out;
+}
 function sheetIdFromUrl(){try{var m=location.search.match(/[?&]sheet=([A-Za-z0-9_-]+)/);return m?m[1]:""}catch(e){return""}}
 function jstToday(){var n=new Date(Date.now()+9*3600*1000);return n.getUTCFullYear()*10000+(n.getUTCMonth()+1)*100+n.getUTCDate()}
 function deliveryNum(dateStr){var m=String(dateStr||"").match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);if(!m){m=String(dateStr||"").match(/(\d{4})-(\d{1,2})-(\d{1,2})/)}return m?Number(m[1])*10000+Number(m[2])*100+Number(m[3]):0}
@@ -437,9 +456,9 @@ if(c[idxShop]&&c[idxShop].v&&(!o.shop||o.shop==="店名なし"))o.shop=String(c[
 var dn=deliveryNum(o.date);
 if(dn&&dn<today)return; // 納品日が過ぎた発注は自動で消える
 var nm=text.match(/■(?:メモ|備考)\s*\n([\s\S]+)$/);if(nm)o.note=nm[1].trim();
-out.push(o);});
+o._ts=ts;out.push(o);});
 });
-return out.filter(function(o){return !isSampleOrder(o)});
+return applyAdjustments(out.filter(function(o){return !isSampleOrder(o)}));
 }
 function loadFromSheet(id){
 return new Promise(function(resolve,reject){
@@ -466,12 +485,12 @@ if(manual&&btn)btn.textContent="🔄 更新";
 function fromJson(){
 return fetch("orders.json?v=" + Date.now(),{cache:"no-store"}).then(function(r){
 if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
-apply(((d&&d.orders)||[]).filter(function(o){return !isSampleOrder(o)}));
+apply(applyAdjustments(((d&&d.orders)||[]).filter(function(o){return !isSampleOrder(o)})));
 });
 }
 // 本作：シート直接読み＋リセット用カットオフ（reset.json）。ピピの取り込みなしで即反映。
 var p=fetch("reset.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(cfg){
-var t=Date.parse(cfg.cutoff);if(!isNaN(t))ORDER_CUTOFF=t;
+var t=Date.parse(cfg.cutoff);if(!isNaN(t))ORDER_CUTOFF=t;ORDER_ADJUSTMENTS=cfg.adjustments||[];
 return loadFromSheet(sheetIdFromUrl()||SHEET_ID);
 }).then(function(list){apply(list)}).catch(function(){return fromJson()});
 return p.catch(function(){

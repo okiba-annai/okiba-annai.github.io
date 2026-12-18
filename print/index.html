@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261218cache1";
+var PAGE_VERSION="20261219hon1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -200,6 +200,17 @@ function render(){
 }
 function printMode(cls){document.body.className=cls;window.print()}
 // 本作：シート直接読み＋リセット用カットオフ（../shukei/reset.json）
+function applyAdjustments(list,adjustments){
+  let out=list.slice();
+  for(const adj of (adjustments||[])){
+    const times=(adj.receivedAt||[]).map(t=>Date.parse(t));
+    const matched=out.filter(o=>(o.shop===adj.shop||adj.shop.includes(o.shop)||o.shop.includes(adj.shop))&&String(o.date).slice(0,10)===adj.date&&o._ts&&times.some(t=>Math.abs(o._ts-t)<=2000));
+    if(matched.length){out=out.filter(o=>!matched.includes(o));out.push(JSON.parse(JSON.stringify(adj.replaceWith)));}
+    else{const same=out.filter(o=>(o.shop===adj.shop||adj.shop.includes(o.shop)||o.shop.includes(adj.shop))&&String(o.date).slice(0,10)===adj.date&&!o._ts);
+      if(same.length===times.length&&times.length>1){out=out.filter(o=>!same.includes(o));out.push(JSON.parse(JSON.stringify(adj.replaceWith)));}}
+  }
+  out.forEach(o=>delete o._ts);return out;
+}
 async function loadOrdersAuto(){
   const cfg=await fetch("../shukei/reset.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json());
   const cutoff=Date.parse(cfg.cutoff);
@@ -218,14 +229,14 @@ async function loadOrdersAuto(){
     const items=[];for(const line of text.split("\n")){const im=line.match(/^\s*\d+[.．]\s*(.+?)[　\s—-]+(\d+(?:\.\d+)?)\s*(個|kg|本|ケース|袋|パック)?\s*$/);
       if(im)items.push({name:im[1].trim()==="万能ねぎ"?"小ねぎ":im[1].trim(),qty:parseFloat(im[2]),unit:im[3]||""});}
     const nm=text.match(/■(?:メモ|備考)\s*\n([\s\S]+)$/);
-    if(items.length)out.push({shop:shop.trim(),date,items,note:nm?nm[1].trim():""});}
-  return {orders:out};
+    if(items.length)out.push({shop:shop.trim(),date,items,note:nm?nm[1].trim():"",_ts:ts});}
+  return {orders:applyAdjustments(out,cfg.adjustments)};
 }
 async function load(){
   const [items,stores,orders]=await Promise.all([
     fetch("../items.json").then(r=>r.json()),
     fetch("../dipway-stores.json").then(r=>r.json()),
-    loadOrdersAuto().catch(()=>fetch("../shukei/orders.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>({orders:[]})))
+    loadOrdersAuto().catch(async()=>{const cfg=await fetch("../shukei/reset.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>({}));const d=await fetch("../shukei/orders.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>({orders:[]}));return {orders:applyAdjustments(d.orders||[],cfg.adjustments)}})
   ]);
   ITEMS=items.items;STORES=stores.stores;ORDERS=orders.orders||[];
   const dates=[...new Set(ORDERS.map(o=>o.date))].sort();
