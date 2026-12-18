@@ -172,7 +172,7 @@ async function load(){
   const [items,stores,orders]=await Promise.all([
     fetch("../items.json").then(r=>r.json()),
     fetch("../dipway-stores.json").then(r=>r.json()),
-    fetch("../shukei/orders.json").then(r=>r.json()).catch(()=>({orders:[]}))
+    fetch("../shukei/orders.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>({orders:[]}))
   ]);
   ITEMS=items.items;STORES=stores.stores;ORDERS=orders.orders||[];
   const dates=[...new Set(ORDERS.map(o=>o.date))].sort();

@@ -65,13 +65,14 @@ button.small{font-size:20px;padding:10px 16px;flex:none}
 .pick .qty{white-space:nowrap}
 .pick.done{color:#888;text-decoration:line-through;background:#f2f2f2}.pick .box{flex:none}
 .date{font-size:22px;font-weight:bold;margin:0 0 10px}
+.date-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.date-tab{font-size:26px}.date-tab.on{background:#111;color:#fff}
 .print-title{display:none}.print-only{display:none}
 button.print-all{background:#7a1f1f;color:#fff;border-color:#7a1f1f}
 @media print{
 @page{size:A4;margin:10mm}
 @page wide{size:A4 portrait;margin:7mm}
 #panel-matrix{page:wide}
-body{padding:0}h1,.date,.sub,.row,.tabs,.no-print{display:none!important}
+body{padding:0}h1,.date,.date-tabs,.sub,.row,.tabs,.no-print{display:none!important}
 .print-only{display:inline}
 #panel-pick .print-title{display:none}
 .panel{border:none;padding:0}.hidden{display:none!important}
@@ -109,6 +110,7 @@ body.print-all .matrix th.shop{height:auto}
 <button id="junbanBtn" onclick="location.href='../junban/'">品目の順番を変える</button>
 <button id="kanriBtn" onclick="location.href='../kanri/'">商品管理</button>
 </div>
+<div class="date-tabs" id="dateTabs"></div>
 <p class="date" id="summary"></p>
 <div class="tabs">
 <button class="tab on" data-tab="agg">品物集計</button>
@@ -164,6 +166,18 @@ var SHOP_NAMES={"YOK":"ディップパレス新横浜店","NAK":"ディップパ
 function shopLabel(shop){var toks=String(shop).toUpperCase().split(/[^A-Z0-9]+/);for(var i=0;i<toks.length;i++){if(SHOP_NAMES[toks[i]])return toks[i]+" "+SHOP_NAMES[toks[i]]}return shop}
 // 発注はサーバーの orders.json だけを表示する。端末に残った古い発注は足さない。
 var orders=[];try{localStorage.removeItem("seki-shukei-orders")}catch(e){}
+var allOrders=[],selectedDate="";
+function normDate(d){var m=String(d||"").match(/(\d{4})[-年](\d{1,2})[-月](\d{1,2})/);return m?m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2):""}
+function dateLabel(d){if(!d)return"";var dt=new Date(d+"T00:00:00");return (dt.getMonth()+1)+"月"+dt.getDate()+"日（"+"日月火水木金土"[dt.getDay()]+"）納品"}
+function applyDateFilter(){
+var dates=[];allOrders.forEach(function(o){var d=normDate(o.date);o.date=d;if(d&&dates.indexOf(d)<0)dates.push(d)});dates.sort();
+if(dates.indexOf(selectedDate)<0){var t=new Date();var today=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);
+selectedDate=dates.filter(function(d){return d>=today})[0]||dates[dates.length-1]||""}
+orders=selectedDate?allOrders.filter(function(o){return o.date===selectedDate}):allOrders.slice();
+var box=document.getElementById("dateTabs");
+if(box)box.innerHTML=dates.map(function(d){return "<button type='button' class='date-tab"+(d===selectedDate?" on":"")+"' data-date='"+d+"'>"+dateLabel(d)+"</button>"}).join("");
+if(box)box.querySelectorAll(".date-tab").forEach(function(el){el.addEventListener("click",function(){selectedDate=el.getAttribute("data-date");editTarget=null;applyDateFilter();render()})});
+}
 // 見本の仮発注は端末に残っていても表示しない（本物の発注はそのまま）
 function isSampleOrder(o){
 var code=codeOf(o.shop||"");
@@ -176,7 +190,7 @@ var openShops={};
 // 数量変更（こっち側で直した分）。発注データ自体は変えず、差分だけ端末に保存して
 // 集計・一覧・ピッキング全部に反映する。追加発注が来ても差分はそのまま効く。
 var adjust={};try{adjust=JSON.parse(localStorage.getItem("seki-shukei-adjust-v1")||"{}")}catch(e){}
-function adjKey(code,name){return code+"|"+name}
+function adjKey(code,name){return selectedDate+"|"+code+"|"+name}
 function saveAdjust(){try{localStorage.setItem("seki-shukei-adjust-v1",JSON.stringify(adjust))}catch(e){}}
 var editTarget=null;
 var savedMatrixScrollLeft=0,savedEditScrollLeft=0;
@@ -206,7 +220,7 @@ function itemNames(){
 var seen={},names=[];
 ORDER.forEach(function(o){names.push(o[0]);seen[o[0]]=1});
 orders.forEach(function(o){o.items.forEach(function(it){if(!seen[it.name]){seen[it.name]=1;names.push(it.name)}})});
-Object.keys(adjust).forEach(function(k){var n=k.split("|").slice(1).join("|");if(!seen[n]){seen[n]=1;names.push(n)}});
+Object.keys(adjust).forEach(function(k){if(k.indexOf(selectedDate+"|")!==0)return;var n=k.split("|").slice(2).join("|");if(!seen[n]){seen[n]=1;names.push(n)}});
 return names.filter(function(n){return total(n)>0});
 }
 function unitOf(name){var k=ORDER.filter(function(o){return o[0]===name})[0];if(k)return k[1];
@@ -222,7 +236,7 @@ function baseTotalCode(name,code){var s=0;orders.forEach(function(o){if(codeOf(o
 function totalCode(name,code){var v=baseTotalCode(name,code)+(adjust[adjKey(code,name)]||0);return v>0?Math.round(v*10)/10:0}
 function allCodes(){var cs=LEFT_CODES.concat(RIGHT_CODES);
 shops().forEach(function(s){var c=codeOf(s);if(cs.indexOf(c)<0)cs.push(c)});
-Object.keys(adjust).forEach(function(k){var c=k.split("|")[0];if(cs.indexOf(c)<0)cs.push(c)});
+Object.keys(adjust).forEach(function(k){if(k.indexOf(selectedDate+"|")!==0)return;var c=k.split("|")[1];if(cs.indexOf(c)<0)cs.push(c)});
 return cs}
 function stepOf(name){if(STEPS[name])return STEPS[name];if(name==="人参"||name==="じゃが芋")return 1;var u=unitOf(name);return (u==="kg"||u==="ケース")?0.5:1}
 function setQty(code,name,newVal){
@@ -241,7 +255,7 @@ if(!editable)return "<td>"+(v?fmt(v):"")+"</td>";
 var ch=adjust[adjKey(c,n)];
 var sel=editTarget&&editTarget.code===c&&editTarget.item===n;
 return "<td class='editable"+(ch?" changed":"")+(sel?" selected":"")+"' data-code='"+esc(c)+"' data-item='"+esc(n)+"'>"+(v?fmt(v):"<span class='plus'>＋</span>")+"</td>"}
-return '<h2 class="print-title">店舗×品物</h2><div class="matrix-wrap"><table class="matrix"><tr><th>品物</th>'+
+return '<h2 class="print-title">店舗×品物　'+esc(dateLabel(selectedDate))+'</h2><div class="matrix-wrap"><table class="matrix"><tr><th>品物</th>'+
 LEFT_CODES.map(function(c){return "<th class='shop'>"+codeHead(c)+"</th>"}).join("")+
 "<th class='kei'>計</th>"+
 right.map(function(c){return "<th class='shop'>"+codeHead(c)+"</th>"}).join("")+"</tr>"+
@@ -252,9 +266,9 @@ return "<tr><td>"+esc(n)+"</td>"+LEFT_CODES.map(function(c){return cell(n,c)}).j
 right.map(function(c){return cell(n,c)}).join("")+"</tr>"}).join("")+
 "</table></div>"}
 function editHTML(){
-var keys=Object.keys(adjust);
+var keys=Object.keys(adjust).filter(function(k){return k.indexOf(selectedDate+"|")===0});
 var list=keys.length?keys.map(function(k){
-var code=k.split("|")[0],name=k.split("|").slice(1).join("|");
+var code=k.split("|")[1],name=k.split("|").slice(2).join("|");
 return "<div class='changed-item'><span>"+esc(code)+" "+esc(name)+"："+fmt(baseTotalCode(name,code))+" → "+fmt(totalCode(name,code))+" "+esc(unitOf(name))+"</span><button type='button' class='small' data-reset='"+esc(k)+"'>元に戻す</button></div>"}).join("")+
 "<button type='button' class='small' id='resetAllBtn'>変更を全部元に戻す</button>"
 :"<p class='edit-note'>まだ変更はないよ。</p>";
@@ -291,14 +305,14 @@ var oldEditWrap=document.querySelector("#panel-edit .matrix-wrap");
 if(oldMatrixWrap&&oldMatrixWrap.offsetParent!==null)savedMatrixScrollLeft=oldMatrixWrap.scrollLeft;
 if(oldEditWrap&&oldEditWrap.offsetParent!==null)savedEditScrollLeft=oldEditWrap.scrollLeft;
 var names=itemNames(),sh=shops();
-document.getElementById("summary").textContent=orders.length?("発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):"";
+document.getElementById("summary").textContent=orders.length?((selectedDate?dateLabel(selectedDate)+"　":"")+"発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):"";
 var empty='<p class="empty">まだ発注がないよ</p>';
 document.getElementById("panel-agg").innerHTML=orders.length?
-'<h2 class="print-title">品物集計</h2><div class="agg-cols"><table><tr><th>品物</th><th class="n">合計</th></tr>'+
+'<h2 class="print-title">品物集計　'+esc(dateLabel(selectedDate))+'</h2><div class="agg-cols"><table><tr><th>品物</th><th class="n">合計</th></tr>'+
 names.map(function(n){return "<tr><td>"+esc(n)+"</td><td class='n'>"+fmt(total(n))+" "+esc(unitOf(n))+"</td></tr>"}).join("")+"</table></div>":empty;
 document.getElementById("panel-matrix").innerHTML=matrixHTML(false);
 document.getElementById("panel-edit").innerHTML=editHTML();
-document.getElementById("panel-pick").innerHTML=orders.length?'<h2 class="print-title">ピッキング</h2>'+sh.map(function(s){
+document.getElementById("panel-pick").innerHTML=orders.length?'<h2 class="print-title">ピッキング　'+esc(dateLabel(selectedDate))+'</h2>'+sh.map(function(s){
 var os=orders.filter(function(o){return o.shop===s});
 var dates=os.map(function(o){return o.date}).filter(Boolean).join("、");
 var picked=names.filter(function(n){return total(n,s)>0});
@@ -310,10 +324,10 @@ var tier=colMax>23?" many3":colMax>19?" many2":colMax>15?" many1":"";
 function pickRows(list){
 if(!list.length)return "<p class='none'>なし</p>";
 return list.map(function(n){
-var key=s+"|"+n,isDone=done[key];
+var key=selectedDate+"|"+s+"|"+n,isDone=done[key];
 return "<div class='pick"+(isDone?" done":"")+"' data-key='"+esc(key)+"'><span><span class='box'>"+(isDone?"☑":"☐")+"</span> "+esc(n)+"</span><span class='qty'>"+fmt(total(n,s))+" "+esc(unitOf(n))+"</span></div>"}).join("")}
 var rows="<div class='pick-cols'><div class='pick-col heavy'><h3>重い</h3>"+pickRows(heavyPicked)+"</div><div class='pick-col light'><h3>軽い</h3>"+pickRows(lightPicked)+"</div></div>";
-var remain=picked.filter(function(n){return !done[s+"|"+n]}).length;
+var remain=picked.filter(function(n){return !done[selectedDate+"|"+s+"|"+n]}).length;
 var isOpen=!!openShops[s];
 return "<div class='store"+tier+(isOpen?" open":"")+"'><button type='button' class='store-head' data-shop='"+esc(s)+"'><span class='arrow'>"+(isOpen?"▲":"▼")+"</span><span class='print-only'>ピッキング　</span>"+esc(shopLabel(s))+"<span class='sub2'>"+esc(dates)+"　"+picked.length+"品目"+(remain<picked.length?"　残り"+remain+"品目":"")+"</span></button><div class='store-body'>"+rows+"</div></div>"}).join(""):empty;
 var newMatrixWrap=document.querySelector("#panel-matrix .matrix-wrap");
@@ -332,7 +346,7 @@ el.classList.add("selected");renderEditor();})});
 document.querySelectorAll("[data-reset]").forEach(function(el){el.addEventListener("click",function(){
 delete adjust[el.getAttribute("data-reset")];saveAdjust();render();})});
 var ra=document.getElementById("resetAllBtn");
-if(ra)ra.addEventListener("click",function(){if(confirm("数量の変更を全部元に戻す？")){adjust={};saveAdjust();render()}});
+if(ra)ra.addEventListener("click",function(){if(confirm("数量の変更を全部元に戻す？")){Object.keys(adjust).forEach(function(k){if(k.indexOf(selectedDate+"|")===0)delete adjust[k]});saveAdjust();render()}});
 renderEditor();
 document.querySelectorAll(".pick").forEach(function(el){el.addEventListener("click",function(){
 var k=el.getAttribute("data-key");done[k]=!done[k];
@@ -414,7 +428,7 @@ function loadOrders(manual){
 var btn=document.getElementById("refreshBtn");
 if(manual&&btn){btn.disabled=true;btn.textContent="読み込み中…"}
 function apply(list){
-orders=list;
+allOrders=list;applyDateFilter();
 render();
 if(manual&&btn)btn.textContent="🔄 更新";
 }
