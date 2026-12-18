@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219kotei1";
+var PAGE_VERSION="20261219pickkotei1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -92,10 +92,16 @@ button.small{font-size:20px;padding:10px 16px;flex:none}
 .pick-col{min-width:0;padding:0 8px}
 .pick-col.heavy{border-right:3px solid #111;padding-left:0}
 .pick-col.light{padding-right:0}
-.pick-col h3{font-size:26px;margin:10px 0 2px;text-align:center;border-radius:10px;padding:7px 2px;background:#111;color:#fff}
-.pick-col.light h3{background:#e6f2e6;color:#0a6b2d;border:3px solid #0a6b2d}
+.pick-col h3{font-size:26px;margin:10px 0 2px;text-align:left;padding:4px 2px;border-bottom:2px solid #bbb;color:#111}
+
 .pick-col .none{font-size:22px;font-weight:bold;color:#777;text-align:center;padding:18px 0}
-.pick{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;font-size:23px;font-weight:bold;line-height:1.25;padding:13px 2px;border-top:2px solid #ccc;cursor:pointer}
+.pick{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:24px;font-weight:bold;line-height:1.3;padding:10px 2px;border-bottom:1.5px solid #ccc;cursor:pointer}
+.pick.none{color:#aaa;font-weight:normal}
+.pick .qty{font-weight:bold}.pick.none .qty{font-weight:normal}
+.pick-memo{border:2px solid #111;padding:10px 12px;margin:14px 6px 6px;font-size:21px;min-height:64px;white-space:pre-wrap}
+.store-head .pick-code{font-size:44px;font-weight:bold;line-height:1}
+.store-head .pick-sname{font-size:26px;font-weight:bold}
+.store-head .pick-meta{font-size:20px;font-weight:normal;color:#333}
 .pick .qty{white-space:nowrap}
 .pick.done{color:#888;text-decoration:line-through;background:#f2f2f2}.pick .box{flex:none}
 .date{font-size:22px;font-weight:bold;margin:0 0 10px}
@@ -142,13 +148,14 @@ th,td{font-size:15px;padding:4px}.matrix{min-width:0;width:100%}.matrix th,.matr
 #panel-matrix .print-title{font-size:18px;margin:0 0 4px}
 #panel-matrix{break-inside:avoid;page-break-inside:avoid}.store{break-inside:avoid;border:2px solid #111;margin:0;page-break-after:always;break-after:page}
 .store:last-child{page-break-after:auto;break-after:auto}
-.store.many1 .pick{font-size:16px;padding:5px 4px}
-.store.many2 .pick{font-size:14px;padding:3.5px 4px}
-.store.many3 .pick{font-size:12.5px;padding:2.5px 4px}
-.store.many3 h2{font-size:19px}
-.store h2{font-size:22px}.pick{font-size:19px;padding:7px 4px}
-.pick-col h3{font-size:18px;margin:6px 0 2px;padding:4px 2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.pick-col .none{font-size:16px;padding:10px 0}
+.store{border:none;padding:0}
+.store h2{font-size:22px}.pick{font-size:13pt;padding:2.2px 2px;border-bottom:0.4pt solid #ccc;color:#000}
+.pick.none{color:#aaa}
+.pick-col h3{font-size:12.5pt;margin:8px 0 2px;padding:2px;border-bottom:0.4pt solid #bbb;background:#fff;color:#000}
+.pick-col.heavy{border-right:none}
+.pick-memo{border:0.6pt solid #000;min-height:17mm;font-size:11pt;margin:4mm 0 0;padding:2mm 3mm}
+.store-head{border-bottom:0.8pt solid #000;padding-bottom:2mm}
+.store-head .pick-code{font-size:32pt}.store-head .pick-sname{font-size:15pt}.store-head .pick-meta{font-size:11pt;color:#000}
 .store:not(.open) .store-body{display:block!important}
 .store-head{font-size:22px;padding:0}.store-head .arrow{display:none}.store-head .sub2{display:block!important;font-size:16px}
 .print-title{display:block;font-size:24px;margin:0 0 10px}
@@ -294,6 +301,15 @@ function shops(){var s=[];orders.forEach(function(o){if(s.indexOf(o.shop)<0)s.pu
 var FIXED_ITEMS=["キャベツ", "紫キャベツ", "大根", "赤玉ねぎ", "じゃが芋", "人参", "ピーマン", "赤ピーマン", "ナス", "生姜", "レモン", "ニンニク", "アボカド", "ライム", "パパイヤ", "カボチャ", "カリフラワー", "長芋", "ブロッコリー", "1kgもやし", "トマト", "キュウリ", "セロリー", "レタス", "サニーレタス", "水菜", "にら", "小ねぎ", "香菜", "空芯菜", "ほうれん草", "スペアミント", "プチトマト", "ラディッシュ", "インゲン", "アスパラガス", "大葉", "りんご", "バナナ", "タケノコ", "青唐辛子", "厚揚げ", "豆腐", "しめじ", "ズッキーニ", "赤パプリカ", "黄パプリカ", "チンゲン菜"];
 var LEFT_CODES=["YOK","NAK","OMO","ROP","HIV","AZA","TAM","ARI","MIT"];
 var RIGHT_CODES=["OKA","MOT","SAW","4CH","HON","KAG","KOI","IID","OTE","M","CLO","AKB"];
+/* 【ピッキング 固定仕様 2026-12-19】数値以外は固定。確定イメージ picking-akb-real-20261219-bold-noframe.png。
+   店舗: 21店固定順（発注のある店だけ表示、大宮OOMは注文がある日だけ末尾）、店コード大・店名・DIPWAY JAPAN TEL電話・納品日。
+   品目: 全48品目固定順（左重い23・右軽い25）、品目名・単位固定、注文なしも行を残す。発注データで名前・順番・行数は変わらない。
+   表示: 受注品目名と数量は濃く太く、注文なしは薄字ダッシュ。数量枠なし、各行に薄い横罫線、チェック欄あり。
+   下部: 「店舗からのメモ」一枠だけ低め（メモ発注欄なし）。印刷: A4 1店1枚・白黒。
+   商品マスタ／店舗情報を変えた時だけ下の固定リストも合わせて更新する。 */
+var FIXED_PICK_ITEMS=[["キャベツ", "個", 1], ["紫キャベツ", "個", 1], ["大根", "本", 1], ["赤玉ねぎ", "kg", 1], ["じゃが芋", "kg", 1], ["人参", "kg", 1], ["ピーマン", "kg", 1], ["赤ピーマン", "kg", 1], ["ナス", "kg", 1], ["生姜", "kg", 1], ["レモン", "個", 1], ["ニンニク", "パック", 1], ["アボカド", "個", 1], ["ライム", "個", 1], ["パパイヤ", "個", 1], ["カボチャ", "個", 1], ["カリフラワー", "個", 1], ["長芋", "本", 1], ["ブロッコリー", "個", 1], ["1kgもやし", "袋", 1], ["トマト", "ケース", 1], ["キュウリ", "ケース", 1], ["セロリー", "本", 1], ["レタス", "個", 0], ["サニーレタス", "個", 0], ["水菜", "パック", 0], ["にら", "パック", 0], ["小ねぎ", "パック", 0], ["香菜", "パック", 0], ["空芯菜", "パック", 0], ["ほうれん草", "パック", 0], ["スペアミント", "パック", 0], ["プチトマト", "パック", 0], ["ラディッシュ", "パック", 0], ["インゲン", "パック", 0], ["アスパラガス", "個", 0], ["大葉", "パック", 0], ["りんご", "個", 0], ["バナナ", "本", 0], ["タケノコ", "個", 0], ["青唐辛子", "パック", 0], ["厚揚げ", "パック", 0], ["豆腐", "パック", 0], ["しめじ", "パック", 0], ["ズッキーニ", "個", 0], ["赤パプリカ", "個", 0], ["黄パプリカ", "個", 0], ["チンゲン菜", "パック", 0]];
+var FIXED_PICK_CODES=["YOK", "NAK", "OMO", "ROP", "HIV", "AZA", "TAM", "ARI", "MIT", "OKA", "MOT", "SAW", "4CH", "HON", "KAG", "KOI", "IID", "OTE", "M", "CLO", "AKB", "OOM"];
+var FIXED_PICK_STORES={"YOK": ["ディップパレス新横浜店", "045-620-2539"], "NAK": ["ディップパレス中目黒店", "03-3794-2343"], "OMO": ["マザーインディア表参道ヒルズ店", "03-6447-0030"], "ROP": ["ディップパレス六本木店", "03-5545-5415"], "HIV": ["ディップガーデン TOKYO 日比谷グルメリウム店", "03-6205-7209"], "AZA": ["マザーインディア麻布十番店", "03-6434-0111"], "TAM": ["ディップマハル溜池山王店", "03-3568-3358"], "ARI": ["ディップガーデンテラス有明ガーデン店", "03-6426-0140"], "MIT": ["ディップパレス三田店", "03-6809-3303"], "OKA": ["ディップパレス御徒町店", "03-3834-0575"], "MOT": ["マザーインディア半蔵門駅前店", "03-3263-3207"], "SAW": ["サワディー麹町店", "03-5215-6185"], "4CH": ["ディップパレス四谷四丁目店", "03-3358-6528"], "HON": ["ディップマハル四谷本店", "03-3341-9465"], "KAG": ["ディップマハル神楽坂店", "03-3260-3290"], "KOI": ["ディップパレス文京ガーデン店", "03-3868-2230"], "IID": ["ディップパレス飯田橋サクラテラス店", "03-6272-9847"], "OTE": ["マザーインディア大手町店", "03-6262-0717"], "M": ["マザーインディア三越前店", "03-6262-3107"], "CLO": ["マザーズキッチンプラス カメイドクロック店", "03-5875-1017"], "AKB": ["ディップパレス秋葉原UDX店", "03-6206-0272"], "OOM": ["ディップガーデン大宮店", "048-729-7797"]};
 function codeOf(shop){var toks=String(shop).toUpperCase().split(/[^A-Z0-9]+/);for(var i=0;i<toks.length;i++){if(SHOP_NAMES[toks[i]])return toks[i]}return shop}
 function baseTotalCode(name,code){var s=0;orders.forEach(function(o){if(codeOf(o.shop)!==code)return;o.items.forEach(function(it){if(it.name===name)s+=it.qty})});return Math.round(s*10)/10}
 function totalCode(name,code){var v=baseTotalCode(name,code)+(adjust[adjKey(code,name)]||0);return v>0?Math.round(v*10)/10:0}
@@ -387,24 +403,22 @@ document.getElementById("panel-memo1").innerHTML=memoHTML;
 document.getElementById("panel-memo2").innerHTML=memoHTML;
 document.getElementById("panel-matrix").innerHTML=matrixHTML(false);
 document.getElementById("panel-edit").innerHTML=editHTML();
-document.getElementById("panel-pick").innerHTML=orders.length?'<h2 class="print-title">ピッキング　'+esc(dateLabel(selectedDate))+'</h2>'+sh.map(function(s){
-var os=orders.filter(function(o){return o.shop===s});
-var dates=os.map(function(o){return o.date}).filter(Boolean).join("、");
-var picked=names.filter(function(n){return total(n,s)>0});
-var heavyNames=HEAVY_NAMES;
-var heavyPicked=picked.filter(function(n){return heavyNames.indexOf(n)>=0});
-var lightPicked=picked.filter(function(n){return heavyNames.indexOf(n)<0});
-var colMax=Math.max(heavyPicked.length,lightPicked.length);
-var tier=colMax>23?" many3":colMax>19?" many2":colMax>15?" many1":"";
+document.getElementById("panel-pick").innerHTML=orders.length?FIXED_PICK_CODES.filter(function(c){
+return orders.some(function(o){return codeOf(o.shop)===c})||FIXED_PICK_ITEMS.some(function(it){return totalCode(it[0],c)>0});
+}).map(function(c){
+var picked=FIXED_PICK_ITEMS.filter(function(it){return totalCode(it[0],c)>0});
+var heavyPicked=FIXED_PICK_ITEMS.filter(function(it){return it[2]});
+var lightPicked=FIXED_PICK_ITEMS.filter(function(it){return !it[2]});
 function pickRows(list){
-if(!list.length)return "<p class='none'>なし</p>";
-return list.map(function(n){
-var key=selectedDate+"|"+s+"|"+n,isDone=done[key];
-return "<div class='pick"+(isDone?" done":"")+"' data-key='"+esc(key)+"'><span><span class='box'>"+(isDone?"☑":"☐")+"</span> "+esc(n)+"</span><span class='qty'>"+fmt(total(n,s))+" "+esc(unitOf(n))+"</span></div>"}).join("")}
-var rows="<div class='pick-cols'><div class='pick-col heavy'><h3>重い</h3>"+pickRows(heavyPicked)+"</div><div class='pick-col light'><h3>軽い</h3>"+pickRows(lightPicked)+"</div></div>";
-var remain=picked.filter(function(n){return !done[selectedDate+"|"+s+"|"+n]}).length;
-var isOpen=!!openShops[s];
-return "<div class='store"+tier+(isOpen?" open":"")+"'><button type='button' class='store-head' data-shop='"+esc(s)+"'><span class='arrow'>"+(isOpen?"▲":"▼")+"</span><span class='print-only'>ピッキング　</span>"+esc(shopLabel(s))+"<span class='sub2'>"+esc(dates)+"　"+picked.length+"品目"+(remain<picked.length?"　残り"+remain+"品目":"")+"</span></button><div class='store-body'>"+rows+"</div></div>"}).join(""):empty;
+return list.map(function(it){
+var n=it[0],q=totalCode(n,c);
+var key=selectedDate+"|"+c+"|"+n,isDone=done[key];
+return "<div class='pick"+(q?"":" none")+(isDone?" done":"")+"' data-key='"+esc(key)+"'><span><span class='box'>"+(isDone?"☑":"☐")+"</span> "+esc(n)+"</span><span class='qty'>"+(q?fmt(q):"－")+" "+esc(it[1])+"</span></div>"}).join("")}
+var rows="<div class='pick-cols'><div class='pick-col heavy'><h3>重い</h3>"+pickRows(heavyPicked)+"</div><div class='pick-col light'><h3>軽い</h3>"+pickRows(lightPicked)+"</div></div>"+
+"<div class='pick-memo'>店舗からのメモ"+(memoNotes[c]?"\n"+esc(memoNotes[c]):"")+"</div>";
+var remain=picked.filter(function(it){return !done[selectedDate+"|"+c+"|"+it[0]]}).length;
+var isOpen=!!openShops[c];
+return "<div class='store"+(isOpen?" open":"")+"'><button type='button' class='store-head' data-shop='"+esc(c)+"'><span class='arrow'>"+(isOpen?"▲":"▼")+"</span><span class='pick-code'>"+esc(c)+"</span><br><span class='pick-sname'>"+esc(FIXED_PICK_STORES[c][0])+"</span> <span class='pick-meta'>DIPWAY JAPAN　TEL "+esc(FIXED_PICK_STORES[c][1])+"　納品日 "+esc(dateLabel(selectedDate))+"</span><span class='sub2'>"+picked.length+"品目"+(remain<picked.length?"　残り"+remain+"品目":"")+"</span></button><div class='store-body'>"+rows+"</div></div>"}).join(""):empty;
 var newMatrixWrap=document.querySelector("#panel-matrix .matrix-wrap");
 if(newMatrixWrap){newMatrixWrap.scrollLeft=savedMatrixScrollLeft;
 newMatrixWrap.addEventListener("scroll",function(){savedMatrixScrollLeft=newMatrixWrap.scrollLeft},{passive:true})}
