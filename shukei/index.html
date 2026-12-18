@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219hon1";
+var PAGE_VERSION="20261219btn1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -138,8 +138,6 @@ body.print-all .matrix th.shop{height:auto}
 <button class="primary" id="refreshBtn">🔄 更新</button>
 <button class="print" id="printBtn">🖨 この表を印刷</button>
 <button class="print-all" id="printAllBtn">🖨 一括プリント</button>
-<button id="junbanBtn" onclick="location.href='../junban/'">品目の順番を変える</button>
-<button id="kanriBtn" onclick="location.href='../kanri/'">商品管理</button>
 </div>
 <div class="date-tabs" id="dateTabs"></div>
 <p class="date" id="summary"></p>
