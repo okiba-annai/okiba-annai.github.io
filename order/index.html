@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261218photo9" />
+<meta name="page-version" content="20261218photo10" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <link rel="manifest" href="manifest.json?v=20261218c" />
@@ -201,8 +201,9 @@ padding-right: 40px;
 border: 2px solid var(--line);
 border-radius: 12px;
 background: var(--surface-2);
-padding: 12px;
-margin-bottom: 12px;
+padding: 0;
+margin-bottom: 6px;
+overflow: hidden;
 }
 .item.selected {
 border-color: var(--green);
@@ -212,14 +213,15 @@ background: var(--green-soft);
 display: flex;
 align-items: center;
 justify-content: space-between;
-gap: 12px;
-margin: 0 0 10px;
+gap: 8px;
+margin: 0;
 min-height: 84px;
 }
 .item-name {
 font-size: 21px;
 font-weight: 700;
 margin: 0;
+padding-left: 12px;
 line-height: 1.3;
 }
 .item-photo {
@@ -227,13 +229,13 @@ flex: 0 0 auto;
 width: 132px;
 height: 84px;
 object-fit: cover;
-border-radius: 10px;
-border: 2px solid var(--line);
+border-radius: 0;
+border: none;
 background: var(--surface);
 }
 .item-controls {
 display: flex;
-gap: 10px;
+gap: 0;
 align-items: stretch;
 }
 .stepper {
@@ -259,14 +261,15 @@ user-select: none;
 -webkit-touch-callout: none;
 -webkit-tap-highlight-color: transparent;
 }
-.step-btn.minus { border-radius: 10px 0 0 10px; border-right: none;}
-.step-btn.plus { border-radius: 0 10px 10px 0; border-left: none;}
+.step-btn.minus { border-radius: 0; border-left: none; border-right: none; border-bottom: none;}
+.step-btn.plus { border-radius: 0; border-left: none; border-bottom: none;}
 .stepper input[type="number"] {
 flex: 1 1 auto;
 min-width: 0;
 width: 100%;
 text-align: center;
 border-radius: 0;
+border-bottom: none;
 background: var(--surface);
 font-size: 22px;
 font-weight: 700;
@@ -285,7 +288,10 @@ align-items: center;
 justify-content: center;
 background: var(--surface);
 border: 2px solid var(--line);
-border-radius: 10px;
+border-left: none;
+border-right: none;
+border-bottom: none;
+border-radius: 0;
 font-size: 19px;
 font-weight: 700;
 color: var(--ink-soft);
