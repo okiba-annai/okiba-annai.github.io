@@ -168,11 +168,33 @@ function render(){
   window.__agg={perStore,totals};
 }
 function printMode(cls){document.body.className=cls;window.print()}
+// 本作：シート直接読み＋リセット用カットオフ（../shukei/reset.json）
+async function loadOrdersAuto(){
+  const cfg=await fetch("../shukei/reset.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json());
+  const cutoff=Date.parse(cfg.cutoff);
+  const txt=await fetch("https://docs.google.com/spreadsheets/d/1R5N5Zxt70Ytz3PGmWEJ18CeDyofHusXiB30SBZQXeaY/gviz/tq?tqx=out:json&headers=1&_="+Date.now()).then(r=>r.text());
+  const data=JSON.parse(txt.slice(txt.indexOf("{"),txt.lastIndexOf("}")+1));
+  const rows=(data.table&&data.table.rows)||[];const out=[];
+  const today=new Date(Date.now()+9*3600*1000);const tnum=today.getUTCFullYear()*10000+(today.getUTCMonth()+1)*100+today.getUTCDate();
+  for(const row of rows){const c=row.c||[];const text=c[1]&&c[1].v?String(c[1].v):"";if(!text)continue;
+    let ts=0;const tv=c[0]&&c[0].v;const m=typeof tv==="string"&&tv.match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?\)/);
+    if(m)ts=Date.UTC(+m[1],+m[2],+m[3],+(m[4]||0)-9,+(m[5]||0),+(m[6]||0));
+    if(ts&&ts<=cutoff)continue;
+    const shop=(text.match(/店名：(.+)/)||[])[1]||(c[2]&&c[2].v)||"店名なし";
+    const dm=text.match(/納品希望日：(\d{4})年(\d{1,2})月(\d{1,2})日/);if(!dm)continue;
+    const date=dm[1]+"-"+String(dm[2]).padStart(2,"0")+"-"+String(dm[3]).padStart(2,"0");
+    if(+dm[1]*10000+ +dm[2]*100+ +dm[3]<tnum)continue;
+    const items=[];for(const line of text.split("\n")){const im=line.match(/^\s*\d+[.．]\s*(.+?)[　\s—-]+(\d+(?:\.\d+)?)\s*(個|kg|本|ケース|袋|パック)?\s*$/);
+      if(im)items.push({name:im[1].trim()==="万能ねぎ"?"小ねぎ":im[1].trim(),qty:parseFloat(im[2]),unit:im[3]||""});}
+    const nm=text.match(/■(?:メモ|備考)\s*\n([\s\S]+)$/);
+    if(items.length)out.push({shop:shop.trim(),date,items,note:nm?nm[1].trim():""});}
+  return {orders:out};
+}
 async function load(){
   const [items,stores,orders]=await Promise.all([
     fetch("../items.json").then(r=>r.json()),
     fetch("../dipway-stores.json").then(r=>r.json()),
-    fetch("../shukei/orders.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>({orders:[]}))
+    loadOrdersAuto().catch(()=>fetch("../shukei/orders.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>({orders:[]})))
   ]);
   ITEMS=items.items;STORES=stores.stores;ORDERS=orders.orders||[];
   const dates=[...new Set(ORDERS.map(o=>o.date))].sort();

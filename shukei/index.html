@@ -438,8 +438,11 @@ if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
 apply(((d&&d.orders)||[]).filter(function(o){return !isSampleOrder(o)}));
 });
 }
-// シート直接読みは使わない（消した発注まで拾ってしまうため）。orders.jsonだけが正。
-var p=fromJson();
+// 本作：シート直接読み＋リセット用カットオフ（reset.json）。ピピの取り込みなしで即反映。
+var p=fetch("reset.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(cfg){
+var t=Date.parse(cfg.cutoff);if(!isNaN(t))ORDER_CUTOFF=t;
+return loadFromSheet(sheetIdFromUrl()||SHEET_ID);
+}).then(function(list){apply(list)}).catch(function(){return fromJson()});
 return p.catch(function(){
 if(manual&&btn)btn.textContent="もう一度押してね";
 }).then(function(){if(btn)btn.disabled=false});
