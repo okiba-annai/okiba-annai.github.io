@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261218photo13" />
+<meta name="page-version" content="20261218photo14" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <link rel="manifest" href="manifest.json?v=20261218c" />
@@ -26,8 +26,8 @@
 --red: #b3261e;
 --red-bg: #fdecea;
 --shadow: 0 1px 3px rgba(30, 50, 25, 0.12);
---minus-line: #dfb3a3;
---plus-line: #93c48d;
+--minus-bg: #fdf0ea;
+--plus-bg: #e9f4e4;
 }
 @media (prefers-color-scheme: dark) {
 :root {
@@ -43,8 +43,8 @@
 --red: #ff9d97;
 --red-bg: #3d2422;
 --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
---minus-line: #8a5f4f;
---plus-line: #558552;
+--minus-bg: #3a2a24;
+--plus-bg: #263a24;
 }
 }
 * { box-sizing: border-box;}
@@ -266,8 +266,8 @@ user-select: none;
 -webkit-touch-callout: none;
 -webkit-tap-highlight-color: transparent;
 }
-.step-btn.minus { border-radius: 0; border-left: none; border-right: 2px solid var(--minus-line); border-bottom: none; border-top-color: var(--minus-line);}
-.step-btn.plus { border-radius: 0; border-left: 2px solid var(--plus-line); border-bottom: none; border-top-color: var(--plus-line); border-right-color: var(--plus-line);}
+.step-btn.minus { border-radius: 0; border-left: none; border-bottom: none; background: var(--minus-bg);}
+.step-btn.plus { border-radius: 0; border-bottom: none; background: var(--plus-bg);}
 .stepper input[type="number"] {
 flex: 1 1 auto;
 min-width: 0;
