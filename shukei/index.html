@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219btn1";
+var PAGE_VERSION="20261219juchu1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -142,7 +142,7 @@ body.print-all .matrix th.shop{height:auto}
 <div class="date-tabs" id="dateTabs"></div>
 <p class="date" id="summary"></p>
 <div class="tabs">
-<button class="tab on" data-tab="agg">品物集計</button>
+<button class="tab on" data-tab="agg">受注集計</button>
 <button class="tab" data-tab="matrix">店舗×品物</button>
 <button class="tab" data-tab="pick">ピッキング</button>
 <button class="tab" data-tab="edit">数量変更</button>
@@ -337,7 +337,7 @@ var names=itemNames(),sh=shops();
 document.getElementById("summary").textContent=orders.length?((selectedDate?dateLabel(selectedDate)+"　":"")+"発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):"";
 var empty='<p class="empty">まだ発注がないよ</p>';
 document.getElementById("panel-agg").innerHTML=orders.length?
-'<h2 class="print-title">品物集計　'+esc(dateLabel(selectedDate))+'</h2><div class="agg-cols"><table><tr><th>品物</th><th class="n">合計</th></tr>'+
+'<h2 class="print-title">受注集計　'+esc(dateLabel(selectedDate))+'</h2><div class="agg-cols"><table><tr><th>品物</th><th class="n">合計</th></tr>'+
 names.map(function(n){return "<tr><td>"+esc(n)+"</td><td class='n'>"+fmt(total(n))+" "+esc(unitOf(n))+"</td></tr>"}).join("")+"</table></div>":empty;
 document.getElementById("panel-matrix").innerHTML=matrixHTML(false);
 document.getElementById("panel-edit").innerHTML=editHTML();
