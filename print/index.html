@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219waku1";
+var PAGE_VERSION="20261219kei1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -176,12 +176,12 @@ function render(){
   html+=memoSheet();
   // 一覧
   const matrixCodes=[...MATRIX_CODES,...(perStore["OOM"]?["OOM"]:[])]; // 21店固定（来てない店も空欄列）、大宮OOMは注文がある日だけ末尾に追加
-  const head=matrixCodes.slice(0,9).map(c=>`<th>${c.split("").join("<br>")}</th>`).join("")+`<th class="kei">計</th>`+matrixCodes.slice(9).map(c=>`<th>${c.split("").join("<br>")}</th>`).join("");
+  const head=matrixCodes.slice(0,8).map(c=>`<th>${c.split("").join("<br>")}</th>`).join("")+`<th class="kei">計</th>`+matrixCodes.slice(8).map(c=>`<th>${c.split("").join("<br>")}</th>`).join("");
   const rows=ITEMS.map((it,idx)=>{
     const kei=matrixCodes.reduce((a,c)=>a+((perStore[c]||{})[it.ja]||0),0);
-    const cells=matrixCodes.slice(0,9).map(c=>`<td>${fmt((perStore[c]||{})[it.ja])}</td>`).join("")
+    const cells=matrixCodes.slice(0,8).map(c=>`<td>${fmt((perStore[c]||{})[it.ja])}</td>`).join("")
       +`<td class="kei">${fmt(kei)}</td>`
-      +matrixCodes.slice(9).map(c=>`<td>${fmt((perStore[c]||{})[it.ja])}</td>`).join("");
+      +matrixCodes.slice(8).map(c=>`<td>${fmt((perStore[c]||{})[it.ja])}</td>`).join("");
     const sep=idx===heavy.length?' class="sep"':"";
     return `<tr${sep}><td class="nm">${esc(it.ja)}</td><td class="sougoukei">${fmt(kei)}</td>${cells}</tr>`;
   }).join("");
