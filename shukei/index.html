@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219faxmerge1";
+var PAGE_VERSION="20261219faxmerge2";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -558,12 +558,17 @@ return applyAdjustments(((d&&d.orders)||[]).filter(function(o){return !isSampleO
 });
 }
 // シート（フォーム発注）と orders.json（FAX・手修正・統合済み）を統合する。
-// 店名＋納品日でグループ化し、件数が同じなら orders.json 側（修正が効く）、
+// 店コード＋納品日でグループ化し、件数が同じなら orders.json 側（修正が効く）、
 // シートが多い時はシート全部＋FAX分だけ追加、orders.json が多い時はそちら全部。
+// 店名表記はシート側が「KAG ディップマハル神楽坂店」、orders.json 側が
+// 「DIPWAY JAPAN／KAG ディップマハル神楽坂店」と違うため、店名そのものでは
+// 一致せずダブルになる。店コード（codeOf）でそろえる。
 function mergeOrders(sheetList,jsonList){
 if(!sheetList)return jsonList||[];
 if(!jsonList)return sheetList;
-function keyOf(o){return String(o.shop||"").trim()+"|"+normDate(o.date)}
+function keyOf(o){var shop=String(o.shop||"");var c=codeOf(shop);
+if(c===shop)c=shop.replace(/[\s　]+/g,"").toUpperCase();
+return c+"|"+normDate(o.date)}
 function group(list){var g={},order=[];
 list.forEach(function(o){var k=keyOf(o);if(!g[k]){g[k]=[];order.push(k)}g[k].push(o)});
 return {g:g,order:order}}
