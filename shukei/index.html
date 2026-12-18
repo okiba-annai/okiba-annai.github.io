@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219akb1";
+var PAGE_VERSION="20261219waku1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -51,10 +51,10 @@ button.primary{background:#111;color:#fff}button.print{background:#0a6b2d;color:
 table{border-collapse:collapse;width:100%}th,td{border:1.5px solid #111;padding:8px 6px;font-size:22px;text-align:left}
 td.n,th.n{text-align:right;font-weight:bold;white-space:nowrap}
 .matrix-wrap{overflow-x:auto}.matrix{table-layout:fixed;min-width:1044px}.matrix th,.matrix td{font-size:18px;text-align:center;white-space:nowrap;padding:5px 2px}
-.matrix th.shop{line-height:1.1;padding:6px 1px}/* 店コードは1文字ずつ縦（Y/O/K） */
+.matrix th.shop{font-size:16px;line-height:1.25;padding:8px 1px;vertical-align:middle;overflow:hidden}/* 店コードは1文字ずつ縦（Y/O/K） */
 .matrix th:first-child,.matrix td:first-child{width:150px}
 .matrix .sougoukei{background:#111;color:#fff;font-weight:bold;width:64px;position:sticky;left:150px;z-index:1}
-.matrix th.sougoukei{font-size:18px;line-height:1.15}
+.matrix th.sougoukei{font-size:16px;line-height:1.25;padding:8px 1px;vertical-align:middle;overflow:hidden}
 .matrix td.sougoukei{font-size:21px}
 .matrix .kei{background:#f6e7b8;color:#a11212;font-weight:bold;width:54px}
 .matrix th.kei{font-size:20px}
@@ -135,10 +135,10 @@ th,td{font-size:15px;padding:4px}.matrix{min-width:0;width:100%}.matrix th,.matr
 .matrix th:first-child,.matrix td:first-child{width:25mm;font-size:10.5px}
 .matrix th.shop:nth-child(even),.matrix td:nth-child(even):not(.kei):not(.sougoukei),.matrix .kei{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .matrix .sougoukei{display:table-cell;background:#fff;color:#000;font-weight:bold;width:10mm;position:static}
-.matrix th.sougoukei{font-size:9px;line-height:1.1}
+.matrix th.sougoukei{font-size:8px;line-height:1.3;padding:3px 0;vertical-align:middle;overflow:hidden}
 .matrix td.sougoukei{font-size:11px}
 .matrix .kei{width:10mm}
-.matrix th.shop{height:auto;line-height:1.1;padding:2px 0}
+.matrix th.shop{height:auto;font-size:9px;line-height:1.3;padding:3px 0;vertical-align:middle;overflow:hidden}
 #panel-matrix .print-title{font-size:18px;margin:0 0 4px}
 #panel-matrix{break-inside:avoid;page-break-inside:avoid}.store{break-inside:avoid;border:2px solid #111;margin:0;page-break-after:always;break-after:page}
 .store:last-child{page-break-after:auto;break-after:auto}

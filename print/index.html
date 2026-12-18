@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219akb1";
+var PAGE_VERSION="20261219waku1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -68,10 +68,10 @@ body{font-family:-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;bac
 .ichiran h2{font-size:14pt;font-weight:normal;margin:0 0 2mm}
 .ichiran table{border-collapse:collapse;width:100%;table-layout:fixed}
 .ichiran th,.ichiran td{border:0.4pt dotted #000;font-size:8.5pt;text-align:center;padding:0.55mm 0;line-height:1.25}
-.ichiran th{font-weight:normal;font-size:8pt;word-break:break-all;line-height:1.1}/* 店コードは1文字ずつ縦（Y/O/K） */
+.ichiran th{font-weight:normal;font-size:7.5pt;word-break:break-all;line-height:1.3;padding:1.2mm 0;vertical-align:middle;overflow:hidden}/* 店コードは1文字ずつ縦（Y/O/K） */
 .ichiran td.nm,.ichiran th.nm{text-align:left;width:28mm;font-size:9pt;padding-left:1mm}
 .ichiran td.sougoukei,.ichiran th.sougoukei{width:9mm;font-weight:bold;background:#fff;color:#000}
-.ichiran th.sougoukei{font-size:7.5pt;line-height:1.1}
+.ichiran th.sougoukei{font-size:7pt;line-height:1.3;padding:1.2mm 0;vertical-align:middle;overflow:hidden}
 .ichiran td.sougoukei{font-size:9pt}
 .ichiran td.kei,.ichiran th.kei{width:10mm}
 .ichiran .unit{font-size:7pt;color:#444}
