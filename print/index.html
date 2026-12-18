@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219faxmerge1";
+var PAGE_VERSION="20261219tabnum1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -113,11 +113,11 @@ body{font-family:-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;bac
     <select id="dateSel"></select>
   </div>
   <div class="row">
-    <button class="primary" onclick="printMode('')">全部まとめて印刷</button>
-    <button onclick="printMode('only-goukei')">商品合計＋メモ</button>
-    <button onclick="printMode('only-ichiran')">一覧＋メモ</button>
-    <button onclick="printMode('only-memo')">メモだけ</button>
-    <button onclick="printMode('only-picking')">ピッキングだけ</button>
+    <button class="primary" onclick="printMode('')">1 全部まとめて印刷</button>
+    <button onclick="printMode('only-goukei')">2 商品合計＋メモ</button>
+    <button onclick="printMode('only-ichiran')">3 一覧＋メモ</button>
+    <button onclick="printMode('only-memo')">4 メモだけ</button>
+    <button onclick="printMode('only-picking')">5 ピッキングだけ</button>
   </div>
   <p id="status"></p>
 </div>
