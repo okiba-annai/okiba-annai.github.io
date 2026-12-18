@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219nounit1";
+var PAGE_VERSION="20261219allstores1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -175,7 +175,7 @@ function render(){
     :`<div class="none">メモなし</div>`}</section>`;
   html+=memoSheet();
   // 一覧
-  const matrixCodes=[...MATRIX_CODES,...(perStore.OOM?["OOM"]:[])]; // OOM発注がある日だけ列を足し、計を商品合計と一致させる
+  const matrixCodes=[...MATRIX_CODES,"OOM"]; // 来てない店も空欄列で残す（全22店）
   const head=matrixCodes.slice(0,9).map(c=>`<th>${c.split("").join("<br>")}</th>`).join("")+`<th class="kei">計</th>`+matrixCodes.slice(9).map(c=>`<th>${c.split("").join("<br>")}</th>`).join("");
   const rows=ITEMS.map((it,idx)=>{
     const kei=matrixCodes.reduce((a,c)=>a+((perStore[c]||{})[it.ja]||0),0);
