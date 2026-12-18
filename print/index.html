@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219tate1";
+var PAGE_VERSION="20261219akb1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -125,12 +125,12 @@ body{font-family:-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;bac
 </div>
 <div id="pages"></div>
 <script>
-const MATRIX_CODES=["YOK","NAK","OMO","ROP","HIV","AZA","TAM","ARI","MIT","OKA","MOT","SAW","4CH","HON","KAG","KOI","IID","OTE","M","CLO","UDX"];
+const MATRIX_CODES=["YOK","NAK","OMO","ROP","HIV","AZA","TAM","ARI","MIT","OKA","MOT","SAW","4CH","HON","KAG","KOI","IID","OTE","M","CLO","AKB"];
 let ITEMS=[],STORES=[],ORDERS=[],mode="real",curDate="";
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function fmt(q){return q==null||q===0?"":(Math.round(q*100)/100).toString()}
-function codeOf(shop){const m=String(shop).match(/／([A-Za-z0-9]+)\s/);let c=m?m[1]:"";if(c==="AKB")c="UDX";return c}
-function storeOf(code){return STORES.find(s=>s.code===code||(code==="UDX"&&s.code==="AKB"))||{code,name:"",phone:""}}
+function codeOf(shop){const m=String(shop).match(/／([A-Za-z0-9]+)\s/);return m?m[1]:""}
+function storeOf(code){return STORES.find(s=>s.code===code)||{code,name:"",phone:""}}
 function aggregate(orders){
   const perStore={},totals={},notes={};
   for(const o of orders){
@@ -154,7 +154,7 @@ function dummyOrders(date){
     });
     const st=storeOf(c);
     const dummyNotes=["スペアミントは一番上へ","キャベツは大きめ希望","レタスは傷みのないものを","アボカドは固めで","大葉はパックのまま","トマトは赤いものを","きゅうりは太め希望","バナナは青めで","なすは張りのあるものを","ほうれん草は葉が厚いものを","レモンは大きめ希望","香菜は根付きで","ピーマンは肉厚なものを","大根はまっすぐなものを","水菜はシャキッとしたものを","にらは太め希望","プチトマトは甘いものを","セロリーは香りの強いものを","りんごは蜜入りのものを","サニーレタスは色の濃いものを","ブロッコリーは締まったものを","かぼちゃは重いものを"];
-    orders.push({shop:"DIPWAY JAPAN／"+(c==="UDX"?"AKB":c)+" "+st.name,date,items,note:"【見本メモ】"+(dummyNotes[si]||"")});
+    orders.push({shop:"DIPWAY JAPAN／"+c+" "+st.name,date,items,note:"【見本メモ】"+(dummyNotes[si]||"")});
   });
   return orders;
 }
