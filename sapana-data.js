@@ -20,7 +20,7 @@
    テスト発注の除外は shukei-sapana/reset.json の cutoff（DIPWAY方式）で行う。 */
 var SAPANA = {
   // 品目・店舗・単位を変えたら必ず上げる（開いたままの発注画面・集計が自動更新を検知する）
-  dataVersion: "20261220-1",
+  dataVersion: "20261220-2",
   company: "Global SAPANA",
   companyLabel: "Global SAPANA",
   // 配送曜日（0=日,1=月,2=火,3=水,4=木,5=金,6=土）確定：火・木・土（2026-12-19本人指定。カレーも焼肉も両方）
@@ -29,6 +29,10 @@ var SAPANA = {
   form: { action: "https://docs.google.com/forms/d/e/1FAIpQLSf0mpIh9wNn45e50PKM9hKFOdwyeEhSE54GKC0dES_N9UxhHg/formResponse", entryOrderText: "entry.46649253", entryShop: "entry.1394076258" },
   // 集計が読むスプレッドシートID（専用フォームの回答シート）
   sheetId: "1Nfx35hHX35sfkqyd-4k7-mV75rQJoSf7EnJQUJqfvvg",
+  // 全店舗の発注履歴リセット時刻（2026-12-20本人指定「いったんサパナ 全店舗の履歴リセットして」）。
+  // 各店端末のlocalStorageは直接消せないため、発注フォームがこの時刻以前の履歴・発注済みパネルを
+  // 表示せず消す（自動更新で全店に行き渡る）。これ以降の新しい発注の履歴は通常通り残る。
+  historyResetAt: "2026-12-20T03:52:35+09:00",
   stores: [
     { code: "SDB", name: "水道橋西口店", brand: "Asian Dining & Bar SAPANA", romaji: "Suidobashi", phone: "03-3512-3970" },
     { code: "AKA", name: "赤坂見附店", brand: "Asian Dining & Bar SAPANA", romaji: "Akasaka-Mitsuke", phone: "03-3502-6500" },
