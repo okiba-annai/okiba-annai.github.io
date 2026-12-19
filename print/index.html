@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219printone1";
+var PAGE_VERSION="20261219keioka1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -200,12 +200,13 @@ function render(){
   const matrixCodes=[...MATRIX_CODES,...(perStore["OOM"]?["OOM"]:[])]; // 21店固定（来てない店も空欄列）、大宮OOMは注文がある日だけ末尾に追加
   const head=matrixCodes.slice(0,9).map(c=>`<th>${c.split("").join("<br>")}</th>`).join("")+`<th class="kei">計</th>`+matrixCodes.slice(9).map(c=>`<th>${c.split("").join("<br>")}</th>`).join("");
   const rows=FIXED_ITEMS.map((nm,idx)=>{
-    const kei=matrixCodes.reduce((a,c)=>a+((perStore[c]||{})[nm]||0),0);
+    const sougou=matrixCodes.reduce((a,c)=>a+((perStore[c]||{})[nm]||0),0); // 総合計=全店
+    const kei=matrixCodes.slice(9,21).reduce((a,c)=>a+((perStore[c]||{})[nm]||0),0); // 固定仕様: 真ん中の計=OKA〜AKB(右12店)の合計。総合計にしない
     const cells=matrixCodes.slice(0,9).map(c=>`<td>${fmt((perStore[c]||{})[nm])}</td>`).join("")
       +`<td class="kei">${fmt(kei)}</td>`
       +matrixCodes.slice(9).map(c=>`<td>${fmt((perStore[c]||{})[nm])}</td>`).join("");
     const sep=idx===23?' class="sep"':"";
-    return `<tr${sep}><td class="nm">${esc(nm)}</td><td class="sougoukei">${fmt(kei)}</td>${cells}</tr>`;
+    return `<tr${sep}><td class="nm">${esc(nm)}</td><td class="sougoukei">${fmt(sougou)}</td>${cells}</tr>`;
   }).join("");
   html+=`<section class="sheet ichiran"><h2>一覧　納品日 ${dateLabel(curDate)}${mode==="dummy"?"（見本）":""}</h2><table><tr><th class="nm"></th><th class="sougoukei">総<br>合<br>計</th>${head}</tr>${rows}</table></section>`;
   html+=memoSheet("memo-b");

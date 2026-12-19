@@ -7,7 +7,7 @@
 <script>
 /* キャッシュ対策：サーバーの同じページと版を比べて、古ければ自動で読み直す。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219printone1";
+var PAGE_VERSION="20261219keioka1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -182,7 +182,7 @@ function render(){
   const matrixCodes=[...MATRIX_CODES,...(perStore.OOM?["OOM"]:[])]; // OOM発注がある日だけ列を足し、計を商品合計と一致させる
   const head=matrixCodes.slice(0,9).map(c=>`<th>${c.split("").join("<br>")}</th>`).join("")+`<th class="kei">計</th>`+matrixCodes.slice(9).map(c=>`<th>${c.split("").join("<br>")}</th>`).join("");
   const rows=ITEMS.map((it,idx)=>{
-    const kei=matrixCodes.reduce((a,c)=>a+((perStore[c]||{})[it.ja]||0),0);
+    const kei=matrixCodes.slice(9,21).reduce((a,c)=>a+((perStore[c]||{})[it.ja]||0),0); // 固定仕様: 真ん中の計=OKA〜AKB(右12店,このページではUDX表記)の合計。総合計にしない
     const cells=matrixCodes.slice(0,9).map(c=>`<td>${fmt((perStore[c]||{})[it.ja])}</td>`).join("")
       +`<td class="kei">${fmt(kei)}</td>`
       +matrixCodes.slice(9).map(c=>`<td>${fmt((perStore[c]||{})[it.ja])}</td>`).join("");

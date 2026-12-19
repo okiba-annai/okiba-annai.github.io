@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219aggprice1";
+var PAGE_VERSION="20261219keioka1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -399,7 +399,8 @@ function shops(){var s=[];orders.forEach(function(o){if(s.indexOf(o.shop)<0)s.pu
 /* 【一覧 固定仕様 2026-12-19】数値以外は固定。毎回の店舗名・商品名チェック不要。
    店舗: 21店固定順（大宮OOMは注文がある日だけ末尾）、来てない店は空欄列、店コード縦書き枠内、秋葉原はAKB表示。
    品目: 48品目固定順（重い23→軽い25）、注文がない品目も行を残す。発注データで名前・順番・行数は変わらない。
-   列: 品物｜総合計（品物の右）｜左9店｜計（真ん中・見出し中央）｜右12店。数字だけ・単位なし。
+   列: 品物｜総合計（品物の右・全店合計）｜左9店｜計（真ん中・見出し中央）｜右12店。数字だけ・単位なし。
+   【固定仕様 2026-12-19 本人指定「OKAからAKBまでの合計を真ん中に出して」】真ん中の計＝OKA〜AKB（右12店: OKA,MOT,SAW,4CH,HON,KAG,KOI,IID,OTE,M,CLO,AKB）の合計。総合計＝全店合計。計を総合計と同じにしないこと（OOMは計に入れない）。
    印刷: A4 1枚・白黒・最小トナー。商品マスタを変えた時だけ下の固定リストも合わせて更新する。 */
 var FIXED_ITEMS=["キャベツ", "紫キャベツ", "大根", "赤玉ねぎ", "じゃが芋", "人参", "ピーマン", "赤ピーマン", "ナス", "生姜", "レモン", "ニンニク", "アボカド", "ライム", "パパイヤ", "カボチャ", "カリフラワー", "長芋", "ブロッコリー", "1kgもやし", "トマト", "キュウリ", "セロリー", "レタス", "サニーレタス", "水菜", "にら", "小ねぎ", "香菜", "空芯菜", "ほうれん草", "スペアミント", "プチトマト", "ラディッシュ", "インゲン", "アスパラガス", "大葉", "りんご", "バナナ", "タケノコ", "青唐辛子", "厚揚げ", "豆腐", "しめじ", "ズッキーニ", "赤パプリカ", "黄パプリカ", "チンゲン菜"];
 var LEFT_CODES=["YOK","NAK","OMO","ROP","HIV","AZA","TAM","ARI","MIT"];
@@ -440,8 +441,9 @@ LEFT_CODES.map(function(c){return "<th class='shop'>"+codeHead(c)+"</th>"}).join
 "<th class='kei'>計</th>"+
 right.map(function(c){return "<th class='shop'>"+codeHead(c)+"</th>"}).join("")+"</tr>"+
 all.map(function(n){
-var kei=0;LEFT_CODES.concat(right).forEach(function(c){kei+=totalCode(n,c)});kei=Math.round(kei*10)/10;
-return "<tr><td>"+esc(n)+"</td><td class='sougoukei'>"+(kei?fmt(kei):"")+"</td>"+LEFT_CODES.map(function(c){return cell(n,c)}).join("")+
+var sougou=0;LEFT_CODES.concat(right).forEach(function(c){sougou+=totalCode(n,c)});sougou=Math.round(sougou*10)/10;
+var kei=0;RIGHT_CODES.forEach(function(c){kei+=totalCode(n,c)});kei=Math.round(kei*10)/10;
+return "<tr><td>"+esc(n)+"</td><td class='sougoukei'>"+(sougou?fmt(sougou):"")+"</td>"+LEFT_CODES.map(function(c){return cell(n,c)}).join("")+
 "<td class='kei'>"+(kei?fmt(kei):"")+"</td>"+
 right.map(function(c){return cell(n,c)}).join("")+"</tr>"}).join("")+
 "</table></div>"}
