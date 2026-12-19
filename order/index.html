@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261219pwa1" />
+<meta name="page-version" content="20261219pwa2" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
-<link rel="manifest" href="manifest.json?v=20261218c" />
+<!-- manifestは置かない: iOSホーム画面登録時にstart_url="."が店舗クエリを落とすため (2026-12-19実機) -->
 <meta name="apple-mobile-web-app-title" content="ORDER SYSTEM" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -1974,6 +1974,12 @@ applyLang(btn.getAttribute("data-lang"));
 // なければこの端末に保存された店情報を使う
 var savedProfile = loadSavedProfile();
 var params = new URLSearchParams(window.location.search);
+// ホーム画面登録でクエリが落ちても支店が残るよう、ハッシュの支店コードも読む
+if (!params.has("branch") && location.hash.length > 1) {
+  var hashCode = decodeURIComponent(location.hash.slice(1)).trim().toUpperCase();
+  var HASH_BRANCHES = {YOK:"YOK ディップパレス新横浜店",NAK:"NAK ディップパレス中目黒店",OMO:"OMO マザーインディア表参道店",ROP:"ROP ディップパレス六本木店",HIV:"HIV ディップガーデン日比谷店",AZA:"AZA マザーインディア麻布十番店",TAM:"TAM ディップマハル溜池山王店",ARI:"ARI ディップガーデンテラス有明ガーデン店",MIT:"MIT ディップパレス三田店",OKA:"OKA ディップパレス御徒町店",MOT:"MOT マザーインディア半蔵門店",SAW:"SAW サワディー麹町店","4CH":"4CH ディップパレス四谷四丁目店",HON:"HON ディップマハル四谷本店",KAG:"KAG ディップマハル神楽坂店",KOI:"KOI ディップパレス文京ガーデン店",IID:"IID ディップパレス飯田橋サクラテラス店",OTE:"OTE マザーインディア大手町店",M:"M マザーインディア三越前店",CLO:"CLO マザーズキッチンプラス カメイドクロック店",AKB:"AKB ディップパレス秋葉原UDX店",OOM:"OOM ディップガーデン大宮店"};
+  if (HASH_BRANCHES[hashCode]) { params.set("company","DIPWAY JAPAN"); params.set("branch",HASH_BRANCHES[hashCode]); }
+}
 var hasShopParams = params.has("company") || params.has("branch") || params.has("shop") || params.has("contact") || params.has("phone") || params.has("lang");
 document.getElementById("companyName").value =
 params.has("company")? (params.get("company") || "").trim(): (savedProfile.company || "");
@@ -1989,19 +1995,8 @@ var initialLang = isValidLang(params.get("lang"))? params.get("lang"):
 // company / branch / shop / lang はURLに残す（消すと登録URLから支店が落ちる。
 // iPad/iPhoneのホーム画面アプリはSafariと保存場所が別で、保存済み店情報も読めない）。
 if (hasShopParams) saveProfile();
-try {
-// インストール時の開始URLに今の店舗専用URL（クエリ付き）をそのまま使う
-var manifestData = {
-name: "YAOSEKI ORDER SYSTEM", short_name: "ORDER SYSTEM", lang: "ja",
-start_url: window.location.href, scope: window.location.pathname,
-display: "standalone", background_color: "#fdf1dc", theme_color: "#256b25",
-icons: [{ purpose: "any", sizes: "180x180", type: "image/png",
-src: "https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&export=download" }]
-};
-var manifestLink = document.querySelector('link[rel="manifest"]');
-if (manifestLink) manifestLink.href = URL.createObjectURL(
-new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" }));
-} catch (e) { /* manifestを差し替えられない環境では静的manifestのまま */}
+try { var _bc=(document.getElementById("branchName").value.trim().match(/^[A-Za-z0-9]+/)||[])[0];
+  if (_bc && location.hash !== "#"+_bc.toUpperCase()) history.replaceState(null,"",location.pathname+location.search+"#"+_bc.toUpperCase()); } catch(e){}
 applyLang(initialLang);
 restoreDraft();
 draftReady = true;
