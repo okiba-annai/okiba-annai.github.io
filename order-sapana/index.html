@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261219sapanaorder11" />
+<meta name="page-version" content="20261219sapanaorder12" />
 <link rel="icon" href="../order/icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <meta name="apple-mobile-web-app-title" content="ORDER SYSTEM" />
@@ -303,6 +303,9 @@ font-weight: 700;
 color: var(--ink-soft);
 min-height: 56px;
 }
+.unit-slide { flex: 0 0 96px; display: flex; }
+.unit-slide button { flex: 1 1 0; min-height: 56px; border: 2px solid var(--line); border-left: none; border-bottom: none; background: var(--surface); color: var(--ink-soft); font-size: 17px; font-weight: 700; cursor: pointer; font-family: inherit; touch-action: manipulation; padding: 0; }
+.unit-slide button.on { background: var(--green-dark); color: #fff; }
 .saved-box {
 display: none;
 background: var(--green-soft);
@@ -908,7 +911,8 @@ var UNITS = [
 { ja: "本", en: "piece", ne: "वटा"},
 { ja: "ケース", en: "case", ne: "केस"},
 { ja: "袋", en: "bag", ne: "झोला"},
-{ ja: "パック", en: "pack", ne: "प्याक"}
+{ ja: "パック", en: "pack", ne: "प्याक"},
+{ ja: "箱", en: "box", ne: "बाकस"}
 ];
 
 // Global SAPANA 品目（sapana-data.js が正。重い→軽いの順、単位固定、数量のみ入力）
@@ -922,11 +926,15 @@ var SAPANA_STORE = (function () {
 var ITEMS = (function () {
   var list = (SAPANA_STORE && SAPANA_STORE.type === "yakiniku" && SAPANA.yakinikuItems.length)
     ? SAPANA.yakinikuItems : SAPANA.items;
+  var isCurry = !(SAPANA_STORE && SAPANA_STORE.type === "yakiniku" && SAPANA.yakinikuItems.length);
   return list.map(function (it) {
     var unitIdx = UNITS.findIndex(function (u) { return u.ja === it[1]; });
+    var alt = isCurry && SAPANA.altUnits ? SAPANA.altUnits[it[0]] : null;
+    var altIdx = alt ? UNITS.findIndex(function (u) { return u.ja === alt[0]; }) : -1;
     return { ja: it[0], en: it[4], ne: it[5], unit: unitIdx >= 0 ? unitIdx : 0,
-      step: it[2], heavy: !!it[3] };
-  });
+      step: it[2], heavy: !!it[3],
+      altUnit: altIdx >= 0 ? altIdx : -1, altStep: alt ? alt[1] : 0 };
+  }).sort(function (a, b) { return (b.heavy ? 1 : 0) - (a.heavy ? 1 : 0); });
 })();
 var ITEMS_UPDATED_AT = "2026-12-19T00:00:00+09:00";
 
@@ -1369,11 +1377,12 @@ var notes = [];
 entries.forEach(function (entry) {
 if (entry.note) notes.push(entry.note);
 entry.items.forEach(function (it) {
-if (!byJa[it.ja]) {
-byJa[it.ja] = { ja: it.ja, en: it.en, ne: it.ne, qty: 0, unitIdx: it.unitIdx };
-order.push(byJa[it.ja]);
+var key = it.ja + "|" + it.unitIdx;
+if (!byJa[key]) {
+byJa[key] = { ja: it.ja, en: it.en, ne: it.ne, qty: 0, unitIdx: it.unitIdx };
+order.push(byJa[key]);
 }
-byJa[it.ja].qty = Math.round((byJa[it.ja].qty + Number(it.qty || 0)) * 10) / 10;
+byJa[key].qty = Math.round((byJa[key].qty + Number(it.qty || 0)) * 10) / 10;
 });
 });
 order.sort(function (a, b) {
@@ -1695,6 +1704,9 @@ plusBtn.type = "button";
 plusBtn.className = "step-btn plus";
 plusBtn.textContent = "＋";
 
+var curUnitIdx = item.unit;
+var curStep = item.step;
+row.dataset.unitIdx = String(curUnitIdx);
 function step(delta) {
 var v = parseFloat(qtyInput.value);
 if (isNaN(v)) v = 0;
@@ -1704,8 +1716,8 @@ qtyInput.value = String(v);
 refreshRow(row);
 updatePreview();
 }
-minusBtn.addEventListener("click", function () { step(-item.step);});
-plusBtn.addEventListener("click", function () { step(item.step);});
+minusBtn.addEventListener("click", function () { step(-curStep);});
+plusBtn.addEventListener("click", function () { step(curStep);});
 // ＋／−を連打したときのダブルタップ拡大を防ぐ。
 // 2回目以降の速いタップは拡大を止め、クリックの代わりにここで数量を変える。
 var lastTapEnd = 0;
@@ -1721,18 +1733,18 @@ var t = e.changedTouches[0];
 var moved = Math.abs(t.clientX - startX) > 10 || Math.abs(t.clientY - startY) > 10;
 if (!moved && now - startT < 500 && now - lastTapEnd < 350) {
 e.preventDefault();
-step(delta);
+step(typeof delta === "function" ? delta() : delta);
 }
 if (!moved) lastTapEnd = now;
 }, { passive: false});
 }
-guardRapidTap(minusBtn, -item.step);
-guardRapidTap(plusBtn, item.step);
+guardRapidTap(minusBtn, function () { return -curStep; });
+guardRapidTap(plusBtn, function () { return curStep; });
 qtyInput.addEventListener("input", function () { refreshRow(row); updatePreview();});
 qtyInput.addEventListener("change", function () {
 var v = parseFloat(qtyInput.value);
 if (isNaN(v) || v < 0) v = 0;
-v = Math.round(Math.round(v / item.step) * item.step * 10) / 10;
+v = Math.round(Math.round(v / curStep) * curStep * 10) / 10;
 qtyInput.value = String(v);
 refreshRow(row);
 updatePreview();
@@ -1742,12 +1754,34 @@ stepper.appendChild(minusBtn);
 stepper.appendChild(qtyInput);
 stepper.appendChild(plusBtn);
 
+controls.appendChild(stepper);
+if (item.altUnit >= 0) {
+// スライド切り替え（キャベツ個／箱、2kgもやしkg／パック。2026-12-19本人指定）
+var slide = document.createElement("div");
+slide.className = "unit-slide item-unit";
+[item.unit, item.altUnit].forEach(function (uIdx, i) {
+var b = document.createElement("button");
+b.type = "button";
+b.textContent = UNITS[uIdx][currentLang];
+b.className = i === 0 ? "on" : "";
+b.setAttribute("aria-label", item.ja + " " + UNITS[uIdx].ja);
+b.addEventListener("click", function () {
+curUnitIdx = uIdx;
+curStep = i === 0 ? item.step : item.altStep;
+row.dataset.unitIdx = String(curUnitIdx);
+qtyInput.step = String(curStep);
+slide.querySelectorAll("button").forEach(function (x, j) { x.classList.toggle("on", j === i); });
+updatePreview();
+});
+slide.appendChild(b);
+});
+controls.appendChild(slide);
+} else {
 var unitFixed = document.createElement("div");
 unitFixed.className = "unit-fixed item-unit";
 unitFixed.textContent = UNITS[item.unit][currentLang];
-
-controls.appendChild(stepper);
 controls.appendChild(unitFixed);
+}
 
 row.appendChild(headEl);
 row.appendChild(controls);
@@ -1773,7 +1807,7 @@ var idx = Number(row.getAttribute("data-index"));
 var qty = parseFloat(row.querySelector(".item-qty").value);
 if (isNaN(qty) || qty <= 0) return;
 qty = Math.round(qty * 10) / 10;
-var unitIdx = ITEMS[idx].unit;
+var unitIdx = row.dataset.unitIdx != null ? Number(row.dataset.unitIdx) : ITEMS[idx].unit;
 items.push({ item: ITEMS[idx], qty: qty, unitIdx: unitIdx});
 });
 return {
@@ -2069,7 +2103,13 @@ rows.forEach(function (row) {
 var idx = Number(row.getAttribute("data-index"));
 row.querySelector(".item-name").textContent = ITEMS[idx][lang];
 var unitEl = row.querySelector(".item-unit");
+var slideBtns = unitEl.querySelectorAll("button");
+if (slideBtns.length) {
+slideBtns[0].textContent = UNITS[ITEMS[idx].unit][lang];
+slideBtns[1].textContent = UNITS[ITEMS[idx].altUnit][lang];
+} else {
 unitEl.textContent = UNITS[ITEMS[idx].unit][lang];
+}
 unitEl.setAttribute("aria-label", S.unitLabel);
 row.querySelector(".item-qty").setAttribute("aria-label", S.qtyLabel);
 row.querySelector(".step-btn.minus").setAttribute("aria-label", S.minusLabel);

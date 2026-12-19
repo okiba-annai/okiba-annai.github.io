@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219ykn4";
+var PAGE_VERSION="20261219unit1";
 (function(){
   var lastCheck=0,reloading=false;
   function checkVersion(force){
@@ -206,19 +206,34 @@ function dateLabel(s){if(!s)return"";var d=new Date(s+"T00:00:00");return (d.get
 function codeOf(shop){var m=String(shop||"").match(/([A-Za-z0-9]+)\s/);return m?m[1].toUpperCase():""}
 function storeOf(code){return SAPANA.stores.filter(function(s){return s.code===code})[0]}
 function ordersForDate(){return allOrders.filter(function(o){return o.date===selectedDate})}
-/* 集計：店コード×品目。数量変更（adjust）があればそちらを正とする */
+/* 集計：店コード×品目×単位。単位が違うものは換算・合算しない（2026-12-19本人指定：
+   カレー単位変更＋キャベツ個／箱・もやしkg／パックのスライド。焼肉は従来単位）。
+   数量変更（adjust）があればそちらを正とする */
+function itemKey(name,unit){return name+"|"+(unit||"")}
+function masterUnit(name,code){
+  var st=storeOf(code);
+  var list=(st&&st.type==="yakiniku")?SAPANA.yakinikuItems:SAPANA.items;
+  var hit=list.filter(function(i){return i[0]===name})[0]
+    ||SAPANA.allItems().filter(function(i){return i[0]===name})[0];
+  return hit?hit[1]:"";
+}
 function aggregate(){
   var per={},totals={},notes={};
   ordersForDate().forEach(function(o){
     var c=codeOf(o.shop);if(!storeOf(c))return;
     per[c]=per[c]||{};
     if(o.note)notes[c]=(notes[c]?notes[c]+"\n":"")+o.note;
-    (o.items||[]).forEach(function(it){per[c][it.name]=(per[c][it.name]||0)+Number(it.qty||0)});
+    (o.items||[]).forEach(function(it){
+      var k=itemKey(it.name,it.unit||masterUnit(it.name,c));
+      per[c][k]=(per[c][k]||0)+Number(it.qty||0);
+    });
   });
   Object.keys(per).forEach(function(c){
-    SAPANA.allItems().forEach(function(it){
-      var k=selectedDate+"|"+c+"|"+it[0];
-      if(adjust[k]!=null)per[c][it[0]]=adjust[k];
+    Object.keys(adjust).forEach(function(k){
+      var p=k.split("|");
+      if(p[0]!==selectedDate||p[1]!==c)return;
+      var key=p.length>=4?p.slice(2).join("|"):itemKey(p[2],masterUnit(p[2],c));
+      per[c][key]=adjust[k];
     });
   });
   Object.keys(per).forEach(function(c){Object.keys(per[c]).forEach(function(n){
@@ -228,12 +243,34 @@ function aggregate(){
 function heavyItems(list){return list.filter(function(i){return i[3]})}
 function lightItems(list){return list.filter(function(i){return !i[3]})}
 function curryItems(){return SAPANA.allItems().filter(function(i){return i[6]==="curry"})}
-/* 1受注集計用：カレーと焼肉で同名の品目は1行にまとめて合算する（焼肉専用品目を入れたため） */
-function aggItems(){var seen={},out=[];SAPANA.allItems().forEach(function(i){if(!seen[i[0]]){seen[i[0]]=1;out.push(i)}});return out}
+/* 品目×単位の行を作る。スライド品目（キャベツ個／箱、2kgもやしkg／パック）は
+   単位ごとに別行。カレーと焼肉で同名でも単位が違えば別行（換算しない）。 */
+function variantRow(it,unit,step){
+  var r=it.slice();r[1]=unit;if(step)r[2]=step;r.key=itemKey(it[0],unit);return r;
+}
+function curryVariantItems(){
+  var out=[];
+  SAPANA.items.forEach(function(it){
+    out.push(variantRow(it,it[1],it[2]));
+    var alt=SAPANA.altUnits?SAPANA.altUnits[it[0]]:null;
+    if(alt)out.push(variantRow(it,alt[0],alt[1]));
+  });
+  return out;
+}
+/* 1受注集計用：カレー（スライド単位含む）＋焼肉。同名・同単位は1行に合算 */
+function aggItems(){
+  var seen={},out=[];
+  curryVariantItems().forEach(function(i){seen[i.key]=1;out.push(i)});
+  SAPANA.yakinikuItems.forEach(function(it){
+    var k=itemKey(it[0],it[1]);
+    if(!seen[k]){seen[k]=1;out.push(variantRow(it,it[1],it[2]))}
+  });
+  return out;
+}
 /* 品目が増えても印刷がA4に収まるよう、行数で文字サイズを決める */
 function fitPrintFonts(){
   var all=aggItems(),curry=curryItems();
-  function fs(rows,base){return rows<=30?base:rows<=34?base-1:rows<=38?base-2:base-3}
+  function fs(rows,base){return rows<=30?base:rows<=34?base-1:rows<=38?base-2:rows<=44?base-3:rows<=50?base-4:base-5}
   var aggRows=Math.max(heavyItems(all).length,lightItems(all).length);
   var pickRows=aggRows;
   var r=document.documentElement.style;
@@ -277,14 +314,14 @@ function renderAgg(agg){
   function aggAmount(name){var p=priceOf(name);return p?Math.round(aggQty(name)*p):0}
   function grandTotal(){
     var sum=0,any=false;
-    aggItems().forEach(function(it){if(priceOf(it[0])){any=true;sum+=aggAmount(it[0])}});
+    aggItems().forEach(function(it){if(priceOf(it.key)){any=true;sum+=aggAmount(it.key)}});
     return any?sum:null;
   }
   function lines(list,print){
     return list.map(function(it){
-      var q=aggQty(it[0]),p=priceOf(it[0]),a=aggAmount(it[0]),adj=aggDelta(it[0])!==0;
-      if(print)return '<div class="gline" data-print-item="'+esc(it[0])+'"><span class="gnm">'+esc(it[0])+'</span><span class="gqt">'+fmt(q)+'</span><span class="gun">'+(q?esc(it[1]):"")+'</span><span class="gprice">'+(p?fmtYen(p):"")+'</span><span class="gamt">'+(p?fmtYen(a):"")+'</span></div>';
-      return '<div class="agg-line'+(q?"":" none")+(adj?" adjusted":"")+'" data-agg-item="'+esc(it[0])+'">'
+      var q=aggQty(it.key),p=priceOf(it.key),a=aggAmount(it.key),adj=aggDelta(it.key)!==0;
+      if(print)return '<div class="gline" data-print-item="'+esc(it.key)+'"><span class="gnm">'+esc(it[0])+'</span><span class="gqt">'+fmt(q)+'</span><span class="gun">'+(q?esc(it[1]):"")+'</span><span class="gprice">'+(p?fmtYen(p):"")+'</span><span class="gamt">'+(p?fmtYen(a):"")+'</span></div>';
+      return '<div class="agg-line'+(q?"":" none")+(adj?" adjusted":"")+'" data-agg-item="'+esc(it.key)+'">'
         +'<span class="nm">'+esc(it[0])+(adj?" ★":"")+'</span>'
         +'<input class="agg-qty" type="number" inputmode="decimal" min="0" step="'+(it[2]||1)+'" value="'+fmt(q)+'" placeholder="0" aria-label="'+esc(it[0])+' 数量">'
         +'<span class="un">'+esc(it[1])+'</span>'
@@ -306,11 +343,11 @@ function renderAgg(agg){
     +'<div class="gtotal" id="aggTotalPrint">'+(grand!=null?"合計　"+fmtYen(grand):"")+'</div></div>';
   document.querySelectorAll(".agg-line").forEach(function(row){
     var name=row.getAttribute("data-agg-item");
-    var unit=(SAPANA.allItems().filter(function(i){return i[0]===name})[0]||[])[1]||"";
+    var unit=name.split("|")[1]||"";var dispName=name.split("|")[0];
     function refreshAggRow(){
       var q=aggQty(name),p=priceOf(name),adj=aggDelta(name)!==0;
       row.classList.toggle("adjusted",adj);row.classList.toggle("none",!q);
-      row.querySelector(".nm").textContent=name+(adj?" ★":"");
+      row.querySelector(".nm").textContent=dispName+(adj?" ★":"");
       row.querySelector(".amt").textContent=p?fmtYen(aggAmount(name)):"";
       document.querySelectorAll(".gline").forEach(function(g){
         if(g.getAttribute("data-print-item")!==name)return;
@@ -352,14 +389,15 @@ function matrixHTML(agg,editable){
     .map(function(s){return s.code});
   var left=codes.slice(0,5),right=codes.slice(5);
   function head(list){return list.map(function(c){return "<th>"+c.split("").join("<br>")+"</th>"}).join("")}
-  var rows=curryItems().map(function(it){ /* 2はカレー品目だけ */
-    var kei=codes.reduce(function(a,c){return a+((agg.per[c]||{})[it[0]]||0)},0);
+  var rows=curryVariantItems().map(function(it){ /* 2はカレー品目だけ */
+    var kei=codes.reduce(function(a,c){return a+((agg.per[c]||{})[it.key]||0)},0);
     function cells(list){return list.map(function(c){
-      var q=(agg.per[c]||{})[it[0]]||0;
-      var sel=editTarget&&editTarget.code===c&&editTarget.item===it[0];
-      return '<td'+(editable?' class="editable'+(sel?" selected":"")+'" data-code="'+c+'" data-item="'+esc(it[0])+'"':"")+'>'+fmt(q)+'</td>';
+      var q=(agg.per[c]||{})[it.key]||0;
+      var sel=editTarget&&editTarget.code===c&&editTarget.item===it.key;
+      return '<td'+(editable?' class="editable'+(sel?" selected":"")+'" data-code="'+c+'" data-item="'+esc(it.key)+'"':"")+'>'+fmt(q)+'</td>';
     }).join("")}
-    return '<tr><td class="nm">'+esc(it[0])+'</td><td class="kei">'+fmt(kei)+'</td>'
+    var label=it[0]+(SAPANA.altUnits&&SAPANA.altUnits[it[0]]?"（"+it[1]+"）":"");
+    return '<tr><td class="nm">'+esc(label)+'</td><td class="kei">'+fmt(kei)+'</td>'
       +cells(left)+'<td class="kei">'+fmt(kei)+'</td>'+cells(right)+'</tr>';
   }).join("");
   return '<h2 class="print-title">店舗×品物　'+esc(dateLabel(selectedDate))+'</h2>'
@@ -382,7 +420,7 @@ function renderEditor(agg){
   if(currentTab!=="edit"||!editTarget){ed.innerHTML="";return}
   var st=storeOf(editTarget.code);
   var cur=(agg.per[editTarget.code]||{})[editTarget.item]||0;
-  ed.innerHTML="<b>"+esc(editTarget.code+" "+(st?st.name:""))+"／"+esc(editTarget.item)+"</b>　"
+  ed.innerHTML="<b>"+esc(editTarget.code+" "+(st?st.name:""))+"／"+esc(editTarget.item.replace("|"," "))+"</b>　"
     +'<input id="editQty" inputmode="decimal" value="'+fmt(cur)+'"> '
     +'<button id="editSave">この数量にする</button> <button id="editReset">元に戻す</button>';
   document.getElementById("editSave").addEventListener("click",function(){
@@ -402,12 +440,12 @@ function renderPick(agg){
   document.getElementById("panel-pick").innerHTML=codes.map(function(c){
     var st=storeOf(c),isOpen=!!openShops[c];
     function rows(list){return list.map(function(it){
-      var q=(agg.per[c]||{})[it[0]]||0;
+      var q=(agg.per[c]||{})[it.key]||0;
       return '<div class="pick'+(q?"":" none")+'"><span>☐ '+esc(it[0])+(it[5]?'<span class="ne">'+esc(it[5])+'</span>':"")+'</span><span class="qty">'+(q?fmt(q):"－")+" "+esc(it[1])+'</span></div>';
     }).join("")}
     var shopItems=(st.type==="yakiniku"&&SAPANA.yakinikuItems.length)
-      ?SAPANA.allItems().filter(function(i){return i[6]==="yakiniku"}):curryItems();
-    var picked=shopItems.filter(function(it){return ((agg.per[c]||{})[it[0]]||0)>0}).length;
+      ?SAPANA.yakinikuItems.map(function(it){return variantRow(it,it[1],it[2])}):curryVariantItems();
+    var picked=shopItems.filter(function(it){return ((agg.per[c]||{})[it.key]||0)>0}).length;
     return '<div class="store'+(isOpen?" open":"")+'" data-code="'+c+'"><div class="store-top">'
       +'<button type="button" class="store-head" data-shop="'+c+'"><span class="arrow">'+(isOpen?"▲":"▼")+'</span> '
       +'<span class="code">'+c+'</span><br><span class="sname">'+esc(st.name)+'</span> '
