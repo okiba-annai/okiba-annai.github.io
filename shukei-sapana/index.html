@@ -524,7 +524,7 @@ document.querySelectorAll(".tab").forEach(function(t){
 });
 /* 発注テキスト（Googleフォーム回答）の読み取り */
 /* 旧表記の発注テキストも読めるようDIPWAY表記へ読み替える（2026-12-19表記統一） */
-var ITEM_ALIAS={"リンゴ":"りんご","大蒜":"ニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","アスパラ":"アスパラガス","いんげん":"インゲン"};
+var ITEM_ALIAS={"リンゴ":"りんご","大蒜":"ニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","アスパラ":"アスパラガス","いんげん":"インゲン","竹の葉":"笹の葉"};
 function canonItemName(n){return ITEM_ALIAS[n]||n}
 function parseOrderText(text){
   function grab(labels){
