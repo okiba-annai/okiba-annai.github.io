@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261220dipwayorder3" />
+<meta name="page-version" content="20261220dipwayorder4" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <!-- manifestは置かない: iOSホーム画面登録時にstart_url="."が店舗クエリを落とすため (2026-12-19実機) -->
@@ -283,6 +283,10 @@ font-size: 22px;
 font-weight: 700;
 -moz-appearance: textfield;
 appearance: textfield;
+/* 数量欄タップでiOSの文字選択ハンドル（青い範囲選択）が出ないようにする（2026-12-20本人指定） */
+-webkit-user-select: none;
+user-select: none;
+-webkit-touch-callout: none;
 }
 .stepper input[type="number"]::-webkit-outer-spin-button,
 .stepper input[type="number"]::-webkit-inner-spin-button {
@@ -1663,6 +1667,14 @@ if (!moved) lastTapEnd = now;
 }
 guardRapidTap(minusBtn, -item.step);
 guardRapidTap(plusBtn, item.step);
+// 数量欄は直接入力禁止（2026-12-20本人指定「直接入力もダメ」）。＋／−ボタンだけで変える。
+// タップしてもキーボードも文字選択の青いハンドルも出ない形にする。メモ欄は今まで通り入力可。
+qtyInput.readOnly = true;
+qtyInput.setAttribute("readonly", "");
+qtyInput.inputMode = "none";
+qtyInput.tabIndex = -1;
+qtyInput.addEventListener("selectstart", function (e) { e.preventDefault();});
+qtyInput.addEventListener("contextmenu", function (e) { e.preventDefault();});
 qtyInput.addEventListener("input", function () { refreshRow(row); updatePreview();});
 qtyInput.addEventListener("change", function () {
 var v = parseFloat(qtyInput.value);
