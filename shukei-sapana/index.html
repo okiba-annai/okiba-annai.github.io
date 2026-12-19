@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220noband6";
+var PAGE_VERSION="20261220noband7";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -505,6 +505,18 @@ button.print-all{font-size:19px;line-height:1.3;white-space:nowrap}
 .date-done{font-size:12px;font-weight:900;margin-left:6px;opacity:.85}
 .tabs{margin:0 0 12px}
 }
+
+@media screen{
+/* ボタン列（2026-12-20本人指定「更新、一括印刷、印刷、履歴は横一列で」）:
+   1〜5タブの下に横一列。履歴を押すと過去の日付（済印）が展開、普段は隠れてスッキリ。
+   選択中の過去日付だけは常に見える。印刷ボタンが出ないタブでは残りが伸びる */
+.row{display:flex;gap:8px}
+.row button{flex:1 1 0;min-width:0;padding:6px 2px;font-size:18px;white-space:nowrap}
+.row button.print-all{flex:1.35 1 0;grid-column:auto}
+.history-btn.on{background:var(--g);color:#fff;border-color:var(--g)}
+.date-tab.past{display:none}
+body.show-past .date-tab.past,.date-tab.past.on{display:block}
+}
 </style></head><body>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add("embed");</script>
 <div class="wrap">
@@ -519,8 +531,9 @@ button.print-all{font-size:19px;line-height:1.3;white-space:nowrap}
 </div>
 <div class="row">
 <button class="primary" id="refreshBtn">🔄 更新</button>
-<button class="print" id="printBtn">🖨 この表を印刷</button>
 <button class="print-all" id="printAllBtn">🖨 一括印刷</button>
+<button class="print" id="printBtn">🖨 印刷</button>
+<button type="button" class="history-btn" id="historyBtn" aria-expanded="false">履歴</button>
 </div>
 <div class="test-banner" id="testBanner"></div>
 <div class="date-tabs" id="dateTabs"></div>
@@ -534,7 +547,7 @@ button.print-all{font-size:19px;line-height:1.3;white-space:nowrap}
 <section class="shop-list no-print"><h2>店舗一覧（8支店）</h2><div class="shop-grid"><div class="shop-cell"><b>SDB</b><span class="shop-name">水道橋西口店</span><span class="shop-romaji">Suidobashi</span></div><div class="shop-cell"><b>AKA</b><span class="shop-name">赤坂見附店</span><span class="shop-romaji">Akasaka-Mitsuke</span></div><div class="shop-cell"><b>PAL</b><span class="shop-name">パレスサイド店</span><span class="shop-romaji">Palaceside</span></div><div class="shop-cell"><b>YKN</b><span class="shop-name">焼肉＆ミートビストロ・サパナ</span><span class="shop-romaji">Yakiniku Sapana</span></div><div class="shop-cell"><b>KUD</b><span class="shop-name">九段下店</span><span class="shop-romaji">Kudanshita</span></div><div class="shop-cell"><b>OTM</b><span class="shop-name">大手町店</span><span class="shop-romaji">Otemachi</span></div><div class="shop-cell"><b>KYB</b><span class="shop-name">京橋店</span><span class="shop-romaji">Kyobashi</span></div><div class="shop-cell"><b>SIN</b><span class="shop-name">品川店</span><span class="shop-romaji">Shinagawa</span></div></div></section>
 </div>
 <script>
-var PAGE_VERSION="20261220noband6";
+var PAGE_VERSION="20261220noband7";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},openDeliveryShops={},editTarget=null;
 /* 日付一覧（2026-12-20本人指定）: 今日以降を先に、過去も一緒に出す（新しい順＋済） */
 var savedDate="";
@@ -911,7 +924,7 @@ function showTab(k){
   document.getElementById("printAllBtn").style.display=(k==="agg")?"":"none";
   var pb=document.getElementById("printBtn");
   pb.style.display=(k==="agg"||k==="matrix"||k==="delivery")?"":"none";
-  pb.textContent=(k==="delivery")?"🖨 納品書を全部印刷":"🖨 この表を印刷";
+  pb.textContent="🖨 印刷";
   if(k!=="edit")document.getElementById("editor").innerHTML="";
 }
 /* 印刷：対象外をinlineで直接隠してから印刷し、afterprintで戻す（iPhone対策） */
@@ -1432,5 +1445,12 @@ try{
   document.body.appendChild(stamp);
 }catch(e){}
 })();
+</script>
+<script>
+/* 履歴ボタン: 過去の日付一覧を展開/収納（2026-12-20本人指定） */
+document.querySelectorAll(".history-btn").forEach(function(b){b.addEventListener("click",function(){
+var on=document.body.classList.toggle("show-past");
+document.querySelectorAll(".history-btn").forEach(function(x){x.classList.toggle("on",on);x.setAttribute("aria-expanded",on?"true":"false")});
+})});
 </script>
 </body></html>
