@@ -24,10 +24,11 @@ var SAPANA = {
     { code: "YKN", name: "焼肉＆ミートビストロ・サパナ", brand: "Yakiniku & Meat bistro SAPANA", romaji: "Yakiniku Sapana", phone: "03-6812-2957", type: "yakiniku" },
     { code: "KUD", name: "九段下店", brand: "Asian Kitchen & Bar SAPANA", romaji: "Kudanshita", phone: "03-3261-1682" },
     { code: "OTM", name: "大手町店", brand: "Asian Dining & Bar SAPANA", romaji: "Otemachi", phone: "03-6257-5800" },
-    { code: "KYB", name: "京橋店", brand: "Bistro Asian Dining & Bar SAPANA Garden", romaji: "Kyobashi", phone: "03-6262-1161" },
-    { code: "SOD", name: "袖ヶ浦駅前店", brand: "Cafe & Kitchen Oriental SAPANA", romaji: "Sodegaura (FC)", phone: "0438-75-0100", note: "FC" },
-    { code: "OSA", name: "大崎店", brand: "Asian Dining & Bar SAPANA", romaji: "Osaki (FC)", phone: "03-6420-0085", note: "FC" },
-    { code: "SIN", name: "品川店", brand: "Asian Dining & Bar SAPANA", romaji: "Shinagawa", phone: "03-6262-1161", note: "2027年1月10日オープン予定" }
+    { code: "KYB", name: "京橋店", brand: "Bistro Asian Dining & Bar SAPANA Garden", romaji: "Kyobashi", phone: "03-6262-1161" }
+    /* 店舗はカレー6店＋焼肉1店の7店（2026-12-19本人指定）。
+       外した店（必要になったらここへ戻す）:
+       袖ヶ浦駅前店 SOD（FC）0438-75-0100／大崎店 OSA（FC）03-6420-0085／
+       品川店 SIN 03-6262-1161（2027年1月10日オープン予定。オープンしたら足す） */
   ],
   // [品名, 単位, 刻み, 重い=1/軽い=0, English, नेपाली]
   items: [
