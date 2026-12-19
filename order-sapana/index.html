@@ -14,10 +14,13 @@
    - 自動更新: 開いたまま60秒ごと＋画面に戻った時に新版を確認して自動で読み直す
      （入力中の数量・メモ・納品日は保持。ホーム登録した店専用URLでも再登録不要）
    - 納品日の18時を過ぎたら発注済み画面は自動で新規オーダー画面に切り替わる
-     （確定済みは履歴に残る。入力中の未確定は消さない）
-   - 発注済み画面のボタンは「追加で発注する」だけ（新規オーダーボタンは置かない）
-   - 追加発注の入力画面では新規オーダーボタンを表示しない（ややこしくなるため）
-   - 通常の入力画面上部に「＋ 新規オーダーを始める」、発注履歴ボタンは最下部
+     （確定済みは履歴に残る。入力途中の未確定数量・メモも消える。
+     2026-12-20本人指定「途中は消して良い」）
+   - 発注済み画面のボタンは「追加で発注する」だけ
+   - 新規オーダーボタンなし。18時自動切替＋追加発注だけが今後のベース
+     （2026-12-20本人指定「共通で消して」。18時までは追加発注だけなので、
+     ボタンがあると迷うため。入力画面上部にも発注済み画面にも置かない）
+   - 発注履歴ボタンは最下部
    - 発注履歴は日付を選んでから表示（履歴ボタン→納品日の一覧→その日の詳細）
    - ホーム画面アプリ（standalone）では共有ボタンが出ないため、店舗画面に
      「Safariでこの店を開く」案内＋ボタン＋URLコピーを出す（閉じるボタン付き、
@@ -49,7 +52,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261220sapanaorder44" />
+<meta name="page-version" content="20261220sapanaorder45" />
 <script>
 /* まとめサイトのトップは一覧 /order-sapana/links/ へ転送する（DIPWAY /order/links/ と
    同じ階層関係にするため。一覧が店舗URLの階層の外にあると、ホーム画面アプリの
@@ -540,18 +543,6 @@ background: var(--green); color: #fff; font-size: 23px; font-weight: 800;
 font-family: inherit; cursor: pointer; box-shadow: var(--shadow); padding: 14px 12px;
 }
 .btn-add:active { background: var(--green-dark);}
-/* 新規オーダーを始める（2026-12-19本人指定「やっぱりオーダー画面で新規オーダーボタン」。
-   押すと過去の確定済みは画面から消えて発注履歴（ストック）に残り、未確定の入力はフレッシュになる） */
-/* 2026-12-19本人指定「ボタンぽく横幅は周りと変えて色も」:
-   周り（店名ボックス等）の横幅いっぱいと変えて中央寄せ・幅76%、オレンジのベタ塗り＋白文字・pill形でボタンらしく目立たせる */
-.btn-new-order {
-display: block; width: 76%; max-width: 320px; min-height: 60px; border: none; border-radius: 999px;
-background: #e8590c; color: #fff; font-size: clamp(17px, 5.2vw, 21px); font-weight: 800; white-space: nowrap;
-font-family: inherit; cursor: pointer; padding: 14px 8px; margin: 0 auto 18px;
-box-shadow: 0 4px 0 #b34408, 0 8px 16px rgba(232, 89, 12, 0.35);
-}
-.btn-new-order:active { background: #d9480f; transform: translateY(2px); box-shadow: 0 2px 0 #b34408, 0 4px 10px rgba(232, 89, 12, 0.35);}
-.btn-new-order-done { margin-top: 16px; margin-bottom: 0;}
 
 
 /* 発注履歴 */
@@ -904,8 +895,6 @@ font-size: 26px; font-weight: 800; font-family: inherit; cursor: pointer; line-h
 
 <div id="formView">
 
-<button type="button" class="btn-new-order" id="newOrderBtn">＋ 新規オーダーを始める</button>
-
 <section id="orderedPanel" aria-live="polite">
 <div class="ordered-head">
 <span class="ordered-stamp" id="orderedStamp">✓ 発注済み</span>
@@ -1120,8 +1109,7 @@ doneTitle: "発注を受け付けました",
 doneLead: "発注をサーバーに送りました。ありがとうございました。",
 doneLeadServer: "発注をサーバーに送りました。ありがとうございました。",
 doneLeadSetup: "発注を受け付けました（送信先は設定中のため、この端末に記録しています）。ありがとうございました。",
-receiptTitle: "注文内容の控え", addBtn: "追加で発注する", newOrderBtn: "＋ 新規オーダーを始める",
-newOrderConfirm: "入力中の数量とメモを消して、新規オーダーを始めますか？過去の発注は発注履歴に残ります。",
+receiptTitle: "注文内容の控え", addBtn: "追加で発注する",
 foot: "「この注文内容で発注する」を押すと、そのまま発注が送られます。",
 footServer: "「この注文内容で発注する」を押すと、そのまま発注が送られます。",
 footSetup: "送信先は設定中です。今はこの端末に記録されます。",
@@ -1171,8 +1159,7 @@ doneTitle: "Order received",
 doneLead: "Your mail app will open. Please check the contents and send the email to confirm your order.",
 doneLeadServer: "Your order has been sent. Thank you.",
 doneLeadSetup: "Your order has been received (sending is being set up, so it is saved on this device). Thank you.",
-receiptTitle: "Copy of your order", addBtn: "Place an additional order", newOrderBtn: "+ Start a new order",
-newOrderConfirm: "Clear the quantities and note you entered and start a new order? Your past orders will remain in your order history.",
+receiptTitle: "Copy of your order", addBtn: "Place an additional order",
 foot: "Tapping “Place this order” opens your mail app. Please check the contents and send.",
 footServer: "Tapping “Place this order” sends your order right away.",
 footSetup: "Sending is being set up. Your order is saved on this device for now.",
@@ -1222,8 +1209,7 @@ doneTitle: "अर्डर प्राप्त भयो",
 doneLead: "मेल एप खुल्छ। विवरण जाँच गरेर मेल पठाउनुहोस्। पठाएपछि अर्डर निश्चित हुन्छ।",
 doneLeadServer: "तपाईंको अर्डर पठाइयो। धन्यवाद।",
 doneLeadSetup: "तपाईंको अर्डर प्राप्त भयो (पठाउने व्यवस्था मिलाउँदै छ, त्यसैले यो उपकरणमा रेकर्ड भएको छ)। धन्यवाद।",
-receiptTitle: "तपाईंको अर्डरको प्रति", addBtn: "थप अर्डर गर्नुहोस्", newOrderBtn: "+ नयाँ अर्डर सुरु गर्नुहोस्",
-newOrderConfirm: "तपाईंले हाल्नुभएको परिमाण र नोट मेटाएर नयाँ अर्डर सुरु गर्ने हो? पहिलेका अर्डरहरू अर्डर इतिहासमा रहनेछन्।",
+receiptTitle: "तपाईंको अर्डरको प्रति", addBtn: "थप अर्डर गर्नुहोस्",
 foot: "“यो अर्डर पठाउनुहोस्” थिच्दा मेल एप खुल्छ। विवरण जाँच गरेर पठाउनुहोस्।",
 footServer: "“यो अर्डर पठाउनुहोस्” थिच्दा अर्डर तुरुन्तै पठाइन्छ।",
 footSetup: "पठाउने व्यवस्था मिलाउँदै छ। अहिले यो उपकरणमा रेकर्ड हुन्छ।",
@@ -1618,7 +1604,7 @@ if (shop) return (entry.shop || "") === shop;
 return true;
 }
 
-// 「新規オーダーを始める」で過去の確定済みを画面から消すための基準時刻（店ごと）。
+// 18時自動切替で過去の確定済みを画面から消すための基準時刻（店ごと）。
 // 履歴データ自体は消さない（ストック＝発注履歴に残る）。この時刻以前の発注は
 // 発注済みパネルに出さず、開き直しても出ない。その後の新しい発注だけパネルに出る。
 var PANEL_CLEARED_PREFIX = "sapana-order-panel-cleared:";
@@ -1639,7 +1625,7 @@ function isAfterPanelClear(entry) {
 var t = new Date(entry.orderedAt).getTime();
 return isNaN(t) || t > panelClearedAtMs();
 }
-// 納品日が今日以降の、この店の発注（新しい順。新規開始で消した過去分は除く）
+// 納品日が今日以降の、この店の発注（新しい順。18時自動切替で消した過去分は除く）
 function upcomingOrders() {
 var today = todayISO();
 return loadHistory().filter(function (entry) {
@@ -1717,12 +1703,10 @@ panel.classList.add("show");
 }
 // 画面の状態（発注済み画面かフォームか）を残し、開き直したら同じ画面に戻す
 var VIEW_KEY = "sapana-order-view";
-// 追加発注の入力画面では新規オーダーボタンを出さない（2026-12-20本人指定「ややこしくなる」）
+// 追加発注モード（画面状態に保存し、開き直しても追加画面に戻す。新規オーダーボタンは置かない）
 var addMode = false;
 function setAddMode(on) {
 addMode = !!on;
-var btn = document.getElementById("newOrderBtn");
-if (btn) btn.style.display = addMode ? "none" : "";
 }
 function saveViewState(view, entryId) {
 try {
@@ -2284,8 +2268,8 @@ sendToServer(data).then(function () { window.__orderSubmitting = false; showDone
 }
 document.getElementById("orderBtn").addEventListener("click", submitOrder);
 
-// 新規オーダーを始める（2026-12-19本人指定。発注済み画面のボタンは2026-12-20に削除、
-// 18時強制新規画面が主な経路。入力画面上部のボタンだけ残す）:
+// 新規オーダー画面へ切り替える（18時自動切替専用。新規オーダーボタンは置かない。
+// 2026-12-20本人指定「共通で消して」。18時までは追加発注だけ）:
 // 過去の確定済み発注は画面から消えて発注履歴（ストック）に残る。
 // 確定（発注ボタン）を押していない入力中の品物はフレッシュ（数量0・メモ空・下書き消去）になる。
 function resetDeliveryDateToDefault() {
@@ -2296,12 +2280,6 @@ var now = new Date();
 select.value = (isDeliveryDate(dates[0]) && now.getHours() < 18) ? dates[0] : dates[1];
 }
 function startNewOrder() {
-var hasInput = Array.prototype.some.call(itemList.querySelectorAll(".item-qty"), function (el) {
-return Number(el.value) > 0;
-}) || document.getElementById("note").value.trim() !== "";
-// 発注済み画面から押した時は確定済みが履歴へ移るだけなので確認は出さない
-var formVisible = document.getElementById("formView").style.display !== "none";
-if (formVisible && hasInput && !window.confirm(STRINGS[currentLang].newOrderConfirm)) return;
 itemList.querySelectorAll(".item").forEach(function (row) {
 row.querySelector(".item-qty").value = "0";
 row.classList.remove("selected");
@@ -2323,7 +2301,6 @@ updateHistoryButton();
 updatePreview();
 window.scrollTo(0, 0);
 }
-document.getElementById("newOrderBtn").addEventListener("click", startNewOrder);
 // 追加する（数量を0に戻し、店情報は保持してフォームへ戻る）
 document.getElementById("addBtn").addEventListener("click", function () {
 itemList.querySelectorAll(".item").forEach(function (row) {
@@ -2469,7 +2446,6 @@ document.getElementById("doneTitle").textContent = S.doneTitle;
 document.getElementById("doneLead").textContent = serverReady() ? S.doneLeadServer : S.doneLeadSetup;
 document.getElementById("h-receipt").textContent = S.receiptTitle;
 document.getElementById("addBtn").textContent = S.addBtn;
-document.getElementById("newOrderBtn").textContent = S.newOrderBtn;
 if (document.getElementById("doneView").classList.contains("show")) renderDone();
 document.getElementById("t-foot").textContent = serverReady() ? S.footServer : S.footSetup;
 document.getElementById("historyBtnLabel").textContent = S.historyBtn;
@@ -2589,9 +2565,9 @@ if (entry) showDone(entryToOrder(entry), true, entry.id);
 })();
 // 18時強制新規画面（2026-12-20本人指定「18時とともにこの画面を強制的に新規画面にできない？」）:
 // 最後の確定済み発注の納品日18:00を過ぎたら、発注済み画面を自動で新規オーダー画面に切り替える
-// （「＋ 新規オーダーを始める」と同じ動き。確定済みは発注履歴に残り、納品日は次の配送日）。
-// 入力画面上部の発注済みパネルも消える。ただし入力中の未確定数量・メモは消さない
-// （パネルだけ消えて、入力はそのまま新しいオーダーとして続けられる）。
+// （確定済みは発注履歴に残り、納品日は次の配送日）。
+// 入力画面上部の発注済みパネルも消える。入力途中の未確定数量・メモも
+// フレッシュに消える（2026-12-20本人指定「途中は消して良い」。確定済みは履歴に残る）。
 // 判定は開いた時・開いたまま1分おき・画面に戻ってきた時。
 (function () {
 function cutoffMsFor(entry) {
@@ -2634,21 +2610,8 @@ function checkForceNewOrder() {
   });
   var latest = entries[0];
   if (Date.now() < cutoffMsFor(latest)) return;
-  var hasInput = Array.prototype.some.call(itemList.querySelectorAll(".item-qty"), function (el) {
-    return Number(el.value) > 0;
-  }) || document.getElementById("note").value.trim() !== "";
-  if (doneVisible || !hasInput) {
-    startNewOrder(); // 確定済みは履歴へ、数量・メモはフレッシュ、納品日は次の配送日
-  } else {
-    // 入力中: 数量・メモは消さず、発注済みパネルだけ消して新規オーダー扱いにする
-    markPanelCleared();
-    setAddMode(false);
-    var select = document.getElementById("deliveryDate");
-    if (select.value && select.value <= latest.dateISO) resetDeliveryDateToDefault();
-    saveViewState("form", "");
-    renderOrderedPanel();
-    updatePreview(); // 下書きを新しい納品日で保存し直す
-  }
+  // 入力途中でも未確定数量・メモを消して新規画面にする（本人指定「途中は消して良い」）
+  startNewOrder(); // 確定済みは履歴へ、数量・メモはフレッシュ、納品日は次の配送日
   showNewOrderToast();
 }
 document.addEventListener("visibilitychange", function () { if (!document.hidden) checkForceNewOrder(); });
