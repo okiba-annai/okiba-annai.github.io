@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220autoupdate1";
+var PAGE_VERSION="20261220cabbage2";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -941,7 +941,7 @@ applyJunbanOrder();render();
 // sapana-data.js の sheetId を読む）を同名品目で合算する仕入れ総量。
 var currentCompany="dipway";
 var sapanaOrdersCache=null,allCompanyDate="";
-var ITEM_ALIAS={"リンゴ":"りんご","大蒜":"ニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","アスパラ":"アスパラガス","いんげん":"インゲン","竹の葉":"笹の葉","2kgもやし":"1kgもやし","もやし":"1kgもやし","もやし1キロ":"1kgもやし","木綿pc":"木綿豆腐"};
+var ITEM_ALIAS={"玉ねぎ":"玉ねぎ（5kg）","たまねぎ":"玉ねぎ（5kg）","玉葱":"玉ねぎ（5kg）","タマネギ":"玉ねぎ（5kg）","リンゴ":"りんご","大蒜":"ニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","アスパラ":"アスパラガス","いんげん":"インゲン","竹の葉":"笹の葉","2kgもやし":"1kgもやし","もやし":"1kgもやし","もやし1キロ":"1kgもやし","木綿pc":"木綿豆腐"};
 function canonItem(n){return ITEM_ALIAS[n]||n}
 function sapanaCodeOf(shop){var m=String(shop||"").match(/([A-Za-z0-9]+)\s/);return m?m[1].toUpperCase():""}
 function parseSapanaText(text){
@@ -1014,6 +1014,10 @@ var list=[],seen={};
 FIXED_ITEMS.forEach(function(n){list.push([n,unitOf(n)]);seen[n]=1});
 if(window.SAPANA)SAPANA.allItems().forEach(function(it){
 var n=canonItem(it[0]);if(!seen[n]){seen[n]=1;list.push([n,it[1]])}});
+/* キャベツは個・箱の2カード（2026-12-20本人指定）。全社合計では
+   DIPWAYキャベツ（個）とSAPANAキャベツ個を合算し、箱は別行にする */
+var ci=list.findIndex(function(o){return o[0]==="キャベツ"});
+if(ci>=0)list.splice(ci+1,0,["キャベツ","箱"]);
 return {list:list,seen:seen};}
 function renderAllCompany(){
 if(currentCompany!=="all")return;
@@ -1036,7 +1040,10 @@ if(!il.seen[n]){il.seen[n]=1;list.push([n,""])}});
 var stByName={};
 Object.keys(st).forEach(function(k){var p=k.split("|");var n=p[0],u=p.slice(1).join("|");
 stByName[n]=stByName[n]||{};stByName[n][u]=(stByName[n][u]||0)+st[k];});
-var rows=list.filter(function(o){return (dt[o[0]]||0)+Object.keys(stByName[o[0]]||{}).length>0});
+var dupNames={};list.forEach(function(o){dupNames[o[0]]=(dupNames[o[0]]||0)+1});
+var rows=list.filter(function(o){
+  if(dupNames[o[0]]>1)return ((o[1]==="個"?(dt[o[0]]||0):0)+((stByName[o[0]]||{})[o[1]]||0))>0;
+  return (dt[o[0]]||0)+Object.keys(stByName[o[0]]||{}).length>0;});
 var dCount=allOrders.filter(function(o){return normDate(o.date)===allCompanyDate}).length;
 var sCount=(sapanaOrdersCache||[]).filter(function(o){return normDate(o.date)===allCompanyDate}).length;
 document.getElementById("allSummary").textContent=
@@ -1047,18 +1054,20 @@ var sapUnit={};
 if(window.SAPANA)SAPANA.allItems().forEach(function(it){sapUnit[canonItem(it[0])]=it[1]});
 document.getElementById("allBody").innerHTML=rows.length?
 "<table class='all-table'><tr><th>品物</th><th class='n'>DIPWAY</th><th class='n'>Global SAPANA</th><th class='n'>合計</th></tr>"+
-rows.map(function(o){var d=dt[o[0]]||0;
+rows.map(function(o){var dup=dupNames[o[0]]>1;
+var d=dup&&o[1]!=="個"?0:(dt[o[0]]||0);
 var du=o[1];
 var groups={};
 if(d)groups[du||""]=(groups[du||""]||0)+d;
 var sParts=[];
 Object.keys(stByName[o[0]]||{}).forEach(function(u){
+if(dup&&u!==o[1])return;
 var q=stByName[o[0]][u];if(!q)return;
 var unit=u||sapUnit[o[0]]||du||"";
 sParts.push(fmt(q)+esc(unit));
 groups[unit]=(groups[unit]||0)+q;});
 var total=Object.keys(groups).map(function(u){return fmt(Math.round(groups[u]*100)/100)+esc(u)}).join("＋");
-return "<tr><td>"+esc(o[0])+"</td><td class='n'>"+(d?fmt(d):"")+"</td><td class='n'>"+sParts.join("＋")+
+return "<tr><td>"+esc(o[0]+(dup?"（"+o[1]+"）":""))+"</td><td class='n'>"+(d?fmt(d):"")+"</td><td class='n'>"+sParts.join("＋")+
 "</td><td class='n'>"+total+"</td></tr>"}).join("")+"</table>"
 :"<p class='empty'>まだ発注がないよ</p>";}
 window.__companyRenderHook=function(){if(currentCompany==="all")renderAllCompany()};

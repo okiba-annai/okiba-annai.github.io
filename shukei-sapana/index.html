@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220autoupdate1";
+var PAGE_VERSION="20261220cabbage2";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -199,7 +199,7 @@ h3.col-head{font-size:12pt;color:#000;margin:6px 0 2px}
 <div id="editor"></div>
 </div>
 <script>
-var PAGE_VERSION="20261220autoupdate1";
+var PAGE_VERSION="20261220cabbage2";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},editTarget=null;
 var adjust={};try{adjust=JSON.parse(localStorage.getItem("sapana-adjust")||"{}")}catch(e){}
 /* 1受注集計の数量調整と単価（納品日ごとに端末保存）。数量調整は1の合計だけに効く差分で、
@@ -220,7 +220,7 @@ function codeOf(shop){var m=String(shop||"").match(/([A-Za-z0-9]+)\s/);return m?
 function storeOf(code){return SAPANA.stores.filter(function(s){return s.code===code})[0]}
 function ordersForDate(){return allOrders.filter(function(o){return o.date===selectedDate})}
 /* 集計：店コード×品目×単位。単位が違うものは換算・合算しない（2026-12-19本人指定：
-   カレー単位変更＋キャベツ個／箱のスライド。もやしはDIPWAYと同じ1kgもやし／袋固定。焼肉は従来単位）。
+   カレー単位変更＋キャベツ個／箱の2カード。もやしはDIPWAYと同じ1kgもやし／袋固定。焼肉は従来単位）。
    数量変更（adjust）があればそちらを正とする */
 function itemKey(name,unit){return name+"|"+(unit||"")}
 function masterUnit(name,code){
@@ -265,8 +265,8 @@ function aggColumns(list){
   return [left,right];
 }
 function curryItems(){return SAPANA.allItems().filter(function(i){return i[6]==="curry"})}
-/* 品目×単位の行を作る。スライド品目（キャベツ個／箱）は
-   単位ごとに別行。カレーと焼肉で同名でも単位が違えば別行（換算しない）。 */
+/* 品目×単位の行を作る。キャベツは個・箱の2品目（2026-12-20本人指定でスライド廃止・2カード化）。
+   カレーと焼肉で同名でも単位が違えば別行（換算しない）。 */
 function variantRow(it,unit,step){
   var r=it.slice();r[1]=unit;if(step)r[2]=step;r.key=itemKey(it[0],unit);return r;
 }
@@ -274,8 +274,6 @@ function curryVariantItems(agg,codes){
   var out=[];
   SAPANA.items.forEach(function(it){
     out.push(variantRow(it,it[1],it[2]));
-    var alt=SAPANA.altUnits?SAPANA.altUnits[it[0]]:null;
-    if(alt)out.push(variantRow(it,alt[0],alt[1]));
   });
   if(agg)addExtraUnitRows(out,SAPANA.items,extraKeysForCodes(agg,codes));
   return out;
@@ -303,7 +301,7 @@ function addExtraUnitRows(out,masterList,keys){
   });
   return out;
 }
-/* 1受注集計用：カレー（スライド単位含む）＋焼肉。同名・同単位は1行に合算 */
+/* 1受注集計用：カレー＋焼肉。同名・同単位は1行に合算（キャベツ個／箱は別行） */
 function aggItems(agg){
   var seen={},out=[];
   curryVariantItems().forEach(function(i){seen[i.key]=1;out.push(i)});
@@ -574,7 +572,7 @@ document.querySelectorAll(".tab").forEach(function(t){
 });
 /* 発注テキスト（Googleフォーム回答）の読み取り */
 /* 旧表記の発注テキストも読めるようDIPWAY表記へ読み替える（2026-12-19表記統一） */
-var ITEM_ALIAS={"リンゴ":"りんご","大蒜":"ニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","アスパラ":"アスパラガス","いんげん":"インゲン","竹の葉":"笹の葉","2kgもやし":"1kgもやし","もやし":"1kgもやし","もやし1キロ":"1kgもやし","木綿pc":"木綿豆腐"};
+var ITEM_ALIAS={"玉ねぎ":"玉ねぎ（5kg）","たまねぎ":"玉ねぎ（5kg）","玉葱":"玉ねぎ（5kg）","タマネギ":"玉ねぎ（5kg）","リンゴ":"りんご","大蒜":"ニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","アスパラ":"アスパラガス","いんげん":"インゲン","竹の葉":"笹の葉","2kgもやし":"1kgもやし","もやし":"1kgもやし","もやし1キロ":"1kgもやし","木綿pc":"木綿豆腐"};
 function canonItemName(n){return ITEM_ALIAS[n]||n}
 function parseOrderText(text){
   function grab(labels){
