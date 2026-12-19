@@ -39,11 +39,22 @@ td.kei,th.kei{background:#f7ecd2;font-weight:bold}
 .matrix td.editable{cursor:pointer}
 .matrix td.selected{outline:4px solid var(--stamp);outline-offset:-4px}
 .agg-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
-.agg-line{display:flex;align-items:baseline;font-size:25px;padding:7px 2px;border-bottom:1.5px solid var(--line)}
-.agg-line .nm{flex:1;font-weight:bold}
-.agg-line .qt{font-weight:900;min-width:70px;text-align:right}
-.agg-line .un{font-size:19px;color:#5b4a22;min-width:56px;padding-left:6px}
+@media(max-width:820px){.agg-cols{grid-template-columns:1fr}}
+/* 1受注集計：数量変更＋単価記入（2026-12-19本人指定）。数量変更は1の合計だけの調整 */
+.agg-note{font-size:20px;font-weight:bold;line-height:1.5;margin:8px 2px}
+.agg-head,.agg-line{display:grid;grid-template-columns:minmax(92px,1fr) 64px 28px 72px 82px 34px;gap:3px;align-items:center}
+.agg-head{font-size:17px;font-weight:bold;color:#5b4a22;padding:4px 2px;border-bottom:2px solid var(--line)}
+.agg-head .h-n{text-align:right}
+.agg-line{font-size:21px;padding:4px 2px;border-bottom:1.5px solid var(--line)}
+.agg-line .nm{font-weight:bold;line-height:1.25}
 .agg-line.none{color:#a08c5a}
+.agg-line.adjusted .nm{background:#fff0a8}
+.agg-line .un{font-size:17px;color:#5b4a22}
+.agg-line input{height:48px;width:100%;font-size:22px;font-weight:bold;text-align:right;padding:4px 6px;border:3px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+.agg-line .amt{font-size:21px;font-weight:bold;text-align:right;white-space:nowrap}
+.agg-reset{width:38px;height:48px;font-size:18px;padding:0;border-radius:10px;visibility:hidden}
+.agg-line.adjusted .agg-reset{visibility:visible}
+.agg-total{font-size:28px;font-weight:bold;text-align:right;margin:14px 2px 6px}
 h3.col-head{font-size:24px;margin:10px 0 4px;color:var(--leaf)}
 .store{border:3px solid var(--ink);border-radius:14px;padding:10px 8px;margin-bottom:16px;background:#fff}
 .store-top{display:flex;align-items:flex-start;gap:8px}
@@ -82,10 +93,12 @@ h1,.sub,.row,.date-tabs,.summary,.tabs,.test-banner,#editor,.no-print{display:no
 .goukei .gcols{display:flex;gap:10mm;margin-top:3mm}
 .goukei .gcol{flex:1}
 .goukei .gline{display:flex;align-items:baseline;font-size:var(--agg-fs,11.5pt);line-height:1.55}
-.goukei .gnm{width:36mm}
-.goukei .gqt{width:16mm;text-align:right}
-.goukei .gun{width:13mm;font-size:10pt;padding-left:1mm}
-.goukei .gprice{flex:1;border-bottom:0.4pt dotted #000;margin-left:3mm;height:1em}
+.goukei .gnm{width:29mm}
+.goukei .gqt{width:13mm;text-align:right}
+.goukei .gun{width:11mm;font-size:10pt;padding-left:1mm}
+.goukei .gprice{width:16mm;text-align:right;border-bottom:0.4pt dotted #000;margin-left:2mm;min-height:1em}
+.goukei .gamt{width:20mm;text-align:right;margin-left:2mm}
+.goukei .gtotal{text-align:right;font-size:15pt;font-weight:bold;margin-top:3mm;border-top:0.8pt solid #000;padding-top:2mm}
 .matrix th,.matrix td{font-size:var(--matrix-fs,8pt);line-height:1.1;padding:0.35mm 0.6mm;border:0.4pt dotted #000}
 .matrix th.nm,.matrix td.nm{width:30mm;font-size:var(--matrix-fs,8pt)}
 .matrix-wrap{overflow:visible}
@@ -132,9 +145,18 @@ h3.col-head{font-size:12pt;color:#000;margin:6px 0 2px}
 <div id="editor"></div>
 </div>
 <script>
-var PAGE_VERSION="20261219sapana4";
+var PAGE_VERSION="20261219sapana5";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},editTarget=null;
 var adjust={};try{adjust=JSON.parse(localStorage.getItem("sapana-adjust")||"{}")}catch(e){}
+/* 1受注集計の数量調整と単価（納品日ごとに端末保存）。数量調整は1の合計だけに効く差分で、
+   2店舗×品物・3ピッキングの店舗別内訳は変えない。 */
+var aggAdjust={};try{aggAdjust=JSON.parse(localStorage.getItem("sapana-agg-adjust")||"{}")}catch(e){}
+var priceBook={};try{priceBook=JSON.parse(localStorage.getItem("sapana-price")||"{}")}catch(e){}
+function saveAggAdjust(){try{localStorage.setItem("sapana-agg-adjust",JSON.stringify(aggAdjust))}catch(e){}}
+function savePriceBook(){try{localStorage.setItem("sapana-price",JSON.stringify(priceBook))}catch(e){}}
+function aggDelta(name){return (aggAdjust[selectedDate]||{})[name]||0}
+function priceOf(name){return (priceBook[selectedDate]||{})[name]||0}
+function fmtYen(n){return "¥"+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmt(q){return q==null||q===0?"":(Math.round(q*100)/100).toString()}
 function pad(n){return (n<10?"0":"")+n}
@@ -207,19 +229,77 @@ function renderTestBanner(){
   });
 }
 function renderAgg(agg){
+  function baseQty(name){return Math.round((agg.totals[name]||0)*100)/100}
+  function aggQty(name){var v=baseQty(name)+aggDelta(name);return v>0?Math.round(v*100)/100:0}
+  function aggAmount(name){var p=priceOf(name);return p?Math.round(aggQty(name)*p):0}
+  function grandTotal(){
+    var sum=0,any=false;
+    SAPANA.allItems().forEach(function(it){if(priceOf(it[0])){any=true;sum+=aggAmount(it[0])}});
+    return any?sum:null;
+  }
   function lines(list,print){
     return list.map(function(it){
-      var q=agg.totals[it[0]]||0;
-      if(print)return '<div class="gline"><span class="gnm">'+esc(it[0])+'</span><span class="gqt">'+fmt(q)+'</span><span class="gun">'+(q?esc(it[1]):"")+'</span><span class="gprice"></span></div>';
-      return '<div class="agg-line'+(q?"":" none")+'"><span class="nm">'+esc(it[0])+'</span><span class="qt">'+fmt(q)+'</span><span class="un">'+(q?esc(it[1]):"")+'</span></div>';
+      var q=aggQty(it[0]),p=priceOf(it[0]),a=aggAmount(it[0]),adj=aggDelta(it[0])!==0;
+      if(print)return '<div class="gline" data-print-item="'+esc(it[0])+'"><span class="gnm">'+esc(it[0])+'</span><span class="gqt">'+fmt(q)+'</span><span class="gun">'+(q?esc(it[1]):"")+'</span><span class="gprice">'+(p?fmtYen(p):"")+'</span><span class="gamt">'+(p?fmtYen(a):"")+'</span></div>';
+      return '<div class="agg-line'+(q?"":" none")+(adj?" adjusted":"")+'" data-agg-item="'+esc(it[0])+'">'
+        +'<span class="nm">'+esc(it[0])+(adj?" ★":"")+'</span>'
+        +'<input class="agg-qty" type="number" inputmode="decimal" min="0" step="'+(it[2]||1)+'" value="'+fmt(q)+'" placeholder="0" aria-label="'+esc(it[0])+' 数量">'
+        +'<span class="un">'+esc(it[1])+'</span>'
+        +'<input class="agg-price" type="number" inputmode="numeric" min="0" step="1" value="'+(p?p:"")+'" placeholder="単価" aria-label="'+esc(it[0])+' 単価">'
+        +'<span class="amt">'+(p?fmtYen(a):"")+'</span>'
+        +'<button type="button" class="agg-reset" aria-label="'+esc(it[0])+' 数量を元に戻す">↩</button></div>';
     }).join("");
   }
+  var aggHead='<div class="agg-head"><span>品物</span><span class="h-n">数量</span><span></span><span class="h-n">単価</span><span class="h-n">金額</span><span></span></div>';
   var all=SAPANA.allItems(); /* 1受注集計は全品目（カレー＋焼肉） */
+  var grand=grandTotal();
   document.getElementById("panel-agg").innerHTML=
-    '<div class="agg-screen"><div class="agg-cols"><div><h3 class="col-head">重い</h3>'+lines(heavyItems(all),false)
-    +'</div><div><h3 class="col-head">軽い</h3>'+lines(lightItems(all),false)+'</div></div></div>'
+    '<div class="agg-screen"><p class="agg-note">数量と単価を入れると金額が出るよ。数量の変更は1の合計だけ（★印）で、2・3の店舗別は変わらないよ。</p>'
+    +'<div class="agg-cols"><div><h3 class="col-head">重い</h3>'+aggHead+lines(heavyItems(all),false)
+    +'</div><div><h3 class="col-head">軽い</h3>'+aggHead+lines(lightItems(all),false)+'</div></div>'
+    +'<div class="agg-total" id="aggTotalScreen">'+(grand!=null?"合計　"+fmtYen(grand):"")+'</div></div>'
     +'<div class="print-sheet goukei"><h2>Global SAPANA 殿</h2><div class="gdate">納品日 '+esc(dateLabel(selectedDate))+'</div>'
-    +'<div class="gcols"><div class="gcol">'+lines(heavyItems(all),true)+'</div><div class="gcol">'+lines(lightItems(all),true)+'</div></div></div>';
+    +'<div class="gcols"><div class="gcol">'+lines(heavyItems(all),true)+'</div><div class="gcol">'+lines(lightItems(all),true)+'</div></div>'
+    +'<div class="gtotal" id="aggTotalPrint">'+(grand!=null?"合計　"+fmtYen(grand):"")+'</div></div>';
+  document.querySelectorAll(".agg-line").forEach(function(row){
+    var name=row.getAttribute("data-agg-item");
+    var unit=(SAPANA.allItems().filter(function(i){return i[0]===name})[0]||[])[1]||"";
+    function refreshAggRow(){
+      var q=aggQty(name),p=priceOf(name),adj=aggDelta(name)!==0;
+      row.classList.toggle("adjusted",adj);row.classList.toggle("none",!q);
+      row.querySelector(".nm").textContent=name+(adj?" ★":"");
+      row.querySelector(".amt").textContent=p?fmtYen(aggAmount(name)):"";
+      document.querySelectorAll(".gline").forEach(function(g){
+        if(g.getAttribute("data-print-item")!==name)return;
+        g.querySelector(".gqt").textContent=fmt(q);
+        g.querySelector(".gun").textContent=q?unit:"";
+        g.querySelector(".gprice").textContent=p?fmtYen(p):"";
+        g.querySelector(".gamt").textContent=p?fmtYen(aggAmount(name)):"";
+      });
+      var gt=grandTotal();
+      var ts=document.getElementById("aggTotalScreen"),tp=document.getElementById("aggTotalPrint");
+      if(ts)ts.textContent=gt!=null?"合計　"+fmtYen(gt):"";
+      if(tp)tp.textContent=gt!=null?"合計　"+fmtYen(gt):"";
+    }
+    row.querySelector(".agg-qty").addEventListener("change",function(){
+      var v=parseFloat(this.value);if(isNaN(v)||v<0)v=0;
+      var delta=Math.round((v-baseQty(name))*100)/100;
+      aggAdjust[selectedDate]=aggAdjust[selectedDate]||{};
+      if(delta===0)delete aggAdjust[selectedDate][name];else aggAdjust[selectedDate][name]=delta;
+      saveAggAdjust();this.value=fmt(aggQty(name));refreshAggRow();
+    });
+    row.querySelector(".agg-price").addEventListener("change",function(){
+      var v=Math.round(parseFloat(this.value));if(isNaN(v)||v<0)v=0;
+      priceBook[selectedDate]=priceBook[selectedDate]||{};
+      if(v===0)delete priceBook[selectedDate][name];else priceBook[selectedDate][name]=v;
+      savePriceBook();this.value=v?v:"";refreshAggRow();
+    });
+    row.querySelector(".agg-reset").addEventListener("click",function(){
+      if(aggAdjust[selectedDate])delete aggAdjust[selectedDate][name];
+      saveAggAdjust();
+      row.querySelector(".agg-qty").value=fmt(aggQty(name));refreshAggRow();
+    });
+  });
 }
 /* 【固定仕様 2026-12-19本人指定】2店舗×品物（と数量変更）はカレー屋だけ。
    焼肉屋（type:"yakiniku"、YKN）は列にも合計にも入れない。
