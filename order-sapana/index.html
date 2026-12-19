@@ -18,6 +18,7 @@
    - 発注済み画面のボタンは「追加で発注する」だけ（新規オーダーボタンは置かない）
    - 追加発注の入力画面では新規オーダーボタンを表示しない（ややこしくなるため）
    - 通常の入力画面上部に「＋ 新規オーダーを始める」、発注履歴ボタンは最下部
+   - 発注履歴は日付を選んでから表示（履歴ボタン→納品日の一覧→その日の詳細）
    - 「注文内容をコピーする」ボタンは置かない
    - 店名表示に会社名は付けない（コード＋正式店舗名）。発注URL一覧は言語タブと
      見出しの間に会社名を英語で入れて固定し、社長に渡す形
@@ -32,7 +33,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261220sapanaorder38" />
+<meta name="page-version" content="20261220sapanaorder39" />
 <link rel="icon" href="../order/icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <meta name="apple-mobile-web-app-title" content="ORDER SYSTEM" />
@@ -618,6 +619,18 @@ border-top: 1px solid var(--line);
 padding: 6px 16px 14px;
 }
 .history-card.open .history-detail { display: block;}
+/* 2026-12-20本人指定「発注履歴に移ったら日付選んでから表示」:
+   履歴ボタン→納品日の一覧（新しい順）→日付を選ぶとその日の詳細 */
+.history-date-head { min-height: 76px;}
+.history-date-head .history-when { font-size: 24px;}
+.history-date-chevron { font-size: 28px;}
+.btn-history-dates {
+width: 100%; min-height: 56px; border: 2px solid var(--green); border-radius: 14px;
+background: var(--surface); color: var(--green-dark); font-size: 20px; font-weight: 800;
+font-family: inherit; cursor: pointer; padding: 12px; margin: 0 0 16px;
+}
+.btn-history-dates:active { background: var(--green-soft);}
+.history-detail-date { font-size: 24px; font-weight: 800; margin: 0 0 14px;}
 .btn-back {
 width: 100%; min-height: 64px; border: none; border-radius: 16px;
 background: var(--green); color: #fff; font-size: 22px; font-weight: 800;
@@ -1037,7 +1050,10 @@ qtyLabel: "数量", unitLabel: "単位",
 minusLabel: "数量を減らす", plusLabel: "数量を増やす",
 historyBtn: "発注履歴",
 historyTitle: "発注履歴",
-historyLead: "この端末で発注した内容が、新しい順に表示されます。品目と数量はそのまま見られます。",
+historyLead: "納品日を選ぶと、その日の発注内容が見られます。",
+historyLeadDetail: "この納品日の発注内容です。",
+historyDateBack: "日付一覧に戻る",
+historyOrderCount: function (n) { return n + "回発注";},
 historyEmpty: "まだ発注履歴はありません。発注すると、ここに残ります。",
 historyBack: "注文フォームに戻る",
 orderedAt: "発注日時",
@@ -1078,7 +1094,10 @@ qtyLabel: "Quantity", unitLabel: "Unit",
 minusLabel: "Decrease quantity", plusLabel: "Increase quantity",
 historyBtn: "Order history",
 historyTitle: "Order history",
-historyLead: "Orders placed on this device, newest first. Items and quantities are shown right away.",
+historyLead: "Choose a delivery date to see that day's orders.",
+historyLeadDetail: "Orders for this delivery date.",
+historyDateBack: "Back to dates",
+historyOrderCount: function (n) { return n + (n === 1 ? " order" : " orders");},
 historyEmpty: "No orders yet. Orders you place will be kept here.",
 historyBack: "Back to order form",
 orderedAt: "Ordered",
@@ -1119,7 +1138,10 @@ qtyLabel: "मात्रा", unitLabel: "एकाइ",
 minusLabel: "मात्रा घटाउनुहोस्", plusLabel: "मात्रा बढाउनुहोस्",
 historyBtn: "अर्डर इतिहास",
 historyTitle: "अर्डर इतिहास",
-historyLead: "यो उपकरणबाट गरेको अर्डर नयाँदेखि पुरानो क्रममा देखिन्छ। सामान र मात्रा तुरुन्तै देखिन्छ।",
+historyLead: "डेलिभरी मिति छान्नुहोस्, त्यस दिनको अर्डर देखिन्छ।",
+historyLeadDetail: "यो डेलिभरी मितिको अर्डर हो।",
+historyDateBack: "मिति सूचीमा फर्कनुहोस्",
+historyOrderCount: function (n) { return n + " पटक अर्डर";},
 historyEmpty: "अहिलेसम्म कुनै अर्डर छैन। अर्डर गरेपछि यहाँ रहन्छ।",
 historyBack: "अर्डर फारममा फर्कनुहोस्",
 orderedAt: "अर्डर गरेको समय",
@@ -1214,6 +1236,7 @@ var HISTORY_CUTOFF = (window.SAPANA && SAPANA.historyResetAt) || "2000-01-01T00:
 var HISTORY_KEY = "sapana-order-history-v2";
 var HISTORY_MAX = 100;
 var expandedHistoryIds = {};
+var selectedHistoryDate = null; // null=納品日の一覧、文字列=その日の詳細
 var viewBeforeHistory = "form";
 
 function loadHistory() {
@@ -1299,6 +1322,13 @@ if (lang === "en") return d.toLocaleDateString("en-US", { month: "short", day: "
 ", " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 return (d.getMonth() + 1) + "/" + d.getDate() + " " + hh + ":" + mm;
 }
+function historyEntryDate(entry) {
+if (entry.dateISO) return entry.dateISO;
+var d = new Date(entry.orderedAt);
+if (isNaN(d.getTime())) return "";
+return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" +
+String(d.getDate()).padStart(2, "0");
+}
 function renderHistory() {
 var S = STRINGS[currentLang];
 var L = PREVIEW_LABELS[currentLang];
@@ -1306,66 +1336,109 @@ var listEl = document.getElementById("historyList");
 listEl.innerHTML = "";
 var history = loadHistory();
 updateHistoryButton();
+document.getElementById("historyLead").textContent =
+selectedHistoryDate ? S.historyLeadDetail : S.historyLead;
+document.getElementById("historyBackBtn").textContent =
+selectedHistoryDate ? S.historyDateBack : S.historyBack;
 if (history.length === 0) {
+selectedHistoryDate = null;
 var empty = document.createElement("p");
 empty.className = "history-empty";
 empty.textContent = S.historyEmpty;
 listEl.appendChild(empty);
 return;
 }
+if (!selectedHistoryDate) {
+// 納品日の一覧（新しい順）。日付を選んでから詳細を表示する
+var groups = {};
 history.forEach(function (entry) {
+var d = historyEntryDate(entry);
+if (!groups[d]) groups[d] = [];
+groups[d].push(entry);
+});
+Object.keys(groups).sort().reverse().forEach(function (dateISO) {
+var entries = groups[dateISO];
+var itemTotal = entries.reduce(function (n, e) { return n + e.items.length; }, 0);
 var card = document.createElement("div");
-card.className = "history-card" + (expandedHistoryIds[entry.id] ? " open" : "");
-
+card.className = "history-card";
 var head = document.createElement("button");
 head.type = "button";
-head.className = "history-head";
-head.setAttribute("aria-expanded", expandedHistoryIds[entry.id] ? "true" : "false");
-
+head.className = "history-head history-date-head";
+head.setAttribute("data-history-date", dateISO);
 var main = document.createElement("span");
 main.className = "history-head-main";
-var dateText = formatDate(entry.dateISO, currentLang) || entry.dateISO || "";
 var when = document.createElement("span");
 when.className = "history-when";
-when.textContent = L.date + L.sep + dateText;
-var sub = document.createElement("span");
-sub.className = "history-sub";
-// 店はコードだけ（例: YOK）。会社名・支店名・店名の重複表示はしない
-var codeMatch = (entry.branch || "").match(/^[A-Za-z0-9]+/);
-var shopText = codeMatch ? codeMatch[0] : (entry.shop || "");
-sub.textContent = [shopText, S.orderedAt + L.sep + formatOrderedAtShort(entry.orderedAt, currentLang), S.historyItemCount(entry.items.length)]
-.filter(function (part) { return part; }).join("　");
-if (entry.dateISO && entry.dateISO >= todayISO()) {
+when.textContent = L.date + L.sep + (formatDate(dateISO, currentLang) || dateISO);
+if (dateISO && dateISO >= todayISO()) {
 var badge = document.createElement("span");
 badge.className = "history-badge";
 badge.textContent = S.orderedStamp;
 when.insertBefore(badge, when.firstChild);
 }
-var summary = document.createElement("span");
-summary.className = "history-items-summary";
-summary.textContent = entry.items.map(function (it) {
-var unit = UNITS[it.unitIdx] ? UNITS[it.unitIdx][currentLang] : "";
-return (it[currentLang] || it.ja || "") + " " + String(it.qty) + (currentLang === "ja" ? "" : " ") + unit;
-}).join("、");
+var sub = document.createElement("span");
+sub.className = "history-sub";
+var codeMatch = (entries[0].branch || "").match(/^[A-Za-z0-9]+/);
+var shopText = codeMatch ? codeMatch[0] : (entries[0].shop || "");
+sub.textContent = [shopText, S.historyOrderCount(entries.length), S.historyItemCount(itemTotal)]
+.filter(function (part) { return part; }).join("　");
 main.appendChild(when);
 main.appendChild(sub);
-main.appendChild(summary);
-
 var chevron = document.createElement("span");
-chevron.className = "history-chevron";
+chevron.className = "history-chevron history-date-chevron";
 chevron.setAttribute("aria-hidden", "true");
-chevron.textContent = "▾";
-
+chevron.textContent = "›";
 head.appendChild(main);
 head.appendChild(chevron);
 head.addEventListener("click", function () {
-if (expandedHistoryIds[entry.id]) delete expandedHistoryIds[entry.id];
-else expandedHistoryIds[entry.id] = true;
-card.classList.toggle("open", !!expandedHistoryIds[entry.id]);
-head.setAttribute("aria-expanded", expandedHistoryIds[entry.id] ? "true" : "false");
+selectedHistoryDate = dateISO;
+renderHistory();
+window.scrollTo(0, 0);
 });
 card.appendChild(head);
-
+listEl.appendChild(card);
+});
+return;
+}
+// 選んだ納品日の詳細（同じ日の追加発注も時刻順にまとめて表示）
+var backBtn = document.createElement("button");
+backBtn.type = "button";
+backBtn.className = "btn-history-dates";
+backBtn.id = "historyDatesBtn";
+backBtn.textContent = "‹ " + S.historyDateBack;
+backBtn.addEventListener("click", function () {
+selectedHistoryDate = null;
+renderHistory();
+window.scrollTo(0, 0);
+});
+listEl.appendChild(backBtn);
+var dateTitle = document.createElement("p");
+dateTitle.className = "history-detail-date";
+dateTitle.textContent = L.date + L.sep +
+(formatDate(selectedHistoryDate, currentLang) || selectedHistoryDate);
+listEl.appendChild(dateTitle);
+history.filter(function (entry) { return historyEntryDate(entry) === selectedHistoryDate; })
+.sort(function (a, b) { return String(a.orderedAt).localeCompare(String(b.orderedAt)); })
+.forEach(function (entry) {
+var card = document.createElement("div");
+card.className = "history-card open";
+var head = document.createElement("div");
+head.className = "history-head";
+var main = document.createElement("span");
+main.className = "history-head-main";
+var when = document.createElement("span");
+when.className = "history-when";
+when.textContent = S.orderedAt + L.sep + formatOrderedAt(entry.orderedAt, currentLang);
+var sub = document.createElement("span");
+sub.className = "history-sub";
+var codeMatch = (entry.branch || "").match(/^[A-Za-z0-9]+/);
+var shopText = codeMatch ? codeMatch[0] : (entry.shop || "");
+sub.textContent = [shopText, S.historyItemCount(entry.items.length)]
+.filter(function (part) { return part; }).join("　");
+main.appendChild(when);
+main.appendChild(sub);
+head.appendChild(main);
+card.appendChild(head);
 var detail = document.createElement("div");
 detail.className = "history-detail";
 entry.items.forEach(function (it) {
@@ -1394,10 +1467,7 @@ var historyView = document.getElementById("historyView");
 if (historyView.classList.contains("show")) { hideHistory(); return; }
 viewBeforeHistory =
 document.getElementById("doneView").classList.contains("show") ? "done" : "form";
-var history = loadHistory();
-if (history.length > 0 && Object.keys(expandedHistoryIds).length === 0) {
-expandedHistoryIds[history[0].id] = true;
-}
+selectedHistoryDate = null; // まず納品日の一覧から
 renderHistory();
 document.getElementById("formView").style.display = "none";
 document.getElementById("doneView").classList.remove("show");
@@ -1406,6 +1476,12 @@ document.getElementById("historyBtn").setAttribute("aria-expanded", "true");
 window.scrollTo(0, 0);
 }
 function hideHistory() {
+if (selectedHistoryDate) {
+selectedHistoryDate = null;
+renderHistory();
+window.scrollTo(0, 0);
+return;
+}
 document.getElementById("historyView").classList.remove("show");
 document.getElementById("historyBtn").setAttribute("aria-expanded", "false");
 if (viewBeforeHistory === "done" && lastOrder) {
