@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219ykn3";
+var PAGE_VERSION="20261219ykn4";
 (function(){
   var lastCheck=0,reloading=false;
   function checkVersion(force){
@@ -186,7 +186,7 @@ h3.col-head{font-size:12pt;color:#000;margin:6px 0 2px}
 <div id="editor"></div>
 </div>
 <script>
-var PAGE_VERSION="20261219ykn3";
+var PAGE_VERSION="20261219ykn4";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},editTarget=null;
 var adjust={};try{adjust=JSON.parse(localStorage.getItem("sapana-adjust")||"{}")}catch(e){}
 /* 1受注集計の数量調整と単価（納品日ごとに端末保存）。数量調整は1の合計だけに効く差分で、
@@ -485,6 +485,9 @@ document.querySelectorAll(".tab").forEach(function(t){
   t.addEventListener("click",function(){showTab(t.dataset.tab);render()});
 });
 /* 発注テキスト（Googleフォーム回答）の読み取り */
+/* 旧表記の発注テキストも読めるようDIPWAY表記へ読み替える（2026-12-19表記統一） */
+var ITEM_ALIAS={"リンゴ":"りんご","大蒜":"ニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","アスパラ":"アスパラガス","いんげん":"インゲン"};
+function canonItemName(n){return ITEM_ALIAS[n]||n}
 function parseOrderText(text){
   function grab(labels){
     for(var i=0;i<labels.length;i++){
@@ -502,7 +505,7 @@ function parseOrderText(text){
     if(line.indexOf("■メモ")>=0){inItems=false;return}
     if(!inItems)return;
     var m=line.match(/^\d+\.\s*(.+?)[　\s]+([\d.]+)\s*(.*)$/);
-    if(m)items.push({name:m[1].trim(),qty:Number(m[2]),unit:m[3].trim()});
+    if(m)items.push({name:canonItemName(m[1].trim()),qty:Number(m[2]),unit:m[3].trim()});
   });
   var nm=text.match(/■メモ\s*\n([\s\S]+)$/);
   return {shop:shop,date:date,items:items,note:nm?nm[1].trim():""};
@@ -544,6 +547,7 @@ function loadOrders(manual){
       var t=JSON.parse(localStorage.getItem("sapana-test-orders")||"[]");
       list=list.concat(t);
     }catch(e){}
+    list.forEach(function(o){(o.items||[]).forEach(function(it){it.name=canonItemName(it.name)})});
     var today=iso(new Date());
     allOrders=list.filter(function(o){return o.date>=today});
     render();
