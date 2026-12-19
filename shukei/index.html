@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219pickmark3";
+var PAGE_VERSION="20261219printone1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -467,20 +467,51 @@ if(k!=="edit"&&editTarget){editTarget=null;
 document.querySelectorAll("#panel-edit td.editable.selected").forEach(function(el){el.classList.remove("selected")});
 renderEditor()}}
 document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){showTab(t.dataset.tab)})});
+// 印刷対象の絞り込み（2026-12-19「全店舗出てきた」対策）
+// bodyクラス＋印刷CSSだけに頼らず、非対象パネル／店舗へinlineでdisplay:noneを直接付け、
+// 2回描画を待ってから印刷する（iPhone Safariが再描画前の全店舗表示を掴むのを防ぐ）。
+// afterprint（と印刷メディア終了）でinlineとクラスを全部戻す。
+var printInlineSaved=[];
+function setPrintInline(el,show){
+if(!el)return;
+var found=false;
+for(var i=0;i<printInlineSaved.length;i++){if(printInlineSaved[i].el===el){found=true;break}}
+if(!found)printInlineSaved.push({el:el,value:el.style.getPropertyValue("display"),priority:el.style.getPropertyPriority("display")});
+el.style.setProperty("display",show?"block":"none","important")}
+function restorePrintInline(){
+printInlineSaved.forEach(function(s){
+if(s.value)s.el.style.setProperty("display",s.value,s.priority);
+else s.el.style.removeProperty("display")});
+printInlineSaved=[]}
+function printAfterPaint(){
+requestAnimationFrame(function(){requestAnimationFrame(function(){window.print()})})}
+function clearPrintOne(){
+document.body.classList.remove("print-one");
+document.querySelectorAll("#panel-pick .store.print-target").forEach(function(el){el.classList.remove("print-target")});
+restorePrintInline()}
 // 1店舗だけ印刷：その店のピッキング1枚だけ出す（他店・集計・一覧は出さない）
 function printOneStore(code){
 document.body.classList.remove("print-all");
+restorePrintInline();
+document.querySelectorAll(".panel").forEach(function(el){setPrintInline(el,el.id==="panel-pick")});
 document.querySelectorAll("#panel-pick .store").forEach(function(el){
-el.classList.toggle("print-target",el.getAttribute("data-code")===code)});
+var target=el.getAttribute("data-code")===code;
+el.classList.toggle("print-target",target);
+setPrintInline(el,target)});
 document.body.classList.add("print-one");
-setTimeout(function(){window.print()},50)}
-function clearPrintOne(){
-document.body.classList.remove("print-one");
-document.querySelectorAll("#panel-pick .store.print-target").forEach(function(el){el.classList.remove("print-target")})}
+printAfterPaint()}
 document.getElementById("printBtn").addEventListener("click",function(){
-document.body.classList.remove("print-all");clearPrintOne();
+document.body.classList.remove("print-all");
+// 3ピッキングで開いている店がちょうど1店なら、その店だけ1枚印刷する
+if(currentTab==="pick"){
+var openStores=document.querySelectorAll("#panel-pick .store.open");
+if(openStores.length===1){printOneStore(openStores[0].getAttribute("data-code"));return}}
+clearPrintOne();
 if(currentTab==="edit")showTab("matrix");
-setTimeout(function(){window.print()},50)});
+// この表だけ：他パネルをinlineで隠してから印刷する
+document.querySelectorAll(".panel").forEach(function(el){setPrintInline(el,el.id==="panel-"+currentTab)});
+if(currentTab==="pick")document.querySelectorAll("#panel-pick .store").forEach(function(el){setPrintInline(el,true)});
+printAfterPaint()});
 // 一括印刷：どのタブからでも 1受注集計→2店舗×品物→3ピッキング全店（メモは各店ピッキング内）
 // 隠れているパネルを印刷前に明示的に開く（タブ状態に依存させない）
 var printAllPanels=["panel-agg","panel-matrix","panel-pick"];
@@ -493,9 +524,13 @@ document.getElementById("printAllBtn").addEventListener("click",function(){
 printAllPanels.forEach(function(id){document.getElementById(id).classList.remove("hidden")});
 document.getElementById("panel-edit").classList.add("hidden");
 clearPrintOne();
+printAllPanels.forEach(function(id){setPrintInline(document.getElementById(id),true)});
+["panel-memo1","panel-memo2","panel-edit"].forEach(function(id){setPrintInline(document.getElementById(id),false)});
+document.querySelectorAll("#panel-pick .store").forEach(function(el){setPrintInline(el,true)});
 document.body.classList.add("print-all");
-setTimeout(function(){window.print()},50);});
+printAfterPaint()});
 window.addEventListener("afterprint",restoreAfterPrintAll);
+if(window.matchMedia){var printMq=window.matchMedia("print");var onPrintMq=function(e){if(!e.matches)restoreAfterPrintAll()};if(printMq.addEventListener)printMq.addEventListener("change",onPrintMq);else if(printMq.addListener)printMq.addListener(onPrintMq)}
 render();
 // === サーバー直接読み（ピピなしで働く形） ===
 // 発注フォームの回答が入るスプレッドシートを、このページが直接読みに行く。

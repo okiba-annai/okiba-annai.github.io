@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219pickmark3";
+var PAGE_VERSION="20261219printone1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -224,12 +224,49 @@ function render(){
   document.getElementById("status").textContent=(mode==="dummy"?"見本ダミー":"実データ")+"："+orders.length+"件の発注、ピッキング"+codes.length+"店分";
   window.__agg={perStore,totals};
 }
-function printMode(cls){document.querySelectorAll(".sheet.print-target").forEach(el=>el.classList.remove("print-target"));document.body.className=cls;window.print()}
-function printOne(code){
-  document.querySelectorAll(".sheet.picking").forEach(el=>el.classList.toggle("print-target",el.getAttribute("data-code")===code));
-  document.body.className="only-one";
-  window.print();
+// 印刷対象の絞り込み（2026-12-19「全店舗出てきた」対策）
+// bodyクラス＋印刷CSSだけに頼らず、非対象シートへinlineでdisplay:noneを直接付け、
+// 2回描画を待ってから印刷する（iPhone Safariが再描画前の全店舗表示を掴むのを防ぐ）。
+// afterprint（と印刷メディア終了）でinlineとクラスを全部戻す。
+let printInlineSaved=[];
+function setPrintInline(el,show){
+  if(!el)return;
+  if(!printInlineSaved.some(s=>s.el===el))printInlineSaved.push({el,value:el.style.getPropertyValue("display"),priority:el.style.getPropertyPriority("display")});
+  el.style.setProperty("display",show?"block":"none","important");
 }
+function restorePrintInline(){
+  printInlineSaved.forEach(s=>{if(s.value)s.el.style.setProperty("display",s.value,s.priority);else s.el.style.removeProperty("display")});
+  printInlineSaved=[];
+}
+function printAfterPaint(){requestAnimationFrame(()=>requestAnimationFrame(()=>window.print()))}
+function clearPrintInline(){restorePrintInline();document.querySelectorAll(".sheet.print-target").forEach(el=>el.classList.remove("print-target"))}
+function printMode(cls){
+  clearPrintInline();
+  document.body.className=cls;
+  document.querySelectorAll(".sheet").forEach(el=>{
+    let show=true;
+    if(cls==="only-goukei")show=el.classList.contains("goukei")||el.classList.contains("memo-a");
+    else if(cls==="only-ichiran")show=el.classList.contains("ichiran")||el.classList.contains("memo-b");
+    else if(cls==="only-memo")show=el.classList.contains("memo-a");
+    else if(cls==="only-picking")show=el.classList.contains("picking");
+    else if(cls==="bulk")show=!el.classList.contains("memolist");
+    setPrintInline(el,show);
+  });
+  printAfterPaint();
+}
+function printOne(code){
+  clearPrintInline();
+  document.querySelectorAll(".sheet").forEach(el=>{
+    const target=el.classList.contains("picking")&&el.getAttribute("data-code")===code;
+    el.classList.toggle("print-target",target);
+    setPrintInline(el,target);
+  });
+  document.body.className="only-one";
+  printAfterPaint();
+}
+function restoreAfterPrint(){document.body.className="";clearPrintInline()}
+window.addEventListener("afterprint",restoreAfterPrint);
+if(window.matchMedia){const printMq=window.matchMedia("print");const onPrintMq=e=>{if(!e.matches)restoreAfterPrint()};if(printMq.addEventListener)printMq.addEventListener("change",onPrintMq);else if(printMq.addListener)printMq.addListener(onPrintMq)}
 // 本作：シート直接読み＋リセット用カットオフ（../shukei/reset.json）
 function applyAdjustments(list,adjustments){
   let out=list.slice();
