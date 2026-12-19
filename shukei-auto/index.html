@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219printone1";
+var PAGE_VERSION="20261219printtab1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -149,7 +149,7 @@ svg,svg *{fill:#000!important;stroke:#000!important}
 <p class="sub">発注は自動で集計されるよ。「更新」を押すと最新を読み直すよ。</p>
 <div class="row">
 <button class="primary" id="refreshBtn">🔄 更新</button>
-<button class="print" id="printBtn">🖨 この表を印刷</button>
+<button class="print" id="printBtn" style="display:none">🖨 この表を印刷</button>
 <button class="print-all" id="printAllBtn">🖨 一括印刷（1集計＋2店舗×品物＋3ピッキング全部）</button>
 <button id="junbanBtn" onclick="location.href='../junban/'">品目の順番を変える</button>
 <button id="kanriBtn" onclick="location.href='../kanri/'">商品管理</button>
@@ -399,7 +399,13 @@ var k=el.getAttribute("data-key");done[k]=!done[k];
 try{localStorage.setItem("seki-shukei-done",JSON.stringify(done))}catch(e){}render();})});
 }
 var currentTab="agg";
-function showTab(k){currentTab=k;
+// 上部印刷ボタンの出し分け（2026-12-19本人の指定）
+// 1受注集計=一括印刷だけ / 2店舗×品物=この表を印刷だけ /
+// 3ピッキング=上部ボタンなし（開いた店の中の印刷マークからその店だけ） / 4数量変更=なし
+function updatePrintButtons(k){
+document.getElementById("printAllBtn").style.display=(k==="agg")?"":"none";
+document.getElementById("printBtn").style.display=(k==="matrix")?"":"none";}
+function showTab(k){currentTab=k;updatePrintButtons(k);
 document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x.dataset.tab===k)});
 ["agg","matrix","pick","edit"].forEach(function(x){document.getElementById("panel-"+x).classList.toggle("hidden",x!==k)});
 var shownWrap=document.querySelector("#panel-"+k+" .matrix-wrap");
