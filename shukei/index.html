@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219boxprice4";
+var PAGE_VERSION="20261219boxprice5";
 (function(){
   var lastCheck=0,reloading=false;
   function checkVersion(force){
@@ -129,7 +129,7 @@ button.print-all{background:#7a1f1f;color:#fff;border-color:#7a1f1f}
 .agg-note{font-size:20px;font-weight:bold;line-height:1.5;margin:8px 6px}
 .agg-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding:0 6px}
 @media(max-width:820px){.agg-cols{grid-template-columns:1fr}}
-.agg-head,.agg-line{display:grid;grid-template-columns:minmax(72px,1fr) 108px 80px 82px 86px 30px;gap:3px;align-items:center}
+.agg-head,.agg-line{display:grid;grid-template-columns:minmax(64px,1fr) 100px 104px 80px 86px 30px;gap:3px;align-items:center}/* 箱・パック欄は「0.5パック」が見える幅 */
 /* 単位（個・箱など）は見出しや離れた列ではなく数字のすぐ横に書く（2026-12-19本人指定） */
 .agg-num{display:flex;align-items:center;gap:2px;min-width:0}
 .agg-num input{flex:1;min-width:0}
@@ -382,8 +382,22 @@ function priceOf(name){return (priceBook[selectedDate]||{})[name]||0}
    【タイプB】キャベツ・大根の箱行＋個行（2026-12-19本人命名「それタイプBだ」）。
    キャベツ（個）・大根（個）の個数入力欄は数量欄ではなく、上の箱行の箱欄の真下
    （赤丸の列）に置く（2026-12-19 18:19本人指定「箱じゃない、個」
-   「箱は箱でいいの。そこの列に、新しくできた個の入力欄を移動してほしいの」）。 */
+   「箱は箱でいいの。そこの列に、新しくできた個の入力欄を移動してほしいの」）。
+   りんご・バナナ・スペアミント・空芯菜（1）・空芯菜（2）は箱ではなくパック
+   （2026-12-19 18:27本人指定「箱じゃなくてパックにしてほしい」）。数字の横に○パック。
+   他の丸付き品目は今まで通り箱。金額＝パック数×単価。ウェブ版・プリント版とも。
+   箱・パック欄は0.5のような小数も入力できる（2026-12-19 18:28本人指定
+   「数字で0.5っていうのを入れなきゃいけないから、小数点をつけてほしい」）。
+   金額＝小数×単価、表示も0.5パックのように出る。
+   iPhoneの数字キーボードに小数点ボタンが出るよう、箱・パック欄／数量欄／
+   個数欄は inputmode="decimal"・step="any"（2026-12-19 18:29本人指定
+   「入力時に計算機みたいなボタンが出てくるじゃない。そこに小数点を入れてほしい」）。
+   単価は円の整数なので inputmode="numeric" のまま。
+   これは1タブだけの形で、2店舗×品物・3ピッキングには反映しない
+   （2026-12-19 18:30本人指定「これ1番だけの形だから、2番とか3番に反映しなくていいからね」）。 */
 var MARU_ITEMS=["キャベツ","大根","じゃが芋","人参","ピーマン","ナス","生姜","レモン","レタス","サニーレタス","空芯菜","スペアミント","りんご","バナナ"];
+var PACK_ITEMS=["りんご","バナナ","スペアミント","空芯菜"]; // 箱欄の単位がパックの品目
+function boxUnitOf(name){return PACK_ITEMS.indexOf(name)>=0?"パック":"箱"}
 var boxBook={};try{boxBook=JSON.parse(localStorage.getItem("seki-shukei-box-v1")||"{}")}catch(e){}
 function saveBoxBook(){try{localStorage.setItem("seki-shukei-box-v1",JSON.stringify(boxBook))}catch(e){}}
 var subQtyBook={};try{subQtyBook=JSON.parse(localStorage.getItem("seki-shukei-subqty-v1")||"{}")}catch(e){}
@@ -391,17 +405,17 @@ function saveSubQtyBook(){try{localStorage.setItem("seki-shukei-subqty-v1",JSON.
 function boxOf(key){return (boxBook[selectedDate]||{})[key]||0}
 function subQtyOf(key){return (subQtyBook[selectedDate]||{})[key]||0}
 function aggRows(o){
-var name=o[0],unit=o[1];
+var name=o[0],unit=o[1],boxUnit=boxUnitOf(name);
 if(name==="キャベツ"||name==="大根")return [
-{key:name+"|箱",name:name,label:name+"（箱）",unit:unit,qtyMode:"agg",box:true,amt:"box"},
+{key:name+"|箱",name:name,label:name+"（箱）",unit:unit,qtyMode:"agg",box:true,boxUnit:boxUnit,amt:"box"},
 {key:name+"|個",name:name,label:name+"（個）",unit:unit,qtyMode:"manual",box:false,amt:"qty"}];
 if(name==="生姜")return [
-{key:name+"|箱1",name:name,label:name+"（箱1）",unit:unit,qtyMode:"agg",box:true,amt:"box"},
-{key:name+"|箱2",name:name,label:name+"（箱2）",unit:unit,qtyMode:"none",box:true,amt:"box"}];
+{key:name+"|箱1",name:name,label:name+"（箱1）",unit:unit,qtyMode:"agg",box:true,boxUnit:boxUnit,amt:"box"},
+{key:name+"|箱2",name:name,label:name+"（箱2）",unit:unit,qtyMode:"none",box:true,boxUnit:boxUnit,amt:"box"}];
 if(name==="空芯菜")return [
-{key:name+"|1",name:name,label:name+"（1）",unit:unit,qtyMode:"agg",box:true,amt:"box"},
-{key:name+"|2",name:name,label:name+"（2）",unit:unit,qtyMode:"none",box:true,amt:"box"}];
-if(MARU_ITEMS.indexOf(name)>=0)return [{key:name,name:name,label:name,unit:unit,qtyMode:"agg",box:true,amt:"box"}];
+{key:name+"|1",name:name,label:name+"（1）",unit:unit,qtyMode:"agg",box:true,boxUnit:boxUnit,amt:"box"},
+{key:name+"|2",name:name,label:name+"（2）",unit:unit,qtyMode:"none",box:true,boxUnit:boxUnit,amt:"box"}];
+if(MARU_ITEMS.indexOf(name)>=0)return [{key:name,name:name,label:name,unit:unit,qtyMode:"agg",box:true,boxUnit:boxUnit,amt:"box"}];
 return [{key:name,name:name,label:name,unit:unit,qtyMode:"agg",box:false,amt:"qty"}]}
 function rowQty(r){return r.qtyMode==="agg"?aggQty(r.name):r.qtyMode==="manual"?subQtyOf(r.key):0}
 function rowPrice(r){var p=priceOf(r.key);if(!p&&r.key!==r.name)p=priceOf(r.name);return p}
@@ -549,15 +563,15 @@ document.getElementById("summary").textContent=orders.length?((selectedDate?date
 var empty='<p class="empty">まだ発注がないよ</p>';
 function goukeiLine(r){var q=rowQty(r),p=rowPrice(r),a=rowAmount(r),b=r.box?boxOf(r.key):0;
 var manual=r.qtyMode==="manual"; // 個行は個数を箱欄の真下（gbox位置）に出す
-return "<div class='gline' data-print-item='"+esc(r.key)+"'><span class='gnm'>"+esc(r.label)+"</span><span class='gqt'>"+(!manual&&q?fmt(q)+esc(r.unit):"")+"</span><span class='gbox'>"+(manual?(q?fmt(q)+esc(r.unit):""):(b?fmt(b)+"箱":""))+"</span><span class='gprice'>"+(p?fmtYen(p):"")+"</span><span class='gamt'>"+(a?fmtYen(a):"")+"</span></div>"}
+return "<div class='gline' data-print-item='"+esc(r.key)+"'><span class='gnm'>"+esc(r.label)+"</span><span class='gqt'>"+(!manual&&q?fmt(q)+esc(r.unit):"")+"</span><span class='gbox'>"+(manual?(q?fmt(q)+esc(r.unit):""):(b?fmt(b)+esc(r.boxUnit||"箱"):""))+"</span><span class='gprice'>"+(p?fmtYen(p):"")+"</span><span class='gamt'>"+(a?fmtYen(a):"")+"</span></div>"}
 function aggScreenLine(r){var q=rowQty(r),p=rowPrice(r),a=rowAmount(r),b=r.box?boxOf(r.key):0,adj=r.qtyMode==="agg"&&aggDelta(r.name)!==0;
 var manual=r.qtyMode==="manual"; // 個行（キャベツ・大根）は個数欄を箱欄の真下へ。箱欄自体はそのまま
 var qtyCell=manual?"<span></span>":"<span class='agg-num'>"+(r.qtyMode==="none"?"<span class='agg-spacer'></span>":
-"<input class='agg-qty' type='number' inputmode='decimal' min='0' step='"+stepOf(r.name)+"' value='"+(q?fmt(q):"")+"' placeholder='0' aria-label='"+esc(r.label)+" 数量'>")+
+"<input class='agg-qty' type='number' inputmode='decimal' min='0' step='any' value='"+(q?fmt(q):"")+"' placeholder='0' aria-label='"+esc(r.label)+" 数量'>")+
 (r.qtyMode==="none"?"":"<span class='un'>"+esc(r.unit)+"</span>")+"</span>";
-var boxCell=r.box?"<span class='agg-num'><input class='agg-box' type='number' inputmode='decimal' min='0' step='1' value='"+(b?fmt(b):"")+"' placeholder='0' aria-label='"+esc(r.label)+" 箱'><span class='un'>箱</span></span>":
-manual?"<span class='agg-num'><input class='agg-subqty' type='number' inputmode='decimal' min='0' step='1' value='"+(q?fmt(q):"")+"' placeholder='0' aria-label='"+esc(r.label)+" 数量'><span class='un'>"+esc(r.unit)+"</span></span>":"<span></span>";
-return "<div class='agg-line"+(aggQty(r.name)?"":" none")+(adj?" adjusted":"")+"' data-agg-item='"+esc(r.key)+"' data-agg-name='"+esc(r.name)+"' data-qty-mode='"+r.qtyMode+"' data-amt-mode='"+r.amt+"' data-unit='"+esc(r.unit)+"' data-label='"+esc(r.label)+"'>"+
+var boxCell=r.box?"<span class='agg-num'><input class='agg-box' type='number' inputmode='decimal' min='0' step='any' value='"+(b?fmt(b):"")+"' placeholder='0' aria-label='"+esc(r.label)+" "+esc(r.boxUnit||"箱")+"'><span class='un'>"+esc(r.boxUnit||"箱")+"</span></span>":
+manual?"<span class='agg-num'><input class='agg-subqty' type='number' inputmode='decimal' min='0' step='any' value='"+(q?fmt(q):"")+"' placeholder='0' aria-label='"+esc(r.label)+" 数量'><span class='un'>"+esc(r.unit)+"</span></span>":"<span></span>";
+return "<div class='agg-line"+(aggQty(r.name)?"":" none")+(adj?" adjusted":"")+"' data-agg-item='"+esc(r.key)+"' data-agg-name='"+esc(r.name)+"' data-qty-mode='"+r.qtyMode+"' data-amt-mode='"+r.amt+"' data-unit='"+esc(r.unit)+"' data-box-unit='"+esc(r.boxUnit||"箱")+"' data-label='"+esc(r.label)+"'>"+
 "<span class='nm'>"+esc(r.label)+(adj?" ★":"")+"</span>"+qtyCell+boxCell+
 "<input class='agg-price' type='number' inputmode='numeric' min='0' step='1' value='"+(p?p:"")+"' placeholder='単価' aria-label='"+esc(r.label)+" 単価'>"+
 "<span class='amt'>"+(a?fmtYen(a):"")+"</span>"+
@@ -573,7 +587,7 @@ document.getElementById("panel-agg").innerHTML=orders.length?
 expandRows(heavyItems).map(goukeiLine).join("")+"</div><div class='gcol'>"+expandRows(lightItems).map(goukeiLine).join("")+
 "<div class='shiwake'>仕分け作業　1,000</div></div></div>"+
 "<div class='gtotal' id='aggTotalPrint'>"+(grand!=null?"合計　"+fmtYen(grand):"")+"</div></div>"+
-'<div class="agg-screen"><p class="agg-note">丸付き品目は箱×単価、それ以外は数量×単価で金額が出るよ。数量の変更は1の合計だけ（★印）で、2・3の店舗別は変わらないよ。</p>'+
+'<div class="agg-screen"><p class="agg-note">丸付き品目は箱・パック×単価、それ以外は数量×単価で金額が出るよ。数量の変更は1の合計だけ（★印）で、2・3の店舗別は変わらないよ。</p>'+
 "<div class='agg-cols'><div><h3>重い</h3>"+aggHead+expandRows(heavyItems).map(aggScreenLine).join("")+"</div>"+
 "<div><h3>軽い</h3>"+aggHead+expandRows(lightItems).map(aggScreenLine).join("")+"</div></div>"+
 "<div class='agg-total' id='aggTotalScreen'>"+(grand!=null?"合計　"+fmtYen(grand)+" <small>（仕分け作業1,000円込み）</small>":"")+"</div></div>":empty;
@@ -612,7 +626,7 @@ if(window.scrollX!==pageScrollX||window.scrollY!==pageScrollY)window.scrollTo(pa
 document.querySelectorAll(".agg-line").forEach(function(row){
 var key=row.getAttribute("data-agg-item"),name=row.getAttribute("data-agg-name"),
 qtyMode=row.getAttribute("data-qty-mode"),amtMode=row.getAttribute("data-amt-mode"),
-unit=row.getAttribute("data-unit"),label=row.getAttribute("data-label");
+unit=row.getAttribute("data-unit"),boxUnit=row.getAttribute("data-box-unit")||"箱",label=row.getAttribute("data-label");
 var r={key:key,name:name,label:label,unit:unit,qtyMode:qtyMode,amt:amtMode,box:!!row.querySelector(".agg-box")};
 function refreshAggRow(){
 var q=rowQty(r),p=rowPrice(r),a=rowAmount(r),b=r.box?boxOf(key):0,adj=qtyMode==="agg"&&aggDelta(name)!==0;
@@ -622,7 +636,7 @@ row.querySelector(".amt").textContent=a?fmtYen(a):"";
 document.querySelectorAll(".gline").forEach(function(g){
 if(g.getAttribute("data-print-item")!==key)return;
 g.querySelector(".gqt").textContent=(qtyMode!=="manual"&&q)?fmt(q)+unit:"";
-g.querySelector(".gbox").textContent=qtyMode==="manual"?(q?fmt(q)+unit:""):(b?fmt(b)+"箱":"");
+g.querySelector(".gbox").textContent=qtyMode==="manual"?(q?fmt(q)+unit:""):(b?fmt(b)+boxUnit:"");
 g.querySelector(".gprice").textContent=p?fmtYen(p):"";
 g.querySelector(".gamt").textContent=a?fmtYen(a):"";});
 var gt=aggGrandTotal();
