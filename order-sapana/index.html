@@ -25,6 +25,7 @@ select,textarea{width:100%;font-size:26px;padding:14px;border:3px solid var(--in
 .item{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
 .item.has{border-color:var(--leaf);background:#eef7ee}
 .item .nm{flex:1;font-size:27px;font-weight:bold;line-height:1.25}
+.item img.photo{width:72px;height:72px;object-fit:cover;border-radius:12px;flex:none}
 .item .nm small{display:block;font-size:19px;font-weight:normal;color:#5b4a22}
 .item .unit{font-size:20px;font-weight:bold;color:#5b4a22;min-width:52px;text-align:right}
 .stepper{display:flex;align-items:center;gap:6px}
@@ -64,6 +65,7 @@ select,textarea{width:100%;font-size:26px;padding:14px;border:3px solid var(--in
   <h2 id="memoHead">メモ</h2>
   <textarea id="note" rows="3"></textarea>
   <p class="note-setup" id="setupNote"></p>
+  <p class="note-setup">商品写真：ぱくたそ、food.foto、Wikimedia Commons、北海道農業・農村リアル素材（詳細はDIPWAY発注ページのクレジット参照）</p>
 </div>
 <div id="done">
   <div class="stamp" id="doneStamp">発注しました</div>
@@ -88,6 +90,8 @@ var store=SAPANA.stores.filter(function(s){return s.code===shopCode})[0];
 var lang=params.get("lang")||localStorage.getItem("sapana-lang")||"ja";
 if(!STR[lang])lang="ja";
 var qty={};
+/* 既存の日本の野菜写真（DIPWAY用素材）。ない品目は写真なしで表示する */
+var PHOTOS={"キャベツ": "cabbage", "じゃが芋": "potato", "チンゲン菜": "bok-choy", "ピーマン": "green-pepper", "ナス": "eggplant", "大根": "daikon", "人参": "carrot", "トマト": "tomato-case", "キュウリ": "cucumber-case", "レタス": "lettuce", "サニーレタス": "sunny-lettuce", "セロリー": "celery", "にら": "nira", "生姜": "ginger", "2kgもやし": "moyashi", "アボカド": "avocado", "パパイヤ": "papaya", "スペアミント": "spearmint", "ライム": "lime", "レモン": "lemon", "リンゴ": "apple", "空芯菜": "kushinsai", "香菜": "coriander", "ほうれん草": "spinach", "水菜": "mizuna", "大蒜": "garlic", "万能ねぎ": "konegi", "プチトマト": "cherry-tomato", "アスパラ": "asparagus", "ブロッコリー": "broccoli", "赤ピーマン": "red-pepper-kg", "タケノコ": "bamboo-shoot", "しめじ": "shimeji", "厚揚げ": "atsuage", "カボチャ": "kabocha", "赤玉ねぎ": "red-onion", "いんげん": "green-beans", "長芋": "nagaimo"};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmt(q){return (Math.round(q*100)/100).toString()}
 function pad(n){return (n<10?"0":"")+n}
@@ -140,7 +144,9 @@ function renderItems(){
   sel.value=opts.indexOf(cur)>=0?cur:defaultDate(opts);
   document.getElementById("itemList").innerHTML=formItems().map(function(it,i){
     var q=qty[i]||0;
-    return '<div class="item'+(q>0?" has":"")+'" data-i="'+i+'"><div class="nm">'+esc(itemName(it))+(lang!=="ja"?'<small>'+esc(it[0])+'</small>':"")+'</div>'
+    return '<div class="item'+(q>0?" has":"")+'" data-i="'+i+'">'
+      +(PHOTOS[it[0]]?'<img class="photo" loading="lazy" alt="" src="../order/img-jp/'+PHOTOS[it[0]]+'.jpg">':"")
+      +'<div class="nm">'+esc(itemName(it))+(lang!=="ja"?'<small>'+esc(it[0])+'</small>':"")+'</div>'
       +'<div class="unit">'+esc(UNIT_L[lang](it[1]))+'</div>'
       +'<div class="stepper"><button type="button" class="minus" aria-label="minus">−</button>'
       +'<input inputmode="decimal" value="'+(q?fmt(q):"")+'" placeholder="0">'
