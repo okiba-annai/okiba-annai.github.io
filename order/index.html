@@ -18,6 +18,8 @@
    - 追加発注の入力画面では新規オーダーボタンを表示しない（ややこしくなるため）
    - 通常の入力画面上部に「＋ 新規オーダーを始める」、発注履歴ボタンは最下部
    - 発注履歴は日付を選んでから表示（履歴ボタン→納品日の一覧→その日の詳細）
+   - ホーム画面アプリ（standalone）では共有ボタンが出ないため、店舗画面に
+     「Safariでこの店を開く」案内＋ボタン＋URLコピーを出し、一覧でもその旨を案内する
    - 「注文内容をコピーする」ボタンは置かない
    - 店名表示に会社名は付けない（コード＋正式店舗名）。発注URL一覧は言語タブと
      見出しの間に会社名を英語で入れて固定し、社長に渡す形
@@ -31,7 +33,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261220dipwayorder7" />
+<meta name="page-version" content="20261220dipwayorder8" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <!-- manifestは置かない: iOSホーム画面登録時にstart_url="."が店舗クエリを落とすため (2026-12-19実機) -->
@@ -642,6 +644,45 @@ font-size: 17px;
 margin: 0 0 18px;
 }
 .done-saved.show { display: block;}
+
+/* ホーム画面アプリ（standalone）では共有ボタンが出ないため、Safariで開く案内を出す
+   （2026-12-20本人報告「サパナは共有ボタン出ないんだよな」） */
+.standalone-guide {
+display: none;
+background: #fff8e6;
+border: 3px solid #d97706;
+border-radius: 16px;
+box-shadow: var(--shadow);
+padding: 16px 14px 14px;
+margin: 0 0 18px;
+}
+.standalone-guide.show { display: block; }
+.standalone-guide-title { font-size: 21px; font-weight: 800; line-height: 1.4; margin: 0 0 8px; color: #1d2619; }
+.standalone-guide-body { font-size: 18px; font-weight: 700; line-height: 1.55; margin: 0 0 14px; color: #4c3a10; }
+.standalone-guide-actions { display: flex; flex-direction: column; gap: 10px; }
+.standalone-open {
+display: flex; align-items: center; justify-content: center;
+min-height: 60px; border-radius: 14px; background: var(--green); color: #fff;
+font-size: 20px; font-weight: 800; text-decoration: none; padding: 12px;
+}
+.standalone-open:active { background: var(--green-dark); }
+.standalone-copy {
+width: 100%; min-height: 56px; border: 2px solid var(--green); border-radius: 14px;
+background: var(--surface); color: var(--green-dark); font-size: 19px; font-weight: 800;
+font-family: inherit; cursor: pointer; padding: 12px;
+}
+.standalone-copy:active { background: var(--green-soft); }
+.standalone-url {
+font-size: 15px; font-weight: 700; color: #4c5a47; margin: 12px 0 0;
+word-break: break-all; -webkit-user-select: text; user-select: text;
+}
+.standalone-list-note {
+display: none;
+background: #fff8e6; border: 3px solid #d97706; border-radius: 12px;
+font-size: 18px; font-weight: 800; line-height: 1.55; color: #4c3a10;
+padding: 12px; margin: 0 0 14px; text-align: left;
+}
+.standalone-list-note.show { display: block; }
 @media (prefers-reduced-motion: reduce) {
 .history-chevron { transition: none;}
 }
@@ -659,6 +700,16 @@ margin: 0 0 18px;
 <h1 id="t-title">関商事 ご注文フォーム</h1>
 <p class="lead" id="t-lead">注文する品目の数量を入力して、「この注文内容で発注する」を押してください。</p>
 <p class="company-branch" id="companyBranchDisplay" aria-live="polite"></p>
+
+<div class="standalone-guide" id="standaloneGuide" role="note">
+<p class="standalone-guide-title" id="standaloneGuideTitle"></p>
+<p class="standalone-guide-body" id="standaloneGuideBody"></p>
+<div class="standalone-guide-actions">
+<a class="standalone-open" id="standaloneOpenBtn" target="_blank" rel="noopener"></a>
+<button type="button" class="standalone-copy" id="standaloneCopyBtn"></button>
+</div>
+<p class="standalone-url" id="standaloneUrl"></p>
+</div>
 
 <div id="formView">
 
@@ -934,7 +985,12 @@ historyItemCount: function (n) { return n + "品目";},
 orderedStamp: "✓ 発注済み",
 orderedLead: "⚠ 追加発注は、追加する商品だけ入力してください。発注済みの商品をもう一度入れると二重になります。",
 orderedMeta: function (times, n, when) { return times + "回発注・合計" + n + "品目（最後の発注 " + when + "）";},
-combinedTitle: function (times) { return "この納品日の合計（" + times + "回分）";}
+combinedTitle: function (times) { return "この納品日の合計（" + times + "回分）";},
+standaloneTitle: "この店をホーム画面に追加するには",
+standaloneBody: "今はホーム画面アプリで開いているため、共有ボタンが出ません。下のボタンでSafariで開いて、共有ボタン→「ホーム画面に追加」を押してください。",
+standaloneOpen: "Safariでこの店を開く",
+standaloneCopy: "この店のURLをコピーする",
+standaloneCopied: "コピーしました"
 },
 en: {
 title: "Seki Shoji — Order Form",
@@ -976,7 +1032,12 @@ historyItemCount: function (n) { return n + (n === 1 ? " item" : " items");},
 orderedStamp: "✓ Ordered",
 orderedLead: "⚠ For an additional order, enter ONLY the items you are adding. Entering already-ordered items again will double them.",
 orderedMeta: function (times, n, when) { return times + (times === 1 ? " order" : " orders") + " · " + n + (n === 1 ? " item" : " items") + " total (last ordered " + when + ")";},
-combinedTitle: function (times) { return "Total for this delivery date (" + times + (times === 1 ? " order" : " orders") + ")";}
+combinedTitle: function (times) { return "Total for this delivery date (" + times + (times === 1 ? " order" : " orders") + ")";},
+standaloneTitle: "To add this store to your Home Screen",
+standaloneBody: "You are viewing this in the Home Screen app, so there is no Share button. Open this page in Safari with the button below, then tap Share and \u201cAdd to Home Screen\u201d.",
+standaloneOpen: "Open this store in Safari",
+standaloneCopy: "Copy this store\u2019s URL",
+standaloneCopied: "Copied"
 },
 ne: {
 title: "सेकी स्योजी अर्डर फारम",
@@ -1018,7 +1079,12 @@ historyItemCount: function (n) { return n + " सामान";},
 orderedStamp: "✓ अर्डर भइसकेको छ",
 orderedLead: "⚠ थप अर्डरमा थप्ने सामान मात्र हाल्नुहोस्। अर्डर भइसकेको सामान फेरि हाल्दा दोहोरो हुन्छ।",
 orderedMeta: function (times, n, when) { return times + " पटक अर्डर · जम्मा " + n + " सामान (अन्तिम अर्डर " + when + ")";},
-combinedTitle: function (times) { return "यो डेलिभरी मितिको जम्मा (" + times + " पटक)";}
+combinedTitle: function (times) { return "यो डेलिभरी मितिको जम्मा (" + times + " पटक)";},
+standaloneTitle: "यो पसल होम स्क्रिनमा थप्न",
+standaloneBody: "अहिले होम स्क्रिन एपमा खुलेको हुनाले सेयर बटन देखिँदैन। तलको बटनबाट Safari मा खोल्नुहोस्, त्यसपछि सेयर बटन \u2192 \u201cहोम स्क्रिनमा थप्नुहोस्\u201d थिच्नुहोस्।",
+standaloneOpen: "यो पसल Safari मा खोल्नुहोस्",
+standaloneCopy: "यो पसलको URL कपी गर्नुहोस्",
+standaloneCopied: "कपी भयो"
 }
 };
 
@@ -2099,6 +2165,61 @@ window.scrollTo(0, 0);
 });
 
 
+
+// ホーム画面アプリ（standalone）ではiOSの共有ボタンが出ないため、店舗画面に
+// 「Safariで開く」案内＋ボタン＋URLコピーを出す（2026-12-20本人報告）。
+// 一覧をホームに置いて店舗へ移動しても、その店舗をホーム画面に追加できるようにするため。
+function isStandaloneApp() {
+return window.navigator.standalone === true ||
+(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+}
+function standaloneShopUrl(code) {
+var parts = location.pathname.split("/");
+var idx = parts.indexOf("order");
+var prefix = idx >= 0 ? parts.slice(0, idx + 1).join("/") : "";
+return location.origin + prefix + "/" + code.toLowerCase() + "/?lang=" + currentLang;
+}
+function updateStandaloneGuide() {
+var guide = document.getElementById("standaloneGuide");
+if (!guide) return;
+var code = currentBranchCode();
+var valid = ["YOK","NAK","OMO","ROP","HIV","AZA","TAM","ARI","MIT","OKA","MOT","SAW","4CH","HON","KAG","KOI","IID","OTE","M","CLO","AKB","OOM"].indexOf(code) >= 0;
+if (!isStandaloneApp() || !valid) { guide.classList.remove("show"); return; }
+var S = STRINGS[currentLang];
+var url = standaloneShopUrl(code);
+document.getElementById("standaloneGuideTitle").textContent = S.standaloneTitle;
+document.getElementById("standaloneGuideBody").textContent = S.standaloneBody;
+var openBtn = document.getElementById("standaloneOpenBtn");
+openBtn.textContent = S.standaloneOpen;
+openBtn.href = url;
+var copyBtn = document.getElementById("standaloneCopyBtn");
+copyBtn.textContent = S.standaloneCopy;
+copyBtn.setAttribute("data-url", url);
+document.getElementById("standaloneUrl").textContent = url;
+if (!copyBtn.getAttribute("data-bound")) {
+copyBtn.setAttribute("data-bound", "1");
+copyBtn.addEventListener("click", function () {
+var u = copyBtn.getAttribute("data-url") || "";
+var done = function () {
+copyBtn.textContent = STRINGS[currentLang].standaloneCopied;
+setTimeout(function () { copyBtn.textContent = STRINGS[currentLang].standaloneCopy; }, 2000);
+};
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(u).then(done).catch(function () { fallbackCopy(u, done); });
+} else { fallbackCopy(u, done); }
+});
+}
+guide.classList.add("show");
+}
+function fallbackCopy(text, done) {
+try {
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.focus(); ta.select();
+document.execCommand("copy"); document.body.removeChild(ta); done();
+} catch (e) {}
+}
+
 // 言語切替
 function applyLang(lang) {
 currentLang = lang;
@@ -2160,6 +2281,7 @@ if (errorBox.classList.contains("show")) {
 showErrors(validate(collect()));
 }
 updateCompanyBranchDisplay();
+updateStandaloneGuide();
 saveProfile();
 updatePreview();
 }
