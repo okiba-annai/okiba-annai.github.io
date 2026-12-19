@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261219addonly1" />
+<meta name="page-version" content="20261219todaydate2" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <link rel="manifest" href="manifest.json?v=20261218c" />
@@ -1394,7 +1394,9 @@ refreshRow(row);
 if (draft.note) document.getElementById("note").value = draft.note;
 }
 
-// 納品希望日は配送曜日だけ選べる（大宮OOMだけ水曜、他は火曜・木曜・土曜）
+// 納品希望日の初期値：配送日は18時まで今日（当日の急な追加を受け付けるため）、
+// 18時を過ぎたら次の配送日。配送日でない日は次の配送日。
+// 候補は今日＋今後の配送曜日（大宮OOMだけ水曜、他は火曜・木曜・土曜）で、日付は手動で変更できる。
 var DELIVERY_WEEKDAYS = [2, 4, 6];
 var DELIVERY_WEEKDAYS_OOM = [3];
 function currentBranchCode() {
@@ -1425,6 +1427,8 @@ var weekdays = deliveryWeekdays();
 var dates = [];
 var d = new Date();
 d.setHours(0, 0, 0, 0);
+// 今日を先頭に入れる（18時過ぎ・非配送日でも手動では今日を選べる。送信時の警告は従来通り）
+dates.push(toISODate(d));
 d.setDate(d.getDate() + 1);
 while (dates.length < count) {
 if (weekdays.indexOf(d.getDay()) !== -1) dates.push(toISODate(d));
@@ -1445,7 +1449,13 @@ option.value = iso;
 option.textContent = formatDate(iso, currentLang);
 select.appendChild(option);
 });
-select.value = dates.indexOf(selected) !== -1 ? selected : dates[0];
+if (dates.indexOf(selected) !== -1) {
+select.value = selected;
+} else {
+// 初期値：配送日かつ18時前なら今日、それ以外は次の配送日（dates[1]）
+var now = new Date();
+select.value = (isDeliveryDate(dates[0]) && now.getHours() < 18) ? dates[0] : dates[1];
+}
 }
 
 function parseISO(iso) {
