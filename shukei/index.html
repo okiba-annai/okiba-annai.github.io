@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220cabbage2";
+var PAGE_VERSION="20261220history1";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -131,6 +131,15 @@ button.small{font-size:20px;padding:10px 16px;flex:none}
 .pick.done{color:#888;text-decoration:line-through;background:#f2f2f2}.pick .box{flex:none}
 .date{font-size:22px;font-weight:bold;margin:0 0 10px}
 .date-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.date-tab{font-size:16px;padding:10px 14px;min-height:44px;background:#e8eef2;color:#334155;border-color:#94a3b8}.date-tab.on{background:#334155;color:#fff;border-color:#334155}
+/* 通常／履歴の切り替え（2026-12-20本人指定「集計に履歴タブを作って」）。
+   通常＝今日以降の納品日、履歴＝過去の納品日（新しい順）。履歴は茶色で区別する。 */
+.mode-tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 0}
+.mode-tab{font-size:16px;padding:10px 18px;min-height:44px;border-radius:12px;background:#e8eef2;color:#334155;border-color:#94a3b8}
+.mode-tab.on{background:#334155;color:#fff;border-color:#334155;box-shadow:inset 0 -4px 0 #0f172a}
+.mode-tab.history{background:#fef3c7;color:#92400e;border-color:#b45309;border-style:dashed}
+.mode-tab.history.on{background:#92400e;color:#fff;border-color:#78350f;box-shadow:inset 0 -4px 0 #451a03}
+.mode-note{font-size:18px;font-weight:bold;color:#92400e}
+.date-none{font-size:20px;font-weight:bold;color:#555}
 .print-title{display:none}.print-only{display:none}.print-sheet{display:none}
 button.print-all{background:#7a1f1f;color:#fff;border-color:#7a1f1f}
 .store-top{display:flex;align-items:flex-start;gap:8px}
@@ -191,7 +200,7 @@ button.print-all{background:#7a1f1f;color:#fff;border-color:#7a1f1f}
 .memolist .mname{width:62mm;font-size:11pt}
 .memolist .mnote{flex:1;white-space:pre-wrap}
 .memolist .none{font-size:14pt;padding:6mm 0}
-body{padding:0}h1,.date,.date-tabs,.sub,.row,.tabs,.no-print{display:none!important}
+body{padding:0}h1,.date,.date-tabs,.mode-tabs,.sub,.row,.tabs,.no-print{display:none!important}
 .print-only{display:inline}
 #panel-pick .print-title{display:none}
 .panel{border:none;padding:0}.hidden{display:none!important}
@@ -280,6 +289,7 @@ body.company-sapana .dipway-ui,body.company-all .dipway-ui{display:none!importan
 <button type="button" class="primary" id="allRefreshBtn">🔄 更新</button>
 <button type="button" class="print" id="allPrintBtn">🖨 全社合計を印刷</button>
 </div>
+<div class="mode-tabs all-controls" id="allModeTabs"><button type="button" class="mode-tab on" data-mode="normal">通常</button><button type="button" class="mode-tab history" data-mode="history">履歴</button><span class="mode-note" id="allModeNote"></span></div>
 <div class="date-tabs all-controls" id="allDateTabs"></div>
 <p class="all-summary" id="allSummary"></p>
 <div id="allBody"></div>
@@ -289,6 +299,7 @@ body.company-sapana .dipway-ui,body.company-all .dipway-ui{display:none!importan
 <button class="print" id="printBtn">🖨 この表を印刷</button>
 <button class="print-all" id="printAllBtn">🖨 一括印刷（1集計＋2店舗×品物＋3ピッキング全部）</button>
 </div>
+<div class="mode-tabs dipway-ui" id="modeTabs"><button type="button" class="mode-tab on" data-mode="normal">通常</button><button type="button" class="mode-tab history" data-mode="history">履歴</button><span class="mode-note" id="modeNote"></span></div>
 <div class="date-tabs dipway-ui" id="dateTabs"></div>
 <p class="date dipway-ui" id="summary"></p>
 <div class="tabs dipway-ui">
@@ -348,17 +359,28 @@ function shopLabel(shop){var toks=String(shop).toUpperCase().split(/[^A-Z0-9]+/)
 // 発注はサーバーの orders.json だけを表示する。端末に残った古い発注は足さない。
 var orders=[];try{localStorage.removeItem("seki-shukei-orders")}catch(e){}
 var allOrders=[],selectedDate="";
+/* 履歴タブ（2026-12-20本人指定）: 通常は今日以降の納品日だけ、履歴は過去の納品日だけを出す。
+   過去分を通常の集計・全社合計に混ぜない。履歴の日付は新しい順。 */
+var historyMode=false,normalDate="",historyDate="";
 function normDate(d){var m=String(d||"").match(/(\d{4})[-年](\d{1,2})[-月](\d{1,2})/);return m?m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2):""}
 function dateLabel(d){if(!d)return"";var dt=new Date(d+"T00:00:00");return (dt.getMonth()+1)+"月"+dt.getDate()+"日（"+"日月火水木金土"[dt.getDay()]+"）納品"}
+function todayIso(){var n=new Date(Date.now()+9*3600*1000);return n.getUTCFullYear()+"-"+("0"+(n.getUTCMonth()+1)).slice(-2)+"-"+("0"+n.getUTCDate()).slice(-2)}
 function applyDateFilter(){
 var dates=[];allOrders.forEach(function(o){var d=normDate(o.date);o.date=d;if(d&&dates.indexOf(d)<0)dates.push(d)});dates.sort();
-if(dates.indexOf(selectedDate)<0){var t=new Date();var today=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);
-selectedDate=dates.filter(function(d){return d>=today})[0]||dates[dates.length-1]||""}
-orders=selectedDate?allOrders.filter(function(o){return o.date===selectedDate}):allOrders.slice();
+var today=todayIso();
+var visible=historyMode?dates.filter(function(d){return d<today}).reverse():dates.filter(function(d){return d>=today});
+var saved=historyMode?historyDate:normalDate;
+selectedDate=visible.indexOf(saved)>=0?saved:(visible[0]||"");
+if(historyMode)historyDate=selectedDate;else normalDate=selectedDate;
+orders=selectedDate?allOrders.filter(function(o){return o.date===selectedDate}):[];
 var box=document.getElementById("dateTabs");
-if(box)box.innerHTML=dates.map(function(d){return "<button type='button' class='date-tab"+(d===selectedDate?" on":"")+"' data-date='"+d+"'>"+dateLabel(d)+"</button>"}).join("");
-if(box)box.querySelectorAll(".date-tab").forEach(function(el){el.addEventListener("click",function(){selectedDate=el.getAttribute("data-date");editTarget=null;applyDateFilter();render()})});
+if(box)box.innerHTML=visible.length?visible.map(function(d){return "<button type='button' class='date-tab"+(d===selectedDate?" on":"")+"' data-date='"+d+"'>"+dateLabel(d)+"</button>"}).join("")
+:"<span class='date-none'>"+(historyMode?"過去の納品分はまだないよ":"今日以降の納品分はまだないよ")+"</span>";
+if(box)box.querySelectorAll(".date-tab").forEach(function(el){el.addEventListener("click",function(){selectedDate=el.getAttribute("data-date");if(historyMode)historyDate=selectedDate;else normalDate=selectedDate;editTarget=null;applyDateFilter();render()})});
+document.querySelectorAll("#modeTabs .mode-tab").forEach(function(el){el.classList.toggle("on",(el.getAttribute("data-mode")==="history")===historyMode)});
+var note=document.getElementById("modeNote");if(note)note.textContent=historyMode?"過去の納品日を見てるよ":"";
 }
+document.querySelectorAll("#modeTabs .mode-tab").forEach(function(el){el.addEventListener("click",function(){historyMode=el.getAttribute("data-mode")==="history";editTarget=null;applyDateFilter();render()})});
 // 見本の仮発注は端末に残っていても表示しない（本物の発注はそのまま）
 function isSampleOrder(o){
 var code=codeOf(o.shop||"");
@@ -574,7 +596,7 @@ var oldEditWrap=document.querySelector("#panel-edit .matrix-wrap");
 if(oldMatrixWrap&&oldMatrixWrap.offsetParent!==null)savedMatrixScrollLeft=oldMatrixWrap.scrollLeft;
 if(oldEditWrap&&oldEditWrap.offsetParent!==null)savedEditScrollLeft=oldEditWrap.scrollLeft;
 var names=itemNames(),sh=shops();
-document.getElementById("summary").textContent=orders.length?((selectedDate?dateLabel(selectedDate)+"　":"")+"発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):"";
+document.getElementById("summary").textContent=orders.length?((historyMode?"履歴　":"")+(selectedDate?dateLabel(selectedDate)+"　":"")+"発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):"";
 var empty='<p class="empty">まだ発注がないよ</p>';
 function goukeiLine(r){var q=rowQty(r),p=rowPrice(r),a=rowAmount(r),b=r.box?boxOf(r.key):0;
 var manual=r.qtyMode==="manual"; // 個行は個数を箱欄の真下（gbox位置）に出す
@@ -844,8 +866,8 @@ var ts=cellTime(c[idxTime]);
 if(ts&&ts<=ORDER_CUTOFF)return; // 仮発注・消した注文は出さない
 parse(text).forEach(function(o){
 if(c[idxShop]&&c[idxShop].v&&(!o.shop||o.shop==="店名なし"))o.shop=String(c[idxShop].v);
-var dn=deliveryNum(o.date);
-if(dn&&dn<today)return; // 納品日が過ぎた発注は自動で消える
+/* 納品日が過ぎた発注も読み込む（履歴タブで見るため。2026-12-20本人指定）。
+   通常表示では applyDateFilter が今日以降だけに絞るので、現在の集計には混ざらない。 */
 var nm=text.match(/■(?:メモ|備考)\s*\n([\s\S]+)$/);if(nm)o.note=nm[1].trim();
 o._ts=ts;out.push(o);});
 });
@@ -941,9 +963,10 @@ applyJunbanOrder();render();
 // sapana-data.js の sheetId を読む）を同名品目で合算する仕入れ総量。
 var currentCompany="dipway";
 var sapanaOrdersCache=null,allCompanyDate="";
+var allHistoryMode=false,allNormalDate="",allHistoryDate="";
 var ITEM_ALIAS={"玉ねぎ":"玉ねぎ（5kg）","たまねぎ":"玉ねぎ（5kg）","玉葱":"玉ねぎ（5kg）","タマネギ":"玉ねぎ（5kg）","リンゴ":"りんご","大蒜":"ニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","アスパラ":"アスパラガス","いんげん":"インゲン","竹の葉":"笹の葉","2kgもやし":"1kgもやし","もやし":"1kgもやし","もやし1キロ":"1kgもやし","木綿pc":"木綿豆腐"};
 function canonItem(n){return ITEM_ALIAS[n]||n}
-function sapanaCodeOf(shop){var m=String(shop||"").match(/([A-Za-z0-9]+)\s/);return m?m[1].toUpperCase():""}
+function sapanaCodeOf(shop){var toks=String(shop||"").toUpperCase().split(/[^A-Z0-9]+/);if(window.SAPANA)for(var i=0;i<toks.length;i++){if(SAPANA.stores.some(function(s){return s.code===toks[i]}))return toks[i]}var m=String(shop||"").match(/([A-Za-z0-9]+)\s/);return m?m[1].toUpperCase():""}
 function parseSapanaText(text){
 function grab(labels){for(var i=0;i<labels.length;i++){var m=text.match(new RegExp(labels[i]+"[：:]\\s*(.+)"));if(m)return m[1].trim()}return""}
 var shop=grab(["支店名","店名"]);
@@ -973,12 +996,28 @@ var s=document.createElement("script");
 s.src="https://docs.google.com/spreadsheets/d/"+id+"/gviz/tq?tqx=out:json;responseHandler:__allSapanaSheet&headers=1&_="+Date.now();
 s.onerror=function(){if(!done){done=true;clearTimeout(timer);resolve([])}};
 document.head.appendChild(s);});}
+function mergeSapanaOrders(sheetList,jsonList){
+function keyOf(o){return sapanaCodeOf(o.shop)+"|"+normDate(o.date)}
+function group(list){var g={},order=[];
+(list||[]).forEach(function(o){var k=keyOf(o);if(!g[k]){g[k]=[];order.push(k)}g[k].push(o)});
+return {g:g,order:order}}
+var sg=group(sheetList),jg=group(jsonList),out=[],seen={};
+sg.order.concat(jg.order).forEach(function(k){
+if(seen[k])return;seen[k]=1;
+var s=sg.g[k]||[],j=jg.g[k]||[];
+if(!s.length)out=out.concat(j);
+else if(!j.length)out=out.concat(s);
+else if(s.length===j.length)out=out.concat(j);
+else if(s.length>j.length)out=out.concat(s).concat(j.filter(function(o){return String(o.note||"").indexOf("FAX")>=0}));
+else out=out.concat(j);});
+return out;}
 function loadSapanaOrders(){
 var jobs=[fetch("../shukei-sapana/orders.json?v="+Date.now(),{cache:"no-store"})
 .then(function(r){return r.json()}).then(function(d){return d.orders||[]}).catch(function(){return[]})];
 if(window.SAPANA&&SAPANA.sheetId)jobs.push(fetch("../shukei-sapana/reset.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(cfg){var t=Date.parse(cfg&&cfg.cutoff);if(!isNaN(t))SAPANA_CUTOFF=t}).catch(function(){}).then(function(){return loadSapanaSheet(SAPANA.sheetId)}));
 return Promise.all(jobs).then(function(parts){
-var list=[].concat.apply([],parts);
+/* parts[0]=orders.json、parts[1]=シート。DIPWAYと同じ統合ルールで二重を防ぐ */
+var list=mergeSapanaOrders(parts[1]||[],parts[0]||[]);
 try{list=list.concat(JSON.parse(localStorage.getItem("sapana-test-orders")||"[]"))}catch(e){}
 sapanaOrdersCache=list;return list;});}
 function dipwayTotalsFor(date){
@@ -1025,14 +1064,19 @@ var dates=[];
 allOrders.forEach(function(o){var d=normDate(o.date);if(d&&dates.indexOf(d)<0)dates.push(d)});
 (sapanaOrdersCache||[]).forEach(function(o){var d=normDate(o.date);if(d&&dates.indexOf(d)<0)dates.push(d)});
 dates.sort();
-if(dates.indexOf(allCompanyDate)<0){
-var t=new Date(),today=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);
-allCompanyDate=dates.filter(function(d){return d>=today})[0]||dates[dates.length-1]||selectedDate||today;}
+var today=todayIso();
+var visible=allHistoryMode?dates.filter(function(d){return d<today}).reverse():dates.filter(function(d){return d>=today});
+var savedAll=allHistoryMode?allHistoryDate:allNormalDate;
+allCompanyDate=visible.indexOf(savedAll)>=0?savedAll:(visible[0]||"");
+if(allHistoryMode)allHistoryDate=allCompanyDate;else allNormalDate=allCompanyDate;
 var box=document.getElementById("allDateTabs");
-box.innerHTML=dates.map(function(d){
-return "<button type='button' class='date-tab"+(d===allCompanyDate?" on":"")+"' data-date='"+d+"'>"+dateLabel(d)+"</button>"}).join("");
+box.innerHTML=visible.length?visible.map(function(d){
+return "<button type='button' class='date-tab"+(d===allCompanyDate?" on":"")+"' data-date='"+d+"'>"+dateLabel(d)+"</button>"}).join("")
+:"<span class='date-none'>"+(allHistoryMode?"過去の納品分はまだないよ":"今日以降の納品分はまだないよ")+"</span>";
 box.querySelectorAll(".date-tab").forEach(function(el){
-el.addEventListener("click",function(){allCompanyDate=el.getAttribute("data-date");renderAllCompany()})});
+el.addEventListener("click",function(){allCompanyDate=el.getAttribute("data-date");if(allHistoryMode)allHistoryDate=allCompanyDate;else allNormalDate=allCompanyDate;renderAllCompany()})});
+document.querySelectorAll("#allModeTabs .mode-tab").forEach(function(el){el.classList.toggle("on",(el.getAttribute("data-mode")==="history")===allHistoryMode)});
+var allNote=document.getElementById("allModeNote");if(allNote)allNote.textContent=allHistoryMode?"過去の納品日を見てるよ":"";
 var dt=dipwayTotalsFor(allCompanyDate),st=sapanaTotalsFor(allCompanyDate);
 var il=allItemList(),list=il.list.slice();
 Object.keys(dt).concat(Object.keys(st)).forEach(function(n){
@@ -1046,8 +1090,8 @@ var rows=list.filter(function(o){
   return (dt[o[0]]||0)+Object.keys(stByName[o[0]]||{}).length>0;});
 var dCount=allOrders.filter(function(o){return normDate(o.date)===allCompanyDate}).length;
 var sCount=(sapanaOrdersCache||[]).filter(function(o){return normDate(o.date)===allCompanyDate}).length;
-document.getElementById("allSummary").textContent=
-dateLabel(allCompanyDate)+"　全社合計（仕入れ総量）　DIPWAY "+dCount+"件 ／ Global SAPANA "+sCount+"件 ／ 品目 "+rows.length;
+document.getElementById("allSummary").textContent=allCompanyDate?
+((allHistoryMode?"履歴　":"")+dateLabel(allCompanyDate)+"　全社合計（仕入れ総量）　DIPWAY "+dCount+"件 ／ Global SAPANA "+sCount+"件 ／ 品目 "+rows.length):"";
 /* 単位が会社で違う品目（トマト・キュウリ：DIPWAY=ケース／SAPANA=kg、
    2026-12-19本人指定）は換算せず混ぜて足さない。合計は「13ケース＋5kg」と分けて出す。 */
 var sapUnit={};
@@ -1087,6 +1131,7 @@ t.addEventListener("click",function(){showCompany(t.dataset.company)})});
 document.getElementById("allRefreshBtn").addEventListener("click",function(){
 loadOrders(true);loadSapanaOrders().then(renderAllCompany);});
 document.getElementById("allPrintBtn").addEventListener("click",function(){printAfterPaint()});
+document.querySelectorAll("#allModeTabs .mode-tab").forEach(function(el){el.addEventListener("click",function(){allHistoryMode=el.getAttribute("data-mode")==="history";renderAllCompany()})});
 </script><script>
 /* ===== 印刷用PDF＋共有シート方式（2026-12-19 本人実機で印刷ボタン無反応への対策）=====
    Museアプリ内ブラウザ／ホーム画面アプリでは window.print() が無反応になることがある。
