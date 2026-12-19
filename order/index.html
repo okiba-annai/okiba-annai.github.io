@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261220dipwayorder1" />
+<meta name="page-version" content="20261220dipwayorder2" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <!-- manifestは置かない: iOSホーム画面登録時にstart_url="."が店舗クエリを落とすため (2026-12-19実機) -->
@@ -1348,10 +1348,17 @@ panel.classList.add("show");
 }
 // 画面の状態（発注済み画面かフォームか）を残し、開き直したら同じ画面に戻す
 var VIEW_KEY = "seki-shoji-order-view";
+// 追加発注の入力画面では新規オーダーボタンを出さない（2026-12-20本人指定「ややこしくなる」）
+var addMode = false;
+function setAddMode(on) {
+addMode = !!on;
+var btn = document.getElementById("newOrderBtn");
+if (btn) btn.style.display = addMode ? "none" : "";
+}
 function saveViewState(view, entryId) {
 try {
 window.localStorage.setItem(VIEW_KEY, JSON.stringify({
-view: view, entryId: entryId || "", code: currentBranchCode(),
+view: view, entryId: entryId || "", code: currentBranchCode(), addMode: addMode,
 savedAt: new Date().toISOString()
 }));
 } catch (e) { /* 保存できない環境では履歴表示だけ使う */ }
@@ -1860,6 +1867,7 @@ combinedWrap.classList.remove("show");
 }
 }
 function showDone(data, savedToHistory, entryId) {
+setAddMode(false);
 lastOrder = data;
 lastOrderSaved = !!savedToHistory;
 renderDone();
@@ -1918,6 +1926,7 @@ document.getElementById("note").value = "";
 errorBox.classList.remove("show");
 errorBox.textContent = "";
 markPanelCleared();
+setAddMode(false);
 document.getElementById("doneView").classList.remove("show");
 document.getElementById("historyView").classList.remove("show");
 document.getElementById("historyBtn").setAttribute("aria-expanded", "false");
@@ -1940,6 +1949,7 @@ row.classList.remove("selected");
 });
 document.getElementById("note").value = "";
 errorBox.classList.remove("show");
+setAddMode(true);
 document.getElementById("doneView").classList.remove("show");
 document.getElementById("formView").style.display = "";
 saveViewState("form", "");
@@ -2059,6 +2069,8 @@ updatePreview();
 (function () {
 var state = loadViewState();
 var upcoming = upcomingOrders();
+if (state && state.view === "form" && state.addMode && upcoming.length > 0 &&
+(state.code || "") === (currentBranchCode() || "")) setAddMode(true);
 if (upcoming.length === 0) return;
 var entry = null;
 if (state && state.view === "done" && state.entryId) {
