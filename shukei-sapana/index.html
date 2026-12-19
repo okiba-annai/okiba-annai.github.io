@@ -145,7 +145,7 @@ h3.col-head{font-size:12pt;color:#000;margin:6px 0 2px}
 <div id="editor"></div>
 </div>
 <script>
-var PAGE_VERSION="20261219sapana5";
+var PAGE_VERSION="20261219sapana6";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},editTarget=null;
 var adjust={};try{adjust=JSON.parse(localStorage.getItem("sapana-adjust")||"{}")}catch(e){}
 /* 1受注集計の数量調整と単価（納品日ごとに端末保存）。数量調整は1の合計だけに効く差分で、
@@ -399,7 +399,10 @@ function setInline(el,show){
 }
 function printWith(setup){
   setup();
-  requestAnimationFrame(function(){requestAnimationFrame(function(){window.print()})});
+  // iPhone Safari対策（2026-12-19「印刷ボタン効かない」）: 非同期の後でwindow.print()を
+  // 呼ぶとタップの効力が切れて印刷画面が出ない。強制リフロー後、同期的に呼ぶ。
+  void document.body.offsetHeight;
+  window.print();
 }
 function restorePrint(){
   document.querySelectorAll(".panel,.store").forEach(function(el){

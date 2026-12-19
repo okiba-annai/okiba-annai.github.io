@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219keioka1";
+var PAGE_VERSION="20261219printbtn1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -239,7 +239,12 @@ function restorePrintInline(){
   printInlineSaved.forEach(s=>{if(s.value)s.el.style.setProperty("display",s.value,s.priority);else s.el.style.removeProperty("display")});
   printInlineSaved=[];
 }
-function printAfterPaint(){requestAnimationFrame(()=>requestAnimationFrame(()=>window.print()))}
+function printAfterPaint(){
+  // iPhone Safari対策（2026-12-19「印刷ボタン効かない」）: 非同期の後でwindow.print()を
+  // 呼ぶとタップの効力が切れて印刷画面が出ない。強制リフロー後、同期的に呼ぶ。
+  void document.body.offsetHeight;
+  window.print();
+}
 function clearPrintInline(){restorePrintInline();document.querySelectorAll(".sheet.print-target").forEach(el=>el.classList.remove("print-target"))}
 function printMode(cls){
   clearPrintInline();

@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219keioka1";
+var PAGE_VERSION="20261219printbtn1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -416,7 +416,7 @@ renderEditor()}}
 document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){showTab(t.dataset.tab)})});
 // 印刷対象の絞り込み（2026-12-19「全店舗出てきた」対策）
 // bodyクラス＋印刷CSSだけに頼らず、非対象パネル／店舗へinlineでdisplay:noneを直接付け、
-// 2回描画を待ってから印刷する（iPhone Safariが再描画前の全店舗表示を掴むのを防ぐ）。
+// 印刷はタップと同じ流れで同期的に呼ぶ（非同期だとiPhoneで印刷画面が出ない）。
 // afterprint（と印刷メディア終了）でinlineとクラスを全部戻す。
 var printInlineSaved=[];
 function setPrintInline(el,show){
@@ -431,7 +431,12 @@ if(s.value)s.el.style.setProperty("display",s.value,s.priority);
 else s.el.style.removeProperty("display")});
 printInlineSaved=[]}
 function printAfterPaint(){
-requestAnimationFrame(function(){requestAnimationFrame(function(){window.print()})})}
+// iPhone Safari対策（2026-12-19「印刷ボタン効かない」）:
+// requestAnimationFrame等の非同期の後でwindow.print()を呼ぶと、タップの効力が切れて
+// 印刷画面が出ない。対象の絞り込み（inline display）を付けた直後に、強制リフローで
+// レイアウトを確定させてから、タップと同じ流れ（同期）でwindow.print()を呼ぶ。
+void document.body.offsetHeight;
+window.print()}
 function clearPrintOne(){
 document.body.classList.remove("print-one");
 document.querySelectorAll("#panel-pick .store.print-target").forEach(function(el){el.classList.remove("print-target")});
