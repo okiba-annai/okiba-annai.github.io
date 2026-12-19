@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261219sapanaorder16" />
+<meta name="page-version" content="20261219sapanaorder17" />
 <link rel="icon" href="../order/icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <meta name="apple-mobile-web-app-title" content="ORDER SYSTEM" />
@@ -587,6 +587,7 @@ margin: 0 0 18px;
 }
 
 /* 店舗一覧（DIPWAY各店専用 発注URL一覧 order/links/ と同じ形。中身だけGlobal SAPANA） */
+#storePicker .company-name { font-size: 26px; font-weight: 800; color: #b45309; letter-spacing: 0.02em; margin: 0 0 4px; }
 #storePicker h1.list-title { font-size: 30px; margin: 0 0 8px; }
 #storePicker p.list-lead { font-size: 19px; color: var(--ink-soft); margin: 0 0 8px; }
 #storePicker .store { display: flex; gap: 16px; align-items: center; background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 12px; text-decoration: none; color: var(--ink); }
@@ -648,6 +649,7 @@ margin: 0 0 18px;
 <p class="company-branch" id="companyBranchDisplay" aria-live="polite"></p>
 
 <div id="storePicker" style="display:none">
+<p class="company-name" lang="en">Global SAPANA</p>
 <h1 class="list-title" id="listTitle">各店専用 発注URL一覧</h1>
 <p class="list-lead" id="listLead">店名を押すと、その店専用の発注ページが開きます。支店名は自動で入ります。</p>
 <p class="list-lead" id="listLeadNe" lang="ne">पसलको नाम थिच्नुहोस्, त्यस पसलको लागि मात्र अर्डर पेज खुल्छ। कम्पनीको नाम र शाखाको नाम स्वतः भरिन्छ।</p>
