@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAPANA ご注文フォーム</title>
+<script src="../sapana-data.js"></script>
+<style>
+/* SAPANA発注フォーム：市場の伝票＋スパイスの色。大きな文字、片手で押せるボタン */
+:root{--bg:#fff8ec;--surface:#fffdf7;--ink:#201a10;--leaf:#14532d;--turmeric:#d98a00;--stamp:#b91c1c;--line:#e5d9bd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;padding:14px 14px 120px}
+.wrap{max-width:760px;margin:0 auto}
+.label{background:var(--surface);border:3px solid var(--ink);border-radius:6px;padding:14px 16px;position:relative}
+.label:before{content:"";position:absolute;inset:5px;border:1.5px dashed var(--turmeric);border-radius:4px;pointer-events:none}
+.label .brand{font-size:20px;font-weight:bold;letter-spacing:.18em;color:var(--leaf)}
+.label .code{font-size:64px;font-weight:900;line-height:1.05}
+.label .sname{font-size:30px;font-weight:bold}
+.label .romaji{font-size:20px;color:#5b4a22}
+.langs{display:flex;gap:8px;margin:16px 0}
+.langs button{flex:1;font-size:24px;font-weight:bold;padding:14px 4px;border:3px solid var(--ink);border-radius:12px;background:#fff}
+.langs button.on{background:var(--leaf);color:#fff}
+h2{font-size:26px;margin:22px 0 8px;border-left:10px solid var(--turmeric);padding-left:10px}
+select,textarea{width:100%;font-size:26px;padding:14px;border:3px solid var(--ink);border-radius:12px;background:#fff}
+.warn{background:#fff1d6;border:3px solid var(--turmeric);border-radius:12px;padding:12px 14px;font-size:22px;font-weight:bold;margin:14px 0}
+.done-panel{background:#e9f6ec;border:3px solid var(--leaf);border-radius:12px;padding:12px 14px;font-size:22px;margin:14px 0;display:none}
+.item{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.item.has{border-color:var(--leaf);background:#eef7ee}
+.item .nm{flex:1;font-size:27px;font-weight:bold;line-height:1.25}
+.item .nm small{display:block;font-size:19px;font-weight:normal;color:#5b4a22}
+.item .unit{font-size:20px;font-weight:bold;color:#5b4a22;min-width:52px;text-align:right}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:58px;height:58px;font-size:34px;font-weight:bold;border:3px solid var(--ink);border-radius:14px;background:#fff;touch-action:manipulation}
+.stepper button.plus{background:var(--turmeric)}
+.stepper input{width:76px;height:58px;font-size:28px;font-weight:bold;text-align:center;border:3px solid var(--ink);border-radius:12px}
+.store-link{display:block;background:var(--surface);border:3px solid var(--ink);border-radius:14px;padding:16px;margin-bottom:12px;color:var(--ink);text-decoration:none}
+.store-link b{font-size:36px}.store-link span{font-size:26px;font-weight:bold;margin-left:10px}
+.store-link small{display:block;font-size:19px;color:#5b4a22;margin-top:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:3px solid var(--ink);padding:12px 14px}
+.bar .inner{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .count{font-size:24px;font-weight:bold;white-space:nowrap}
+.bar button{flex:1;font-size:28px;font-weight:900;padding:18px;border:3px solid var(--ink);border-radius:16px;background:var(--leaf);color:#fff}
+.bar button:disabled{background:#999}
+#done{display:none;text-align:center;padding:30px 10px}
+#done .stamp{display:inline-block;border:5px solid var(--stamp);color:var(--stamp);font-size:44px;font-weight:900;border-radius:12px;padding:10px 26px;transform:rotate(-4deg);margin:18px 0}
+#done pre{text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;font-size:21px;white-space:pre-wrap}
+#done button{font-size:26px;font-weight:bold;padding:16px 22px;border:3px solid var(--ink);border-radius:14px;background:var(--turmeric);margin-top:14px}
+.note-setup{font-size:19px;color:#5b4a22;margin-top:10px}
+</style></head><body>
+<div class="wrap">
+<div id="picker" style="display:none">
+  <div class="label"><div class="brand">SAPANA</div><div class="sname">お店を選んでください</div><div class="romaji">Choose your shop / पसल छान्नुहोस्</div></div>
+  <h2>店舗一覧</h2><div id="storeList"></div>
+</div>
+<div id="form" style="display:none">
+  <div class="label"><div class="brand">SAPANA ご注文</div><div class="code" id="shopCode"></div><div class="sname" id="shopName"></div><div class="romaji" id="shopRomaji"></div></div>
+  <div class="langs">
+    <button data-lang="ja">日本語</button><button data-lang="en">English</button><button data-lang="ne">नेपाली</button>
+  </div>
+  <div class="done-panel" id="donePanel"></div>
+  <h2 id="dateHead">納品希望日</h2>
+  <select id="deliveryDate"></select>
+  <div class="warn" id="addWarn"></div>
+  <h2 id="itemsHead">品目</h2>
+  <div id="itemList"></div>
+  <h2 id="memoHead">メモ</h2>
+  <textarea id="note" rows="3"></textarea>
+  <p class="note-setup" id="setupNote"></p>
+</div>
+<div id="done">
+  <div class="stamp" id="doneStamp">発注しました</div>
+  <pre id="doneText"></pre>
+  <button id="againBtn">追加で発注する</button>
+</div>
+</div>
+<div class="bar" id="bar" style="display:none"><div class="inner">
+  <div class="count" id="count"></div>
+  <button id="submitBtn">発注する</button>
+</div></div>
+<script>
+var STR={
+ ja:{date:"納品希望日",items:"品目（重い→軽いの順）",memo:"メモ",memoPh:"オーダー表にない商品やキャンセルなど",warn:"追加発注の時は、追加する分だけ入れてください。発注済みの商品をもう一度入れると二重になります。",submit:"発注する",count:function(n){return n+"品目"},done:"発注しました",again:"追加で発注する",ordered:"発注済み",setup:"※送信先は設定中です。今はこの端末に記録されます。",empty:"数量を入れてください"},
+ en:{date:"Delivery date",items:"Items",memo:"Notes",memoPh:"Items not on the list, cancellations, etc.",warn:"For an additional order, enter only the added items. Re-entering ordered items will double them.",submit:"Send order",count:function(n){return n+" items"},done:"Order sent",again:"Add another order",ordered:"Already ordered",setup:"* Sending is being set up. Your order is saved on this device for now.",empty:"Please enter quantities"},
+ ne:{date:"डेलिभरी मिति",items:"सामानहरू",memo:"नोट",memoPh:"सूचीमा नभएको सामान वा रद्द आदि",warn:"थप अर्डर गर्दा थपिएको सामान मात्र हाल्नुहोस्। पहिले अर्डर गरेको फेरि हाल्दा दोहोरो हुन्छ।",submit:"अर्डर पठाउनुहोस्",count:function(n){return n+" सामान"},done:"अर्डर पठाइयो",again:"थप अर्डर गर्नुहोस्",ordered:"अर्डर भइसकेको",setup:"* पठाउने व्यवस्था मिलाउँदै छ। अहिले यो उपकरणमा रेकर्ड हुन्छ।",empty:"परिमाण हाल्नुहोस्"}
+};
+var UNIT_L={ja:function(u){return u},en:function(u){return {"個":"pc","kg":"kg","ケース":"case","本":"pc","パック":"pack","袋":"bag"}[u]||u},ne:function(u){return {"個":"वटा","kg":"kg","ケース":"केस","本":"वटा","パック":"प्याक","袋":"झोला"}[u]||u}};
+var params=new URLSearchParams(location.search);
+var shopCode=(params.get("shop")||"").toUpperCase();
+var store=SAPANA.stores.filter(function(s){return s.code===shopCode})[0];
+var lang=params.get("lang")||localStorage.getItem("sapana-lang")||"ja";
+if(!STR[lang])lang="ja";
+var qty={};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(q){return (Math.round(q*100)/100).toString()}
+function pad(n){return (n<10?"0":"")+n}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function dateLabel(isoStr){
+  var d=new Date(isoStr+"T00:00:00"),w="日月火水木金土"[d.getDay()];
+  if(lang==="en")return isoStr+" ("+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]+")";
+  return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日（"+w+"）";
+}
+function deliveryOptions(){
+  var out=[],d=new Date();d.setHours(0,0,0,0);
+  for(var i=0;i<21&&out.length<8;i++){var t=new Date(d.getTime()+i*86400000);
+    if(SAPANA.deliveryDays.indexOf(t.getDay())>=0)out.push(iso(t));}
+  return out;
+}
+function defaultDate(opts){
+  var now=new Date(),today=iso(now);
+  if(opts.indexOf(today)>=0&&now.getHours()<18)return today;
+  for(var i=0;i<opts.length;i++)if(opts[i]>today)return opts[i];
+  return opts[0];
+}
+function history(){try{return JSON.parse(localStorage.getItem("sapana-order-history")||"[]")}catch(e){return[]}}
+function saveHistory(h){try{localStorage.setItem("sapana-order-history",JSON.stringify(h))}catch(e){}}
+function renderPicker(){
+  document.getElementById("picker").style.display="block";
+  document.getElementById("storeList").innerHTML=SAPANA.stores.map(function(s){
+    return '<a class="store-link" href="?shop='+s.code+'"><b>'+s.code+'</b><span>'+esc(s.name)+'</span><small>'+esc(s.romaji)+(s.note?"　"+esc(s.note):"")+'</small></a>';
+  }).join("");
+}
+function itemName(it){return lang==="en"?it[4]:(lang==="ne"?it[5]:it[0])}
+function formItems(){
+  var all=SAPANA.allItems();
+  if(store&&store.type==="yakiniku"&&SAPANA.yakinikuItems.length)
+    return all.filter(function(it){return it[6]==="yakiniku"});
+  return all.filter(function(it){return it[6]==="curry"});
+}
+function renderItems(){
+  var S=STR[lang];
+  document.getElementById("dateHead").textContent=S.date;
+  document.getElementById("itemsHead").textContent=S.items;
+  document.getElementById("memoHead").textContent=S.memo;
+  document.getElementById("note").placeholder=S.memoPh;
+  document.getElementById("addWarn").textContent=S.warn;
+  document.getElementById("submitBtn").textContent=S.submit;
+  document.getElementById("setupNote").textContent=SAPANA.form.action?"":S.setup;
+  document.querySelectorAll(".langs button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===lang)});
+  var sel=document.getElementById("deliveryDate"),cur=sel.value;
+  var opts=deliveryOptions();
+  sel.innerHTML=opts.map(function(o){return '<option value="'+o+'">'+esc(dateLabel(o))+'</option>'}).join("");
+  sel.value=opts.indexOf(cur)>=0?cur:defaultDate(opts);
+  document.getElementById("itemList").innerHTML=formItems().map(function(it,i){
+    var q=qty[i]||0;
+    return '<div class="item'+(q>0?" has":"")+'" data-i="'+i+'"><div class="nm">'+esc(itemName(it))+(lang!=="ja"?'<small>'+esc(it[0])+'</small>':"")+'</div>'
+      +'<div class="unit">'+esc(UNIT_L[lang](it[1]))+'</div>'
+      +'<div class="stepper"><button type="button" class="minus" aria-label="minus">−</button>'
+      +'<input inputmode="decimal" value="'+(q?fmt(q):"")+'" placeholder="0">'
+      +'<button type="button" class="plus" aria-label="plus">＋</button></div></div>';
+  }).join("");
+  document.querySelectorAll(".item").forEach(function(row){
+    var i=Number(row.dataset.i),step=formItems()[i][2],input=row.querySelector("input");
+    function set(v){v=Math.max(0,Math.round(v*100)/100);qty[i]=v;input.value=v?fmt(v):"";row.classList.toggle("has",v>0);updateCount();}
+    row.querySelector(".plus").addEventListener("click",function(){set((qty[i]||0)+step)});
+    row.querySelector(".minus").addEventListener("click",function(){set((qty[i]||0)-step)});
+    input.addEventListener("change",function(){set(parseFloat(input.value)||0)});
+  });
+  renderDonePanel();updateCount();
+}
+function orderedItems(){
+  var today=iso(new Date()),out={};
+  history().filter(function(h){return (h.code===store.code||String(h.shop||"").indexOf(store.code+" ")===0)&&h.date>=today}).forEach(function(h){
+    h.items.forEach(function(it){out[it.name]=(out[it.name]||0)+it.qty});
+  });
+  return out;
+}
+function renderDonePanel(){
+  var o=orderedItems(),names=Object.keys(o),panel=document.getElementById("donePanel");
+  if(!names.length){panel.style.display="none";return}
+  panel.style.display="block";
+  panel.innerHTML="<b>"+esc(STR[lang].ordered)+"</b><br>"+names.map(function(n){
+    var it=SAPANA.allItems().filter(function(x){return x[0]===n})[0];
+    return esc(it?itemName(it):n)+" "+fmt(o[n])+(it?esc(UNIT_L[lang](it[1])):"");
+  }).join("、");
+}
+function updateCount(){
+  var n=Object.keys(qty).filter(function(k){return qty[k]>0}).length;
+  document.getElementById("count").textContent=STR[lang].count(n);
+  document.getElementById("submitBtn").disabled=n===0;
+}
+function collect(){
+  var items=[];
+  formItems().forEach(function(it,i){if(qty[i]>0)items.push({name:it[0],qty:qty[i],unit:it[1]})});
+  return {company:SAPANA.company,shop:store.code+" "+store.name,code:store.code,
+    date:document.getElementById("deliveryDate").value,items:items,
+    note:document.getElementById("note").value.trim(),orderedAt:new Date().toISOString()};
+}
+function buildText(d){
+  var lines=["関商事","","会社名："+d.company,"支店名："+d.shop,"店名："+d.shop,
+    "納品希望日："+dateLabelJa(d.date),"","■注文内容"];
+  d.items.forEach(function(it,i){lines.push((i+1)+". "+it.name+"　"+fmt(it.qty)+it.unit)});
+  if(d.note)lines.push("","■メモ",d.note);
+  return lines.join("\n");
+}
+function dateLabelJa(isoStr){var d=new Date(isoStr+"T00:00:00");
+  return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日（"+"日月火水木金土"[d.getDay()]+"）"}
+function submit(){
+  var d=collect();
+  if(!d.items.length){alert(STR[lang].empty);return}
+  var text=buildText(d);
+  var h=history();h.push(d);saveHistory(h);
+  // 集計ページのテスト読み込み用（送信先設定後はシートが本線）
+  try{var t=JSON.parse(localStorage.getItem("sapana-test-orders")||"[]");
+    t.push({shop:d.shop,date:d.date,items:d.items,note:d.note,orderedAt:d.orderedAt,test:true});
+    localStorage.setItem("sapana-test-orders",JSON.stringify(t));}catch(e){}
+  function show(){
+    document.getElementById("form").style.display="none";
+    document.getElementById("bar").style.display="none";
+    document.getElementById("done").style.display="block";
+    document.getElementById("doneStamp").textContent=STR[lang].done;
+    document.getElementById("doneText").textContent=text;
+    document.getElementById("againBtn").textContent=STR[lang].again;
+    window.scrollTo(0,0);
+  }
+  if(SAPANA.form.action){
+    var fd=new FormData();
+    fd.append(SAPANA.form.entryOrderText,text);
+    if(SAPANA.form.entryShop)fd.append(SAPANA.form.entryShop,d.shop);
+    fetch(SAPANA.form.action,{method:"POST",mode:"no-cors",body:fd}).then(show).catch(show);
+  }else show();
+}
+if(!store){renderPicker();}
+else{
+  document.getElementById("form").style.display="block";
+  document.getElementById("bar").style.display="block";
+  document.getElementById("shopCode").textContent=store.code;
+  document.getElementById("shopName").textContent=store.name;
+  document.getElementById("shopRomaji").textContent=store.romaji+(store.note?"　"+store.note:"");
+  document.querySelectorAll(".langs button").forEach(function(b){
+    b.addEventListener("click",function(){lang=b.dataset.lang;localStorage.setItem("sapana-lang",lang);renderItems();});
+  });
+  document.getElementById("submitBtn").addEventListener("click",submit);
+  document.getElementById("againBtn").addEventListener("click",function(){
+    qty={};document.getElementById("note").value="";
+    document.getElementById("done").style.display="none";
+    document.getElementById("form").style.display="block";
+    document.getElementById("bar").style.display="block";
+    renderItems();window.scrollTo(0,0);
+  });
+  renderItems();
+}
+</script></body></html>
