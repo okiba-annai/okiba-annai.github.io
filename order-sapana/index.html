@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261219sapanaorder25" />
+<meta name="page-version" content="20261219sapanaorder26" />
 <link rel="icon" href="../order/icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <meta name="apple-mobile-web-app-title" content="ORDER SYSTEM" />
@@ -485,6 +485,16 @@ background: var(--green); color: #fff; font-size: 23px; font-weight: 800;
 font-family: inherit; cursor: pointer; box-shadow: var(--shadow); padding: 14px 12px;
 }
 .btn-add:active { background: var(--green-dark);}
+/* 新規オーダーを始める（2026-12-19本人指定「やっぱりオーダー画面で新規オーダーボタン」。
+   押すと過去の確定済みは画面から消えて発注履歴（ストック）に残り、未確定の入力はフレッシュになる） */
+.btn-new-order {
+width: 100%; min-height: 60px; border: 3px solid var(--green-dark); border-radius: 14px;
+background: var(--surface); color: var(--green-dark); font-size: 21px; font-weight: 800;
+font-family: inherit; cursor: pointer; padding: 12px; margin-bottom: 18px;
+}
+.btn-new-order:active { background: var(--green-soft);}
+.btn-new-order-done { margin-top: 14px; margin-bottom: 0;}
+
 
 /* 発注履歴 */
 .history-btn {
@@ -769,6 +779,8 @@ margin: 0 0 18px;
 
 <div id="formView">
 
+<button type="button" class="btn-new-order" id="newOrderBtn">＋ 新規オーダーを始める</button>
+
 <section id="orderedPanel" aria-live="polite">
 <div class="ordered-head">
 <span class="ordered-stamp" id="orderedStamp">✓ 発注済み</span>
@@ -839,6 +851,7 @@ margin: 0 0 18px;
 <div id="combinedItems"></div>
 </section>
 <button type="button" class="btn-add" id="addBtn">追加で発注する</button>
+<button type="button" class="btn-new-order btn-new-order-done" id="newOrderDoneBtn">＋ 新規オーダーを始める</button>
 </div>
 
 <div id="historyView" aria-live="polite">
@@ -984,7 +997,8 @@ doneTitle: "発注を受け付けました",
 doneLead: "発注をサーバーに送りました。ありがとうございました。",
 doneLeadServer: "発注をサーバーに送りました。ありがとうございました。",
 doneLeadSetup: "発注を受け付けました（送信先は設定中のため、この端末に記録しています）。ありがとうございました。",
-receiptTitle: "注文内容の控え", addBtn: "追加で発注する",
+receiptTitle: "注文内容の控え", addBtn: "追加で発注する", newOrderBtn: "＋ 新規オーダーを始める",
+newOrderConfirm: "入力中の数量とメモを消して、新規オーダーを始めますか？過去の発注は発注履歴に残ります。",
 copied: "コピーしました。LINEなどに貼り付けて送ってください。",
 foot: "「この注文内容で発注する」を押すと、そのまま発注が送られます。",
 footServer: "「この注文内容で発注する」を押すと、そのまま発注が送られます。",
@@ -1025,7 +1039,8 @@ doneTitle: "Order received",
 doneLead: "Your mail app will open. Please check the contents and send the email to confirm your order.",
 doneLeadServer: "Your order has been sent. Thank you.",
 doneLeadSetup: "Your order has been received (sending is being set up, so it is saved on this device). Thank you.",
-receiptTitle: "Copy of your order", addBtn: "Place an additional order",
+receiptTitle: "Copy of your order", addBtn: "Place an additional order", newOrderBtn: "+ Start a new order",
+newOrderConfirm: "Clear the quantities and note you entered and start a new order? Your past orders will remain in your order history.",
 copied: "Copied. You can paste it into LINE or another app and send it.",
 foot: "Tapping “Place this order” opens your mail app. Please check the contents and send.",
 footServer: "Tapping “Place this order” sends your order right away.",
@@ -1066,7 +1081,8 @@ doneTitle: "अर्डर प्राप्त भयो",
 doneLead: "मेल एप खुल्छ। विवरण जाँच गरेर मेल पठाउनुहोस्। पठाएपछि अर्डर निश्चित हुन्छ।",
 doneLeadServer: "तपाईंको अर्डर पठाइयो। धन्यवाद।",
 doneLeadSetup: "तपाईंको अर्डर प्राप्त भयो (पठाउने व्यवस्था मिलाउँदै छ, त्यसैले यो उपकरणमा रेकर्ड भएको छ)। धन्यवाद।",
-receiptTitle: "तपाईंको अर्डरको प्रति", addBtn: "थप अर्डर गर्नुहोस्",
+receiptTitle: "तपाईंको अर्डरको प्रति", addBtn: "थप अर्डर गर्नुहोस्", newOrderBtn: "+ नयाँ अर्डर सुरु गर्नुहोस्",
+newOrderConfirm: "तपाईंले हाल्नुभएको परिमाण र नोट मेटाएर नयाँ अर्डर सुरु गर्ने हो? पहिलेका अर्डरहरू अर्डर इतिहासमा रहनेछन्।",
 copied: "कपी भयो। LINE आदिमा टाँसेर पठाउन सक्नुहुन्छ।",
 foot: "“यो अर्डर पठाउनुहोस्” थिच्दा मेल एप खुल्छ। विवरण जाँच गरेर पठाउनुहोस्।",
 footServer: "“यो अर्डर पठाउनुहोस्” थिच्दा अर्डर तुरुन्तै पठाइन्छ।",
@@ -1392,11 +1408,33 @@ var shop = document.getElementById("shopName").value.trim();
 if (shop) return (entry.shop || "") === shop;
 return true;
 }
-// 納品日が今日以降の、この店の発注（新しい順）
+
+// 「新規オーダーを始める」で過去の確定済みを画面から消すための基準時刻（店ごと）。
+// 履歴データ自体は消さない（ストック＝発注履歴に残る）。この時刻以前の発注は
+// 発注済みパネルに出さず、開き直しても出ない。その後の新しい発注だけパネルに出る。
+var PANEL_CLEARED_PREFIX = "sapana-order-panel-cleared:";
+function panelClearedKey() {
+return PANEL_CLEARED_PREFIX + (currentBranchCode() ||
+document.getElementById("shopName").value.trim() || "shop");
+}
+function panelClearedAtMs() {
+try {
+var t = new Date(window.localStorage.getItem(panelClearedKey()) || "").getTime();
+return isNaN(t) ? 0 : t;
+} catch (e) { return 0; }
+}
+function markPanelCleared() {
+try { window.localStorage.setItem(panelClearedKey(), new Date().toISOString()); } catch (e) {}
+}
+function isAfterPanelClear(entry) {
+var t = new Date(entry.orderedAt).getTime();
+return isNaN(t) || t > panelClearedAtMs();
+}
+// 納品日が今日以降の、この店の発注（新しい順。新規開始で消した過去分は除く）
 function upcomingOrders() {
 var today = todayISO();
 return loadHistory().filter(function (entry) {
-return entry.dateISO && entry.dateISO >= today && entryMatchesCurrentShop(entry);
+return entry.dateISO && entry.dateISO >= today && entryMatchesCurrentShop(entry) && isAfterPanelClear(entry);
 });
 }
 // 同じ納品日の発注を品目ごとに合計する
@@ -1992,7 +2030,7 @@ row.appendChild(a); row.appendChild(b); noteWrap.appendChild(row);
 // 同じ納品日に複数回発注していたら、合計も大きく出す
 var combinedWrap = document.getElementById("combinedWrap");
 var sameDate = loadHistory().filter(function (e) {
-return e.dateISO === lastOrder.dateISO && entryMatchesCurrentShop(e);
+return e.dateISO === lastOrder.dateISO && entryMatchesCurrentShop(e) && isAfterPanelClear(e);
 });
 if (sameDate.length > 1) {
 var agg = aggregateOrders(sameDate);
@@ -2030,6 +2068,53 @@ sendToServer(data).then(function () { showDone(data, !!entry, entry ? entry.id :
 .catch(function () { showDone(data, !!entry, entry ? entry.id : ""); });
 }
 document.getElementById("orderBtn").addEventListener("click", submitOrder);
+
+// 新規オーダーを始める（2026-12-19本人指定）:
+// 過去の確定済み発注は画面から消えて発注履歴（ストック）に残る。
+// 確定（発注ボタン）を押していない入力中の品物はフレッシュ（数量0・メモ空・下書き消去）になる。
+function resetDeliveryDateToDefault() {
+populateDeliveryDates();
+var select = document.getElementById("deliveryDate");
+var dates = deliveryDateOptions(isOomBranch() ? 6 : 18);
+var now = new Date();
+select.value = (isDeliveryDate(dates[0]) && now.getHours() < 18) ? dates[0] : dates[1];
+}
+function startNewOrder() {
+var hasInput = Array.prototype.some.call(itemList.querySelectorAll(".item-qty"), function (el) {
+return Number(el.value) > 0;
+}) || document.getElementById("note").value.trim() !== "";
+// 発注済み画面から押した時は確定済みが履歴へ移るだけなので確認は出さない
+var formVisible = document.getElementById("formView").style.display !== "none";
+if (formVisible && hasInput && !window.confirm(STRINGS[currentLang].newOrderConfirm)) return;
+itemList.querySelectorAll(".item").forEach(function (row) {
+row.querySelector(".item-qty").value = "0";
+row.classList.remove("selected");
+var slide = row.querySelector(".unit-slide");
+if (slide) {
+// 単位スライドを初期単位に戻す（クリックで刻み・選択状態も一緒に初期化される）
+var firstBtn = slide.querySelectorAll("button")[0];
+if (firstBtn) firstBtn.click();
+}
+});
+document.getElementById("note").value = "";
+errorBox.classList.remove("show");
+errorBox.textContent = "";
+copiedNote.classList.remove("show");
+markPanelCleared();
+document.getElementById("doneView").classList.remove("show");
+document.getElementById("historyView").classList.remove("show");
+document.getElementById("historyBtn").setAttribute("aria-expanded", "false");
+document.getElementById("formView").style.display = "";
+saveViewState("form", "");
+clearDraft();
+resetDeliveryDateToDefault();
+renderOrderedPanel();
+updateHistoryButton();
+updatePreview();
+window.scrollTo(0, 0);
+}
+document.getElementById("newOrderBtn").addEventListener("click", startNewOrder);
+document.getElementById("newOrderDoneBtn").addEventListener("click", startNewOrder);
 // 追加する（数量を0に戻し、店情報は保持してフォームへ戻る）
 document.getElementById("addBtn").addEventListener("click", function () {
 itemList.querySelectorAll(".item").forEach(function (row) {
@@ -2126,6 +2211,8 @@ document.getElementById("doneTitle").textContent = S.doneTitle;
 document.getElementById("doneLead").textContent = serverReady() ? S.doneLeadServer : S.doneLeadSetup;
 document.getElementById("h-receipt").textContent = S.receiptTitle;
 document.getElementById("addBtn").textContent = S.addBtn;
+document.getElementById("newOrderBtn").textContent = S.newOrderBtn;
+document.getElementById("newOrderDoneBtn").textContent = S.newOrderBtn;
 if (document.getElementById("doneView").classList.contains("show")) renderDone();
 document.getElementById("copyBtn").textContent = S.copyBtn;
 copiedNote.textContent = S.copied;
