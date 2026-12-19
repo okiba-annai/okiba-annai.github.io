@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219bulk1231";
+var PAGE_VERSION="20261219pickmark3";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -99,7 +99,10 @@ button.small{font-size:20px;padding:10px 16px;flex:none}
 .date-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.date-tab{font-size:26px}.date-tab.on{background:#111;color:#fff}
 .print-title{display:none}.print-only{display:none}
 button.print-all{background:#7a1f1f;color:#fff;border-color:#7a1f1f}
-.pick-one-btn{display:block;width:100%;margin:8px 0 4px;font-size:26px;padding:18px 10px;background:#0a6b2d;color:#fff;border-color:#0a6b2d}
+.store-top{display:flex;align-items:flex-start;gap:8px}
+.store-top .store-head{flex:1;min-width:0}
+.pick-one-btn{flex:none;margin:6px 2px 0;font-size:18px;padding:10px 12px;min-height:44px;background:#0a6b2d;color:#fff;border-color:#0a6b2d}
+.store:not(.open) .pick-one-btn{display:none}/* 印刷マークは店を開いた時だけ右上に出す */
 @media print{
 @page{size:A4;margin:10mm}
 @page wide{size:A4 portrait;margin:7mm}
@@ -136,6 +139,7 @@ body.print-one #panel-pick{display:block!important}
 body.print-one #panel-pick .store{display:none!important}
 body.print-one #panel-pick .store.print-target{display:block!important;page-break-after:auto;break-after:auto}
 .pick-one-btn{display:none!important}
+.store-top{display:block}
 /* 印刷は完全白黒：白地・黒文字・黒罫線のみ。グレーの濃淡も使わない（強調は太字と線の太さで） */
 *,*::before,*::after{color:#000!important;background:#fff!important;background-color:#fff!important;background-image:none!important;border-color:#000!important;outline-color:#000!important;box-shadow:none!important;text-shadow:none!important;-webkit-print-color-adjust:economy;print-color-adjust:economy}
 svg,svg *{fill:#000!important;stroke:#000!important}
@@ -369,7 +373,7 @@ return "<div class='pick"+(isDone?" done":"")+"' data-key='"+esc(key)+"'><span><
 var rows="<div class='pick-cols'><div class='pick-col heavy'><h3>重い</h3>"+pickRows(heavyPicked)+"</div><div class='pick-col light'><h3>軽い</h3>"+pickRows(lightPicked)+"</div></div>";
 var remain=picked.filter(function(n){return !done[selectedDate+"|"+s+"|"+n]}).length;
 var isOpen=!!openShops[s];
-return "<div class='store"+tier+(isOpen?" open":"")+"' data-code='"+esc(codeOf(s))+"'><button type='button' class='store-head' data-shop='"+esc(s)+"'><span class='arrow'>"+(isOpen?"▲":"▼")+"</span><span class='print-only'>ピッキング　</span>"+esc(shopLabel(s))+"<span class='sub2'>"+esc(dates)+"　"+picked.length+"品目"+(remain<picked.length?"　残り"+remain+"品目":"")+"</span></button><button type='button' class='pick-one-btn' data-code='"+esc(codeOf(s))+"'>🖨 "+esc(codeOf(s))+" この店だけ印刷</button><div class='store-body'>"+rows+"</div></div>"}).join(""):empty;
+return "<div class='store"+tier+(isOpen?" open":"")+"' data-code='"+esc(codeOf(s))+"'><div class='store-top'><button type='button' class='store-head' data-shop='"+esc(s)+"'><span class='arrow'>"+(isOpen?"▲":"▼")+"</span><span class='print-only'>ピッキング　</span>"+esc(shopLabel(s))+"<span class='sub2'>"+esc(dates)+"　"+picked.length+"品目"+(remain<picked.length?"　残り"+remain+"品目":"")+"</span></button><button type='button' class='pick-one-btn' data-code='"+esc(codeOf(s))+"' aria-label='"+esc(codeOf(s))+" この店だけ印刷'>🖨 印刷</button></div><div class='store-body'>"+rows+"</div></div>"}).join(""):empty;
 var newMatrixWrap=document.querySelector("#panel-matrix .matrix-wrap");
 if(newMatrixWrap){newMatrixWrap.scrollLeft=savedMatrixScrollLeft;
 newMatrixWrap.addEventListener("scroll",function(){savedMatrixScrollLeft=newMatrixWrap.scrollLeft},{passive:true})}

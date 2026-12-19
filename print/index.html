@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219bulk1231";
+var PAGE_VERSION="20261219pickmark3";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -92,8 +92,8 @@ body{font-family:-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;bac
 .picking .none{color:#aaa;font-weight:normal}
 .picking .none .qt{font-weight:normal}
 .picking .memo{margin-top:4mm;border:0.6pt solid #000;padding:2mm 3mm;font-size:11pt;min-height:17mm;white-space:pre-wrap}
-.pick-one-wrap{width:min(210mm,100%);margin:18px auto 0;padding:0 8px}
-.pick-one-btn{display:block;width:100%;font-size:26px;font-weight:bold;padding:18px 10px;border:3px solid #0a6b2d;border-radius:14px;background:#0a6b2d;color:#fff;touch-action:manipulation}
+.head-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.pick-one-btn{font-size:18px;font-weight:bold;padding:10px 12px;min-height:44px;border:3px solid #0a6b2d;border-radius:12px;background:#0a6b2d;color:#fff;touch-action:manipulation}
 @media print{
   body{background:#fff}
   .controls{display:none}
@@ -103,7 +103,7 @@ body{font-family:-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;bac
   body.only-memo .sheet:not(.memo-a),
   body.only-picking .sheet:not(.picking){display:none}
   body.bulk .sheet.memolist{display:none}
-  .pick-one-wrap{display:none}
+  .pick-one-btn{display:none}
   body.only-one .sheet{display:none}
   body.only-one .sheet.print-target{display:block}
 /* 印刷は完全白黒：白地・黒文字・黒罫線のみ。グレーの濃淡も使わない（強調は太字と線の太さで） */
@@ -215,8 +215,8 @@ function render(){
   for(const c of codes){
     const st={name:FIXED_PICK_STORES[c][0],phone:FIXED_PICK_STORES[c][1]};
     const pline=it=>{const q=(perStore[c]||{})[it[0]];return `<div class="line${q?"":" none"}"><span class="cb">□</span><span class="nm">${esc(it[0])}</span><span class="qt">${fmt(q)||"－"}</span><span class="un">${esc(it[1])}</span></div>`};
-    html+=`<div class="pick-one-wrap"><button type="button" class="pick-one-btn" onclick="printOne('${esc(c)}')">🖨 ${esc(c)} ${esc(st.name)}だけ印刷</button></div><section class="sheet picking" data-code="${esc(c)}"><div class="head"><div><div class="code">${esc(c)}</div><div class="sname">${esc(st.name)}</div></div>
-    <div class="meta">TEL ${esc(st.phone)}<br>納品日 ${dateLabel(curDate)}${mode==="dummy"?"（見本）":""}</div></div>
+    html+=`<section class="sheet picking" data-code="${esc(c)}"><div class="head"><div><div class="code">${esc(c)}</div><div class="sname">${esc(st.name)}</div></div>
+    <div class="head-right"><button type="button" class="pick-one-btn" onclick="printOne('${esc(c)}')" aria-label="${esc(c)} この店だけ印刷">🖨 印刷</button><div class="meta">TEL ${esc(st.phone)}<br>納品日 ${dateLabel(curDate)}${mode==="dummy"?"（見本）":""}</div></div></div>
     <div class="cols"><div class="col"><h3>重い</h3>${pickHeavy.map(pline).join("")}</div><div class="col"><h3>軽い</h3>${pickLight.map(pline).join("")}</div></div>
     <div class="memo">店舗からのメモ${notes[c]?"\n"+esc(notes[c]):""}</div></section>`;
   }
