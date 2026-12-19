@@ -4,15 +4,17 @@
    2店舗×品物はカレー屋だけ（焼肉屋YKNは列にも合計にも入れない）。
    品目は「SAPANA 殿」シート基準57品目。左右＝重い／軽い。順番固定。
    単位・配送曜日・店舗の絞り込みは本人が後で直す前提。直す場所はこのファイルだけ。
-   送信先Googleフォームは未設定（DIPWAYと同じフォームを使うとDIPWAY集計に混ざるため、
-   SAPANA専用フォームを作って下の FORM に入れる）。 */
+   送信先はSAPANA専用Googleフォーム「Global SAPANA 発注受付」（2026-12-19作成・公開済み）。
+   回答スプレッドシート連携はForms APIで作れないため、本人がフォーム編集画面の
+   「回答」タブからスプレッドシートにリンクする。その後 linkedSheetId を取得して
+   下の sheetId に入れ、「リンクを知っている全員が閲覧可」に共有すると集計が読める。 */
 var SAPANA = {
   company: "Global SAPANA",
   companyLabel: "Global SAPANA",
   // 配送曜日（0=日,1=月,2=火,3=水,4=木,5=金,6=土）仮置き：火・木・土
   deliveryDays: [2, 4, 6],
   // 送信先（SAPANA専用Googleフォームを作ったら入れる）
-  form: { action: "", entryOrderText: "", entryShop: "" },
+  form: { action: "https://docs.google.com/forms/d/e/1FAIpQLSf0mpIh9wNn45e50PKM9hKFOdwyeEhSE54GKC0dES_N9UxhHg/formResponse", entryOrderText: "entry.46649253", entryShop: "entry.1394076258" },
   // 集計が読むスプレッドシートID（専用フォームの回答シート）
   sheetId: "",
   stores: [
