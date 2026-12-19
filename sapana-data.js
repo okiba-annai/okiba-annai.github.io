@@ -19,6 +19,8 @@
    共有済み。集計（shukei-sapana／shukei全社合計）がシートを直接読む。
    テスト発注の除外は shukei-sapana/reset.json の cutoff（DIPWAY方式）で行う。 */
 var SAPANA = {
+  // 品目・店舗・単位を変えたら必ず上げる（開いたままの発注画面・集計が自動更新を検知する）
+  dataVersion: "20261220-1",
   company: "Global SAPANA",
   companyLabel: "Global SAPANA",
   // 配送曜日（0=日,1=月,2=火,3=水,4=木,5=金,6=土）確定：火・木・土（2026-12-19本人指定。カレーも焼肉も両方）

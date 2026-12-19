@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261220sapanaorder30" />
+<meta name="page-version" content="20261220sapanaorder32" />
 <link rel="icon" href="../order/icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <meta name="apple-mobile-web-app-title" content="ORDER SYSTEM" />
@@ -16,7 +16,11 @@
 <!-- manifestは置かない: iOSホーム画面登録時にstart_url="."が店舗クエリを落とすため -->
 <meta name="theme-color" content="#256b25" />
 <title>Global SAPANA ご注文フォーム</title>
-<script src="../sapana-data.js"></script>
+<script>
+/* 品目データは毎回最新取得（2026-12-20本人報告: ホーム登録でも旧品名が残らないよう、
+   GitHub Pagesのmax-age=600キャッシュを避けて ?v=時刻 付きで同期読み込みする） */
+document.write('<scr' + 'ipt src="../sapana-data.js?v=' + Date.now() + '"></scr' + 'ipt>');
+</script>
 <style>
 :root {
 --bg: #f4f7f2;
@@ -1523,10 +1527,11 @@ window.localStorage.removeItem(draftKey());
 return;
 }
 var qtys = {};
-data.items.forEach(function (it) { qtys[it.item.ja] = it.qty; });
+var units = {};
+data.items.forEach(function (it) { qtys[it.item.ja] = it.qty; units[it.item.ja] = UNITS[it.unitIdx] ? UNITS[it.unitIdx].ja : ""; });
 window.localStorage.setItem(draftKey(), JSON.stringify({
 savedAt: new Date().toISOString(), dateISO: data.dateISO,
-note: data.note, qtys: qtys
+note: data.note, qtys: qtys, units: units
 }));
 } catch (e) { /* 保存できない環境ではそのまま */ }
 }
@@ -1545,11 +1550,30 @@ var select = document.getElementById("deliveryDate");
 if (Array.prototype.some.call(select.options, function (o) { return o.value === draft.dateISO; })) {
 select.value = draft.dateISO;
 }
+// 品名が変わった品目の下書き数量も引き継ぐ（旧名→新名）
+var DRAFT_ALIASES = { "2kgもやし": "1kgもやし", "もやし": "1kgもやし", "もやし1キロ": "1kgもやし",
+"木綿pc": "木綿豆腐", "リンゴ": "りんご", "大蒜": "ニンニク", "万能ねぎ": "小ねぎ", "万能ネギ": "小ねぎ",
+"アスパラ": "アスパラガス", "いんげん": "インゲン", "竹の葉": "笹の葉" };
+var qtys = {};
+Object.keys(draft.qtys).forEach(function (name) {
+var key = DRAFT_ALIASES[name] || name;
+qtys[key] = (qtys[key] || 0) + Number(draft.qtys[name] || 0);
+});
+var draftUnits = {};
+Object.keys(draft.units || {}).forEach(function (name) {
+draftUnits[DRAFT_ALIASES[name] || name] = draft.units[name];
+});
 itemList.querySelectorAll(".item").forEach(function (row) {
 var idx = Number(row.getAttribute("data-index"));
-var qty = Number(draft.qtys[ITEMS[idx].ja] || 0);
+var qty = Number(qtys[ITEMS[idx].ja] || 0);
 if (qty > 0) {
 row.querySelector(".item-qty").value = String(qty);
+var wantUnit = draftUnits[ITEMS[idx].ja];
+if (wantUnit && UNITS[ITEMS[idx].unit] && UNITS[ITEMS[idx].unit].ja !== wantUnit) {
+row.querySelectorAll(".unit-slide button").forEach(function (b) {
+if ((b.getAttribute("aria-label") || "").slice(-wantUnit.length) === wantUnit) b.click();
+});
+}
 refreshRow(row);
 }
 });
@@ -2039,9 +2063,10 @@ if (!showErrors(validate(data))) return;
 var entry = addHistoryEntry(data);
 if (entry) data.orderedAt = entry.orderedAt;
 clearDraft();
+window.__orderSubmitting = true;
 // サーバーへ直接送信する（メール画面は開かない）
-sendToServer(data).then(function () { showDone(data, !!entry, entry ? entry.id : ""); })
-.catch(function () { showDone(data, !!entry, entry ? entry.id : ""); });
+sendToServer(data).then(function () { window.__orderSubmitting = false; showDone(data, !!entry, entry ? entry.id : ""); })
+.catch(function () { window.__orderSubmitting = false; showDone(data, !!entry, entry ? entry.id : ""); });
 }
 document.getElementById("orderBtn").addEventListener("click", submitOrder);
 
@@ -2277,22 +2302,91 @@ entry = upcoming[0];
 }
 if (entry) showDone(entryToOrder(entry), true, entry.id);
 })();
-// 古い版のタブが残っていたら、新しい版に読み直す
+// 自動更新（2026-12-20本人指定「自動更新できないの？」）:
+// 開いたままの画面も、60秒ごと＋画面に戻ってきた時に本体と品目データの版を確認し、
+// 新しければ自動で読み直す。店専用URL（/order-sapana/sdb/ 等）でも本体 index.html を見る
+// （相対参照は店専用ラッパーの <base> で本体フォルダに解決される）。
+// 入力中の数量・メモ・納品日・単位は下書き保存して読み直し後に復元するので消えない。
+// 送信中とメモ等フォーカス中は読み直さず、フォーカスが外れてから行う。
 (function () {
   var myVersion = (document.querySelector('meta[name="page-version"]') || {}).content || "";
   if (!myVersion || !window.fetch) return;
-  fetch(window.location.pathname + "?check=" + Date.now(), { cache: "no-store" })
-    .then(function (r) { return r.text(); })
-    .then(function (html) {
-      var m = html.match(/name="page-version" content="([^"]+)"/);
-      var entered = Array.prototype.some.call(document.querySelectorAll(".item-qty"), function (el) { return Number(el.value) > 0; });
-      if (m && m[1] !== myVersion && !entered) {
-        var u = new URL(window.location.href);
-        u.searchParams.set("v", m[1]);
-        window.location.replace(u.toString());
+  var pendingVersion = "";
+  var checking = false;
+  // 読み直し直後の小さな表示（3言語）
+  try {
+    if (sessionStorage.getItem("auto-updated:" + location.pathname)) {
+      sessionStorage.removeItem("auto-updated:" + location.pathname);
+      var toast = document.createElement("div");
+      toast.textContent = currentLang === "en" ? "Updated to the latest items" :
+        currentLang === "ne" ? "नयाँ विवरणमा अपडेट भयो" : "新しい内容に更新しました";
+      toast.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;" +
+        "background:#256b25;color:#fff;font-size:18px;font-weight:bold;padding:12px 20px;border-radius:999px;" +
+        "box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap";
+      document.body.appendChild(toast);
+      setTimeout(function () { toast.remove(); }, 4000);
+    }
+  } catch (e) {}
+  function isBusy() {
+    if (window.__orderSubmitting) return true;
+    var ae = document.activeElement;
+    return !!(ae && (ae.tagName === "TEXTAREA" || ae.tagName === "INPUT" || ae.tagName === "SELECT"));
+  }
+  function reloadTo(version) {
+    var key = "auto-update-reload:" + location.pathname;
+    var now = Date.now();
+    try {
+      var last = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (last && last.version === version && now - last.at < 60000) return; // ループ防止
+      sessionStorage.setItem(key, JSON.stringify({ version: version, at: now }));
+      sessionStorage.setItem("auto-updated:" + location.pathname, version);
+    } catch (e) {}
+    try { updatePreview(); } catch (e) {} // 下書き保存（数量・メモ・納品日・単位）
+    var u = new URL(window.location.href);
+    u.searchParams.set("v", version);
+    u.searchParams.set("t", String(now));
+    window.location.replace(u.toString());
+  }
+  function maybeReload(version) {
+    if (!version || version === myVersion) return;
+    if (isBusy()) { pendingVersion = version; return; }
+    pendingVersion = "";
+    reloadTo(version);
+  }
+  function check() {
+    if (checking || document.hidden) return;
+    checking = true;
+    var now = Date.now();
+    var jobs = [
+      fetch("index.html?check=" + now, { cache: "no-store" }).then(function (r) { return r.text(); })
+        .then(function (html) {
+          var m = html.match(/name="page-version" content="([^"]+)"/);
+          return m ? m[1] : "";
+        }).catch(function () { return ""; })
+    ];
+    // 品目データ（sapana-data.js）だけ変わった場合も検知する
+    jobs.push(fetch("../sapana-data.js?check=" + now, { cache: "no-store" }).then(function (r) { return r.text(); })
+      .then(function (js) {
+        var m = js.match(/dataVersion:\s*"([^"]+)"/);
+        var mine = (window.SAPANA && SAPANA.dataVersion) || "";
+        return (m && mine && m[1] !== mine) ? myVersion + "+data" + m[1] : "";
+      }).catch(function () { return ""; }));
+    Promise.all(jobs).then(function (versions) {
+      checking = false;
+      for (var i = 0; i < versions.length; i++) {
+        if (versions[i] && versions[i] !== myVersion) { maybeReload(versions[i]); return; }
       }
-    })
-    .catch(function () {});
+    }).catch(function () { checking = false; });
+  }
+  document.addEventListener("focusout", function () {
+    if (!pendingVersion) return;
+    setTimeout(function () { if (pendingVersion && !isBusy()) maybeReload(pendingVersion); }, 600);
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+  window.addEventListener("pageshow", function () { check(); });
+  window.addEventListener("focus", function () { check(); });
+  setInterval(check, 60000);
+  setTimeout(check, 5000);
 })();
 window.addEventListener("pageshow", function (e) { if (e.persisted) window.location.reload(); });
 </script>

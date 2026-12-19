@@ -11,28 +11,36 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220sheetlink1";
+var PAGE_VERSION="20261220autoupdate1";
 (function(){
   var lastCheck=0,reloading=false;
+  function reloadTo(version){
+    var now=Date.now();
+    var key="page-version-reload-at-"+location.pathname;
+    var last=0;
+    try{last=Number(sessionStorage.getItem(key)||0)}catch(e){}
+    if(now-last<60000)return;
+    try{sessionStorage.setItem(key,String(now))}catch(e){}
+    reloading=true;
+    var q=new URLSearchParams(location.search);
+    q.set("v",version);q.set("t",String(now));
+    location.replace(location.pathname+"?"+q.toString());
+  }
   function checkVersion(force){
     var now=Date.now();
-    if(reloading)return;
+    if(reloading||document.hidden)return;
     if(!force&&now-lastCheck<15000)return;
     lastCheck=now;
     try{
       fetch(location.pathname+"?check="+now,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
         var m=t.match(/PAGE_VERSION="([^"]+)"/);
-        if(m&&m[1]!==PAGE_VERSION){
-          var key="page-version-reload-at-"+location.pathname;
-          var last=0;
-          try{last=Number(sessionStorage.getItem(key)||0)}catch(e){}
-          if(now-last<60000)return;
-          try{sessionStorage.setItem(key,String(now))}catch(e){}
-          reloading=true;
-          var q=new URLSearchParams(location.search);
-          q.set("v",m[1]);q.set("t",String(now));
-          location.replace(location.pathname+"?"+q.toString());
-        }
+        if(m&&m[1]!==PAGE_VERSION)reloadTo(m[1]);
+      }).catch(function(){});
+      // 品目データ（sapana-data.js）だけ変わった場合も自動更新する（2026-12-20本人指定）
+      fetch("../sapana-data.js?check="+now,{cache:"no-store"}).then(function(r){return r.text()}).then(function(js){
+        var m=js.match(/dataVersion:\s*"([^"]+)"/);
+        var mine=(window.SAPANA&&SAPANA.dataVersion)||"";
+        if(m&&mine&&m[1]!==mine)reloadTo(PAGE_VERSION+"+data"+m[1]);
       }).catch(function(){});
     }catch(e){}
   }
@@ -40,6 +48,7 @@ var PAGE_VERSION="20261220sheetlink1";
   window.addEventListener("pageshow",function(){checkVersion(false)});
   window.addEventListener("focus",function(){checkVersion(false)});
   document.addEventListener("visibilitychange",function(){if(!document.hidden)checkVersion(false)});
+  setInterval(function(){checkVersion(false)},60000);
 })();
 </script>
 <title>受注集計表</title>
@@ -48,7 +57,11 @@ var PAGE_VERSION="20261220sheetlink1";
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="集計">
 <meta name="theme-color" content="#111111">
-<script src="../sapana-data.js"></script>
+<script>
+/* 品目データは毎回最新取得（2026-12-20本人報告: ホーム登録でも旧品名が残らないよう、
+   GitHub Pagesのmax-age=600キャッシュを避けて ?v=時刻 付きで同期読み込みする） */
+document.write('<scr' + 'ipt src="../sapana-data.js?v=' + Date.now() + '"></scr' + 'ipt>');
+</script>
 <style>
 *{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans",sans-serif;background:#fff;color:#111;margin:0;padding:10px 2px}
 h1{font-size:34px;margin:0 0 6px}.sub{font-size:20px;color:#333;margin:0 0 14px;line-height:1.5}
