@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219pickfix1";
+var PAGE_VERSION="20261219pickone1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -92,14 +92,19 @@ body{font-family:-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;bac
 .picking .none{color:#aaa;font-weight:normal}
 .picking .none .qt{font-weight:normal}
 .picking .memo{margin-top:4mm;border:0.6pt solid #000;padding:2mm 3mm;font-size:11pt;min-height:17mm;white-space:pre-wrap}
+.pick-one-wrap{width:min(210mm,100%);margin:18px auto 0;padding:0 8px}
+.pick-one-btn{display:block;width:100%;font-size:26px;font-weight:bold;padding:18px 10px;border:3px solid #0a6b2d;border-radius:14px;background:#0a6b2d;color:#fff;touch-action:manipulation}
 @media print{
   body{background:#fff}
   .controls{display:none}
   .sheet{margin:0;width:auto;min-height:auto;padding:0}
-  body.only-goukei .sheet:not(.goukei):not(.memolist),
-  body.only-ichiran .sheet:not(.ichiran):not(.memolist),
-  body.only-memo .sheet:not(.memolist),
+  body.only-goukei .sheet:not(.goukei):not(.memo-a),
+  body.only-ichiran .sheet:not(.ichiran):not(.memo-b),
+  body.only-memo .sheet:not(.memo-a),
   body.only-picking .sheet:not(.picking){display:none}
+  .pick-one-wrap{display:none}
+  body.only-one .sheet{display:none}
+  body.only-one .sheet.print-target{display:block}
 /* 印刷は完全白黒：白地・黒文字・黒罫線のみ。グレーの濃淡も使わない（強調は太字と線の太さで） */
 *,*::before,*::after{color:#000!important;background:#fff!important;background-color:#fff!important;background-image:none!important;border-color:#000!important;outline-color:#000!important;box-shadow:none!important;text-shadow:none!important;-webkit-print-color-adjust:economy;print-color-adjust:economy}
 svg,svg *{fill:#000!important;stroke:#000!important}
@@ -186,10 +191,10 @@ function render(){
   <div class="cols"><div class="col">${heavy.map(gline).join("")}</div><div class="col">${light.map(gline).join("")}<div class="shiwake">仕分け作業　1,000</div></div></div></section>`;
   // 店舗別メモ（商品合計と一覧の両方に1枚ずつ）
   const memoCodes=[...MATRIX_CODES,"OOM"].filter(c=>notes[c]);
-  const memoSheet=()=>`<section class="sheet memolist"><h2>店舗別メモ</h2><div class="date">納品日 ${dateLabel(curDate)}${mode==="dummy"?"（見本）":""}</div>${
+  const memoSheet=cls=>`<section class="sheet memolist ${cls}"><h2>店舗別メモ</h2><div class="date">納品日 ${dateLabel(curDate)}${mode==="dummy"?"（見本）":""}</div>${
     memoCodes.length?memoCodes.map(c=>{const st=storeOf(c);return `<div class="mline"><span class="mcode">${esc(c)}</span><span class="mname">${esc(st.name)}</span><span class="mnote">${esc(notes[c])}</span></div>`}).join("")
     :`<div class="none">メモなし</div>`}</section>`;
-  html+=memoSheet();
+  html+=memoSheet("memo-a");
   // 一覧
   const matrixCodes=[...MATRIX_CODES,...(perStore["OOM"]?["OOM"]:[])]; // 21店固定（来てない店も空欄列）、大宮OOMは注文がある日だけ末尾に追加
   const head=matrixCodes.slice(0,9).map(c=>`<th>${c.split("").join("<br>")}</th>`).join("")+`<th class="kei">計</th>`+matrixCodes.slice(9).map(c=>`<th>${c.split("").join("<br>")}</th>`).join("");
@@ -202,14 +207,14 @@ function render(){
     return `<tr${sep}><td class="nm">${esc(nm)}</td><td class="sougoukei">${fmt(kei)}</td>${cells}</tr>`;
   }).join("");
   html+=`<section class="sheet ichiran"><h2>一覧　納品日 ${dateLabel(curDate)}${mode==="dummy"?"（見本）":""}</h2><table><tr><th class="nm"></th><th class="sougoukei">総<br>合<br>計</th>${head}</tr>${rows}</table></section>`;
-  html+=memoSheet();
+  html+=memoSheet("memo-b");
   // ピッキング（固定仕様：21店固定順・発注のある店だけ、OOMは注文時末尾、全48品目固定）
   const codes=FIXED_PICK_CODES.filter(c=>perStore[c]&&Object.keys(perStore[c]).length);
   const pickHeavy=FIXED_PICK_ITEMS.filter(i=>i[2]),pickLight=FIXED_PICK_ITEMS.filter(i=>!i[2]);
   for(const c of codes){
     const st={name:FIXED_PICK_STORES[c][0],phone:FIXED_PICK_STORES[c][1]};
     const pline=it=>{const q=(perStore[c]||{})[it[0]];return `<div class="line${q?"":" none"}"><span class="cb">□</span><span class="nm">${esc(it[0])}</span><span class="qt">${fmt(q)||"－"}</span><span class="un">${esc(it[1])}</span></div>`};
-    html+=`<section class="sheet picking"><div class="head"><div><div class="code">${esc(c)}</div><div class="sname">${esc(st.name)}</div></div>
+    html+=`<div class="pick-one-wrap"><button type="button" class="pick-one-btn" onclick="printOne('${esc(c)}')">🖨 ${esc(c)} ${esc(st.name)}だけ印刷</button></div><section class="sheet picking" data-code="${esc(c)}"><div class="head"><div><div class="code">${esc(c)}</div><div class="sname">${esc(st.name)}</div></div>
     <div class="meta">TEL ${esc(st.phone)}<br>納品日 ${dateLabel(curDate)}${mode==="dummy"?"（見本）":""}</div></div>
     <div class="cols"><div class="col"><h3>重い</h3>${pickHeavy.map(pline).join("")}</div><div class="col"><h3>軽い</h3>${pickLight.map(pline).join("")}</div></div>
     <div class="memo">店舗からのメモ${notes[c]?"\n"+esc(notes[c]):""}</div></section>`;
@@ -218,7 +223,12 @@ function render(){
   document.getElementById("status").textContent=(mode==="dummy"?"見本ダミー":"実データ")+"："+orders.length+"件の発注、ピッキング"+codes.length+"店分";
   window.__agg={perStore,totals};
 }
-function printMode(cls){document.body.className=cls;window.print()}
+function printMode(cls){document.querySelectorAll(".sheet.print-target").forEach(el=>el.classList.remove("print-target"));document.body.className=cls;window.print()}
+function printOne(code){
+  document.querySelectorAll(".sheet.picking").forEach(el=>el.classList.toggle("print-target",el.getAttribute("data-code")===code));
+  document.body.className="only-one";
+  window.print();
+}
 // 本作：シート直接読み＋リセット用カットオフ（../shukei/reset.json）
 function applyAdjustments(list,adjustments){
   let out=list.slice();
