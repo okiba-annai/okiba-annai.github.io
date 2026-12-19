@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261219neworder1" />
+<meta name="page-version" content="20261219neworder2" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <!-- manifestは置かない: iOSホーム画面登録時にstart_url="."が店舗クエリを落とすため (2026-12-19実機) -->
@@ -473,28 +473,32 @@ font-family: inherit; cursor: pointer; box-shadow: var(--shadow); padding: 14px 
 .btn-add:active { background: var(--green-dark);}
 /* 新規オーダーを始める（2026-12-19本人指定「やっぱりオーダー画面で新規オーダーボタン」。
    押すと過去の確定済みは画面から消えて発注履歴（ストック）に残り、未確定の入力はフレッシュになる） */
+/* 2026-12-19本人指定「ボタンぽく横幅は周りと変えて色も」:
+   周り（店名ボックス等）の横幅いっぱいと変えて中央寄せ・幅76%、オレンジのベタ塗り＋白文字・pill形でボタンらしく目立たせる */
 .btn-new-order {
-width: 100%; min-height: 60px; border: 3px solid var(--green-dark); border-radius: 14px;
-background: var(--surface); color: var(--green-dark); font-size: 21px; font-weight: 800;
-font-family: inherit; cursor: pointer; padding: 12px; margin-bottom: 18px;
+display: block; width: 76%; max-width: 320px; min-height: 60px; border: none; border-radius: 999px;
+background: #e8590c; color: #fff; font-size: clamp(17px, 5.2vw, 21px); font-weight: 800; white-space: nowrap;
+font-family: inherit; cursor: pointer; padding: 14px 8px; margin: 0 auto 18px;
+box-shadow: 0 4px 0 #b34408, 0 8px 16px rgba(232, 89, 12, 0.35);
 }
-.btn-new-order:active { background: var(--green-soft);}
-.btn-new-order-done { margin-top: 14px; margin-bottom: 0;}
+.btn-new-order:active { background: #d9480f; transform: translateY(2px); box-shadow: 0 2px 0 #b34408, 0 4px 10px rgba(232, 89, 12, 0.35);}
+.btn-new-order-done { margin-top: 16px; margin-bottom: 0;}
 
 
 /* 発注履歴 */
+/* 2026-12-19本人指定「発注履歴は下の方にして」: 画面最下部に控えめに置く */
 .history-btn {
 width: 100%;
-min-height: 56px;
-border: 2px solid var(--green);
+min-height: 52px;
+border: 2px solid var(--line);
 border-radius: 12px;
 background: var(--surface);
-color: var(--green-dark);
-font-size: 20px;
+color: var(--ink-soft);
+font-size: 18px;
 font-weight: 800;
 font-family: inherit;
 cursor: pointer;
-margin-bottom: 18px;
+margin: 28px 0 8px;
 display: flex;
 align-items: center;
 justify-content: center;
@@ -605,10 +609,6 @@ margin: 0 0 18px;
 <button type="button" class="lang-btn" data-lang="ne">नेपाली</button>
 </div>
 
-<button type="button" class="history-btn" id="historyBtn" aria-expanded="false">
-<span id="historyBtnLabel">発注履歴</span><span class="history-count hide" id="historyCount"></span>
-</button>
-
 <h1 id="t-title">関商事 ご注文フォーム</h1>
 <p class="lead" id="t-lead">注文する品目の数量を入力して、「この注文内容で発注する」を押してください。</p>
 <p class="company-branch" id="companyBranchDisplay" aria-live="polite"></p>
@@ -696,6 +696,10 @@ margin: 0 0 18px;
 <div id="historyList"></div>
 <button type="button" class="btn-back" id="historyBackBtn">注文フォームに戻る</button>
 </div>
+
+<button type="button" class="history-btn" id="historyBtn" aria-expanded="false">
+<span id="historyBtnLabel">発注履歴</span><span class="history-count hide" id="historyCount"></span>
+</button>
 </div>
 
 <script>
