@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220history1";
+var PAGE_VERSION="20261220delivery1";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -68,7 +68,7 @@ h1{font-size:34px;margin:0 0 6px}.sub{font-size:20px;color:#333;margin:0 0 14px;
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 button{font-size:24px;font-weight:bold;padding:16px 20px;border:3px solid #111;border-radius:14px;background:#f7f7f2;color:#111;touch-action:manipulation}
 button.primary{background:#111;color:#fff}button.print{background:#0a6b2d;color:#fff;border-color:#0a6b2d}
-/* タブは特大にしない（2026-12-19本人指定）。その他タブ（1〜4）はスレート系で統一し、会社タブと見分ける */
+/* タブは特大にしない（2026-12-19本人指定）。その他タブ（1〜5）はスレート系で統一し、会社タブと見分ける */
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 0}.tab{font-size:16px;padding:10px 4px;min-height:44px;border-radius:12px;background:#e8eef2;color:#334155;border-color:#94a3b8}
 .tab.on{background:#334155;color:#fff;border-color:#334155;box-shadow:inset 0 -4px 0 #0f172a}
 .panel{border:3px solid #111;border-radius:14px;padding:8px 2px;min-height:200px;margin-top:10px}
@@ -141,6 +141,18 @@ button.small{font-size:20px;padding:10px 16px;flex:none}
 .mode-note{font-size:18px;font-weight:bold;color:#92400e}
 .date-none{font-size:20px;font-weight:bold;color:#555}
 .print-title{display:none}.print-only{display:none}.print-sheet{display:none}
+/* 4納品書（2026-12-20本人指定）: ピッキングベース、店ごと1枚、単価・金額なし */
+.delivery-note{font-size:21px;font-weight:bold;line-height:1.55;margin:8px 6px}
+.delivery-sheet{border:3px solid #111;border-radius:10px;padding:16px 12px;margin:10px 6px;background:#fff}
+.delivery-title{text-align:center;font-size:38px;font-weight:bold;letter-spacing:.35em;margin:0 0 10px}
+.delivery-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:24px;font-weight:bold;border-bottom:3px solid #111;padding-bottom:8px;margin-bottom:8px}
+.delivery-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.delivery-cols>*{min-width:0}.delivery-line>span:first-child{overflow-wrap:anywhere}
+.delivery-col h3{font-size:24px;margin:8px 0 2px;border-bottom:2px solid #bbb;padding:4px 2px}
+.delivery-line{display:flex;justify-content:space-between;gap:10px;font-size:25px;font-weight:bold;line-height:1.35;padding:8px 2px;border-bottom:1.5px solid #ccc}
+.delivery-line .qty{white-space:nowrap}
+.delivery-memo{border:2px solid #111;padding:10px 12px;margin:14px 0 2px;font-size:21px;min-height:56px;white-space:pre-wrap}
+
 button.print-all{background:#7a1f1f;color:#fff;border-color:#7a1f1f}
 .store-top{display:flex;align-items:flex-start;gap:8px}
 .store-top .store-head{flex:1;min-width:0}
@@ -149,7 +161,7 @@ button.print-all{background:#7a1f1f;color:#fff;border-color:#7a1f1f}
 /* 1受注集計：数量変更＋単価記入（2026-12-19本人指定「1で数量変更と単価記入」本番）。
    数量の変更は1の合計だけの調整で、2店舗×品物・3ピッキングの内訳は変えない。 */
 .agg-note{font-size:20px;font-weight:bold;line-height:1.5;margin:8px 6px}
-.agg-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding:0 6px}
+.agg-screen{overflow-x:auto}.agg-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding:0 6px;min-width:540px}
 @media(max-width:820px){.agg-cols{grid-template-columns:1fr}}
 .agg-head,.agg-line{display:grid;grid-template-columns:minmax(64px,1fr) 124px 124px 72px 82px 28px;gap:3px;align-items:center}/* 数量・箱/パック列は入力欄72px＋単位（パック/ケース）が入る幅 */
 /* 単位（個・箱など）は見出しや離れた列ではなく数字のすぐ横に書く（2026-12-19本人指定）。
@@ -230,6 +242,19 @@ body.print-all .panel,body.print-all .panel.hidden{display:block!important;page-
 body.print-all #panel-pick{page-break-after:auto;break-after:auto}
 body.print-all #panel-memo1,body.print-all #panel-memo2{display:none!important}
 #panel-edit,#editor,body.print-all #panel-edit{display:none!important}
+#panel-delivery .delivery-note{display:none}
+.delivery-store .store-top{display:none!important}
+.delivery-sheet{border:none;padding:0;margin:0}
+.delivery-title{font-size:22pt;margin:0 0 4mm}
+.delivery-meta{font-size:14pt;border-bottom:0.8pt solid #000;padding-bottom:2mm;margin-bottom:2mm}
+.delivery-col h3{font-size:12.5pt;margin:6px 0 2px;border-bottom:0.4pt solid #000}
+.delivery-line{font-size:13pt;line-height:1.3;padding:2.2px 2px;border-bottom:0.4pt solid #000}
+.delivery-memo{border:0.6pt solid #000;min-height:14mm;font-size:11pt;margin:4mm 0 0;padding:2mm 3mm}
+body.print-all #panel-delivery{display:none!important}
+body.print-one #panel-delivery{display:block!important}
+body.print-one #panel-delivery .store{display:none!important}
+body.print-one #panel-delivery .store.print-target{display:block!important;page-break-after:auto;break-after:auto}
+
 body.print-all .matrix th.shop{height:auto}
 body.print-one .panel{display:none!important}
 body.print-one #panel-pick{display:block!important}
@@ -306,13 +331,15 @@ body.company-sapana .dipway-ui,body.company-all .dipway-ui{display:none!importan
 <button class="tab on" data-tab="agg">1 受注集計</button>
 <button class="tab" data-tab="matrix">2 店舗×品物</button>
 <button class="tab" data-tab="pick">3 ピッキング</button>
-<button class="tab" data-tab="edit">4 数量変更</button>
+<button class="tab" data-tab="delivery">4 納品書</button>
+<button class="tab" data-tab="edit">5 数量変更</button>
 </div>
 <section class="panel dipway-ui" id="panel-agg"></section>
 <section class="panel hidden dipway-ui" id="panel-memo1"></section>
 <section class="panel hidden dipway-ui" id="panel-matrix"></section>
 <section class="panel hidden dipway-ui" id="panel-memo2"></section>
 <section class="panel hidden dipway-ui" id="panel-pick"></section>
+<section class="panel hidden dipway-ui" id="panel-delivery"></section>
 <section class="panel hidden dipway-ui" id="panel-edit"></section>
 <div id="editor" class="hidden dipway-ui"></div>
 <section class="shop-list no-print dipway-ui"><h2>店舗一覧（22支店）</h2><div class="shop-grid"><div class="shop-cell"><b>YOK</b><span class="shop-name">ディップパレス新横浜店</span><span class="shop-romaji">Shin-Yokohama</span></div><div class="shop-cell"><b>NAK</b><span class="shop-name">ディップパレス中目黒店</span><span class="shop-romaji">Nakameguro</span></div><div class="shop-cell"><b>OMO</b><span class="shop-name">マザーインディア表参道店</span><span class="shop-romaji">Omotesando</span></div><div class="shop-cell"><b>ROP</b><span class="shop-name">ディップパレス六本木店</span><span class="shop-romaji">Roppongi</span></div><div class="shop-cell"><b>HIV</b><span class="shop-name">ディップガーデン日比谷店</span><span class="shop-romaji">Hibiya</span></div><div class="shop-cell"><b>AZA</b><span class="shop-name">マザーインディア麻布十番店</span><span class="shop-romaji">Azabu-Juban</span></div><div class="shop-cell"><b>TAM</b><span class="shop-name">ディップマハル溜池山王店</span><span class="shop-romaji">Tameike-Sanno</span></div><div class="shop-cell"><b>ARI</b><span class="shop-name">ディップガーデンテラス有明ガーデン店</span><span class="shop-romaji">Ariake</span></div><div class="shop-cell"><b>MIT</b><span class="shop-name">ディップパレス三田店</span><span class="shop-romaji">Mita</span></div><div class="shop-cell"><b>OKA</b><span class="shop-name">ディップパレス御徒町店</span><span class="shop-romaji">Okachimachi</span></div><div class="shop-cell"><b>MOT</b><span class="shop-name">マザーインディア半蔵門店</span><span class="shop-romaji">Hanzomon</span></div><div class="shop-cell"><b>SAW</b><span class="shop-name">サワディー麹町店</span><span class="shop-romaji">Kojimachi</span></div><div class="shop-cell"><b>4CH</b><span class="shop-name">ディップパレス四谷四丁目店</span><span class="shop-romaji">Yotsuya-Yonchome</span></div><div class="shop-cell"><b>HON</b><span class="shop-name">ディップマハル四谷本店</span><span class="shop-romaji">Yotsuya</span></div><div class="shop-cell"><b>KAG</b><span class="shop-name">ディップマハル神楽坂店</span><span class="shop-romaji">Kagurazaka</span></div><div class="shop-cell"><b>KOI</b><span class="shop-name">ディップパレス文京ガーデン店</span><span class="shop-romaji">Bunkyo Garden</span></div><div class="shop-cell"><b>IID</b><span class="shop-name">ディップパレス飯田橋サクラテラス店</span><span class="shop-romaji">Iidabashi</span></div><div class="shop-cell"><b>OTE</b><span class="shop-name">マザーインディア大手町店</span><span class="shop-romaji">Otemachi</span></div><div class="shop-cell"><b>M</b><span class="shop-name">マザーインディア三越前店</span><span class="shop-romaji">Mitsukoshimae</span></div><div class="shop-cell"><b>CLO</b><span class="shop-name">マザーズキッチンプラス カメイドクロック店</span><span class="shop-romaji">Kameido</span></div><div class="shop-cell"><b>AKB</b><span class="shop-name">ディップパレス秋葉原UDX店</span><span class="shop-romaji">Akihabara</span></div><div class="shop-cell"><b>OOM</b><span class="shop-name">ディップガーデン大宮店</span><span class="shop-romaji">Omiya</span></div></div></section>
@@ -389,7 +416,7 @@ return (code==="YOK"&&sig==="キャベツ:2,ナス:2.5,小ねぎ:3")||
 (code==="NAK"&&sig==="キャベツ:1,ナス:1.5,レタス:4");
 }
 var done={};try{done=JSON.parse(localStorage.getItem("seki-shukei-done")||"{}")}catch(e){}
-var openShops={};
+var openShops={},openDeliveryShops={};
 // 数量変更（こっち側で直した分）。発注データ自体は変えず、差分だけ端末に保存して
 // 集計・一覧・ピッキング全部に反映する。追加発注が来ても差分はそのまま効く。
 var adjust={};try{adjust=JSON.parse(localStorage.getItem("seki-shukei-adjust-v1")||"{}")}catch(e){}
@@ -652,7 +679,31 @@ var rows="<div class='pick-cols'><div class='pick-col heavy'><h3>重い</h3>"+pi
 "<div class='pick-memo'>店舗からのメモ"+(memoNotes[c]?"\n"+esc(memoNotes[c]):"")+"</div>";
 var remain=picked.filter(function(it){return !done[selectedDate+"|"+c+"|"+it[0]]}).length;
 var isOpen=!!openShops[c];
-return "<div class='store"+(isOpen?" open":"")+"' data-code='"+esc(c)+"'><div class='store-top'><button type='button' class='store-head' data-shop='"+esc(c)+"'><span class='arrow'>"+(isOpen?"▲":"▼")+"</span><span class='pick-code'>"+esc(c)+"</span><br><span class='pick-sname'>"+esc(FIXED_PICK_STORES[c][0])+"</span> <span class='pick-meta'>TEL "+esc(FIXED_PICK_STORES[c][1])+"　納品日 "+esc(dateLabel(selectedDate))+"</span><span class='sub2'>"+picked.length+"品目"+(remain<picked.length?"　残り"+remain+"品目":"")+"</span></button><button type='button' class='pick-one-btn' data-code='"+esc(c)+"' aria-label='"+esc(c)+" この店だけ印刷'>🖨 印刷</button></div><div class='store-body'>"+rows+"</div></div>"}).join(""):empty;
+return "<div class='store"+(isOpen?" open":"")+"' data-code='"+esc(c)+"'><div class='store-top'><button type='button' class='store-head' data-shop='"+esc(c)+"' data-panel='pick'><span class='arrow'>"+(isOpen?"▲":"▼")+"</span><span class='pick-code'>"+esc(c)+"</span><br><span class='pick-sname'>"+esc(FIXED_PICK_STORES[c][0])+"</span> <span class='pick-meta'>TEL "+esc(FIXED_PICK_STORES[c][1])+"　納品日 "+esc(dateLabel(selectedDate))+"</span><span class='sub2'>"+picked.length+"品目"+(remain<picked.length?"　残り"+remain+"品目":"")+"</span></button><button type='button' class='pick-one-btn' data-code='"+esc(c)+"' data-panel='pick' aria-label='"+esc(c)+" この店だけ印刷'>🖨 印刷</button></div><div class='store-body'>"+rows+"</div></div>"}).join(""):empty;
+
+/* 4納品書（2026-12-20本人指定）: 3ピッキングの店ごと品目・数量がベース。
+   店ごとに1枚、納品日・店名・品目・数量・単位だけ。単価・金額は入れない。
+   5数量変更の調整は totalCode 経由でピッキングと同じく効く。
+   一括印刷は1・2・3だけ（納品書は含めない）。 */
+document.getElementById("panel-delivery").innerHTML=orders.length?
+"<p class='delivery-note'>店を開くと納品書が見られるよ。店の中の印刷マークでその店だけ、上部の印刷ボタンで全店分が出るよ（単価・金額なし）。</p>"+
+FIXED_PICK_CODES.filter(function(c){
+return orders.some(function(o){return codeOf(o.shop)===c})||FIXED_PICK_ITEMS.some(function(it){return totalCode(it[0],c)>0});
+}).map(function(c){
+var picked=FIXED_PICK_ITEMS.filter(function(it){return totalCode(it[0],c)>0});
+function deliveryRows(list){
+return list.filter(function(it){return totalCode(it[0],c)>0}).map(function(it){
+return "<div class='delivery-line'><span>"+esc(it[0])+"</span><span class='qty'>"+fmt(totalCode(it[0],c))+" "+esc(it[1])+"</span></div>"})}
+/* 納品書に重い/軽いの区分は入れない（2026-12-20本人指定）。品目は区分なしで並べ、1枚に収めるため左右2列に半分ずつ分ける。 */
+var allRows=deliveryRows(FIXED_PICK_ITEMS),half=Math.ceil(allRows.length/2);
+var leftRows=allRows.slice(0,half).join(""),rightRows=allRows.slice(half).join("");
+var body="<div class='delivery-sheet'><div class='delivery-title'>納品書</div>"+
+"<div class='delivery-meta'><span>"+esc(c)+" "+esc(FIXED_PICK_STORES[c][0])+" 御中</span><span>納品日 "+esc(dateLabel(selectedDate))+"</span></div>"+
+"<div class='delivery-cols'><div class='delivery-col'>"+(leftRows||"<div class='delivery-line'><span>－</span></div>")+"</div>"+
+"<div class='delivery-col'>"+rightRows+"</div></div>"+
+(memoNotes[c]?"<div class='delivery-memo'>店舗からのメモ\n"+esc(memoNotes[c])+"</div>":"")+"</div>";
+var isOpen=!!openDeliveryShops[c];
+return "<div class='store delivery-store"+(isOpen?" open":"")+"' data-code='"+esc(c)+"'><div class='store-top'><button type='button' class='store-head' data-shop='"+esc(c)+"' data-panel='delivery'><span class='arrow'>"+(isOpen?"▲":"▼")+"</span><span class='pick-code'>"+esc(c)+"</span><br><span class='pick-sname'>"+esc(FIXED_PICK_STORES[c][0])+"</span> <span class='pick-meta'>納品日 "+esc(dateLabel(selectedDate))+"</span><span class='sub2'>"+picked.length+"品目</span></button><button type='button' class='pick-one-btn' data-code='"+esc(c)+"' data-panel='delivery' aria-label='"+esc(c)+" この店の納品書だけ印刷'>🖨 印刷</button></div><div class='store-body'>"+body+"</div></div>"}).join(""):empty;
 var newMatrixWrap=document.querySelector("#panel-matrix .matrix-wrap");
 if(newMatrixWrap){newMatrixWrap.scrollLeft=savedMatrixScrollLeft;
 newMatrixWrap.addEventListener("scroll",function(){savedMatrixScrollLeft=newMatrixWrap.scrollLeft},{passive:true})}
@@ -711,9 +762,12 @@ saveAggAdjust();
 var qi=row.querySelector(".agg-qty");if(qi)qi.value=aggQty(name)?fmt(aggQty(name)):"";refreshAggRow();});
 });
 document.querySelectorAll(".store-head").forEach(function(el){el.addEventListener("click",function(){
-var sh2=el.getAttribute("data-shop");openShops[sh2]=!openShops[sh2];render();})});
+var sh2=el.getAttribute("data-shop");
+if(el.getAttribute("data-panel")==="delivery")openDeliveryShops[sh2]=!openDeliveryShops[sh2];
+else openShops[sh2]=!openShops[sh2];
+render();})});
 document.querySelectorAll(".pick-one-btn").forEach(function(el){el.addEventListener("click",function(){
-printOneStore(el.getAttribute("data-code"));})});
+printOneStore(el.getAttribute("data-code"),el.getAttribute("data-panel")||"pick");})});
 document.querySelectorAll("#panel-edit td.editable").forEach(function(el){el.addEventListener("click",function(){
 editTarget={code:el.getAttribute("data-code"),item:el.getAttribute("data-item")};
 document.querySelectorAll("#panel-edit td.editable.selected").forEach(function(x){x.classList.remove("selected")});
@@ -731,13 +785,17 @@ if(window.__companyRenderHook)window.__companyRenderHook();
 var currentTab="agg";
 // 上部印刷ボタンの出し分け（2026-12-19本人の指定）
 // 1受注集計=一括印刷＋この表を印刷の両方 / 2店舗×品物=この表を印刷だけ /
-// 3ピッキング=上部ボタンなし（開いた店の中の印刷マークからその店だけ） / 4数量変更=なし
+// 3ピッキング=上部ボタンなし（開いた店の中の印刷マークからその店だけ） /
+// 4納品書=上部ボタンで全店分（店内マークでその店だけ） / 5数量変更=なし
+// 一括印刷は1・2・3だけ（2026-12-20本人指定。納品書は含めない）
 function updatePrintButtons(k){
 document.getElementById("printAllBtn").style.display=(k==="agg")?"":"none";
-document.getElementById("printBtn").style.display=(k==="agg"||k==="matrix")?"":"none";}
+var pb=document.getElementById("printBtn");
+pb.style.display=(k==="agg"||k==="matrix"||k==="delivery")?"":"none";
+pb.textContent=(k==="delivery")?"🖨 納品書を全部印刷":"🖨 この表を印刷";}
 function showTab(k){currentTab=k;updatePrintButtons(k);
 document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x.dataset.tab===k)});
-["agg","matrix","pick","edit"].forEach(function(x){document.getElementById("panel-"+x).classList.toggle("hidden",x!==k)});
+["agg","matrix","pick","delivery","edit"].forEach(function(x){document.getElementById("panel-"+x).classList.toggle("hidden",x!==k)});
 var shownWrap=document.querySelector("#panel-"+k+" .matrix-wrap");
 if(shownWrap)shownWrap.scrollLeft=(k==="edit"?savedEditScrollLeft:savedMatrixScrollLeft);
 if(k!=="edit"&&editTarget){editTarget=null;
@@ -769,14 +827,15 @@ void document.body.offsetHeight;
 window.print()}
 function clearPrintOne(){
 document.body.classList.remove("print-one");
-document.querySelectorAll("#panel-pick .store.print-target").forEach(function(el){el.classList.remove("print-target")});
+document.querySelectorAll("#panel-pick .store.print-target,#panel-delivery .store.print-target").forEach(function(el){el.classList.remove("print-target")});
 restorePrintInline()}
 // 1店舗だけ印刷：その店のピッキング1枚だけ出す（他店・集計・一覧は出さない）
-function printOneStore(code){
+function printOneStore(code,panel){
+var panelId="panel-"+(panel||"pick");
 document.body.classList.remove("print-all");
 restorePrintInline();
-document.querySelectorAll(".panel").forEach(function(el){setPrintInline(el,el.id==="panel-pick")});
-document.querySelectorAll("#panel-pick .store").forEach(function(el){
+document.querySelectorAll(".panel").forEach(function(el){setPrintInline(el,el.id===panelId)});
+document.querySelectorAll("#"+panelId+" .store").forEach(function(el){
 var target=el.getAttribute("data-code")===code;
 el.classList.toggle("print-target",target);
 setPrintInline(el,target)});
@@ -792,7 +851,7 @@ clearPrintOne();
 if(currentTab==="edit")showTab("matrix");
 // この表だけ：他パネルをinlineで隠してから印刷する
 document.querySelectorAll(".panel").forEach(function(el){setPrintInline(el,el.id==="panel-"+currentTab)});
-if(currentTab==="pick")document.querySelectorAll("#panel-pick .store").forEach(function(el){setPrintInline(el,true)});
+if(currentTab==="pick"||currentTab==="delivery")document.querySelectorAll("#panel-"+currentTab+" .store").forEach(function(el){setPrintInline(el,true)});
 printAfterPaint()});
 // 一括印刷：どのタブからでも 1受注集計→2店舗×品物→3ピッキング全店（メモは各店ピッキング内）
 // 隠れているパネルを印刷前に明示的に開く（タブ状態に依存させない）
@@ -805,9 +864,10 @@ showTab(currentTab)}
 document.getElementById("printAllBtn").addEventListener("click",function(){
 printAllPanels.forEach(function(id){document.getElementById(id).classList.remove("hidden")});
 document.getElementById("panel-edit").classList.add("hidden");
+document.getElementById("panel-delivery").classList.add("hidden");
 clearPrintOne();
 printAllPanels.forEach(function(id){setPrintInline(document.getElementById(id),true)});
-["panel-memo1","panel-memo2","panel-edit"].forEach(function(id){setPrintInline(document.getElementById(id),false)});
+["panel-memo1","panel-memo2","panel-edit","panel-delivery"].forEach(function(id){setPrintInline(document.getElementById(id),false)});
 document.querySelectorAll("#panel-pick .store").forEach(function(el){setPrintInline(el,true)});
 document.body.classList.add("print-all");
 printAfterPaint()});
