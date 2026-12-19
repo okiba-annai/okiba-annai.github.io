@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219printpdf2";
+var PAGE_VERSION="20261219ykn1";
 (function(){
   var lastCheck=0,reloading=false;
   function checkVersion(force){
@@ -186,7 +186,7 @@ h3.col-head{font-size:12pt;color:#000;margin:6px 0 2px}
 <div id="editor"></div>
 </div>
 <script>
-var PAGE_VERSION="20261219printpdf2";
+var PAGE_VERSION="20261219ykn1";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},editTarget=null;
 var adjust={};try{adjust=JSON.parse(localStorage.getItem("sapana-adjust")||"{}")}catch(e){}
 /* 1受注集計の数量調整と単価（納品日ごとに端末保存）。数量調整は1の合計だけに効く差分で、
@@ -228,9 +228,11 @@ function aggregate(){
 function heavyItems(list){return list.filter(function(i){return i[3]})}
 function lightItems(list){return list.filter(function(i){return !i[3]})}
 function curryItems(){return SAPANA.allItems().filter(function(i){return i[6]==="curry"})}
+/* 1受注集計用：カレーと焼肉で同名の品目は1行にまとめて合算する（焼肉専用品目を入れたため） */
+function aggItems(){var seen={},out=[];SAPANA.allItems().forEach(function(i){if(!seen[i[0]]){seen[i[0]]=1;out.push(i)}});return out}
 /* 品目が増えても印刷がA4に収まるよう、行数で文字サイズを決める */
 function fitPrintFonts(){
-  var all=SAPANA.allItems(),curry=curryItems();
+  var all=aggItems(),curry=curryItems();
   function fs(rows,base){return rows<=30?base:rows<=34?base-1:rows<=38?base-2:base-3}
   var aggRows=Math.max(heavyItems(all).length,lightItems(all).length);
   var pickRows=aggRows;
@@ -275,7 +277,7 @@ function renderAgg(agg){
   function aggAmount(name){var p=priceOf(name);return p?Math.round(aggQty(name)*p):0}
   function grandTotal(){
     var sum=0,any=false;
-    SAPANA.allItems().forEach(function(it){if(priceOf(it[0])){any=true;sum+=aggAmount(it[0])}});
+    aggItems().forEach(function(it){if(priceOf(it[0])){any=true;sum+=aggAmount(it[0])}});
     return any?sum:null;
   }
   function lines(list,print){
@@ -292,7 +294,7 @@ function renderAgg(agg){
     }).join("");
   }
   var aggHead='<div class="agg-head"><span>品物</span><span class="h-n">数量</span><span></span><span class="h-n">単価</span><span class="h-n">金額</span><span></span></div>';
-  var all=SAPANA.allItems(); /* 1受注集計は全品目（カレー＋焼肉） */
+  var all=aggItems(); /* 1受注集計は全品目（カレー＋焼肉、同名は1行に合算） */
   var grand=grandTotal();
   document.getElementById("panel-agg").innerHTML=
     '<div class="agg-screen"><p class="agg-note">数量と単価を入れると金額が出るよ。数量の変更は1の合計だけ（★印）で、2・3の店舗別は変わらないよ。</p>'
