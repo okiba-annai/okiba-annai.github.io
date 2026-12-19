@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220delivery3";
+var PAGE_VERSION="20261220looksame1";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -309,6 +309,120 @@ body.company-sapana .dipway-ui,body.company-all .dipway-ui{display:none!importan
 .all-summary{font-size:24px;font-weight:bold;margin:10px 0}
 .all-table th,.all-table td{font-size:24px}
 .all-table td.n{font-size:26px}
+
+/* ===== 統一配置・配色（2026-12-20本人指定「ディップとサパナ見た目同じに」「見やすい配置で統一」「色がゴチャついてる」）=====
+   配置: 見出し→説明→会社タブ→更新/この表を印刷(等幅2列)→一括印刷(全幅)→通常/履歴→納品日→概要→1〜5タブ(2列)→パネル→店舗一覧。
+   色: 会社タブ(青/橙/紫)だけが色の主役。それ以外は白・黒・グレー階調に統一。黄色は変更済みの印だけ。
+   印刷は完全白黒のまま（このブロックは画面だけ）。 */
+@media screen{
+body{padding:10px 6px;background:#fff;color:#111}
+h1{font-size:34px;margin:0 0 6px}.sub{font-size:20px;color:#444;margin:0 0 14px;line-height:1.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.row button{min-height:64px;padding:14px 10px}
+button{font-size:24px;font-weight:bold;border:3px solid #111;border-radius:14px;background:#fff;color:#111}
+button.primary{background:#fff;color:#111}
+button.print{background:#111;color:#fff;border-color:#111}
+button.print-all{background:#fff;color:#111;border-color:#111;grid-column:1/-1}
+.mode-tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 0}
+.mode-tab,.date-tab,.tab{font-size:16px;min-height:52px;padding:10px 14px;border-radius:12px;background:#f2f2f2;color:#333;border:2px solid #999;box-shadow:none}
+.mode-tab.on,.date-tab.on,.tab.on{background:#111;color:#fff;border-color:#111;box-shadow:inset 0 -4px 0 #555}
+.mode-tab.history{background:#fff;color:#111;border:2px dashed #111}
+.mode-tab.history.on{background:#111;color:#fff;border:2px dashed #111;box-shadow:inset 0 -4px 0 #555}
+.mode-note{font-size:18px;font-weight:bold;color:#111}
+.date-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.date-none{font-size:20px;font-weight:bold;color:#555}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+.tab{padding:10px 4px}
+.panel{background:#fff;border:3px solid #111;border-radius:14px;padding:8px 6px;min-height:200px;margin-top:10px}
+.summary,.date{font-size:24px;font-weight:bold;margin:0 0 10px}
+.agg-note{font-size:20px;font-weight:bold;line-height:1.5;margin:8px 6px}
+.agg-head{font-size:17px;font-weight:bold;color:#444;border-bottom:2px solid #bbb}
+.agg-line{font-size:21px;border-bottom:1.5px solid #ddd}
+.agg-line.none{color:#999}.agg-line .un{color:#444}
+.agg-line input{height:48px;font-size:20px;border:3px solid #111;border-radius:10px;background:#fff;color:#111}
+.agg-total{font-size:28px;font-weight:bold;text-align:right;margin:14px 6px 6px}
+h3.col-head,.pick-col h3{font-size:26px;margin:10px 0 2px;color:#111;padding:4px 2px;border-bottom:2px solid #bbb}
+.store{border:3px solid #111;border-radius:14px;padding:10px 6px;margin-bottom:16px;background:#fff}
+.store-head{font-size:30px;line-height:1.3}
+.store-head .code,.store-head .pick-code{font-size:44px;font-weight:900;line-height:1}
+.store-head .sname,.store-head .pick-sname{font-size:26px;font-weight:bold}
+.store-head .meta,.store-head .pick-meta{font-size:20px;font-weight:normal;color:#444}
+.store-head .arrow{float:right;font-size:28px}
+.pick-one-btn{font-size:18px;padding:10px 12px;min-height:52px;background:#111;color:#fff;border-color:#111}
+.pick{font-size:24px;font-weight:bold;line-height:1.3;padding:10px 2px;border-bottom:1.5px solid #ccc;color:#111}
+.pick.none{color:#aaa;font-weight:normal}
+.pick-col.heavy{border-right:3px solid #111}
+.pick-memo{border:2px solid #111;color:#111}
+.matrix-wrap{overflow-x:auto}
+.matrix th,.matrix td{font-size:18px;text-align:center;white-space:nowrap;padding:5px 2px;border:1.5px solid #999}
+.matrix td:first-child,.matrix th:first-child{text-align:left;font-weight:bold;position:sticky;left:0;background:#fff;z-index:2;width:150px}
+.matrix .sougoukei{background:#111;color:#fff;font-weight:bold;width:64px;position:sticky;left:150px;z-index:1}
+.matrix th.sougoukei{font-size:16px;line-height:1.25}
+.matrix td.sougoukei{font-size:21px}
+.matrix .kei{background:#eee;color:#111;font-weight:bold;width:54px}
+.matrix th.kei{font-size:20px}
+.matrix td.changed{background:#fff0a8;color:#111;font-weight:bold}
+.matrix td.selected{outline:4px solid #111;outline-offset:-4px;background:#eee;color:#111;font-weight:bold}
+.shop-list{margin-top:22px}.shop-list h2{font-size:28px;margin:0 0 8px}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.shop-cell{border:2px solid #111;border-radius:12px;padding:10px 12px;background:#fff}
+.shop-cell b{display:block;font-size:24px;line-height:1.2}
+.shop-cell .shop-name{display:block;font-size:22px;font-weight:bold;margin-top:2px;line-height:1.35}
+.shop-cell .shop-romaji{display:block;font-size:20px;font-weight:600;color:#555;margin-top:2px}
+.changed-item{background:#fff8d6;border:2px solid #111}
+.empty{font-size:26px;font-weight:bold;padding:30px 0;text-align:center}
+}
+
+@media screen{
+.company-tab{min-height:52px}
+#sapanaFrame{width:100%;border:none;border-radius:0;background:#fff;display:block;min-height:400px}
+.all-table th{background:#eee}
+}
+
+@media screen{
+/* 現在の選択帯（2026-12-20本人指定「何を選んだページなのかわかりやすくして」） */
+.now-showing{position:sticky;top:0;z-index:60;background:#111;color:#fff;font-size:22px;font-weight:900;line-height:1.4;padding:12px 14px;border-radius:12px;margin:0 0 12px}
+.row button{font-size:22px;white-space:nowrap}
+button.print-all{font-size:21px;white-space:normal;line-height:1.45}
+.company-tab.on,.tab.on,.mode-tab.on,.date-tab.on{font-weight:900;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.company-tab{border-width:3px}
+}
+@media print{.now-showing{display:none!important}}
+
+@media screen{
+/* デザイン（2026-12-20本人指定「タブの大きさ・色・配置 センス出るよ」「余白 見やすくセンス良く ゴチャゴチャさせない」）
+   モチーフは市場の伝票台帳／駅の案内板。余白は8の倍数のリズム、色は会社タブだけが主役。
+   会社タブ=大きな札、選択中は浮いて影。1〜5タブ=数字を大きく、5番は全幅でバランス。 */
+body{padding:16px 12px 28px}
+h1{letter-spacing:.02em;margin:0 0 8px}
+.sub{margin:0 0 20px}
+.company-tabs{gap:10px;margin:0 0 16px}
+.company-tab{min-height:60px;border-radius:16px;font-size:17px;font-weight:800;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.company-tab.on{transform:translateY(-3px);box-shadow:0 6px 0 rgba(0,0,0,.28)}
+.now-showing{border-radius:14px;padding:14px 16px;margin:0 0 20px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.row{gap:12px;margin:0 0 20px}
+.row button{min-height:68px;border-radius:16px;transition:transform .12s ease}
+button.print-all{background:#f2f2f2}
+.mode-tabs{margin:0 0 12px;gap:10px}
+.date-tabs{margin:0 0 16px;gap:10px}
+.mode-tab,.date-tab{min-height:52px;border-radius:14px;padding:10px 18px}
+.summary,.date{margin:0 0 16px;font-variant-numeric:tabular-nums}
+.tabs{gap:10px;margin:0 0 16px}
+.tab{min-height:60px;border-radius:16px;background:#fff;border:2px solid #bbb;color:#333;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .12s ease,background .12s ease}
+.tab .tab-num{font-size:24px;font-weight:900;line-height:1;color:#999;font-variant-numeric:tabular-nums}
+.tab.on{background:#111;color:#fff;border-color:#111;box-shadow:0 5px 0 #999}
+.tab.on .tab-num{color:#fff}
+.tab[data-tab="edit"]{grid-column:1/-1}
+button:active,.tab:active,.company-tab:active{transform:scale(.98)}
+.company-tab.on:active{transform:translateY(-1px) scale(.99)}
+.panel{border-radius:18px;padding:14px 10px;margin-top:0}
+.store{border-radius:16px;padding:14px 12px;margin-bottom:20px}
+.pick{padding:12px 2px}
+.agg-line{padding:6px 2px}
+.shop-list{margin-top:28px}
+.shop-cell{border-radius:14px;padding:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+}
 </style></head><body class="company-dipway">
 <h1>受注集計表</h1>
 <p class="sub">発注は自動で集計されるよ。「更新」を押すと最新を読み直すよ。</p>
@@ -317,6 +431,7 @@ body.company-sapana .dipway-ui,body.company-all .dipway-ui{display:none!importan
 <button type="button" class="company-tab" data-company="sapana">Global SAPANA</button>
 <button type="button" class="company-tab" data-company="all">全社合計</button>
 </div>
+<div class="now-showing" id="nowShowing" aria-live="polite"></div>
 <section id="company-sapana"><iframe id="sapanaFrame" title="Global SAPANA受注集計表"></iframe></section>
 <section id="company-all">
 <div class="row all-controls">
@@ -337,11 +452,11 @@ body.company-sapana .dipway-ui,body.company-all .dipway-ui{display:none!importan
 <div class="date-tabs dipway-ui" id="dateTabs"></div>
 <p class="date dipway-ui" id="summary"></p>
 <div class="tabs dipway-ui">
-<button class="tab on" data-tab="agg">1 受注集計</button>
-<button class="tab" data-tab="matrix">2 店舗×品物</button>
-<button class="tab" data-tab="pick">3 ピッキング</button>
-<button class="tab" data-tab="delivery">4 納品書</button>
-<button class="tab" data-tab="edit">5 数量変更</button>
+<button class="tab on" data-tab="agg"><span class="tab-num">1</span>受注集計</button>
+<button class="tab" data-tab="matrix"><span class="tab-num">2</span>店舗×品物</button>
+<button class="tab" data-tab="pick"><span class="tab-num">3</span>ピッキング</button>
+<button class="tab" data-tab="delivery"><span class="tab-num">4</span>納品書</button>
+<button class="tab" data-tab="edit"><span class="tab-num">5</span>数量変更</button>
 </div>
 <section class="panel dipway-ui" id="panel-agg"></section>
 <section class="panel hidden dipway-ui" id="panel-memo1"></section>
@@ -632,7 +747,7 @@ var oldEditWrap=document.querySelector("#panel-edit .matrix-wrap");
 if(oldMatrixWrap&&oldMatrixWrap.offsetParent!==null)savedMatrixScrollLeft=oldMatrixWrap.scrollLeft;
 if(oldEditWrap&&oldEditWrap.offsetParent!==null)savedEditScrollLeft=oldEditWrap.scrollLeft;
 var names=itemNames(),sh=shops();
-document.getElementById("summary").textContent=orders.length?((historyMode?"履歴　":"")+(selectedDate?dateLabel(selectedDate)+"　":"")+"発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):"";
+if(typeof updateNowShowing==="function")updateNowShowing();document.getElementById("summary").textContent=orders.length?((historyMode?"履歴　":"")+(selectedDate?dateLabel(selectedDate)+"　":"")+"発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):"";
 var empty='<p class="empty">まだ発注がないよ</p>';
 function goukeiLine(r){var q=rowQty(r),p=rowPrice(r),a=rowAmount(r),b=r.box?boxOf(r.key):0;
 var manual=r.qtyMode==="manual"; // 個行は個数を箱欄の真下（gbox位置）に出す
@@ -802,7 +917,7 @@ document.getElementById("printAllBtn").style.display=(k==="agg")?"":"none";
 var pb=document.getElementById("printBtn");
 pb.style.display=(k==="agg"||k==="matrix"||k==="delivery")?"":"none";
 pb.textContent=(k==="delivery")?"🖨 納品書を全部印刷":"🖨 この表を印刷";}
-function showTab(k){currentTab=k;updatePrintButtons(k);
+function showTab(k){currentTab=k;updatePrintButtons(k);if(typeof updateNowShowing==="function")updateNowShowing();
 document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x.dataset.tab===k)});
 ["agg","matrix","pick","delivery","edit"].forEach(function(x){document.getElementById("panel-"+x).classList.toggle("hidden",x!==k)});
 var shownWrap=document.querySelector("#panel-"+k+" .matrix-wrap");
@@ -1127,7 +1242,7 @@ var n=canonItem(it[0]);if(!seen[n]){seen[n]=1;list.push([n,it[1]])}});
 var ci=list.findIndex(function(o){return o[0]==="キャベツ"});
 if(ci>=0)list.splice(ci+1,0,["キャベツ","箱"]);
 return {list:list,seen:seen};}
-function renderAllCompany(){
+function renderAllCompany(){updateNowShowing();
 if(currentCompany!=="all")return;
 var dates=[];
 allOrders.forEach(function(o){var d=normDate(o.date);if(d&&dates.indexOf(d)<0)dates.push(d)});
@@ -1184,6 +1299,23 @@ return "<tr><td>"+esc(o[0]+(dup?"（"+o[1]+"）":""))+"</td><td class='n'>"+(d?f
 "</td><td class='n'>"+total+"</td></tr>"}).join("")+"</table>"
 :"<p class='empty'>まだ発注がないよ</p>";}
 window.__companyRenderHook=function(){if(currentCompany==="all")renderAllCompany()};
+function fitSapanaFrame(){var f=document.getElementById("sapanaFrame");try{var doc=f.contentWindow.document;var h=Math.max(doc.documentElement.scrollHeight,doc.body?doc.body.scrollHeight:0);if(h>0)f.style.height=h+"px"}catch(e){}}
+setInterval(function(){if(currentCompany==="sapana")fitSapanaFrame()},600);
+var TAB_LABELS={agg:"1 受注集計",matrix:"2 店舗×品物",pick:"3 ピッキング",delivery:"4 納品書",edit:"5 数量変更"};
+var sapanaNow=null;
+function updateNowShowing(){
+if(typeof TAB_LABELS==="undefined"||!TAB_LABELS)return;
+var el=document.getElementById("nowShowing");if(!el)return;
+if(currentCompany==="sapana"){
+ el.textContent=sapanaNow?("Global SAPANA ／ "+sapanaNow):"Global SAPANA";
+}else if(currentCompany==="all"){
+ el.textContent="全社合計 ／ 仕入れ総量 ／ "+(allHistoryMode?"履歴":"通常")+(allCompanyDate?" ／ "+dateLabel(allCompanyDate):"");
+}else{
+ el.textContent="DIPWAY ／ "+(TAB_LABELS[currentTab]||"")+" ／ "+(historyMode?"履歴":"通常")+(selectedDate?" ／ "+dateLabel(selectedDate):"");
+}}
+window.addEventListener("message",function(e){
+ if(e.data&&e.data.type==="shukei-now"){sapanaNow=e.data.text;updateNowShowing()}
+});
 function showCompany(k){
 currentCompany=k;
 document.body.classList.remove("company-dipway","company-sapana","company-all");
@@ -1192,9 +1324,10 @@ document.querySelectorAll(".company-tab").forEach(function(x){
 x.classList.toggle("on",x.dataset.company===k)});
 if(k==="sapana"){
 var f=document.getElementById("sapanaFrame");
-if(!f.getAttribute("src"))f.setAttribute("src","../shukei-sapana/");
+if(!f.getAttribute("src")){f.setAttribute("src","../shukei-sapana/?embed=1");f.addEventListener("load",fitSapanaFrame)}
 else try{f.contentWindow.location.reload()}catch(e){}}
-if(k==="all")loadSapanaOrders().then(renderAllCompany);}
+if(k==="all")loadSapanaOrders().then(renderAllCompany);updateNowShowing();}
+updateNowShowing();
 document.querySelectorAll(".company-tab").forEach(function(t){
 t.addEventListener("click",function(){showCompany(t.dataset.company)})});
 document.getElementById("allRefreshBtn").addEventListener("click",function(){
