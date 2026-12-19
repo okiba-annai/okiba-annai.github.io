@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="発注一覧">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="page-version" content="20261220sapanalinks1">
+<meta name="page-version" content="20261220sapanalinks2">
 <meta name="theme-color" content="#256b25">
 <style>
 body{margin:0;background:#f4f7f2;color:#1d2619;font-family:"Hiragino Sans","Yu Gothic",sans-serif}
@@ -260,10 +260,18 @@ margin-top: 2px;
 // 店舗リンクは常時target=_blankで別表示で開く（共有ボタン確保のため。
 // standalone検知に頼らない。2026-12-20実機で共有ボタンが出なかった教訓で固定）
 // ホーム画面アプリ（standalone）では一覧自体に共有ボタンが出ないため、その旨を案内する
-if (window.navigator.standalone === true ||
-(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)) {
-document.getElementById("standaloneListNote").classList.add("show");
+// 検知はdisplay-modeを正とする（Safari表示でもnavigator.standaloneが真になることがあるため）
+(function () {
+var standalone = false;
+if (window.matchMedia) {
+var dmStandalone = window.matchMedia("(display-mode: standalone)").matches;
+var dmBrowser = window.matchMedia("(display-mode: browser)").matches;
+standalone = (dmStandalone || dmBrowser) ? dmStandalone : window.navigator.standalone === true;
+} else {
+standalone = window.navigator.standalone === true;
 }
+if (standalone) document.getElementById("standaloneListNote").classList.add("show");
+})();
 
 
 // 言語タブ（見出し・説明・店舗リンクの言語を引き継ぐ。会社名は英語のまま固定）

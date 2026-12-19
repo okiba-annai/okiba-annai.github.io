@@ -20,7 +20,10 @@
    - 発注履歴は日付を選んでから表示（履歴ボタン→納品日の一覧→その日の詳細）
    - ホーム画面アプリ（standalone）では共有ボタンが出ないため、店舗画面に
      「Safariでこの店を開く」案内＋ボタン＋URLコピーを出す（閉じるボタン付き、
-     閉じたらその店では再表示しないが初回は必ず出す。standalone検知に頼らない）。
+     閉じたらその店では再表示しないがstandaloneでは初回必ず出す。
+     検知はdisplay-modeを正とする: ホーム画面アプリから開いたSafari表示
+     （共有ボタンあり）でもnavigator.standaloneが真になることがあり、
+     それだけで判定すると誤表示する。2026-12-20実機）。
      一覧でもその旨を案内する。
    - 店舗一覧は店舗URLの階層の外に置く（DIPWAY: /order/links/→/order/yok/、
      SAPANA: /order-sapana/links/→/order-sapana/sdb/。まとめサイトのトップ
@@ -44,7 +47,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261220dipwayorder11" />
+<meta name="page-version" content="20261220dipwayorder12" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <!-- manifestは置かない: iOSホーム画面登録時にstart_url="."が店舗クエリを落とすため (2026-12-19実機) -->
@@ -2195,8 +2198,15 @@ window.scrollTo(0, 0);
 // 「Safariで開く」案内＋ボタン＋URLコピーを出す（2026-12-20本人報告）。
 // 一覧をホームに置いて店舗へ移動しても、その店舗をホーム画面に追加できるようにするため。
 function isStandaloneApp() {
-return window.navigator.standalone === true ||
-(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+// display-modeを正とする。ホーム画面アプリから開いたSafari表示（共有ボタンあり）でも
+// navigator.standaloneが真になることがあり（2026-12-20実機）、それだけで判定すると
+// 共有ボタンが出ている画面に「共有ボタンが出ません」案内を誤表示する。
+if (window.matchMedia) {
+var dmStandalone = window.matchMedia("(display-mode: standalone)").matches;
+var dmBrowser = window.matchMedia("(display-mode: browser)").matches;
+if (dmStandalone || dmBrowser) return dmStandalone;
+}
+return window.navigator.standalone === true;
 }
 function standaloneShopUrl(code) {
 var parts = location.pathname.split("/");
@@ -2210,7 +2220,7 @@ if (!guide) return;
 var code = currentBranchCode();
 try { if (window.localStorage.getItem("standalone-guide-dismissed:" + code) === "1") { guide.classList.remove("show"); return; } } catch (e) {}
 var valid = ["YOK","NAK","OMO","ROP","HIV","AZA","TAM","ARI","MIT","OKA","MOT","SAW","4CH","HON","KAG","KOI","IID","OTE","M","CLO","AKB","OOM"].indexOf(code) >= 0;
-if (!valid) { guide.classList.remove("show"); return; } // 初回は必ず出す（standalone検知に頼らない）
+if (!isStandaloneApp() || !valid) { guide.classList.remove("show"); return; } // 共有ボタンが出ている表示では出さない。standaloneでは初回必ず出す
 var S = STRINGS[currentLang];
 var url = standaloneShopUrl(code);
 document.getElementById("standaloneGuideTitle").textContent = S.standaloneTitle;
@@ -2223,7 +2233,7 @@ try { window.localStorage.setItem("standalone-guide-dismissed:" + currentBranchC
 guide.classList.remove("show");
 });
 }
-document.getElementById("standaloneGuideBody").textContent = isStandaloneApp() ? S.standaloneBody : (S.standaloneBodySafari || S.standaloneBody);
+document.getElementById("standaloneGuideBody").textContent = S.standaloneBody;
 var openBtn = document.getElementById("standaloneOpenBtn");
 openBtn.textContent = S.standaloneOpen;
 openBtn.href = url;
