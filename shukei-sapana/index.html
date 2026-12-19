@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220color1";
+var PAGE_VERSION="20261220color3";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -410,6 +410,83 @@ h3.col-head,.pick-col h3{color:var(--co-deep);background:var(--co-soft);border-b
 .test-banner{background:#fffbeb;border:3px dashed #b45309;color:#92400e}
 #sapanaFrame{background:transparent}
 }
+
+@media screen{
+/* 配色v2＋会社タブ（2026-12-20本人指定「会社タブは選ぶと大きくなる」「何社も増えるからスワイプで」「オーダー表の色合いは見やすい」）
+   基準は発注フォーム（order）の実配色：紙#F4F7F2／文字#1D2619／弱い文字#4C5A47／罫線#CFDCC9／
+   緑#2F7A2E／濃い緑#256B25／薄い緑#E3EFE0／淡い緑#EEF3EA。
+   会社色は会社タブと現在の選択帯だけ。それ以外はオーダー表の緑で統一。印刷は完全白黒のまま。 */
+body,body.company-dipway,body.company-sapana,body.company-all{--paper:#f4f7f2;--ink:#1d2619;--ink-soft:#4c5a47;--line:#cfdcc9;--g:#2f7a2e;--g-dark:#256b25;--g-soft:#e3efe0;--g-pale:#eef3ea;background:var(--paper);color:var(--ink)}
+h1{color:var(--g-dark)} .sub{color:var(--ink-soft)}
+/* 会社タブ列：何社増えても横スワイプで送れる。選ぶと大きくなる */
+.company-tabs{display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;gap:10px;margin:0 -12px 14px;padding:8px 12px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.company-tabs::-webkit-scrollbar{display:none}
+.company-tab{flex:0 0 132px;height:56px;min-height:56px;font-size:16px;font-weight:800;border-radius:16px;opacity:.82;transform:scale(.94);scroll-snap-align:center;transition:flex-basis .25s ease,height .25s ease,min-height .25s ease,font-size .25s ease,transform .25s ease,opacity .25s ease,box-shadow .25s ease,background .25s ease}
+.company-tab.on{flex-basis:176px;height:76px;min-height:76px;font-size:21px;font-weight:900;opacity:1;transform:scale(1) translateY(-3px);box-shadow:0 8px 0 rgba(29,38,25,.28)}
+.company-tab:active{transform:scale(.96)}
+.company-tab.on:active{transform:translateY(-1px) scale(.99)}
+@media (prefers-reduced-motion:reduce){.company-tab{transition:none}}
+button{background:#fff;color:var(--ink);border-color:var(--line)}
+button.primary{background:#fff;color:var(--g-dark);border-color:var(--g)}
+button.print{background:var(--g);color:#fff;border-color:var(--g)}
+button.print-all{background:var(--g-soft);color:var(--g-dark);border-color:var(--g)}
+.mode-tab,.date-tab{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.mode-tab.on,.date-tab.on{background:var(--g);color:#fff;border-color:var(--g);box-shadow:0 4px 0 var(--g-dark)}
+.mode-tab.history{background:#fff8e6;color:#7c4a03;border:2px dashed #d97706}
+.mode-tab.history.on{background:#92400e;color:#fff;border:2px dashed #78350f;box-shadow:0 4px 0 #451a03}
+.mode-note{color:#92400e}
+.summary,.date,.all-summary{color:var(--g-dark);background:var(--g-soft);border-left:8px solid var(--g)}
+.tab{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.tab .tab-num{color:var(--g)}
+.tab.on{background:var(--g);color:#fff;border-color:var(--g);box-shadow:0 5px 0 var(--g-dark)}
+.panel{background:#fff;border-color:var(--line)}
+.agg-head{color:var(--g-dark);background:var(--g-pale);border-bottom:2px solid var(--line)}
+.agg-line.none{color:#6b7a66}.agg-line .un{color:var(--ink-soft)}
+.agg-line input{border-color:var(--line);color:var(--ink)}
+.agg-total{color:var(--g-dark)}
+h3.col-head,.pick-col h3{color:var(--g-dark);background:var(--g-soft);border-bottom:2px solid var(--line)}
+.pick-col.light h3{background:var(--g-pale)}
+.pick-col.heavy{border-right:3px solid var(--line)}
+.store{background:#fff;border-color:var(--line)}
+.store-head .code,.store-head .pick-code{color:var(--g-dark)}
+.store-head .meta,.store-head .pick-meta{color:var(--ink-soft)}
+.pick{color:var(--ink)}
+.pick.none{color:#8a9a84}
+.pick.done{color:#6b7a66;background:var(--g-pale)}
+.pick-memo{border-color:var(--line);color:var(--ink);background:var(--g-pale)}
+.pick-one-btn{background:var(--g);color:#fff;border-color:var(--g)}
+.matrix th,.matrix td{border:1.5px solid var(--line)}
+.matrix th{background:var(--g-soft);color:var(--g-dark)}
+.matrix td:first-child,.matrix th:first-child{background:var(--g-pale);color:var(--ink)}
+.matrix .sougoukei,.matrix th.sougoukei{background:var(--g-dark);color:#fff}
+.matrix .kei{background:#fef3c7;color:#92400e}
+.matrix td.selected{outline:4px solid var(--g);background:var(--g-soft);color:var(--ink)}
+.shop-list h2{color:var(--g-dark)}
+.shop-cell{background:#fff;border-color:var(--line)}
+.shop-cell b{color:var(--g-dark)}
+.shop-cell .shop-romaji{color:var(--ink-soft)}
+.delivery-sheet{background:#fff;border-color:var(--line)}
+.delivery-issuer{color:var(--g-dark)}
+#editor{border-top:4px solid var(--g)}
+#editor input{border-color:var(--line)}
+#editSave{background:var(--g);color:#fff}
+.all-table th{background:var(--g-soft);color:var(--g-dark)}
+}
+
+@media screen{
+/* 会社タブが育つ動き（2026-12-20本人指定「会社名が大きくなるときのUIはピピの腕の見せ所」）
+   選ばれた札が少し弾んで育ち、影が深くなり、文字が太く字間が開き、下線が真ん中から伸びる。
+   隣の札は少し引いて薄くなり、主役が立つ。動きを減らす設定では全部止める。 */
+.company-tab{opacity:.72;transform:scale(.92);filter:saturate(.7);letter-spacing:0;box-shadow:0 2px 0 rgba(29,38,25,.12);
+background-image:linear-gradient(#fff,#fff);background-repeat:no-repeat;background-position:center calc(100% - 9px);background-size:0% 4px;
+transition:flex-basis .38s cubic-bezier(.22,1.25,.36,1),height .38s cubic-bezier(.22,1.25,.36,1),min-height .38s cubic-bezier(.22,1.25,.36,1),font-size .38s cubic-bezier(.22,1.25,.36,1),transform .38s cubic-bezier(.22,1.25,.36,1),opacity .3s ease,filter .3s ease,letter-spacing .38s ease,box-shadow .38s ease,background-size .42s cubic-bezier(.22,1,.36,1) .06s,background-color .3s ease}
+.company-tab.on{opacity:1;transform:scale(1) translateY(-4px);filter:saturate(1.08);letter-spacing:.045em;text-decoration:none;
+background-size:58% 4px;box-shadow:0 9px 0 rgba(29,38,25,.30),0 18px 28px rgba(29,38,25,.28)}
+.company-tab:active{transform:scale(.90);transition-duration:.08s}
+.company-tab.on:active{transform:translateY(-2px) scale(.98);transition-duration:.08s}
+.now-showing{transition:background-color .35s ease}
+@media (prefers-reduced-motion:reduce){.company-tab,.now-showing{transition:none}}
+}
 </style></head><body>
 <script>if(/[?&]embed=1/.test(location.search))document.body.classList.add("embed");</script>
 <div class="wrap">
@@ -441,7 +518,7 @@ h3.col-head,.pick-col h3{color:var(--co-deep);background:var(--co-soft);border-b
 <section class="shop-list no-print"><h2>店舗一覧（8支店）</h2><div class="shop-grid"><div class="shop-cell"><b>SDB</b><span class="shop-name">水道橋西口店</span><span class="shop-romaji">Suidobashi</span></div><div class="shop-cell"><b>AKA</b><span class="shop-name">赤坂見附店</span><span class="shop-romaji">Akasaka-Mitsuke</span></div><div class="shop-cell"><b>PAL</b><span class="shop-name">パレスサイド店</span><span class="shop-romaji">Palaceside</span></div><div class="shop-cell"><b>YKN</b><span class="shop-name">焼肉＆ミートビストロ・サパナ</span><span class="shop-romaji">Yakiniku Sapana</span></div><div class="shop-cell"><b>KUD</b><span class="shop-name">九段下店</span><span class="shop-romaji">Kudanshita</span></div><div class="shop-cell"><b>OTM</b><span class="shop-name">大手町店</span><span class="shop-romaji">Otemachi</span></div><div class="shop-cell"><b>KYB</b><span class="shop-name">京橋店</span><span class="shop-romaji">Kyobashi</span></div><div class="shop-cell"><b>SIN</b><span class="shop-name">品川店</span><span class="shop-romaji">Shinagawa</span></div></div></section>
 </div>
 <script>
-var PAGE_VERSION="20261220color1";
+var PAGE_VERSION="20261220color3";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},openDeliveryShops={},editTarget=null;
 /* 履歴タブ（2026-12-20本人指定）: 通常は今日以降、履歴は過去の納品日だけ（新しい順） */
 var historyMode=false,normalDate="",historyDate="";
