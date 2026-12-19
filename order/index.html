@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261219pwa2" />
+<meta name="page-version" content="20261219pwa3" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <!-- manifestは置かない: iOSホーム画面登録時にstart_url="."が店舗クエリを落とすため (2026-12-19実機) -->
@@ -1974,12 +1974,13 @@ applyLang(btn.getAttribute("data-lang"));
 // なければこの端末に保存された店情報を使う
 var savedProfile = loadSavedProfile();
 var params = new URLSearchParams(window.location.search);
-// ホーム画面登録でクエリが落ちても支店が残るよう、ハッシュの支店コードも読む
-if (!params.has("branch") && location.hash.length > 1) {
-  var hashCode = decodeURIComponent(location.hash.slice(1)).trim().toUpperCase();
-  var HASH_BRANCHES = {YOK:"YOK ディップパレス新横浜店",NAK:"NAK ディップパレス中目黒店",OMO:"OMO マザーインディア表参道店",ROP:"ROP ディップパレス六本木店",HIV:"HIV ディップガーデン日比谷店",AZA:"AZA マザーインディア麻布十番店",TAM:"TAM ディップマハル溜池山王店",ARI:"ARI ディップガーデンテラス有明ガーデン店",MIT:"MIT ディップパレス三田店",OKA:"OKA ディップパレス御徒町店",MOT:"MOT マザーインディア半蔵門店",SAW:"SAW サワディー麹町店","4CH":"4CH ディップパレス四谷四丁目店",HON:"HON ディップマハル四谷本店",KAG:"KAG ディップマハル神楽坂店",KOI:"KOI ディップパレス文京ガーデン店",IID:"IID ディップパレス飯田橋サクラテラス店",OTE:"OTE マザーインディア大手町店",M:"M マザーインディア三越前店",CLO:"CLO マザーズキッチンプラス カメイドクロック店",AKB:"AKB ディップパレス秋葉原UDX店",OOM:"OOM ディップガーデン大宮店"};
-  if (HASH_BRANCHES[hashCode]) { params.set("company","DIPWAY JAPAN"); params.set("branch",HASH_BRANCHES[hashCode]); }
-}
+// 店専用静的URL（/order/kag/ 等、パス自体に店コード）最優先。クエリ・ハッシュ・保存情報に頼らない
+var HASH_BRANCHES = {YOK:"YOK ディップパレス新横浜店",NAK:"NAK ディップパレス中目黒店",OMO:"OMO マザーインディア表参道店",ROP:"ROP ディップパレス六本木店",HIV:"HIV ディップガーデン日比谷店",AZA:"AZA マザーインディア麻布十番店",TAM:"TAM ディップマハル溜池山王店",ARI:"ARI ディップガーデンテラス有明ガーデン店",MIT:"MIT ディップパレス三田店",OKA:"OKA ディップパレス御徒町店",MOT:"MOT マザーインディア半蔵門店",SAW:"SAW サワディー麹町店","4CH":"4CH ディップパレス四谷四丁目店",HON:"HON ディップマハル四谷本店",KAG:"KAG ディップマハル神楽坂店",KOI:"KOI ディップパレス文京ガーデン店",IID:"IID ディップパレス飯田橋サクラテラス店",OTE:"OTE マザーインディア大手町店",M:"M マザーインディア三越前店",CLO:"CLO マザーズキッチンプラス カメイドクロック店",AKB:"AKB ディップパレス秋葉原UDX店",OOM:"OOM ディップガーデン大宮店"};
+(function(){
+  var seg = location.pathname.replace(/\/+$/,"").split("/").pop().toUpperCase();
+  var code = HASH_BRANCHES[seg] ? seg : (location.hash.length>1 ? decodeURIComponent(location.hash.slice(1)).trim().toUpperCase() : "");
+  if (code && HASH_BRANCHES[code] && !params.has("branch")) { params.set("company","DIPWAY JAPAN"); params.set("branch",HASH_BRANCHES[code]); }
+})();
 var hasShopParams = params.has("company") || params.has("branch") || params.has("shop") || params.has("contact") || params.has("phone") || params.has("lang");
 document.getElementById("companyName").value =
 params.has("company")? (params.get("company") || "").trim(): (savedProfile.company || "");
@@ -1996,7 +1997,7 @@ var initialLang = isValidLang(params.get("lang"))? params.get("lang"):
 // iPad/iPhoneのホーム画面アプリはSafariと保存場所が別で、保存済み店情報も読めない）。
 if (hasShopParams) saveProfile();
 try { var _bc=(document.getElementById("branchName").value.trim().match(/^[A-Za-z0-9]+/)||[])[0];
-  if (_bc && location.hash !== "#"+_bc.toUpperCase()) history.replaceState(null,"",location.pathname+location.search+"#"+_bc.toUpperCase()); } catch(e){}
+  if (_bc && !HASH_BRANCHES[location.pathname.replace(/\/+$/,"").split("/").pop().toUpperCase()] && location.hash !== "#"+_bc.toUpperCase()) history.replaceState(null,"",location.pathname+location.search+"#"+_bc.toUpperCase()); } catch(e){}
 applyLang(initialLang);
 restoreDraft();
 draftReady = true;
