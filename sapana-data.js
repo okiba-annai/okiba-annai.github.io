@@ -14,9 +14,10 @@
    同じ商品はカレー・焼肉ともDIPWAY表記（りんご／ニンニク／小ねぎ／アスパラガス／インゲン等）。
    DIPWAYにない品目は今の表記。木綿豆腐・絹豆腐のネパール語は両方 तोफु（本人指定）。
    送信先はSAPANA専用Googleフォーム「Global SAPANA 発注受付」（2026-12-19作成・公開済み）。
-   回答スプレッドシート連携はForms APIで作れないため、本人がフォーム編集画面の
-   「回答」タブからスプレッドシートにリンクする。その後 linkedSheetId を取得して
-   下の sheetId に入れ、「リンクを知っている全員が閲覧可」に共有すると集計が読める。 */
+   回答スプレッドシートは2026-12-20に本人がフォーム編集画面の「回答」タブから
+   リンクし、linkedSheetId を下の sheetId に設定、「リンクを知っている全員が閲覧可」に
+   共有済み。集計（shukei-sapana／shukei全社合計）がシートを直接読む。
+   テスト発注の除外は shukei-sapana/reset.json の cutoff（DIPWAY方式）で行う。 */
 var SAPANA = {
   company: "Global SAPANA",
   companyLabel: "Global SAPANA",
@@ -25,7 +26,7 @@ var SAPANA = {
   // 送信先（SAPANA専用Googleフォームを作ったら入れる）
   form: { action: "https://docs.google.com/forms/d/e/1FAIpQLSf0mpIh9wNn45e50PKM9hKFOdwyeEhSE54GKC0dES_N9UxhHg/formResponse", entryOrderText: "entry.46649253", entryShop: "entry.1394076258" },
   // 集計が読むスプレッドシートID（専用フォームの回答シート）
-  sheetId: "",
+  sheetId: "1Nfx35hHX35sfkqyd-4k7-mV75rQJoSf7EnJQUJqfvvg",
   stores: [
     { code: "SDB", name: "水道橋西口店", brand: "Asian Dining & Bar SAPANA", romaji: "Suidobashi", phone: "03-3512-3970" },
     { code: "AKA", name: "赤坂見附店", brand: "Asian Dining & Bar SAPANA", romaji: "Akasaka-Mitsuke", phone: "03-3502-6500" },

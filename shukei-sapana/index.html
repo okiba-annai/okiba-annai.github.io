@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220momenpc1";
+var PAGE_VERSION="20261220sheetlink1";
 (function(){
   var lastCheck=0,reloading=false;
   function checkVersion(force){
@@ -186,7 +186,7 @@ h3.col-head{font-size:12pt;color:#000;margin:6px 0 2px}
 <div id="editor"></div>
 </div>
 <script>
-var PAGE_VERSION="20261220momenpc1";
+var PAGE_VERSION="20261220sheetlink1";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},editTarget=null;
 var adjust={};try{adjust=JSON.parse(localStorage.getItem("sapana-adjust")||"{}")}catch(e){}
 /* 1受注集計の数量調整と単価（納品日ごとに端末保存）。数量調整は1の合計だけに効く差分で、
@@ -585,6 +585,17 @@ function parseOrderText(text){
   var nm=text.match(/■メモ\s*\n([\s\S]+)$/);
   return {shop:shop,date:date,items:items,note:nm?nm[1].trim():""};
 }
+/* テスト発注・消した発注の除外（DIPWAYのreset.json方式。2026-12-20シート連携時に追加）。
+   reset.json の cutoff 以前の受信分は集計に出さない。シートの行自体は消さない。
+   リセットしたい時は reset.json の cutoff を今の時刻に書き換えて公開する。 */
+var SAPANA_CUTOFF=0;
+function cellTime(cell){
+  if(!cell)return 0;
+  var v=cell.v;
+  if(typeof v==="string"){var m=v.match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?\)/);
+    if(m)return Date.UTC(Number(m[1]),Number(m[2]),Number(m[3]),Number(m[4]||0)-9,Number(m[5]||0),Number(m[6]||0))}
+  var t=Date.parse(cell.f||v);return isNaN(t)?0:t;
+}
 function loadFromSheet(id){
   return new Promise(function(resolve,reject){
     var done=false;
@@ -597,6 +608,8 @@ function loadFromSheet(id){
           var c=(row&&row.c)||[];
           var text=c[1]&&c[1].v?String(c[1].v):"";
           if(!text)return;
+          var ts=cellTime(c[0]);
+          if(ts&&SAPANA_CUTOFF&&ts<=SAPANA_CUTOFF)return;
           var o=parseOrderText(text);
           if(o.date&&o.items.length)out.push(o);
         });
@@ -615,7 +628,13 @@ function loadOrders(manual){
   var jobs=[fetch("orders.json?v="+Date.now(),{cache:"no-store"})
     .then(function(r){return r.json()}).then(function(d){return d.orders||[]})
     .catch(function(){return []})];
-  if(SAPANA.sheetId)jobs.push(loadFromSheet(SAPANA.sheetId).catch(function(){return []}));
+  var resetP=fetch("reset.json?v="+Date.now(),{cache:"no-store"})
+    .then(function(r){return r.json()}).then(function(cfg){
+      var t=Date.parse(cfg&&cfg.cutoff);if(!isNaN(t))SAPANA_CUTOFF=t;
+    }).catch(function(){});
+  if(SAPANA.sheetId)jobs.push(resetP.then(function(){
+    return loadFromSheet(SAPANA.sheetId).catch(function(){return []});
+  }));
   Promise.all(jobs).then(function(parts){
     var list=[].concat.apply([],parts);
     try{

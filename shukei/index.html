@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220momenpc1";
+var PAGE_VERSION="20261220sheetlink1";
 (function(){
   var lastCheck=0,reloading=false;
   function checkVersion(force){
@@ -944,6 +944,8 @@ if(!inItems)return;
 var m=line.match(/^\d+\.\s*(.+?)[　\s]+([\d.]+)\s*(.*)$/);
 if(m)items.push({name:m[1].trim(),qty:Number(m[2]),unit:m[3].trim()});});
 return {shop:shop,date:date,items:items};}
+/* SAPANAテスト発注の除外は shukei-sapana/reset.json の cutoff（DIPWAY方式） */
+var SAPANA_CUTOFF=0;
 function loadSapanaSheet(id){
 return new Promise(function(resolve){
 var done=false,timer=setTimeout(function(){if(!done){done=true;resolve([])}},15000);
@@ -951,6 +953,7 @@ window.__allSapanaSheet=function(data){if(done)return;done=true;clearTimeout(tim
 try{var rows=(data.table&&data.table.rows)||[],out=[];
 rows.forEach(function(row){var c=(row&&row.c)||[];
 var text=c[1]&&c[1].v?String(c[1].v):"";if(!text)return;
+var ts=cellTime(c[0]);if(ts&&SAPANA_CUTOFF&&ts<=SAPANA_CUTOFF)return;
 var o=parseSapanaText(text);if(o.date&&o.items.length)out.push(o);});
 resolve(out);}catch(e){resolve([])}};
 var s=document.createElement("script");
@@ -960,7 +963,7 @@ document.head.appendChild(s);});}
 function loadSapanaOrders(){
 var jobs=[fetch("../shukei-sapana/orders.json?v="+Date.now(),{cache:"no-store"})
 .then(function(r){return r.json()}).then(function(d){return d.orders||[]}).catch(function(){return[]})];
-if(window.SAPANA&&SAPANA.sheetId)jobs.push(loadSapanaSheet(SAPANA.sheetId));
+if(window.SAPANA&&SAPANA.sheetId)jobs.push(fetch("../shukei-sapana/reset.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(cfg){var t=Date.parse(cfg&&cfg.cutoff);if(!isNaN(t))SAPANA_CUTOFF=t}).catch(function(){}).then(function(){return loadSapanaSheet(SAPANA.sheetId)}));
 return Promise.all(jobs).then(function(parts){
 var list=[].concat.apply([],parts);
 try{list=list.concat(JSON.parse(localStorage.getItem("sapana-test-orders")||"[]"))}catch(e){}
