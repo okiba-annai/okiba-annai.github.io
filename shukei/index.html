@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219printpdf2";
+var PAGE_VERSION="20261219allunit1";
 (function(){
   var lastCheck=0,reloading=false;
   function checkVersion(force){
@@ -935,11 +935,20 @@ var dCount=allOrders.filter(function(o){return normDate(o.date)===allCompanyDate
 var sCount=(sapanaOrdersCache||[]).filter(function(o){return normDate(o.date)===allCompanyDate}).length;
 document.getElementById("allSummary").textContent=
 dateLabel(allCompanyDate)+"　全社合計（仕入れ総量）　DIPWAY "+dCount+"件 ／ Global SAPANA "+sCount+"件 ／ 品目 "+rows.length;
+/* 単位が会社で違う品目（トマト・キュウリ：DIPWAY=ケース／SAPANA=kg、
+   2026-12-19本人指定）は換算せず混ぜて足さない。合計は「13ケース＋5kg」と分けて出す。 */
+var sapUnit={};
+if(window.SAPANA)SAPANA.allItems().forEach(function(it){sapUnit[canonItem(it[0])]=it[1]});
 document.getElementById("allBody").innerHTML=rows.length?
 "<table class='all-table'><tr><th>品物</th><th class='n'>DIPWAY</th><th class='n'>Global SAPANA</th><th class='n'>合計</th></tr>"+
 rows.map(function(o){var d=dt[o[0]]||0,s=st[o[0]]||0;
+var du=o[1],su=sapUnit[o[0]]||du,total;
+if(du&&su&&du!==su){
+total=(d?fmt(d)+du:"")+(d&&s?"＋":"")+(s?fmt(s)+su:"");
+}else{
+total=fmt(Math.round((d+s)*100)/100)+" "+esc(du||su);}
 return "<tr><td>"+esc(o[0])+"</td><td class='n'>"+(d?fmt(d):"")+"</td><td class='n'>"+(s?fmt(s):"")+
-"</td><td class='n'>"+fmt(Math.round((d+s)*100)/100)+" "+esc(o[1])+"</td></tr>"}).join("")+"</table>"
+"</td><td class='n'>"+total+"</td></tr>"}).join("")+"</table>"
 :"<p class='empty'>まだ発注がないよ</p>";}
 window.__companyRenderHook=function(){if(currentCompany==="all")renderAllCompany()};
 function showCompany(k){
