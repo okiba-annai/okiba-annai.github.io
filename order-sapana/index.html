@@ -8,7 +8,8 @@
      （個が上・箱が下のように順番も固定。集計・ピッキングでも単位別行、換算・合算しない）
    - 数量は＋／−ボタンだけで変える。数量欄は直接入力禁止（readonly。
      タップしてもキーボードも文字選択の青いハンドルも出ない）
-   - 品目カード全体（品名・写真・単位・数量）は長押ししても文字選択の範囲表示・
+   - 画面全体（品目カード・発注済みパネル・プレビュー・見出し・説明文・ボタン・履歴）は
+     長押ししても文字選択の範囲表示・
      コールアウト・画像の長押し保存メニューを出さない（メモ欄は文章入力なので対象外）
    - 自動更新: 開いたまま60秒ごと＋画面に戻った時に新版を確認して自動で読み直す
      （入力中の数量・メモ・納品日は保持。ホーム登録した店専用URLでも再登録不要）
@@ -31,7 +32,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261220sapanaorder37" />
+<meta name="page-version" content="20261220sapanaorder38" />
 <link rel="icon" href="../order/icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <meta name="apple-mobile-web-app-title" content="ORDER SYSTEM" />
@@ -90,6 +91,24 @@ color: var(--ink);
 font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", "Noto Sans Devanagari", "Devanagari MT", sans-serif;
 font-size: 18px;
 line-height: 1.55;
+}
+/* 画面全体で長押し文字選択・コールアウトを出さない（2026-12-20本人報告:
+   発注済みパネルの品名長押しで青いハンドルとコピーメニューが出たため、
+   品目カードだけでなく見出し・説明文・プレビュー・履歴まで全部に広げた）。
+   例外はメモ欄だけ（文章入力・選択可）。 */
+body, body * {
+-webkit-user-select: none;
+user-select: none;
+-webkit-touch-callout: none;
+}
+#note {
+-webkit-user-select: text;
+user-select: text;
+-webkit-touch-callout: default;
+}
+img {
+-webkit-touch-callout: none;
+-webkit-user-drag: none;
 }
 .wrap {
 max-width: 680px;
@@ -2376,6 +2395,13 @@ window.addEventListener("focus", checkForceNewOrder);
 setInterval(checkForceNewOrder, 60000);
 checkForceNewOrder();
 })();
+// 長押し選択・右クリックメニュー防止（画面全体。メモ欄だけ例外）
+(function () {
+  function isNote(e) { return e.target && e.target.closest && e.target.closest("#note"); }
+  document.addEventListener("contextmenu", function (e) { if (!isNote(e)) e.preventDefault(); });
+  document.addEventListener("selectstart", function (e) { if (!isNote(e)) e.preventDefault(); });
+  document.querySelectorAll("img").forEach(function (img) { img.draggable = false; });
+})();
 // 自動更新（2026-12-20本人指定「自動更新できないの？」）:
 // 開いたままの画面も、60秒ごと＋画面に戻ってきた時に本体と品目データの版を確認し、
 // 新しければ自動で読み直す。店専用URL（/order-sapana/sdb/ 等）でも本体 index.html を見る
@@ -2386,6 +2412,8 @@ checkForceNewOrder();
   var myVersion = (document.querySelector('meta[name="page-version"]') || {}).content || "";
   if (!myVersion || !window.fetch) return;
   var pendingVersion = "";
+  var pendingSince = 0;
+  var lastInputAt = Date.now();
   var checking = false;
   // 読み直し直後の小さな表示（3言語）
   try {
@@ -2423,8 +2451,20 @@ checkForceNewOrder();
   }
   function maybeReload(version) {
     if (!version || version === myVersion) return;
-    if (isBusy()) { pendingVersion = version; return; }
-    pendingVersion = "";
+    if (isBusy()) {
+      if (pendingVersion !== version) { pendingVersion = version; pendingSince = Date.now(); }
+      // フォーカスが残ったままでも無期限に止めない:
+      // 入力操作が60秒なく、保留が2分を超えたら下書き保存して読み直す
+      // （送信中だけは絶対に読み直さない）
+      if (!window.__orderSubmitting && Date.now() - pendingSince > 120000 &&
+          Date.now() - lastInputAt > 60000) {
+        pendingVersion = ""; pendingSince = 0;
+        try { if (window.getSelection) window.getSelection().removeAllRanges(); } catch (e) {}
+        reloadTo(version);
+      }
+      return;
+    }
+    pendingVersion = ""; pendingSince = 0;
     reloadTo(version);
   }
   function check() {
@@ -2452,6 +2492,9 @@ checkForceNewOrder();
       }
     }).catch(function () { checking = false; });
   }
+  ["input", "keydown"].forEach(function (ev) {
+    document.addEventListener(ev, function () { lastInputAt = Date.now(); }, { passive: true });
+  });
   document.addEventListener("focusout", function () {
     if (!pendingVersion) return;
     setTimeout(function () { if (pendingVersion && !isBusy()) maybeReload(pendingVersion); }, 600);
