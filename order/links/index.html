@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-title" content="発注一覧">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="page-version" content="20261220dipwaylinks1">
+<meta name="page-version" content="20261220dipwaylinks2">
 <meta name="theme-color" content="#256b25">
 <style>
 body{margin:0;background:#f4f7f2;color:#1d2619;font-family:"Hiragino Sans","Yu Gothic",sans-serif}
@@ -238,5 +238,7 @@ margin-top: 2px;
 if (window.navigator.standalone === true ||
 (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)) {
 document.getElementById("standaloneListNote").classList.add("show");
+// 店舗画面をSafari表示で開く（共有ボタンを出すため。通常表示の時は今まで通り）
+document.querySelectorAll("a.store").forEach(function (a) { a.target = "_blank"; a.rel = "noopener"; });
 }
 </script></body></html>

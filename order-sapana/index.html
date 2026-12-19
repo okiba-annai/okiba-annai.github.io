@@ -20,7 +20,10 @@
    - 通常の入力画面上部に「＋ 新規オーダーを始める」、発注履歴ボタンは最下部
    - 発注履歴は日付を選んでから表示（履歴ボタン→納品日の一覧→その日の詳細）
    - ホーム画面アプリ（standalone）では共有ボタンが出ないため、店舗画面に
-     「Safariでこの店を開く」案内＋ボタン＋URLコピーを出し、一覧でもその旨を案内する
+     「Safariでこの店を開く」案内＋ボタン＋URLコピーを出し（閉じるボタン付き）、
+     一覧でもその旨を案内する。一覧をホーム画面アプリで開いている時は、
+     店舗リンクをtarget=_blankで開いて共有ボタンのあるSafari表示にする
+     （一覧の範囲内URLのままだとホーム画面アプリ内で開き共有ボタンが出ないため）
    - 「注文内容をコピーする」ボタンは置かない
    - 店名表示に会社名は付けない（コード＋正式店舗名）。発注URL一覧は言語タブと
      見出しの間に会社名を英語で入れて固定し、社長に渡す形
@@ -35,7 +38,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261220sapanaorder40" />
+<meta name="page-version" content="20261220sapanaorder41" />
 <link rel="icon" href="../order/icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <meta name="apple-mobile-web-app-title" content="ORDER SYSTEM" />
@@ -690,6 +693,13 @@ font-size: 18px; font-weight: 800; line-height: 1.55; color: #4c3a10;
 padding: 12px; margin: 0 0 14px; text-align: left;
 }
 .standalone-list-note.show { display: block; }
+.standalone-guide { position: relative; }
+.standalone-close {
+position: absolute; top: 8px; right: 8px; width: 44px; height: 44px;
+border: none; border-radius: 50%; background: transparent; color: #4c3a10;
+font-size: 26px; font-weight: 800; font-family: inherit; cursor: pointer; line-height: 1;
+}
+.standalone-guide-title { padding-right: 44px; }
 @media (prefers-reduced-motion: reduce) {
 .history-chevron { transition: none;}
 }
@@ -753,6 +763,7 @@ padding: 12px; margin: 0 0 14px; text-align: left;
 <p class="company-branch" id="companyBranchDisplay" aria-live="polite"></p>
 
 <div class="standalone-guide" id="standaloneGuide" role="note">
+<button type="button" class="standalone-close" id="standaloneCloseBtn" aria-label="閉じる">×</button>
 <p class="standalone-guide-title" id="standaloneGuideTitle"></p>
 <p class="standalone-guide-body" id="standaloneGuideBody"></p>
 <div class="standalone-guide-actions">
@@ -1119,7 +1130,8 @@ standaloneTitle: "この店をホーム画面に追加するには",
 standaloneBody: "今はホーム画面アプリで開いているため、共有ボタンが出ません。下のボタンでSafariで開いて、共有ボタン→「ホーム画面に追加」を押してください。",
 standaloneOpen: "Safariでこの店を開く",
 standaloneCopy: "この店のURLをコピーする",
-standaloneCopied: "コピーしました"
+standaloneCopied: "コピーしました",
+standaloneClose: "閉じる"
 },
 en: {
 title: "Seki Shoji — Order Form",
@@ -1168,7 +1180,8 @@ standaloneTitle: "To add this store to your Home Screen",
 standaloneBody: "You are viewing this in the Home Screen app, so there is no Share button. Open this page in Safari with the button below, then tap Share and \u201cAdd to Home Screen\u201d.",
 standaloneOpen: "Open this store in Safari",
 standaloneCopy: "Copy this store\u2019s URL",
-standaloneCopied: "Copied"
+standaloneCopied: "Copied",
+standaloneClose: "Close"
 },
 ne: {
 title: "सेकी स्योजी अर्डर फारम",
@@ -1217,7 +1230,8 @@ standaloneTitle: "यो पसल होम स्क्रिनमा थप�
 standaloneBody: "अहिले होम स्क्रिन एपमा खुलेको हुनाले सेयर बटन देखिँदैन। तलको बटनबाट Safari मा खोल्नुहोस्, त्यसपछि सेयर बटन \u2192 \u201cहोम स्क्रिनमा थप्नुहोस्\u201d थिच्नुहोस्।",
 standaloneOpen: "यो पसल Safari मा खोल्नुहोस्",
 standaloneCopy: "यो पसलको URL कपी गर्नुहोस्",
-standaloneCopied: "कपी भयो"
+standaloneCopied: "कपी भयो",
+standaloneClose: "बन्द गर्नुहोस्"
 }
 };
 
@@ -2322,11 +2336,21 @@ function updateStandaloneGuide() {
 var guide = document.getElementById("standaloneGuide");
 if (!guide) return;
 var code = currentBranchCode();
+try { if (window.localStorage.getItem("standalone-guide-dismissed:" + code) === "1") { guide.classList.remove("show"); return; } } catch (e) {}
 var valid = !!SAPANA_STORE;
 if (!isStandaloneApp() || !valid) { guide.classList.remove("show"); return; }
 var S = STRINGS[currentLang];
 var url = standaloneShopUrl(code);
 document.getElementById("standaloneGuideTitle").textContent = S.standaloneTitle;
+var closeBtn = document.getElementById("standaloneCloseBtn");
+closeBtn.setAttribute("aria-label", S.standaloneClose);
+if (!closeBtn.getAttribute("data-bound")) {
+closeBtn.setAttribute("data-bound", "1");
+closeBtn.addEventListener("click", function () {
+try { window.localStorage.setItem("standalone-guide-dismissed:" + currentBranchCode(), "1"); } catch (e) {}
+guide.classList.remove("show");
+});
+}
 document.getElementById("standaloneGuideBody").textContent = S.standaloneBody;
 var openBtn = document.getElementById("standaloneOpenBtn");
 openBtn.textContent = S.standaloneOpen;
@@ -2380,6 +2404,11 @@ if (sn) { sn.textContent = L.standalone || ""; sn.classList.toggle("show", isSta
 // 店カードのリンクにも選択中の言語を引き継ぐ
 document.querySelectorAll("#storeList a.store").forEach(function (a) {
 a.href = a.getAttribute("data-code").toLowerCase() + "/?lang=" + lang;
+// ホーム画面アプリで開いている時は店舗画面をSafari表示で開く（共有ボタンを出すため。
+// 一覧 /order-sapana/ の範囲内URLのままだとアプリ内で開き共有ボタンが出ない。
+// DIPWAY一覧 /order/links/ は店舗URLが範囲外なので元々Safari表示になる）
+if (isStandaloneApp()) { a.target = "_blank"; a.rel = "noopener"; }
+else { a.removeAttribute("target"); a.removeAttribute("rel"); }
 });
 }
 
