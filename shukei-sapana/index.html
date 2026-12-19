@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219heavy1";
+var PAGE_VERSION="20261219heavy2";
 (function(){
   var lastCheck=0,reloading=false;
   function checkVersion(force){
@@ -186,7 +186,7 @@ h3.col-head{font-size:12pt;color:#000;margin:6px 0 2px}
 <div id="editor"></div>
 </div>
 <script>
-var PAGE_VERSION="20261219heavy1";
+var PAGE_VERSION="20261219heavy2";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},editTarget=null;
 var adjust={};try{adjust=JSON.parse(localStorage.getItem("sapana-adjust")||"{}")}catch(e){}
 /* 1受注集計の数量調整と単価（納品日ごとに端末保存）。数量調整は1の合計だけに効く差分で、
@@ -242,6 +242,15 @@ function aggregate(){
 }
 function heavyItems(list){return list.filter(function(i){return i[3]})}
 function lightItems(list){return list.filter(function(i){return !i[3]})}
+/* 集計1の左右バランス調整（2026-12-19本人許可「左右のバランス悪くなったら
+   重いの下の欄に軽い移動していいからね」）。重い／軽いの分け方自体は変えず、
+   長い方の列の末尾を短い方の列の下へ移して行数を揃える（表示だけ）。 */
+function aggColumns(list){
+  var left=heavyItems(list),right=lightItems(list);
+  while(left.length+1<right.length)left.push(right.pop());
+  while(right.length+1<left.length)right.push(left.pop());
+  return [left,right];
+}
 function curryItems(){return SAPANA.allItems().filter(function(i){return i[6]==="curry"})}
 /* 品目×単位の行を作る。スライド品目（キャベツ個／箱、2kgもやしkg／パック）は
    単位ごとに別行。カレーと焼肉で同名でも単位が違えば別行（換算しない）。 */
@@ -271,7 +280,7 @@ function aggItems(){
 function fitPrintFonts(){
   var all=aggItems(),curry=curryItems();
   function fs(rows,base){return rows<=30?base:rows<=34?base-1:rows<=38?base-2:rows<=44?base-3:rows<=50?base-4:base-5}
-  var aggRows=Math.max(heavyItems(all).length,lightItems(all).length);
+  var aggRows=Math.max(aggColumns(all)[0].length,aggColumns(all)[1].length);
   var pickRows=aggRows;
   var r=document.documentElement.style;
   r.setProperty("--agg-fs",fs(aggRows,11.5)+"pt");
@@ -335,11 +344,11 @@ function renderAgg(agg){
   var grand=grandTotal();
   document.getElementById("panel-agg").innerHTML=
     '<div class="agg-screen"><p class="agg-note">数量と単価を入れると金額が出るよ。数量の変更は1の合計だけ（★印）で、2・3の店舗別は変わらないよ。</p>'
-    +'<div class="agg-cols"><div><h3 class="col-head">重い</h3>'+aggHead+lines(heavyItems(all),false)
-    +'</div><div><h3 class="col-head">軽い</h3>'+aggHead+lines(lightItems(all),false)+'</div></div>'
+    +'<div class="agg-cols"><div><h3 class="col-head">重い</h3>'+aggHead+lines(aggColumns(all)[0],false)
+    +'</div><div><h3 class="col-head">軽い</h3>'+aggHead+lines(aggColumns(all)[1],false)+'</div></div>'
     +'<div class="agg-total" id="aggTotalScreen">'+(grand!=null?"合計　"+fmtYen(grand):"")+'</div></div>'
     +'<div class="print-sheet goukei"><h2>Global SAPANA 殿</h2><div class="gdate">納品日 '+esc(dateLabel(selectedDate))+'</div>'
-    +'<div class="gcols"><div class="gcol">'+lines(heavyItems(all),true)+'</div><div class="gcol">'+lines(lightItems(all),true)+'</div></div>'
+    +'<div class="gcols"><div class="gcol">'+lines(aggColumns(all)[0],true)+'</div><div class="gcol">'+lines(aggColumns(all)[1],true)+'</div></div>'
     +'<div class="gtotal" id="aggTotalPrint">'+(grand!=null?"合計　"+fmtYen(grand):"")+'</div></div>';
   document.querySelectorAll(".agg-line").forEach(function(row){
     var name=row.getAttribute("data-agg-item");
