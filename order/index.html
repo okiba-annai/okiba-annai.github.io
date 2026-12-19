@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261219neworder2" />
+<meta name="page-version" content="20261219neworder3" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <!-- manifestは置かない: iOSホーム画面登録時にstart_url="."が店舗クエリを落とすため (2026-12-19実機) -->
@@ -368,27 +368,6 @@ cursor: pointer;
 box-shadow: var(--shadow);
 }
 .btn-mail:active { background: var(--green-dark);}
-.btn-copy {
-width: 100%;
-min-height: 56px;
-border: 2px solid var(--green);
-border-radius: 14px;
-background: var(--surface);
-color: var(--green-dark);
-font-size: 19px;
-font-weight: 700;
-font-family: inherit;
-cursor: pointer;
-}
-.copied-note {
-display: none;
-text-align: center;
-font-weight: 700;
-color: var(--green-dark);
-font-size: 17px;
-margin-top: 4px;
-}
-.copied-note.show { display: block;}
 .foot-note {
 color: var(--ink-soft);
 font-size: 14px;
@@ -662,8 +641,6 @@ margin: 0 0 18px;
 
 <div class="actions">
 <button type="button" class="btn-order" id="orderBtn">この注文内容で発注する</button>
-<button type="button" class="btn-copy" id="copyBtn">注文内容をコピーする</button>
-<p class="copied-note" id="copiedNote"></p>
 </div>
 
 <p class="foot-note" id="t-foot">「この注文内容で発注する」を押すと、そのまま発注が送られます。</p>
@@ -860,13 +837,12 @@ itemsSection: "品目",
 hint: "数量だけ入れてください。単位は品目ごとに固定です。数量が0の品目は注文されません。",
 noteSection: "メモ", noteLabel: "オーダー表にない商品やキャンセルなど", notePh: "例：オレンジ 2個、キャベツ キャンセル",
 previewSection: "注文内容の確認",
-orderBtn: "この注文内容で発注する", copyBtn: "注文内容をコピーする",
+orderBtn: "この注文内容で発注する",
 doneTitle: "発注を受け付けました",
 doneLead: "発注をサーバーに送りました。ありがとうございました。",
 doneLeadServer: "発注をサーバーに送りました。ありがとうございました。",
 receiptTitle: "注文内容の控え", addBtn: "追加で発注する", newOrderBtn: "＋ 新規オーダーを始める",
 newOrderConfirm: "入力中の数量とメモを消して、新規オーダーを始めますか？過去の発注は発注履歴に残ります。",
-copied: "コピーしました。LINEなどに貼り付けて送ってください。",
 foot: "「この注文内容で発注する」を押すと、そのまま発注が送られます。",
 footServer: "「この注文内容で発注する」を押すと、そのまま発注が送られます。",
 count: function (n) { return "選択中 " + n + " 品目";},
@@ -900,13 +876,12 @@ itemsSection: "Items",
 hint: "Enter quantities only — the unit is fixed for each item. Items with quantity 0 will not be ordered.",
 noteSection: "Notes", noteLabel: "Items not on the order list, cancellations, etc.", notePh: "e.g. Oranges x2, cancel cabbage",
 previewSection: "Review your order",
-orderBtn: "Place this order", copyBtn: "Copy order details",
+orderBtn: "Place this order",
 doneTitle: "Order received",
 doneLead: "Your mail app will open. Please check the contents and send the email to confirm your order.",
 doneLeadServer: "Your order has been sent. Thank you.",
 receiptTitle: "Copy of your order", addBtn: "Place an additional order", newOrderBtn: "+ Start a new order",
 newOrderConfirm: "Clear the quantities and note you entered and start a new order? Your past orders will remain in your order history.",
-copied: "Copied. You can paste it into LINE or another app and send it.",
 foot: "Tapping “Place this order” opens your mail app. Please check the contents and send.",
 footServer: "Tapping “Place this order” sends your order right away.",
 count: function (n) { return n + (n === 1? " item": " items") + " selected";},
@@ -940,13 +915,12 @@ itemsSection: "सामानहरू",
 hint: "मात्रा मात्र हाल्नुहोस्। एकाइ प्रत्येक सामानको लागि निश्चित छ। मात्रा 0 भएको सामान अर्डर हुँदैन।",
 noteSection: "नोट", noteLabel: "अर्डर सूचीमा नभएका सामान, रद्द आदि", notePh: "उदाहरण: सुन्तला २ वटा, बन्दा रद्द",
 previewSection: "अर्डर जाँच गर्नुहोस्",
-orderBtn: "यो अर्डर पठाउनुहोस्", copyBtn: "अर्डर विवरण कपी गर्नुहोस्",
+orderBtn: "यो अर्डर पठाउनुहोस्",
 doneTitle: "अर्डर प्राप्त भयो",
 doneLead: "मेल एप खुल्छ। विवरण जाँच गरेर मेल पठाउनुहोस्। पठाएपछि अर्डर निश्चित हुन्छ।",
 doneLeadServer: "तपाईंको अर्डर पठाइयो। धन्यवाद।",
 receiptTitle: "तपाईंको अर्डरको प्रति", addBtn: "थप अर्डर गर्नुहोस्", newOrderBtn: "+ नयाँ अर्डर सुरु गर्नुहोस्",
 newOrderConfirm: "तपाईंले हाल्नुभएको परिमाण र नोट मेटाएर नयाँ अर्डर सुरु गर्ने हो? पहिलेका अर्डरहरू अर्डर इतिहासमा रहनेछन्।",
-copied: "कपी भयो। LINE आदिमा टाँसेर पठाउन सक्नुहुन्छ।",
 foot: "“यो अर्डर पठाउनुहोस्” थिच्दा मेल एप खुल्छ। विवरण जाँच गरेर पठाउनुहोस्।",
 footServer: "“यो अर्डर पठाउनुहोस्” थिच्दा अर्डर तुरुन्तै पठाइन्छ।",
 count: function (n) { return n + " सामान छानिएको छ";},
@@ -984,7 +958,6 @@ var currentLang = "ja";
 var itemList = document.getElementById("itemList");
 var previewEl = document.getElementById("preview");
 var errorBox = document.getElementById("errorBox");
-var copiedNote = document.getElementById("copiedNote");
 var selectedCountEl = document.getElementById("selectedCount");
 
 var STORAGE_KEY = "seki-shoji-shop-profile";
@@ -1923,7 +1896,6 @@ if (firstBtn) firstBtn.click();
 document.getElementById("note").value = "";
 errorBox.classList.remove("show");
 errorBox.textContent = "";
-copiedNote.classList.remove("show");
 markPanelCleared();
 document.getElementById("doneView").classList.remove("show");
 document.getElementById("historyView").classList.remove("show");
@@ -1947,7 +1919,6 @@ row.classList.remove("selected");
 });
 document.getElementById("note").value = "";
 errorBox.classList.remove("show");
-copiedNote.classList.remove("show");
 document.getElementById("doneView").classList.remove("show");
 document.getElementById("formView").style.display = "";
 saveViewState("form", "");
@@ -1957,35 +1928,6 @@ updatePreview();
 window.scrollTo(0, 0);
 });
 
-
-// 注文内容をコピーする（メール本文と同じ日本語の内容）
-document.getElementById("copyBtn").addEventListener("click", function () {
-var data = collect();
-if (!showErrors(validate(data))) return;
-var text = buildText(data, "ja");
-copiedNote.classList.remove("show");
-function done() {
-copiedNote.classList.add("show");
-setTimeout(function () { copiedNote.classList.remove("show");}, 4000);
-}
-if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done);});
-} else {
-fallbackCopy(text, done);
-}
-});
-
-function fallbackCopy(text, done) {
-var ta = document.createElement("textarea");
-ta.value = text;
-ta.style.position = "fixed";
-ta.style.opacity = "0";
-document.body.appendChild(ta);
-ta.select();
-try { document.execCommand("copy");} catch (e) { /* コピーできない環境ではプレビューから手動コピー */}
-document.body.removeChild(ta);
-done();
-}
 
 // 言語切替
 function applyLang(lang) {
@@ -2017,8 +1959,6 @@ document.getElementById("addBtn").textContent = S.addBtn;
 document.getElementById("newOrderBtn").textContent = S.newOrderBtn;
 document.getElementById("newOrderDoneBtn").textContent = S.newOrderBtn;
 if (document.getElementById("doneView").classList.contains("show")) renderDone();
-document.getElementById("copyBtn").textContent = S.copyBtn;
-copiedNote.textContent = S.copied;
 document.getElementById("t-foot").textContent = serverReady() ? S.footServer : S.foot;
 document.getElementById("historyBtnLabel").textContent = S.historyBtn;
 document.getElementById("historyTitle").textContent = S.historyTitle;
