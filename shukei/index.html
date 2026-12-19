@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220color3";
+var PAGE_VERSION="20261220noband6";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -380,14 +380,11 @@ h3.col-head,.pick-col h3{font-size:26px;margin:10px 0 2px;color:#111;padding:4px
 }
 
 @media screen{
-/* 現在の選択帯（2026-12-20本人指定「何を選んだページなのかわかりやすくして」） */
-.now-showing{position:sticky;top:0;z-index:60;background:#111;color:#fff;font-size:22px;font-weight:900;line-height:1.4;padding:12px 14px;border-radius:12px;margin:0 0 12px}
 .row button{font-size:22px;white-space:nowrap}
 button.print-all{font-size:21px;white-space:normal;line-height:1.45}
 .company-tab.on,.tab.on,.mode-tab.on,.date-tab.on{font-weight:900;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
 .company-tab{border-width:3px}
 }
-@media print{.now-showing{display:none!important}}
 
 @media screen{
 /* デザイン（2026-12-20本人指定「タブの大きさ・色・配置 センス出るよ」「余白 見やすくセンス良く ゴチャゴチャさせない」）
@@ -399,7 +396,6 @@ h1{letter-spacing:.02em;margin:0 0 8px}
 .company-tabs{gap:10px;margin:0 0 16px}
 .company-tab{min-height:60px;border-radius:16px;font-size:17px;font-weight:800;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
 .company-tab.on{transform:translateY(-3px);box-shadow:0 6px 0 rgba(0,0,0,.28)}
-.now-showing{border-radius:14px;padding:14px 16px;margin:0 0 20px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .row{gap:12px;margin:0 0 20px}
 .row button{min-height:68px;border-radius:16px;transition:transform .12s ease}
 button.print-all{background:#f2f2f2}
@@ -433,7 +429,6 @@ body{--co:#1d4ed8;--co-deep:#1e3a8a;--co-soft:#dbeafe;--co-pale:#eff6ff;--paper:
 body.company-sapana{--co:#b45309;--co-deep:#7c3a06;--co-soft:#fde9c8;--co-pale:#fff6e8;--paper:#fbf5ea;--co-line:#e3b06a}
 body.company-all{--co:#6d28d9;--co-deep:#4c1d95;--co-soft:#ede9fe;--co-pale:#f5f0ff;--paper:#f7f3fd;--co-line:#bda6ee}
 h1{color:var(--co-deep)} .sub{color:#57534e}
-.now-showing{background:var(--co);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22)}
 button{background:#fff;color:#1c1917;border-color:var(--co-line)}
 button.primary{background:#fff;color:var(--co-deep);border-color:var(--co)}
 button.print{background:var(--co);color:#fff;border-color:var(--co)}
@@ -493,7 +488,7 @@ h3.col-head,.pick-col h3{color:var(--co-deep);background:var(--co-soft);border-b
 /* 配色v2＋会社タブ（2026-12-20本人指定「会社タブは選ぶと大きくなる」「何社も増えるからスワイプで」「オーダー表の色合いは見やすい」）
    基準は発注フォーム（order）の実配色：紙#F4F7F2／文字#1D2619／弱い文字#4C5A47／罫線#CFDCC9／
    緑#2F7A2E／濃い緑#256B25／薄い緑#E3EFE0／淡い緑#EEF3EA。
-   会社色は会社タブと現在の選択帯だけ。それ以外はオーダー表の緑で統一。印刷は完全白黒のまま。 */
+   会社色は会社タブだけ（現在の選択帯は2026-12-20本人指定「タブ見ればわかるからこれいらない」で削除）。それ以外はオーダー表の緑で統一。印刷は完全白黒のまま。 */
 body,body.company-dipway,body.company-sapana,body.company-all{--paper:#f4f7f2;--ink:#1d2619;--ink-soft:#4c5a47;--line:#cfdcc9;--g:#2f7a2e;--g-dark:#256b25;--g-soft:#e3efe0;--g-pale:#eef3ea;background:var(--paper);color:var(--ink)}
 h1{color:var(--g-dark)} .sub{color:var(--ink-soft)}
 /* 会社タブ列：何社増えても横スワイプで送れる。選ぶと大きくなる */
@@ -562,8 +557,33 @@ transition:flex-basis .38s cubic-bezier(.22,1.25,.36,1),height .38s cubic-bezier
 background-size:58% 4px;box-shadow:0 9px 0 rgba(29,38,25,.30),0 18px 28px rgba(29,38,25,.28)}
 .company-tab:active{transform:scale(.90);transition-duration:.08s}
 .company-tab.on:active{transform:translateY(-2px) scale(.98);transition-duration:.08s}
-.now-showing{transition:background-color .35s ease}
-@media (prefers-reduced-motion:reduce){.company-tab,.now-showing{transition:none}}
+@media (prefers-reduced-motion:reduce){.company-tab{transition:none}}
+}
+
+@media screen{
+/* コンパクト化（2026-12-20本人指定「もっとスッキリでコンパクト」）:
+   更新/印刷/一括印刷・通常/履歴・納品日・概要の帯を詰める。タップ高さ44px以上・文字は維持 */
+.sub{margin:0 0 14px}
+.company-tabs{margin-bottom:10px}
+.row{gap:8px;margin:0 0 12px}
+.row button{min-height:52px;padding:6px 10px;font-size:20px;line-height:1.25;border-radius:14px}
+button.print-all{font-size:19px;line-height:1.3;white-space:nowrap}
+.mode-tabs{margin:0 0 8px;gap:8px}
+.date-tabs{margin:0 0 10px;gap:8px}
+.mode-tab,.date-tab{min-height:44px;padding:6px 14px;border-radius:12px}
+.summary,.date,.all-summary{margin:0 0 12px;padding:8px 12px;font-size:22px}
+}
+
+@media screen{
+/* 日付一覧（2026-12-20本人指定「通常／履歴ボタンは消して、日付一覧に過去も出す」）:
+   今日以降を先に（近い順）、過去は後ろに新しい順＋薄く破線＋「済」。横スワイプで送れる */
+.date-tabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;margin:0 0 10px;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.date-tabs::-webkit-scrollbar{display:none}
+.date-tab{flex:0 0 auto;white-space:nowrap}
+.date-tab.past{opacity:.62;border-style:dashed}
+.date-tab.past.on{opacity:1}
+.date-done{font-size:12px;font-weight:900;margin-left:6px;opacity:.85}
+.tabs{margin:0 0 12px}
 }
 </style></head><body class="company-dipway">
 <h1>受注集計表</h1>
@@ -573,26 +593,16 @@ background-size:58% 4px;box-shadow:0 9px 0 rgba(29,38,25,.30),0 18px 28px rgba(2
 <button type="button" class="company-tab" data-company="sapana">Global SAPANA</button>
 <button type="button" class="company-tab" data-company="all">全社合計</button>
 </div>
-<div class="now-showing" id="nowShowing" aria-live="polite"></div>
 <section id="company-sapana"><iframe id="sapanaFrame" title="Global SAPANA受注集計表"></iframe></section>
 <section id="company-all">
 <div class="row all-controls">
 <button type="button" class="primary" id="allRefreshBtn">🔄 更新</button>
 <button type="button" class="print" id="allPrintBtn">🖨 全社合計を印刷</button>
 </div>
-<div class="mode-tabs all-controls" id="allModeTabs"><button type="button" class="mode-tab on" data-mode="normal">通常</button><button type="button" class="mode-tab history" data-mode="history">履歴</button><span class="mode-note" id="allModeNote"></span></div>
 <div class="date-tabs all-controls" id="allDateTabs"></div>
 <p class="all-summary" id="allSummary"></p>
 <div id="allBody"></div>
 </section>
-<div class="row dipway-ui">
-<button class="primary" id="refreshBtn">🔄 更新</button>
-<button class="print" id="printBtn">🖨 この表を印刷</button>
-<button class="print-all" id="printAllBtn">🖨 一括印刷（1集計＋2店舗×品物＋3ピッキング全部）</button>
-</div>
-<div class="mode-tabs dipway-ui" id="modeTabs"><button type="button" class="mode-tab on" data-mode="normal">通常</button><button type="button" class="mode-tab history" data-mode="history">履歴</button><span class="mode-note" id="modeNote"></span></div>
-<div class="date-tabs dipway-ui" id="dateTabs"></div>
-<p class="date dipway-ui" id="summary"></p>
 <div class="tabs dipway-ui">
 <button class="tab on" data-tab="agg"><span class="tab-num">1</span>受注集計</button>
 <button class="tab" data-tab="matrix"><span class="tab-num">2</span>店舗×品物</button>
@@ -600,6 +610,13 @@ background-size:58% 4px;box-shadow:0 9px 0 rgba(29,38,25,.30),0 18px 28px rgba(2
 <button class="tab" data-tab="delivery"><span class="tab-num">4</span>納品書</button>
 <button class="tab" data-tab="edit"><span class="tab-num">5</span>数量変更</button>
 </div>
+<div class="row dipway-ui">
+<button class="primary" id="refreshBtn">🔄 更新</button>
+<button class="print" id="printBtn">🖨 この表を印刷</button>
+<button class="print-all" id="printAllBtn">🖨 一括印刷</button>
+</div>
+<div class="date-tabs dipway-ui" id="dateTabs"></div>
+<p class="date dipway-ui" id="summary"></p>
 <section class="panel dipway-ui" id="panel-agg"></section>
 <section class="panel hidden dipway-ui" id="panel-memo1"></section>
 <section class="panel hidden dipway-ui" id="panel-matrix"></section>
@@ -652,28 +669,25 @@ function shopLabel(shop){var toks=String(shop).toUpperCase().split(/[^A-Z0-9]+/)
 // 発注はサーバーの orders.json だけを表示する。端末に残った古い発注は足さない。
 var orders=[];try{localStorage.removeItem("seki-shukei-orders")}catch(e){}
 var allOrders=[],selectedDate="";
-/* 履歴タブ（2026-12-20本人指定）: 通常は今日以降の納品日だけ、履歴は過去の納品日だけを出す。
-   過去分を通常の集計・全社合計に混ぜない。履歴の日付は新しい順。 */
-var historyMode=false,normalDate="",historyDate="";
+/* 日付一覧（2026-12-20本人指定「通常／履歴ボタンは消して、日付一覧に過去も出す」）:
+   今日以降を先に（近い順）、過去は後ろに新しい順＋「済」。選んだ日付の分だけ表示し、過去分を現在の集計に混ぜない。 */
+var savedDate="";
 function normDate(d){var m=String(d||"").match(/(\d{4})[-年](\d{1,2})[-月](\d{1,2})/);return m?m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2):""}
 function dateLabel(d){if(!d)return"";var dt=new Date(d+"T00:00:00");return (dt.getMonth()+1)+"月"+dt.getDate()+"日（"+"日月火水木金土"[dt.getDay()]+"）納品"}
 function todayIso(){var n=new Date(Date.now()+9*3600*1000);return n.getUTCFullYear()+"-"+("0"+(n.getUTCMonth()+1)).slice(-2)+"-"+("0"+n.getUTCDate()).slice(-2)}
 function applyDateFilter(){
 var dates=[];allOrders.forEach(function(o){var d=normDate(o.date);o.date=d;if(d&&dates.indexOf(d)<0)dates.push(d)});dates.sort();
 var today=todayIso();
-var visible=historyMode?dates.filter(function(d){return d<today}).reverse():dates.filter(function(d){return d>=today});
-var saved=historyMode?historyDate:normalDate;
-selectedDate=visible.indexOf(saved)>=0?saved:(visible[0]||"");
-if(historyMode)historyDate=selectedDate;else normalDate=selectedDate;
+var future=dates.filter(function(d){return d>=today}),past=dates.filter(function(d){return d<today}).reverse();
+var visible=future.concat(past);
+selectedDate=visible.indexOf(savedDate)>=0?savedDate:(future[0]||past[0]||"");
+savedDate=selectedDate;
 orders=selectedDate?allOrders.filter(function(o){return o.date===selectedDate}):[];
 var box=document.getElementById("dateTabs");
-if(box)box.innerHTML=visible.length?visible.map(function(d){return "<button type='button' class='date-tab"+(d===selectedDate?" on":"")+"' data-date='"+d+"'>"+dateLabel(d)+"</button>"}).join("")
-:"<span class='date-none'>"+(historyMode?"過去の納品分はまだないよ":"今日以降の納品分はまだないよ")+"</span>";
-if(box)box.querySelectorAll(".date-tab").forEach(function(el){el.addEventListener("click",function(){selectedDate=el.getAttribute("data-date");if(historyMode)historyDate=selectedDate;else normalDate=selectedDate;editTarget=null;applyDateFilter();render()})});
-document.querySelectorAll("#modeTabs .mode-tab").forEach(function(el){el.classList.toggle("on",(el.getAttribute("data-mode")==="history")===historyMode)});
-var note=document.getElementById("modeNote");if(note)note.textContent=historyMode?"過去の納品日を見てるよ":"";
+if(box)box.innerHTML=visible.length?visible.map(function(d){return "<button type='button' class='date-tab"+(d===selectedDate?" on":"")+(d<today?" past":"")+"' data-date='"+d+"'>"+dateLabel(d)+(d<today?"<span class='date-done'>済</span>":"")+"</button>"}).join("")
+:"<span class='date-none'>納品分はまだないよ</span>";
+if(box)box.querySelectorAll(".date-tab").forEach(function(el){el.addEventListener("click",function(){selectedDate=el.getAttribute("data-date");savedDate=selectedDate;editTarget=null;applyDateFilter();render()})});
 }
-document.querySelectorAll("#modeTabs .mode-tab").forEach(function(el){el.addEventListener("click",function(){historyMode=el.getAttribute("data-mode")==="history";editTarget=null;applyDateFilter();render()})});
 // 見本の仮発注は端末に残っていても表示しない（本物の発注はそのまま）
 function isSampleOrder(o){
 var code=codeOf(o.shop||"");
@@ -889,7 +903,7 @@ var oldEditWrap=document.querySelector("#panel-edit .matrix-wrap");
 if(oldMatrixWrap&&oldMatrixWrap.offsetParent!==null)savedMatrixScrollLeft=oldMatrixWrap.scrollLeft;
 if(oldEditWrap&&oldEditWrap.offsetParent!==null)savedEditScrollLeft=oldEditWrap.scrollLeft;
 var names=itemNames(),sh=shops();
-if(typeof updateNowShowing==="function")updateNowShowing();document.getElementById("summary").textContent=orders.length?((historyMode?"履歴　":"")+(selectedDate?dateLabel(selectedDate)+"　":"")+"発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):"";
+document.getElementById("summary").textContent=orders.length?((selectedDate&&selectedDate<todayIso()?"過去　":"")+(selectedDate?dateLabel(selectedDate)+"　":"")+"発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):"";
 var empty='<p class="empty">まだ発注がないよ</p>';
 function goukeiLine(r){var q=rowQty(r),p=rowPrice(r),a=rowAmount(r),b=r.box?boxOf(r.key):0;
 var manual=r.qtyMode==="manual"; // 個行は個数を箱欄の真下（gbox位置）に出す
@@ -1059,7 +1073,7 @@ document.getElementById("printAllBtn").style.display=(k==="agg")?"":"none";
 var pb=document.getElementById("printBtn");
 pb.style.display=(k==="agg"||k==="matrix"||k==="delivery")?"":"none";
 pb.textContent=(k==="delivery")?"🖨 納品書を全部印刷":"🖨 この表を印刷";}
-function showTab(k){currentTab=k;updatePrintButtons(k);if(typeof updateNowShowing==="function")updateNowShowing();
+function showTab(k){currentTab=k;updatePrintButtons(k);
 document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x.dataset.tab===k)});
 ["agg","matrix","pick","delivery","edit"].forEach(function(x){document.getElementById("panel-"+x).classList.toggle("hidden",x!==k)});
 var shownWrap=document.querySelector("#panel-"+k+" .matrix-wrap");
@@ -1289,7 +1303,7 @@ applyJunbanOrder();render();
 // sapana-data.js の sheetId を読む）を同名品目で合算する仕入れ総量。
 var currentCompany="dipway";
 var sapanaOrdersCache=null,allCompanyDate="";
-var allHistoryMode=false,allNormalDate="",allHistoryDate="";
+var allSavedDate="";
 var ITEM_ALIAS={"玉ねぎ":"玉ねぎ（5kg）","たまねぎ":"玉ねぎ（5kg）","玉葱":"玉ねぎ（5kg）","タマネギ":"玉ねぎ（5kg）","リンゴ":"りんご","大蒜":"ニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","アスパラ":"アスパラガス","いんげん":"インゲン","竹の葉":"笹の葉","2kgもやし":"1kgもやし","もやし":"1kgもやし","もやし1キロ":"1kgもやし","木綿pc":"木綿豆腐"};
 function canonItem(n){return ITEM_ALIAS[n]||n}
 function sapanaCodeOf(shop){var toks=String(shop||"").toUpperCase().split(/[^A-Z0-9]+/);if(window.SAPANA)for(var i=0;i<toks.length;i++){if(SAPANA.stores.some(function(s){return s.code===toks[i]}))return toks[i]}var m=String(shop||"").match(/([A-Za-z0-9]+)\s/);return m?m[1].toUpperCase():""}
@@ -1384,25 +1398,23 @@ var n=canonItem(it[0]);if(!seen[n]){seen[n]=1;list.push([n,it[1]])}});
 var ci=list.findIndex(function(o){return o[0]==="キャベツ"});
 if(ci>=0)list.splice(ci+1,0,["キャベツ","箱"]);
 return {list:list,seen:seen};}
-function renderAllCompany(){updateNowShowing();
+function renderAllCompany(){
 if(currentCompany!=="all")return;
 var dates=[];
 allOrders.forEach(function(o){var d=normDate(o.date);if(d&&dates.indexOf(d)<0)dates.push(d)});
 (sapanaOrdersCache||[]).forEach(function(o){var d=normDate(o.date);if(d&&dates.indexOf(d)<0)dates.push(d)});
 dates.sort();
 var today=todayIso();
-var visible=allHistoryMode?dates.filter(function(d){return d<today}).reverse():dates.filter(function(d){return d>=today});
-var savedAll=allHistoryMode?allHistoryDate:allNormalDate;
-allCompanyDate=visible.indexOf(savedAll)>=0?savedAll:(visible[0]||"");
-if(allHistoryMode)allHistoryDate=allCompanyDate;else allNormalDate=allCompanyDate;
+var future=dates.filter(function(d){return d>=today}),past=dates.filter(function(d){return d<today}).reverse();
+var visible=future.concat(past);
+allCompanyDate=visible.indexOf(allSavedDate)>=0?allSavedDate:(future[0]||past[0]||"");
+allSavedDate=allCompanyDate;
 var box=document.getElementById("allDateTabs");
 box.innerHTML=visible.length?visible.map(function(d){
-return "<button type='button' class='date-tab"+(d===allCompanyDate?" on":"")+"' data-date='"+d+"'>"+dateLabel(d)+"</button>"}).join("")
-:"<span class='date-none'>"+(allHistoryMode?"過去の納品分はまだないよ":"今日以降の納品分はまだないよ")+"</span>";
+return "<button type='button' class='date-tab"+(d===allCompanyDate?" on":"")+(d<today?" past":"")+"' data-date='"+d+"'>"+dateLabel(d)+(d<today?"<span class='date-done'>済</span>":"")+"</button>"}).join("")
+:"<span class='date-none'>納品分はまだないよ</span>";
 box.querySelectorAll(".date-tab").forEach(function(el){
-el.addEventListener("click",function(){allCompanyDate=el.getAttribute("data-date");if(allHistoryMode)allHistoryDate=allCompanyDate;else allNormalDate=allCompanyDate;renderAllCompany()})});
-document.querySelectorAll("#allModeTabs .mode-tab").forEach(function(el){el.classList.toggle("on",(el.getAttribute("data-mode")==="history")===allHistoryMode)});
-var allNote=document.getElementById("allModeNote");if(allNote)allNote.textContent=allHistoryMode?"過去の納品日を見てるよ":"";
+el.addEventListener("click",function(){allCompanyDate=el.getAttribute("data-date");allSavedDate=allCompanyDate;renderAllCompany()})});
 var dt=dipwayTotalsFor(allCompanyDate),st=sapanaTotalsFor(allCompanyDate);
 var il=allItemList(),list=il.list.slice();
 Object.keys(dt).concat(Object.keys(st)).forEach(function(n){
@@ -1417,7 +1429,7 @@ var rows=list.filter(function(o){
 var dCount=allOrders.filter(function(o){return normDate(o.date)===allCompanyDate}).length;
 var sCount=(sapanaOrdersCache||[]).filter(function(o){return normDate(o.date)===allCompanyDate}).length;
 document.getElementById("allSummary").textContent=allCompanyDate?
-((allHistoryMode?"履歴　":"")+dateLabel(allCompanyDate)+"　全社合計（仕入れ総量）　DIPWAY "+dCount+"件 ／ Global SAPANA "+sCount+"件 ／ 品目 "+rows.length):"";
+((allCompanyDate&&allCompanyDate<todayIso()?"過去　":"")+dateLabel(allCompanyDate)+"　全社合計（仕入れ総量）　DIPWAY "+dCount+"件 ／ Global SAPANA "+sCount+"件 ／ 品目 "+rows.length):"";
 /* 単位が会社で違う品目（トマト・キュウリ：DIPWAY=ケース／SAPANA=kg、
    2026-12-19本人指定）は換算せず混ぜて足さない。合計は「13ケース＋5kg」と分けて出す。 */
 var sapUnit={};
@@ -1443,21 +1455,6 @@ return "<tr><td>"+esc(o[0]+(dup?"（"+o[1]+"）":""))+"</td><td class='n'>"+(d?f
 window.__companyRenderHook=function(){if(currentCompany==="all")renderAllCompany()};
 function fitSapanaFrame(){var f=document.getElementById("sapanaFrame");try{var doc=f.contentWindow.document;var h=Math.max(doc.documentElement.scrollHeight,doc.body?doc.body.scrollHeight:0);if(h>0)f.style.height=h+"px"}catch(e){}}
 setInterval(function(){if(currentCompany==="sapana")fitSapanaFrame()},600);
-var TAB_LABELS={agg:"1 受注集計",matrix:"2 店舗×品物",pick:"3 ピッキング",delivery:"4 納品書",edit:"5 数量変更"};
-var sapanaNow=null;
-function updateNowShowing(){
-if(typeof TAB_LABELS==="undefined"||!TAB_LABELS)return;
-var el=document.getElementById("nowShowing");if(!el)return;
-if(currentCompany==="sapana"){
- el.textContent=sapanaNow?("Global SAPANA ／ "+sapanaNow):"Global SAPANA";
-}else if(currentCompany==="all"){
- el.textContent="全社合計 ／ 仕入れ総量 ／ "+(allHistoryMode?"履歴":"通常")+(allCompanyDate?" ／ "+dateLabel(allCompanyDate):"");
-}else{
- el.textContent="DIPWAY ／ "+(TAB_LABELS[currentTab]||"")+" ／ "+(historyMode?"履歴":"通常")+(selectedDate?" ／ "+dateLabel(selectedDate):"");
-}}
-window.addEventListener("message",function(e){
- if(e.data&&e.data.type==="shukei-now"){sapanaNow=e.data.text;updateNowShowing()}
-});
 function showCompany(k){
 currentCompany=k;
 document.body.classList.remove("company-dipway","company-sapana","company-all");
@@ -1470,14 +1467,12 @@ if(k==="sapana"){
 var f=document.getElementById("sapanaFrame");
 if(!f.getAttribute("src")){f.setAttribute("src","../shukei-sapana/?embed=1");f.addEventListener("load",fitSapanaFrame)}
 else try{f.contentWindow.location.reload()}catch(e){}}
-if(k==="all")loadSapanaOrders().then(renderAllCompany);updateNowShowing();}
-updateNowShowing();
+if(k==="all")loadSapanaOrders().then(renderAllCompany);}
 document.querySelectorAll(".company-tab").forEach(function(t){
 t.addEventListener("click",function(){showCompany(t.dataset.company)})});
 document.getElementById("allRefreshBtn").addEventListener("click",function(){
 loadOrders(true);loadSapanaOrders().then(renderAllCompany);});
 document.getElementById("allPrintBtn").addEventListener("click",function(){printAfterPaint()});
-document.querySelectorAll("#allModeTabs .mode-tab").forEach(function(el){el.addEventListener("click",function(){allHistoryMode=el.getAttribute("data-mode")==="history";renderAllCompany()})});
 </script><script>
 /* ===== 印刷用PDF＋共有シート方式（2026-12-19 本人実機で印刷ボタン無反応への対策）=====
    Museアプリ内ブラウザ／ホーム画面アプリでは window.print() が無反応になることがある。
@@ -1728,12 +1723,31 @@ var BTN="display:block;width:100%;max-width:560px;font-size:30px;font-weight:bol
 var BTN2="display:inline-block;font-size:22px;font-weight:bold;padding:16px 20px;margin:4px;"
   +"border:3px solid #111;border-radius:16px;background:#fff;color:#111;text-decoration:none;"
   +"touch-action:manipulation;cursor:pointer";
+function printNote(pages){
+  /* 注釈は常時表示せず、印刷を選んだ時に何が何枚出るか出す（2026-12-20本人指定）。誤印刷防止 */
+  var b=document.body.classList;
+  function shownStores(id){var n=0;document.querySelectorAll("#"+id+" .store").forEach(function(el){if(isShown(el))n++});return n}
+  var total=pages||0;
+  if(b.contains("print-all")){
+    var pick=shownStores("panel-pick")||1;
+    if(!total)total=2+pick;
+    return "一括印刷：1集計1枚＋2店舗×品物1枚＋3ピッキング"+pick+"枚＝全部で"+total+"枚（納品書は含まない）";
+  }
+  if(b.contains("company-all"))return "全社合計（仕入れ総量）で"+(total||1)+"枚";
+  var t=document.querySelector(".tab.on"),k=t?t.dataset.tab:"";
+  if(b.contains("print-one"))return (k==="delivery"?"この店の納品書":"この店のピッキング")+"で"+(total||1)+"枚";
+  if(k==="delivery"){var n=shownStores("panel-delivery");return "納品書："+(n?n+"店分で":"")+(total||n||1)+"枚（1店1枚）"}
+  var labels={agg:"1受注集計",matrix:"2店舗×品物",pick:"3ピッキング",edit:"5数量変更"};
+  if(k==="pick"){var m=shownStores("panel-pick");return "3ピッキング："+(m?m+"店分で":"")+(total||m||1)+"枚（1店1枚）"}
+  return (labels[k]||"この表")+"で"+(total||1)+"枚";
+}
 function readyHtml(pages){
   var canShare=!!navigator.share;
   var main=canShare
     ?"🖨 印刷用PDFができたよ（"+pages+"枚）<br>ここをタップして<br>共有シートで「プリント」を選んでね"
     :"🖨 印刷用PDFができたよ（"+pages+"枚）<br>ここをタップして印刷画面を出してね";
   return "<div style='font-size:26px;font-weight:bold'>紙にする準備ができたよ</div>"
+    +"<div id='pdfPrintNote' style='font-size:19px;font-weight:bold;color:#374151'>"+printNote(pages)+"</div>"
     +"<button type='button' id='pdfShareBtn' style='"+BTN+"'>"+main+"</button>"
     +"<div id='pdfShareMsg' style='font-size:22px;font-weight:bold;min-height:30px'></div>"
     +"<div>"
@@ -1770,7 +1784,7 @@ function wireOverlay(){
 function startPdfPrint(){
   if(busy)return;
   busy=true;
-  showOverlay("<div style='font-size:32px;font-weight:bold;line-height:1.5'>🖨 印刷用PDFを作ってるよ…<br>少し待ってね</div>");
+  showOverlay("<div style='font-size:32px;font-weight:bold;line-height:1.5'>🖨 印刷用PDFを作ってるよ…<br>少し待ってね</div><div id='pdfPrintNote' style='font-size:19px;font-weight:bold;color:#374151'>"+printNote()+"</div>");
   var units=collectUnits();
   if(!units.length)units=[document.body];
   var images=[];
