@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219heavy2";
+var PAGE_VERSION="20261220moyashi1";
 (function(){
   var lastCheck=0,reloading=false;
   function checkVersion(force){
@@ -186,7 +186,7 @@ h3.col-head{font-size:12pt;color:#000;margin:6px 0 2px}
 <div id="editor"></div>
 </div>
 <script>
-var PAGE_VERSION="20261219heavy2";
+var PAGE_VERSION="20261220moyashi1";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},editTarget=null;
 var adjust={};try{adjust=JSON.parse(localStorage.getItem("sapana-adjust")||"{}")}catch(e){}
 /* 1受注集計の数量調整と単価（納品日ごとに端末保存）。数量調整は1の合計だけに効く差分で、
@@ -207,7 +207,7 @@ function codeOf(shop){var m=String(shop||"").match(/([A-Za-z0-9]+)\s/);return m?
 function storeOf(code){return SAPANA.stores.filter(function(s){return s.code===code})[0]}
 function ordersForDate(){return allOrders.filter(function(o){return o.date===selectedDate})}
 /* 集計：店コード×品目×単位。単位が違うものは換算・合算しない（2026-12-19本人指定：
-   カレー単位変更＋キャベツ個／箱・もやしkg／パックのスライド。焼肉は従来単位）。
+   カレー単位変更＋キャベツ個／箱のスライド。もやしはDIPWAYと同じ1kgもやし／袋固定。焼肉は従来単位）。
    数量変更（adjust）があればそちらを正とする */
 function itemKey(name,unit){return name+"|"+(unit||"")}
 function masterUnit(name,code){
@@ -252,33 +252,58 @@ function aggColumns(list){
   return [left,right];
 }
 function curryItems(){return SAPANA.allItems().filter(function(i){return i[6]==="curry"})}
-/* 品目×単位の行を作る。スライド品目（キャベツ個／箱、2kgもやしkg／パック）は
+/* 品目×単位の行を作る。スライド品目（キャベツ個／箱）は
    単位ごとに別行。カレーと焼肉で同名でも単位が違えば別行（換算しない）。 */
 function variantRow(it,unit,step){
   var r=it.slice();r[1]=unit;if(step)r[2]=step;r.key=itemKey(it[0],unit);return r;
 }
-function curryVariantItems(){
+function curryVariantItems(agg,codes){
   var out=[];
   SAPANA.items.forEach(function(it){
     out.push(variantRow(it,it[1],it[2]));
     var alt=SAPANA.altUnits?SAPANA.altUnits[it[0]]:null;
     if(alt)out.push(variantRow(it,alt[0],alt[1]));
   });
+  if(agg)addExtraUnitRows(out,SAPANA.items,extraKeysForCodes(agg,codes));
+  return out;
+}
+/* 旧表記・旧単位（例: 2kgもやし kg／パック）で来た分も消さず、
+   換算せず単位ごとの別行で出す（2026-12-20 もやしをDIPWAYと同じ袋固定にしたため）。
+   マスタにない単位の行は、その単位の発注がある時だけ品目の直後に足す。 */
+function extraKeysForCodes(agg,codes){
+  var keys=[];
+  (codes||SAPANA.stores.filter(function(s){return s.type!=="yakiniku"}).map(function(s){return s.code}))
+    .forEach(function(c){Object.keys((agg.per||{})[c]||{}).forEach(function(k){
+      if(keys.indexOf(k)<0)keys.push(k);});});
+  return keys;
+}
+function addExtraUnitRows(out,masterList,keys){
+  (keys||[]).forEach(function(k){
+    if(out.some(function(i){return i.key===k}))return;
+    var name=k.split("|")[0],unit=k.split("|").slice(1).join("|");
+    var master=masterList.filter(function(i){return i[0]===name})[0]
+      ||SAPANA.allItems().filter(function(i){return i[0]===name})[0];
+    if(!master||!unit)return;
+    var row=variantRow(master,unit,master[2]),at=-1;
+    out.forEach(function(i,idx){if(i[0]===name)at=idx});
+    if(at>=0)out.splice(at+1,0,row);else out.push(row);
+  });
   return out;
 }
 /* 1受注集計用：カレー（スライド単位含む）＋焼肉。同名・同単位は1行に合算 */
-function aggItems(){
+function aggItems(agg){
   var seen={},out=[];
   curryVariantItems().forEach(function(i){seen[i.key]=1;out.push(i)});
   SAPANA.yakinikuItems.forEach(function(it){
     var k=itemKey(it[0],it[1]);
     if(!seen[k]){seen[k]=1;out.push(variantRow(it,it[1],it[2]))}
   });
+  if(agg)addExtraUnitRows(out,SAPANA.allItems(),Object.keys(agg.totals||{}));
   return out;
 }
 /* 品目が増えても印刷がA4に収まるよう、行数で文字サイズを決める */
-function fitPrintFonts(){
-  var all=aggItems(),curry=curryItems();
+function fitPrintFonts(agg){
+  var all=aggItems(agg),curry=curryItems();
   function fs(rows,base){return rows<=30?base:rows<=34?base-1:rows<=38?base-2:rows<=44?base-3:rows<=50?base-4:base-5}
   var aggRows=Math.max(aggColumns(all)[0].length,aggColumns(all)[1].length);
   var pickRows=aggRows;
@@ -301,7 +326,7 @@ function render(){
   var shopCount=Object.keys(agg.per).length;
   document.getElementById("summary").textContent=orders.length?
     dateLabel(selectedDate)+"納品："+orders.length+"件／"+shopCount+"店舗":"発注はまだないよ";
-  fitPrintFonts();renderTestBanner();renderAgg(agg);renderMatrix(agg,false);renderPick(agg);renderMatrix(agg,true);
+  fitPrintFonts(agg);renderTestBanner();renderAgg(agg);renderMatrix(agg,false);renderPick(agg);renderMatrix(agg,true);
   showTab(currentTab);
 }
 function renderTestBanner(){
@@ -323,7 +348,7 @@ function renderAgg(agg){
   function aggAmount(name){var p=priceOf(name);return p?Math.round(aggQty(name)*p):0}
   function grandTotal(){
     var sum=0,any=false;
-    aggItems().forEach(function(it){if(priceOf(it.key)){any=true;sum+=aggAmount(it.key)}});
+    aggItems(agg).forEach(function(it){if(priceOf(it.key)){any=true;sum+=aggAmount(it.key)}});
     return any?sum:null;
   }
   function lines(list,print){
@@ -340,7 +365,7 @@ function renderAgg(agg){
     }).join("");
   }
   var aggHead='<div class="agg-head"><span>品物</span><span class="h-n">数量</span><span></span><span class="h-n">単価</span><span class="h-n">金額</span><span></span></div>';
-  var all=aggItems(); /* 1受注集計は全品目（カレー＋焼肉、同名は1行に合算） */
+  var all=aggItems(agg); /* 1受注集計は全品目（カレー＋焼肉、同名は1行に合算） */
   var grand=grandTotal();
   document.getElementById("panel-agg").innerHTML=
     '<div class="agg-screen"><p class="agg-note">数量と単価を入れると金額が出るよ。数量の変更は1の合計だけ（★印）で、2・3の店舗別は変わらないよ。</p>'
@@ -398,14 +423,15 @@ function matrixHTML(agg,editable){
     .map(function(s){return s.code});
   var left=codes.slice(0,5),right=codes.slice(5);
   function head(list){return list.map(function(c){return "<th>"+c.split("").join("<br>")+"</th>"}).join("")}
-  var rows=curryVariantItems().map(function(it){ /* 2はカレー品目だけ */
+  var variantItems=curryVariantItems(agg,codes);
+  var rows=variantItems.map(function(it){ /* 2はカレー品目だけ */
     var kei=codes.reduce(function(a,c){return a+((agg.per[c]||{})[it.key]||0)},0);
     function cells(list){return list.map(function(c){
       var q=(agg.per[c]||{})[it.key]||0;
       var sel=editTarget&&editTarget.code===c&&editTarget.item===it.key;
       return '<td'+(editable?' class="editable'+(sel?" selected":"")+'" data-code="'+c+'" data-item="'+esc(it.key)+'"':"")+'>'+fmt(q)+'</td>';
     }).join("")}
-    var label=it[0]+(SAPANA.altUnits&&SAPANA.altUnits[it[0]]?"（"+it[1]+"）":"");
+    var label=it[0]+(variantItems.filter(function(x){return x[0]===it[0]}).length>1?"（"+it[1]+"）":"");
     return '<tr><td class="nm">'+esc(label)+'</td><td class="kei">'+fmt(kei)+'</td>'
       +cells(left)+'<td class="kei">'+fmt(kei)+'</td>'+cells(right)+'</tr>';
   }).join("");
@@ -453,7 +479,9 @@ function renderPick(agg){
       return '<div class="pick'+(q?"":" none")+'"><span>☐ '+esc(it[0])+(it[5]?'<span class="ne">'+esc(it[5])+'</span>':"")+'</span><span class="qty">'+(q?fmt(q):"－")+" "+esc(it[1])+'</span></div>';
     }).join("")}
     var shopItems=(st.type==="yakiniku"&&SAPANA.yakinikuItems.length)
-      ?SAPANA.yakinikuItems.map(function(it){return variantRow(it,it[1],it[2])}):curryVariantItems();
+      ?addExtraUnitRows(SAPANA.yakinikuItems.map(function(it){return variantRow(it,it[1],it[2])}),
+          SAPANA.yakinikuItems,Object.keys((agg.per||{})[c]||{}))
+      :curryVariantItems(agg,[c]);
     var picked=shopItems.filter(function(it){return ((agg.per[c]||{})[it.key]||0)>0}).length;
     return '<div class="store'+(isOpen?" open":"")+'" data-code="'+c+'"><div class="store-top">'
       +'<button type="button" class="store-head" data-shop="'+c+'"><span class="arrow">'+(isOpen?"▲":"▼")+'</span> '
@@ -533,7 +561,7 @@ document.querySelectorAll(".tab").forEach(function(t){
 });
 /* 発注テキスト（Googleフォーム回答）の読み取り */
 /* 旧表記の発注テキストも読めるようDIPWAY表記へ読み替える（2026-12-19表記統一） */
-var ITEM_ALIAS={"リンゴ":"りんご","大蒜":"ニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","アスパラ":"アスパラガス","いんげん":"インゲン","竹の葉":"笹の葉"};
+var ITEM_ALIAS={"リンゴ":"りんご","大蒜":"ニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","アスパラ":"アスパラガス","いんげん":"インゲン","竹の葉":"笹の葉","2kgもやし":"1kgもやし","もやし":"1kgもやし","もやし1キロ":"1kgもやし"};
 function canonItemName(n){return ITEM_ALIAS[n]||n}
 function parseOrderText(text){
   function grab(labels){

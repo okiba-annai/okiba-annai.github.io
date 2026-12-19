@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219boxprice6";
+var PAGE_VERSION="20261220moyashi1";
 (function(){
   var lastCheck=0,reloading=false;
   function checkVersion(force){
@@ -928,7 +928,7 @@ applyJunbanOrder();render();
 // sapana-data.js の sheetId を読む）を同名品目で合算する仕入れ総量。
 var currentCompany="dipway";
 var sapanaOrdersCache=null,allCompanyDate="";
-var ITEM_ALIAS={"リンゴ":"りんご","大蒜":"ニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","アスパラ":"アスパラガス","いんげん":"インゲン","竹の葉":"笹の葉"};
+var ITEM_ALIAS={"リンゴ":"りんご","大蒜":"ニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","アスパラ":"アスパラガス","いんげん":"インゲン","竹の葉":"笹の葉","2kgもやし":"1kgもやし","もやし":"1kgもやし","もやし1キロ":"1kgもやし"};
 function canonItem(n){return ITEM_ALIAS[n]||n}
 function sapanaCodeOf(shop){var m=String(shop||"").match(/([A-Za-z0-9]+)\s/);return m?m[1].toUpperCase():""}
 function parseSapanaText(text){
