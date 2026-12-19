@@ -1,0 +1,328 @@
+<!doctype html>
+<!-- Global SAPANA 各店専用 発注URL一覧。DIPWAY一覧（order/links/）をコピーして中身だけ
+     Global SAPANAに差し替えたもの（会社名は英語で言語タブと見出しの間に固定）。
+     一覧は /order-sapana/links/ に置き、まとめサイトのトップ /order-sapana/ はここへ転送する。
+     一覧が店舗URL（/order-sapana/sdb/ 等）の階層の外にあるため、ホーム画面アプリの
+     一覧から店舗を選ぶと共有ボタンのあるSafari表示で開く（DIPWAYと同じ階層関係。
+     2026-12-20実機で共有ボタンが出なかった教訓で固定）。
+     店舗リンクは常時target=_blankで別表示で開く（共有ボタン確保、standalone検知に頼らない）。
+     一覧ページにも自動更新を入れる（旧版が残らないように）。 --><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>各店専用 発注URL一覧</title>
+<link rel="icon" href="../../order/icon.svg?v=20261218j" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download">
+<meta name="apple-mobile-web-app-title" content="発注一覧">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="page-version" content="20261220sapanalinks1">
+<meta name="theme-color" content="#256b25">
+<style>
+body{margin:0;background:#f4f7f2;color:#1d2619;font-family:"Hiragino Sans","Yu Gothic",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:30px;margin:0 0 8px} p{font-size:19px;color:#4c5a47;margin:0 0 20px}
+.company-name{font-size:26px;font-weight:800;color:#b45309;letter-spacing:.02em;margin:0 0 4px}
+.store{display:flex;gap:16px;align-items:center;background:#fff;border:2px solid #cfdcc9;border-radius:14px;padding:18px;margin-bottom:12px;text-decoration:none;color:#1d2619}
+.code{flex:0 0 76px;font-size:24px;font-weight:800;color:#256b25}
+.name{display:block;font-size:23px;font-weight:700;line-height:1.35}.romaji{display:block;font-size:20px;font-weight:600;color:#4c5a47;line-height:1.3;margin-top:2px}
+/* ネパール語が選べる案内（イラスト＋日本語＋ネパール語） */
+.lang-guide{background:#fff;border:3px solid #2f7a2e;border-radius:16px;box-shadow:0 1px 3px rgba(30,50,25,.12);padding:16px 14px 14px;margin:0 0 18px}
+.lang-guide-title{font-size:23px;font-weight:800;line-height:1.35;margin:0 0 14px;text-align:center}
+.lang-guide-title .ne{display:block;font-size:21px;color:#256b25;margin-top:2px}
+.lang-steps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lang-step{position:relative;background:#eef3ea;border:2px solid #cfdcc9;border-radius:14px;padding:26px 8px 12px;text-align:center}
+.lang-step-num{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:#d32f2f;color:#fff;font-size:20px;font-weight:800;line-height:34px}
+.lang-step svg{display:block;width:100%;max-width:220px;height:auto;margin:0 auto 10px}
+.lang-step .ja{display:block;font-size:18px;font-weight:800;line-height:1.4}
+.lang-step .ne{display:block;font-size:17px;font-weight:700;line-height:1.45;color:#256b25;margin-top:6px}
+@media (max-width:430px){.lang-steps{gap:7px}.lang-step{padding:24px 5px 10px}.lang-step .ja{font-size:16px}.lang-step .ne{font-size:15px}}
+/* ホーム画面への追加案内（イラスト＋日本語＋ネパール語） */
+.home-guide {
+background: #fff;
+border: 3px solid #2f7a2e;
+border-radius: 16px;
+box-shadow: 0 1px 3px rgba(30,50,25,.12);
+padding: 16px 14px 14px;
+margin: 0 0 18px;
+}
+.home-guide-title {
+font-size: 23px;
+font-weight: 800;
+line-height: 1.35;
+margin: 0;
+text-align: center;
+}
+.home-guide-title .ne {
+display: block;
+font-size: 21px;
+color: #256b25;
+margin-top: 2px;
+}
+.home-guide-note {
+font-size: 17px;
+font-weight: 700;
+text-align: center;
+margin: 8px 0 14px;
+color: #4c5a47;
+}
+.home-steps {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 10px;
+}
+.home-step {
+position: relative;
+background: #eef3ea;
+border: 2px solid #cfdcc9;
+border-radius: 14px;
+padding: 26px 8px 12px;
+text-align: center;
+}
+.home-step-num {
+position: absolute;
+top: -14px;
+left: 50%;
+transform: translateX(-50%);
+width: 34px;
+height: 34px;
+border-radius: 50%;
+background: #d32f2f;
+color: #fff;
+font-size: 20px;
+font-weight: 800;
+line-height: 34px;
+}
+.home-step svg {
+display: block;
+width: 100%;
+max-width: 110px;
+height: auto;
+margin: 0 auto 10px;
+}
+.home-step .ja {
+display: block;
+font-size: 18px;
+font-weight: 800;
+line-height: 1.4;
+}
+.home-step .ne {
+display: block;
+font-size: 17px;
+font-weight: 700;
+line-height: 1.45;
+color: #256b25;
+margin-top: 6px;
+}
+.home-guide-done {
+font-size: 18px;
+font-weight: 800;
+text-align: center;
+margin: 14px 0 0;
+}
+.home-guide-done .ne {
+display: block;
+font-size: 17px;
+color: #256b25;
+margin-top: 2px;
+}
+@media (max-width: 430px) {
+.home-steps { gap: 7px;}
+.home-step { padding: 24px 5px 10px;}
+.home-step .ja { font-size: 16px;}
+.home-step .ne { font-size: 15px;}
+}
+.standalone-list-note{display:none;background:#fff8e6;border:3px solid #d97706;border-radius:12px;font-size:18px;font-weight:800;line-height:1.55;color:#4c3a10;padding:12px;margin:0 0 14px;text-align:left}
+.standalone-list-note.show{display:block}
+.standalone-list-note .ne{display:block;font-size:17px;color:#256b25;margin-top:6px}
+.standalone-list-note .en{display:block;font-size:16px;color:#4c5a47;margin-top:6px}
+.lang-switch{display:flex;gap:8px;margin:0 0 14px}
+.lang-btn{flex:1;min-height:48px;font-size:19px;font-weight:800;font-family:inherit;background:#fff;color:#1d2619;border:2px solid #cfdcc9;border-radius:12px;cursor:pointer}
+.lang-btn.active{background:#2f7a2e;color:#fff;border-color:#2f7a2e}
+</style></head><body><div class="wrap">
+<div class="lang-switch" role="group" aria-label="Language / 言語 / भाषा">
+<button type="button" class="lang-btn active" data-lang="ja">日本語</button>
+<button type="button" class="lang-btn" data-lang="en">English</button>
+<button type="button" class="lang-btn" data-lang="ne">नेपाली</button>
+</div>
+<p class="company-name" lang="en">Global SAPANA</p>
+<h1 id="listTitle">各店専用 発注URL一覧</h1>
+<p id="listLead" style="margin-bottom:8px">店名を押すと、その店専用の発注ページが開きます。支店名は自動で入ります。</p>
+<p id="listLeadNe" lang="ne" style="margin-bottom:8px">पसलको नाम थिच्नुहोस्, त्यस पसलको लागि मात्र अर्डर पेज खुल्छ। कम्पनीको नाम र शाखाको नाम स्वतः भरिन्छ।</p>
+<div class="lang-guide" aria-label="ネパール語が選べます / नेपाली भाषा छान्न सकिन्छ">
+<p class="lang-guide-title">発注ページはネパール語も選べます。<span class="ne" lang="ne">अर्डर पेजमा नेपाली भाषा पनि छान्न सकिन्छ।</span></p>
+<div class="lang-steps">
+<div class="lang-step">
+<span class="lang-step-num">1</span>
+<svg viewBox="0 0 180 150" role="img" aria-label="店舗画面の上のネパール語ボタンを押す">
+<rect x="20" y="5" width="140" height="140" rx="14" fill="#ffffff" stroke="#1d2619" stroke-width="3"/>
+<rect x="29" y="18" width="36" height="30" rx="8" fill="#eef3ea" stroke="#cfdcc9" stroke-width="2"/>
+<rect x="69" y="18" width="42" height="30" rx="8" fill="#eef3ea" stroke="#cfdcc9" stroke-width="2"/>
+<rect x="115" y="18" width="38" height="30" rx="8" fill="#2f7a2e"/>
+<text x="47" y="38" font-size="11" font-weight="700" fill="#4c5a47" text-anchor="middle">日本語</text>
+<text x="90" y="38" font-size="10.5" font-weight="700" fill="#4c5a47" text-anchor="middle">English</text>
+<text x="134" y="39" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">नेपाली</text>
+<ellipse cx="134" cy="33" rx="27" ry="23" fill="none" stroke="#d32f2f" stroke-width="4"/>
+<rect x="32" y="66" width="72" height="10" rx="5" fill="#cfdcc9"/>
+<rect x="32" y="86" width="92" height="10" rx="5" fill="#e3efe0"/>
+<rect x="32" y="106" width="58" height="10" rx="5" fill="#e3efe0"/>
+<circle cx="143" cy="58" r="10" fill="#ffd9a8" stroke="#d32f2f" stroke-width="3"/>
+<path d="M143 48 v-7" stroke="#d32f2f" stroke-width="4" stroke-linecap="round"/>
+</svg>
+<span class="ja">店舗画面の上の「नेपाली」を押す</span>
+<span class="ne" lang="ne">पसलको पेजको माथि “नेपाली” थिच्नुहोस्</span>
+</div>
+<div class="lang-step">
+<span class="lang-step-num">2</span>
+<svg viewBox="0 0 180 150" role="img" aria-label="品名がネパール語になる">
+<rect x="20" y="5" width="140" height="140" rx="14" fill="#ffffff" stroke="#1d2619" stroke-width="3"/>
+<rect x="58" y="16" width="64" height="28" rx="9" fill="#2f7a2e"/>
+<text x="90" y="36" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">नेपाली</text>
+<rect x="32" y="58" width="116" height="24" rx="7" fill="#eef3ea"/>
+<rect x="32" y="90" width="116" height="24" rx="7" fill="#eef3ea"/>
+<rect x="32" y="122" width="116" height="18" rx="7" fill="#eef3ea"/>
+<text x="42" y="75" font-size="15" font-weight="800" fill="#1d2619">बन्दा</text>
+<text x="42" y="107" font-size="15" font-weight="800" fill="#1d2619">मुला</text>
+<text x="42" y="136" font-size="14" font-weight="800" fill="#1d2619">गाजर</text>
+<text x="138" y="75" font-size="14" font-weight="800" fill="#256b25" text-anchor="middle">＋</text>
+<text x="138" y="107" font-size="14" font-weight="800" fill="#256b25" text-anchor="middle">＋</text>
+</svg>
+<span class="ja">品名がネパール語になります</span>
+<span class="ne" lang="ne">सामानको नाम नेपालीमा हुन्छ</span>
+</div>
+</div>
+</div>
+<div class="home-guide" aria-label="ホーム画面への追加方法 / होम स्क्रिनमा थप्ने तरिका">
+<p class="home-guide-title">店舗画面に移動した後に、ホーム画面へ登録してください。<span class="ne" lang="ne">पसलको पेजमा गएपछि होम स्क्रिनमा दर्ता गर्नुहोस्।</span></p>
+<p class="home-guide-note">まず下の店名を押して店舗画面を開いてください。その画面を開いた状態で、iPhoneのSafariで最初に1回だけ登録してください。<br><span lang="ne">पहिले तलको पसलको नाम थिचेर पसलको पेज खोल्नुहोस्। त्यो पेज खुलेको अवस्थामा, iPhone को Safari मा पहिलो पटक मात्र दर्ता गर्नुहोस्।</span></p>
+<p class="standalone-list-note" id="standaloneListNote" role="note">今はホーム画面アプリで開いているため、共有ボタンが出ません。店舗をホーム画面に追加するには、下の店名を押して店舗画面を開き、「Safariでこの店を開く」ボタンからSafariで開いて登録してください。<span class="ne" lang="ne">अहिले होम स्क्रिन एपमा खुलेको हुनाले सेयर बटन देखिँदैन। पसल होम स्क्रिनमा थप्न, तलको पसलको नाम थिचेर पसलको पेज खोल्नुहोस् र “यो पसल Safari मा खोल्नुहोस्” बटनबाट Safari मा खोलेर दर्ता गर्नुहोस्।</span><span class="en" lang="en">You are viewing this in the Home Screen app, so there is no Share button. To add a store to your Home Screen, tap the store below, then use the “Open this store in Safari” button and add it from Safari.</span></p>
+<div class="home-steps">
+<div class="home-step">
+<span class="home-step-num">1</span>
+<svg viewBox="0 0 100 110" role="img" aria-label="下の共有ボタン">
+<rect x="24" y="4" width="52" height="102" rx="11" fill="#ffffff" stroke="#1d2619" stroke-width="3"/>
+<rect x="32" y="16" width="36" height="8" rx="4" fill="#cfdcc9"/>
+<rect x="32" y="30" width="36" height="8" rx="4" fill="#e3efe0"/>
+<rect x="32" y="44" width="26" height="8" rx="4" fill="#e3efe0"/>
+<line x1="24" y1="82" x2="76" y2="82" stroke="#cfdcc9" stroke-width="3"/>
+<circle cx="50" cy="94" r="12" fill="none" stroke="#d32f2f" stroke-width="4"/>
+<path d="M50 88 v11 M45 92 l5-5 5 5" fill="none" stroke="#1565c0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43 96 v5 h14 v-5" fill="none" stroke="#1565c0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<span class="ja">下の共有ボタンを押す</span>
+<span class="ne" lang="ne">तलको सेयर बटन थिच्नुहोस्</span>
+</div>
+<div class="home-step">
+<span class="home-step-num">2</span>
+<svg viewBox="0 0 100 110" role="img" aria-label="ホーム画面に追加">
+<rect x="24" y="4" width="52" height="102" rx="11" fill="#ffffff" stroke="#1d2619" stroke-width="3"/>
+<rect x="30" y="16" width="40" height="13" rx="4" fill="#eef3ea"/>
+<rect x="30" y="34" width="40" height="13" rx="4" fill="#eef3ea"/>
+<rect x="28" y="52" width="44" height="22" rx="5" fill="#e3efe0" stroke="#d32f2f" stroke-width="4"/>
+<path d="M38 58 v10 M33 63 h10" fill="none" stroke="#256b25" stroke-width="3.5" stroke-linecap="round"/>
+<text x="54" y="61" font-size="7.5" font-weight="700" fill="#1d2619" text-anchor="middle">ホーム画面</text>
+<text x="54" y="70" font-size="7.5" font-weight="700" fill="#1d2619" text-anchor="middle">に追加</text>
+<rect x="30" y="80" width="40" height="13" rx="4" fill="#eef3ea"/>
+</svg>
+<span class="ja">「ホーム画面に追加」を押す</span>
+<span class="ne" lang="ne">“होम स्क्रिनमा थप्नुहोस्” थिच्नुहोस्</span>
+</div>
+<div class="home-step">
+<span class="home-step-num">3</span>
+<svg viewBox="0 0 100 110" role="img" aria-label="右上の追加">
+<rect x="24" y="4" width="52" height="102" rx="11" fill="#ffffff" stroke="#1d2619" stroke-width="3"/>
+<text x="33" y="20" font-size="8" fill="#4c5a47">キャンセル</text>
+<rect x="54" y="9" width="19" height="15" rx="4" fill="none" stroke="#d32f2f" stroke-width="3.5"/>
+<text x="63.5" y="20" font-size="9" font-weight="800" fill="#1565c0" text-anchor="middle">追加</text>
+<rect x="32" y="34" width="14" height="14" rx="4" fill="#2f7a2e"/>
+<path d="M39 37 v8 M35 41 h8" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="52" y="34" width="14" height="14" rx="4" fill="#cfdcc9"/>
+<rect x="32" y="54" width="14" height="14" rx="4" fill="#cfdcc9"/>
+<rect x="52" y="54" width="14" height="14" rx="4" fill="#cfdcc9"/>
+<rect x="32" y="74" width="14" height="14" rx="4" fill="#cfdcc9"/>
+<rect x="52" y="74" width="14" height="14" rx="4" fill="#cfdcc9"/>
+</svg>
+<span class="ja">右上の「追加」を押す</span>
+<span class="ne" lang="ne">माथि दायाँपट्टि “थप्नुहोस्” थिच्नुहोस्</span>
+</div>
+</div>
+<p class="home-guide-done">できあがり！次からはアイコンを押すだけです。<span class="ne" lang="ne">भयो! त्यसपछि आइकन थिचे पुग्छ।</span></p>
+</div>
+<a class="store" target="_blank" rel="noopener" data-code="SDB" href="https://okiba-annai.github.io/order-sapana/sdb/?lang=ja"><span class="code">SDB</span><span><span class="name">水道橋西口店</span><span class="romaji">Asian Dining & Bar SAPANA　Suidobashi</span></span></a>
+<a class="store" target="_blank" rel="noopener" data-code="AKA" href="https://okiba-annai.github.io/order-sapana/aka/?lang=ja"><span class="code">AKA</span><span><span class="name">赤坂見附店</span><span class="romaji">Asian Dining & Bar SAPANA　Akasaka-Mitsuke</span></span></a>
+<a class="store" target="_blank" rel="noopener" data-code="PAL" href="https://okiba-annai.github.io/order-sapana/pal/?lang=ja"><span class="code">PAL</span><span><span class="name">パレスサイド店</span><span class="romaji">Asian Kitchen & Bar SAPANA　Palaceside</span></span></a>
+<a class="store" target="_blank" rel="noopener" data-code="YKN" href="https://okiba-annai.github.io/order-sapana/ykn/?lang=ja"><span class="code">YKN</span><span><span class="name">焼肉＆ミートビストロ・サパナ</span><span class="romaji">Yakiniku & Meat bistro SAPANA　Yakiniku Sapana</span></span></a>
+<a class="store" target="_blank" rel="noopener" data-code="KUD" href="https://okiba-annai.github.io/order-sapana/kud/?lang=ja"><span class="code">KUD</span><span><span class="name">九段下店</span><span class="romaji">Asian Kitchen & Bar SAPANA　Kudanshita</span></span></a>
+<a class="store" target="_blank" rel="noopener" data-code="OTM" href="https://okiba-annai.github.io/order-sapana/otm/?lang=ja"><span class="code">OTM</span><span><span class="name">大手町店</span><span class="romaji">Asian Dining & Bar SAPANA　Otemachi</span></span></a>
+<a class="store" target="_blank" rel="noopener" data-code="KYB" href="https://okiba-annai.github.io/order-sapana/kyb/?lang=ja"><span class="code">KYB</span><span><span class="name">京橋店</span><span class="romaji">Bistro Asian Dining & Bar SAPANA Garden　Kyobashi</span></span></a>
+<a class="store" target="_blank" rel="noopener" data-code="SIN" href="https://okiba-annai.github.io/order-sapana/sin/?lang=ja"><span class="code">SIN</span><span><span class="name">品川店（2027年1月10日オープン予定）</span><span class="romaji">Asian Dining & Bar SAPANA　Shinagawa</span></span></a>
+</div>
+<script>
+// 店舗リンクは常時target=_blankで別表示で開く（共有ボタン確保のため。
+// standalone検知に頼らない。2026-12-20実機で共有ボタンが出なかった教訓で固定）
+// ホーム画面アプリ（standalone）では一覧自体に共有ボタンが出ないため、その旨を案内する
+if (window.navigator.standalone === true ||
+(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)) {
+document.getElementById("standaloneListNote").classList.add("show");
+}
+
+
+// 言語タブ（見出し・説明・店舗リンクの言語を引き継ぐ。会社名は英語のまま固定）
+var LIST_STRINGS = {
+ja: { title: "各店専用 発注URL一覧", lead: "店名を押すと、その店専用の発注ページが開きます。支店名は自動で入ります。" },
+en: { title: "Store order pages", lead: "Tap a store name to open that store's own order page. The branch name is filled in automatically." },
+ne: { title: "पसल अनुसार अर्डर पेजहरू", lead: "पसलको नाम थिच्नुहोस्, त्यस पसलको लागि मात्र अर्डर पेज खुल्छ। कम्पनीको नाम र शाखाको नाम स्वतः भरिन्छ।" }
+};
+function applyListLang(lang) {
+var L = LIST_STRINGS[lang] || LIST_STRINGS.ja;
+document.getElementById("listTitle").textContent = L.title;
+document.getElementById("listLead").textContent = L.lead;
+document.getElementById("listLeadNe").style.display = lang === "ja" ? "" : "none";
+document.querySelectorAll("a.store").forEach(function (a) {
+a.href = "https://okiba-annai.github.io/order-sapana/" + a.getAttribute("data-code").toLowerCase() + "/?lang=" + lang;
+a.target = "_blank"; a.rel = "noopener";
+});
+document.querySelectorAll(".lang-btn").forEach(function (b) {
+b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+});
+try { localStorage.setItem("sapana-list-lang", lang); } catch (e) {}
+}
+document.querySelectorAll(".lang-btn").forEach(function (b) {
+b.addEventListener("click", function () { applyListLang(b.getAttribute("data-lang")); });
+});
+(function () {
+var q = new URLSearchParams(location.search).get("lang");
+var saved = null;
+try { saved = localStorage.getItem("sapana-list-lang"); } catch (e) {}
+var lang = ["ja","en","ne"].indexOf(q) >= 0 ? q : (["ja","en","ne"].indexOf(saved) >= 0 ? saved : "ja");
+applyListLang(lang);
+})();
+// 自動更新: 開いたまま60秒ごと＋画面に戻った時に新版を確認して自動で読み直す
+// （ホーム画面アプリの一覧が旧版のまま残らないようにするため。2026-12-20実機で
+//   旧版のまま共有ボタンが出なかった教訓。一覧ページにも必ず入れる）
+(function () {
+var myVersion = (document.querySelector('meta[name="page-version"]') || {}).content || "";
+if (!myVersion || !window.fetch) return;
+var checking = false;
+function check() {
+if (checking || document.hidden) return;
+checking = true;
+fetch("index.html?check=" + Date.now(), { cache: "no-store" })
+.then(function (r) { return r.text(); })
+.then(function (html) {
+checking = false;
+var m = html.match(/name="page-version" content="([^"]+)"/);
+if (m && m[1] && m[1] !== myVersion) {
+var u = new URL(window.location.href);
+u.searchParams.set("v", m[1]);
+u.searchParams.set("t", String(Date.now()));
+window.location.replace(u.toString());
+}
+}).catch(function () { checking = false; });
+}
+document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+window.addEventListener("pageshow", check);
+window.addEventListener("focus", check);
+setInterval(check, 60000);
+setTimeout(check, 3000);
+})();
+</script></body></html>
