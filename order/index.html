@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261219atsuage1" />
+<meta name="page-version" content="20261219pwa1" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <link rel="manifest" href="manifest.json?v=20261218c" />
 <meta name="apple-mobile-web-app-title" content="ORDER SYSTEM" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="theme-color" content="#256b25" />
 <title>ご注文フォーム（多言語）</title>
 <style>
@@ -1982,15 +1985,23 @@ params.has("shop")? (params.get("shop") || "").trim():
 updateCompanyBranchDisplay();
 var initialLang = isValidLang(params.get("lang"))? params.get("lang"):
 (isValidLang(savedProfile.lang)? savedProfile.lang: "ja");
-if (hasShopParams) {
+// ホーム画面に登録してアプリとして開いても支店名が出るよう、
+// company / branch / shop / lang はURLに残す（消すと登録URLから支店が落ちる。
+// iPad/iPhoneのホーム画面アプリはSafariと保存場所が別で、保存済み店情報も読めない）。
+if (hasShopParams) saveProfile();
 try {
-var cleanParams = new URLSearchParams(window.location.search);
-["company", "branch", "shop", "contact", "phone", "lang"].forEach(function (key) { cleanParams.delete(key);});
-var cleanQuery = cleanParams.toString();
-window.history.replaceState(null, "",
-window.location.pathname + (cleanQuery? "?" + cleanQuery: "") + window.location.hash);
-} catch (e) { /* URLを書き換えられない環境ではそのまま表示する */}
-}
+// インストール時の開始URLに今の店舗専用URL（クエリ付き）をそのまま使う
+var manifestData = {
+name: "YAOSEKI ORDER SYSTEM", short_name: "ORDER SYSTEM", lang: "ja",
+start_url: window.location.href, scope: window.location.pathname,
+display: "standalone", background_color: "#fdf1dc", theme_color: "#256b25",
+icons: [{ purpose: "any", sizes: "180x180", type: "image/png",
+src: "https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&export=download" }]
+};
+var manifestLink = document.querySelector('link[rel="manifest"]');
+if (manifestLink) manifestLink.href = URL.createObjectURL(
+new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" }));
+} catch (e) { /* manifestを差し替えられない環境では静的manifestのまま */}
 applyLang(initialLang);
 restoreDraft();
 draftReady = true;

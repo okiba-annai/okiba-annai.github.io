@@ -6,10 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261219sapanaorder22" />
+<meta name="page-version" content="20261219sapanaorder23" />
 <link rel="icon" href="../order/icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <meta name="apple-mobile-web-app-title" content="ORDER SYSTEM" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="manifest" href="manifest.json?v=20261219a" />
 <meta name="theme-color" content="#256b25" />
 <title>Global SAPANA ご注文フォーム</title>
 <script src="../sapana-data.js"></script>
@@ -931,7 +935,17 @@ var UNITS = [
 var SAPANA_STORE = (function () {
   try {
     var code = (new URLSearchParams(window.location.search).get("shop") || "").toUpperCase();
-    return SAPANA.stores.filter(function (st) { return st.code === code; })[0] || null;
+    var store = SAPANA.stores.filter(function (st) { return st.code === code; })[0] || null;
+    if (store) return store;
+    // ホーム画面アプリとして開いた時だけ、保存済みの支店を復元する
+    // （通常ブラウザでクエリなし＝店舗一覧を出す形は変えない。
+    //  ホーム画面登録URLから?shop=が落ちても支店名が出るようにするため）
+    var standalone = window.navigator.standalone === true ||
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    if (!standalone) return null;
+    var saved = JSON.parse(window.localStorage.getItem("sapana-shop-profile") || "{}");
+    var savedCode = String(saved.branch || saved.shop || "").trim().split(/\s+/)[0].toUpperCase();
+    return SAPANA.stores.filter(function (st) { return st.code === savedCode; })[0] || null;
   } catch (e) { return null; }
 })();
 var ITEMS = (function () {
@@ -2200,6 +2214,20 @@ if (SAPANA_STORE) {
   });
 }
 updateCompanyBranchDisplay();
+if (SAPANA_STORE) saveProfile();
+try {
+// インストール時の開始URLに今の店舗専用URL（?shop=付き）をそのまま使う
+var manifestData = {
+name: "Global SAPANA ORDER SYSTEM", short_name: "ORDER SYSTEM", lang: "ja",
+start_url: window.location.href, scope: window.location.pathname,
+display: "standalone", background_color: "#fdf1dc", theme_color: "#256b25",
+icons: [{ purpose: "any", sizes: "180x180", type: "image/png",
+src: "https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&export=download" }]
+};
+var manifestLink = document.querySelector('link[rel="manifest"]');
+if (manifestLink) manifestLink.href = URL.createObjectURL(
+new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" }));
+} catch (e) { /* manifestを差し替えられない環境では静的manifestのまま */}
 var initialLang = isValidLang(params.get("lang")) ? params.get("lang") :
 (isValidLang(savedProfile.lang) ? savedProfile.lang : "ja");
 applyLang(initialLang);
