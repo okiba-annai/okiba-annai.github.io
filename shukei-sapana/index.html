@@ -18,10 +18,14 @@ button.primary{background:var(--ink);color:#fff}
 button.print{background:var(--leaf);color:#fff}
 button.print-all{background:#7a1f1f;color:#fff}
 .date-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.date-tab.on{background:var(--ink);color:#fff}
+.date-tab{font-size:16px;padding:10px 14px;min-height:44px;background:#e8eef2;color:#334155;border-color:#94a3b8}
+.date-tab.on{background:#334155;color:#fff;border-color:#334155}
 .summary{font-size:24px;font-weight:bold}
+/* タブは特大にしない・その他タブ（1〜4）はスレート系（2026-12-19本人指定「特大いらないな タブは色分け 会社とその他」）。
+   会社タブは親ページ側で会社ごとに色分け。印刷ではタブ自体が出ない。 */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.tab.on{background:var(--turmeric)}
+.tab{font-size:16px;padding:10px 14px;min-height:44px;background:#e8eef2;color:#334155;border-color:#94a3b8}
+.tab.on{background:#334155;color:#fff;border-color:#334155;box-shadow:inset 0 -4px 0 #0f172a}
 .panel{background:var(--surface);border:3px solid var(--ink);border-radius:16px;padding:16px}
 .hidden{display:none!important}
 .test-banner{background:#fff1d6;border:3px solid var(--turmeric);border-radius:12px;padding:10px 14px;font-size:21px;font-weight:bold;margin:12px 0;display:none}
@@ -128,7 +132,7 @@ h3.col-head{font-size:12pt;color:#000;margin:6px 0 2px}
 <div id="editor"></div>
 </div>
 <script>
-var PAGE_VERSION="20261219sapana3";
+var PAGE_VERSION="20261219sapana4";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},editTarget=null;
 var adjust={};try{adjust=JSON.parse(localStorage.getItem("sapana-adjust")||"{}")}catch(e){}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}

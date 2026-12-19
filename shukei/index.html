@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219companytab1";
+var PAGE_VERSION="20261219tabcolor1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -45,8 +45,9 @@ h1{font-size:34px;margin:0 0 6px}.sub{font-size:20px;color:#333;margin:0 0 14px;
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 button{font-size:24px;font-weight:bold;padding:16px 20px;border:3px solid #111;border-radius:14px;background:#f7f7f2;color:#111;touch-action:manipulation}
 button.primary{background:#111;color:#fff}button.print{background:#0a6b2d;color:#fff;border-color:#0a6b2d}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 0}.tab{font-size:24px;padding:16px 4px;border-radius:14px;background:#eee}
-.tab.on{background:#111;color:#fff}
+/* タブは特大にしない（2026-12-19本人指定）。その他タブ（1〜4）はスレート系で統一し、会社タブと見分ける */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 0}.tab{font-size:16px;padding:10px 4px;min-height:44px;border-radius:12px;background:#e8eef2;color:#334155;border-color:#94a3b8}
+.tab.on{background:#334155;color:#fff;border-color:#334155;box-shadow:inset 0 -4px 0 #0f172a}
 .panel{border:3px solid #111;border-radius:14px;padding:8px 2px;min-height:200px;margin-top:10px}
 .hidden{display:none}.empty{font-size:26px;font-weight:bold;padding:30px 0;text-align:center}
 table{border-collapse:collapse;width:100%}th,td{border:1.5px solid #111;padding:8px 6px;font-size:22px;text-align:left}
@@ -106,7 +107,7 @@ button.small{font-size:20px;padding:10px 16px;flex:none}
 .pick .qty{white-space:nowrap}
 .pick.done{color:#888;text-decoration:line-through;background:#f2f2f2}.pick .box{flex:none}
 .date{font-size:22px;font-weight:bold;margin:0 0 10px}
-.date-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.date-tab{font-size:26px}.date-tab.on{background:#111;color:#fff}
+.date-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.date-tab{font-size:16px;padding:10px 14px;min-height:44px;background:#e8eef2;color:#334155;border-color:#94a3b8}.date-tab.on{background:#334155;color:#fff;border-color:#334155}
 .print-title{display:none}.print-only{display:none}.print-sheet{display:none}
 button.print-all{background:#7a1f1f;color:#fff;border-color:#7a1f1f}
 .store-top{display:flex;align-items:flex-start;gap:8px}
@@ -194,8 +195,17 @@ svg,svg *{fill:#000!important;stroke:#000!important}
    DIPWAY／SAPANA／全社合計。全社合計＝仕入れ総量、会社別＝ピッキング・請求書用。
    SAPANA内は1と3がカレー屋＋焼肉屋共通、2はカレー屋だけ（shukei-sapana側の固定仕様）。 */
 .company-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}
-.company-tab{font-size:26px;padding:18px 4px;border-radius:14px;background:#eee}
-.company-tab.on{background:#111;color:#fff}
+/* 会社タブは会社ごとに色分け（2026-12-19本人指定「タブは色分け 会社とその他」）。
+   DIPWAY=青、Global SAPANA=ターメリック橙、全社合計=紫。選択中は濃く塗って白文字＋下線で一目で分かる形。
+   その他タブ（1〜4・日付）はスレート系で統一。タブ文字は特大にしない（16px）。印刷ではタブ自体が出ない。 */
+.company-tab{font-size:16px;padding:10px 4px;min-height:44px;border-radius:12px;background:#eee}
+.company-tab[data-company="dipway"]{background:#dbeafe;color:#1e3a8a;border-color:#2563eb}
+.company-tab[data-company="sapana"]{background:#fef3c7;color:#92400e;border-color:#d98a00}
+.company-tab[data-company="all"]{background:#ede9fe;color:#4c1d95;border-color:#7c3aed}
+.company-tab.on{color:#fff}
+.company-tab[data-company="dipway"].on{background:#1d4ed8;border-color:#1e3a8a;box-shadow:inset 0 -4px 0 #172554}
+.company-tab[data-company="sapana"].on{background:#b45309;border-color:#92400e;box-shadow:inset 0 -4px 0 #451a03}
+.company-tab[data-company="all"].on{background:#6d28d9;border-color:#4c1d95;box-shadow:inset 0 -4px 0 #2e1065}
 #company-sapana,#company-all{display:none}
 body.company-sapana #company-sapana{display:block}
 body.company-all #company-all{display:block}
