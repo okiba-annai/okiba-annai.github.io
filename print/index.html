@@ -9,7 +9,7 @@
    サーバーの同じページ（キャッシュなし）と版を比べて、古ければ自動で読み直す。
    ホーム画面アプリがメモリに残ったまま戻ってきた時も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219bwprint1";
+var PAGE_VERSION="20261219pickfix1";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -214,6 +214,7 @@ function render(){
     <div class="cols"><div class="col"><h3>重い</h3>${pickHeavy.map(pline).join("")}</div><div class="col"><h3>軽い</h3>${pickLight.map(pline).join("")}</div></div>
     <div class="memo">店舗からのメモ${notes[c]?"\n"+esc(notes[c]):""}</div></section>`;
   }
+  document.getElementById("pages").innerHTML=html;
   document.getElementById("status").textContent=(mode==="dummy"?"見本ダミー":"実データ")+"："+orders.length+"件の発注、ピッキング"+codes.length+"店分";
   window.__agg={perStore,totals};
 }
