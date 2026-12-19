@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219boxprice1";
+var PAGE_VERSION="20261219boxprice2";
 (function(){
   var lastCheck=0,reloading=false;
   function checkVersion(force){
@@ -363,12 +363,17 @@ var priceBook={};try{priceBook=JSON.parse(localStorage.getItem("seki-shukei-pric
 function aggDelta(name){return (aggAdjust[selectedDate]||{})[name]||0}
 function aggQty(name){var v=total(name)+aggDelta(name);return v>0?Math.round(v*100)/100:0}
 function priceOf(name){return (priceBook[selectedDate]||{})[name]||0}
-/* 1受注集計の箱・単価（2026-12-19本人指定「数量単位残したまま隣に箱と単価」a）。
-   通常（a）: 数量・単位はそのまま、隣に箱と単価の入力欄。金額＝箱×単価。
+/* 1受注集計の箱・単価（2026-12-19本人指定）。
+   写真で品目の左に丸・二重丸が付いている品目だけ箱・単価の形にする。
+   丸付き（写真で確定）: キャベツ（二重丸）・大根・じゃが芋・人参・ピーマン・
+   ナス・生姜・レモン・レタス・サニーレタス・空芯菜・スペアミント・りんご・バナナ。
+   丸付き通常: 数量・単位はそのまま、右隣に箱と単価。金額＝箱×単価。
    例外は行を分ける: キャベツ・大根＝箱数の行と個数の行でそれぞれ単価
    （個数の行は個数×単価）、生姜＝2種類の箱でそれぞれ箱数と単価、
-   空芯菜＝単位は同じ（パック）で単価が2種類。丸の付いていない品目は全部a。
-   箱・個数・単価は会社・納品日ごとに保存（持ち越さない）。 */
+   空芯菜＝単位は同じ（パック）で単価が2種類。
+   丸なし品目は従来通り（箱欄なし、金額＝数量×単価）。本人「丸ついてないのは、やらなくていい」。
+   箱・個数・単価は会社・納品日ごとに保存（持ち越さない）。DIPWAYだけ。SAPANAは変えない。 */
+var MARU_ITEMS=["キャベツ","大根","じゃが芋","人参","ピーマン","ナス","生姜","レモン","レタス","サニーレタス","空芯菜","スペアミント","りんご","バナナ"];
 var boxBook={};try{boxBook=JSON.parse(localStorage.getItem("seki-shukei-box-v1")||"{}")}catch(e){}
 function saveBoxBook(){try{localStorage.setItem("seki-shukei-box-v1",JSON.stringify(boxBook))}catch(e){}}
 var subQtyBook={};try{subQtyBook=JSON.parse(localStorage.getItem("seki-shukei-subqty-v1")||"{}")}catch(e){}
@@ -386,7 +391,8 @@ if(name==="生姜")return [
 if(name==="空芯菜")return [
 {key:name+"|1",name:name,label:name+"（1）",unit:unit,qtyMode:"agg",box:true,amt:"box"},
 {key:name+"|2",name:name,label:name+"（2）",unit:unit,qtyMode:"none",box:true,amt:"box"}];
-return [{key:name,name:name,label:name,unit:unit,qtyMode:"agg",box:true,amt:"box"}]}
+if(MARU_ITEMS.indexOf(name)>=0)return [{key:name,name:name,label:name,unit:unit,qtyMode:"agg",box:true,amt:"box"}];
+return [{key:name,name:name,label:name,unit:unit,qtyMode:"agg",box:false,amt:"qty"}]}
 function rowQty(r){return r.qtyMode==="agg"?aggQty(r.name):r.qtyMode==="manual"?subQtyOf(r.key):0}
 function rowPrice(r){var p=priceOf(r.key);if(!p&&r.key!==r.name)p=priceOf(r.name);return p}
 function rowBasis(r){return r.amt==="box"?boxOf(r.key):rowQty(r)}
@@ -531,9 +537,9 @@ if(oldEditWrap&&oldEditWrap.offsetParent!==null)savedEditScrollLeft=oldEditWrap.
 var names=itemNames(),sh=shops();
 document.getElementById("summary").textContent=orders.length?((selectedDate?dateLabel(selectedDate)+"　":"")+"発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):"";
 var empty='<p class="empty">まだ発注がないよ</p>';
-function goukeiLine(r){var q=rowQty(r),p=rowPrice(r),a=rowAmount(r),b=boxOf(r.key);
+function goukeiLine(r){var q=rowQty(r),p=rowPrice(r),a=rowAmount(r),b=r.box?boxOf(r.key):0;
 return "<div class='gline' data-print-item='"+esc(r.key)+"'><span class='gnm'>"+esc(r.label)+"</span><span class='gqt'>"+(q?fmt(q):"")+"</span><span class='gun'>"+(q?esc(r.unit):"")+"</span><span class='gbox'>"+(b?fmt(b)+"箱":"")+"</span><span class='gprice'>"+(p?fmtYen(p):"")+"</span><span class='gamt'>"+(a?fmtYen(a):"")+"</span></div>"}
-function aggScreenLine(r){var q=rowQty(r),p=rowPrice(r),a=rowAmount(r),b=boxOf(r.key),adj=r.qtyMode==="agg"&&aggDelta(r.name)!==0;
+function aggScreenLine(r){var q=rowQty(r),p=rowPrice(r),a=rowAmount(r),b=r.box?boxOf(r.key):0,adj=r.qtyMode==="agg"&&aggDelta(r.name)!==0;
 var qtyCell=r.qtyMode==="none"?"<span></span>":
 "<input class='"+(r.qtyMode==="manual"?"agg-subqty":"agg-qty")+"' type='number' inputmode='decimal' min='0' step='"+(r.qtyMode==="manual"?1:stepOf(r.name))+"' value='"+(q?fmt(q):"")+"' placeholder='0' aria-label='"+esc(r.label)+" 数量'>";
 var boxCell=r.box?"<input class='agg-box' type='number' inputmode='decimal' min='0' step='1' value='"+(b?fmt(b):"")+"' placeholder='箱' aria-label='"+esc(r.label)+" 箱'>":"<span></span>";
@@ -554,7 +560,7 @@ document.getElementById("panel-agg").innerHTML=orders.length?
 expandRows(heavyItems).map(goukeiLine).join("")+"</div><div class='gcol'>"+expandRows(lightItems).map(goukeiLine).join("")+
 "<div class='shiwake'>仕分け作業　1,000</div></div></div>"+
 "<div class='gtotal' id='aggTotalPrint'>"+(grand!=null?"合計　"+fmtYen(grand):"")+"</div></div>"+
-'<div class="agg-screen"><p class="agg-note">箱と単価を入れると金額が出るよ（金額は箱×単価）。数量の変更は1の合計だけ（★印）で、2・3の店舗別は変わらないよ。</p>'+
+'<div class="agg-screen"><p class="agg-note">丸付き品目は箱×単価、それ以外は数量×単価で金額が出るよ。数量の変更は1の合計だけ（★印）で、2・3の店舗別は変わらないよ。</p>'+
 "<div class='agg-cols'><div><h3>重い</h3>"+aggHead+expandRows(heavyItems).map(aggScreenLine).join("")+"</div>"+
 "<div><h3>軽い</h3>"+aggHead+expandRows(lightItems).map(aggScreenLine).join("")+"</div></div>"+
 "<div class='agg-total' id='aggTotalScreen'>"+(grand!=null?"合計　"+fmtYen(grand)+" <small>（仕分け作業1,000円込み）</small>":"")+"</div></div>":empty;
@@ -596,7 +602,7 @@ qtyMode=row.getAttribute("data-qty-mode"),amtMode=row.getAttribute("data-amt-mod
 unit=row.getAttribute("data-unit"),label=row.getAttribute("data-label");
 var r={key:key,name:name,label:label,unit:unit,qtyMode:qtyMode,amt:amtMode,box:!!row.querySelector(".agg-box")};
 function refreshAggRow(){
-var q=rowQty(r),p=rowPrice(r),a=rowAmount(r),b=boxOf(key),adj=qtyMode==="agg"&&aggDelta(name)!==0;
+var q=rowQty(r),p=rowPrice(r),a=rowAmount(r),b=r.box?boxOf(key):0,adj=qtyMode==="agg"&&aggDelta(name)!==0;
 row.classList.toggle("adjusted",adj);row.classList.toggle("none",!aggQty(name));
 row.querySelector(".nm").textContent=label+(adj?" ★":"");
 row.querySelector(".amt").textContent=a?fmtYen(a):"";
