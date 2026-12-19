@@ -1,4 +1,4 @@
-/* SAPANA（Global）受発注 共通データ 2026-12-19作成
+/* Global SAPANA 受発注 共通データ（会社名・店舗名は公式 sapana-group.com の正式名。2026-12-19本人指定「サパナは正式名にしてね」。店名表示はコード＋正式店舗名、会社名は付けない） 2026-12-19作成
    店舗名は公式サイト（sapana-group.com）確認済みリスト。支店に焼肉屋（YKN）も含む。
    【固定仕様 2026-12-19本人指定】集計の1受注集計と3ピッキングはカレー屋＋焼肉屋共通、
    2店舗×品物はカレー屋だけ（焼肉屋YKNは列にも合計にも入れない）。
@@ -7,8 +7,8 @@
    送信先Googleフォームは未設定（DIPWAYと同じフォームを使うとDIPWAY集計に混ざるため、
    SAPANA専用フォームを作って下の FORM に入れる）。 */
 var SAPANA = {
-  company: "GLOBAL SAPANA",
-  companyLabel: "SAPANA",
+  company: "Global SAPANA",
+  companyLabel: "Global SAPANA",
   // 配送曜日（0=日,1=月,2=火,3=水,4=木,5=金,6=土）仮置き：火・木・土
   deliveryDays: [2, 4, 6],
   // 送信先（SAPANA専用Googleフォームを作ったら入れる）
@@ -16,16 +16,16 @@ var SAPANA = {
   // 集計が読むスプレッドシートID（専用フォームの回答シート）
   sheetId: "",
   stores: [
-    { code: "SDB", name: "サパナ水道橋西口店", romaji: "Suidobashi", phone: "03-3512-3970" },
-    { code: "AKA", name: "サパナ赤坂見附店", romaji: "Akasaka-Mitsuke", phone: "03-3502-6500" },
-    { code: "PAL", name: "サパナパレスサイド店", romaji: "Palaceside", phone: "03-6169-9447" },
-    { code: "YKN", name: "焼肉＆ミートビストロ・サパナ", romaji: "Yakiniku Sapana", phone: "03-6812-2957", type: "yakiniku" },
-    { code: "KUD", name: "サパナ九段下店", romaji: "Kudanshita", phone: "03-3261-1682" },
-    { code: "OTM", name: "サパナ大手町店", romaji: "Otemachi", phone: "03-6257-5800" },
-    { code: "KYB", name: "サパナ京橋店", romaji: "Kyobashi", phone: "03-6262-1161" },
-    { code: "SOD", name: "サパナ袖ヶ浦駅前店", romaji: "Sodegaura (FC)", phone: "0438-75-0100", note: "FC" },
-    { code: "OSA", name: "サパナ大崎店", romaji: "Osaki (FC)", phone: "03-6420-0085", note: "FC" },
-    { code: "SIN", name: "サパナ品川店", romaji: "Shinagawa", phone: "03-6262-1161", note: "2027年1月10日オープン予定" }
+    { code: "SDB", name: "水道橋西口店", brand: "Asian Dining & Bar SAPANA", romaji: "Suidobashi", phone: "03-3512-3970" },
+    { code: "AKA", name: "赤坂見附店", brand: "Asian Dining & Bar SAPANA", romaji: "Akasaka-Mitsuke", phone: "03-3502-6500" },
+    { code: "PAL", name: "パレスサイド店", brand: "Asian Kitchen & Bar SAPANA", romaji: "Palaceside", phone: "03-6269-9447" },
+    { code: "YKN", name: "焼肉＆ミートビストロ・サパナ", brand: "Yakiniku & Meat bistro SAPANA", romaji: "Yakiniku Sapana", phone: "03-6812-2957", type: "yakiniku" },
+    { code: "KUD", name: "九段下店", brand: "Asian Kitchen & Bar SAPANA", romaji: "Kudanshita", phone: "03-3261-1682" },
+    { code: "OTM", name: "大手町店", brand: "Asian Dining & Bar SAPANA", romaji: "Otemachi", phone: "03-6257-5800" },
+    { code: "KYB", name: "京橋店", brand: "Bistro Asian Dining & Bar SAPANA Garden", romaji: "Kyobashi", phone: "03-6262-1161" },
+    { code: "SOD", name: "袖ヶ浦駅前店", brand: "Cafe & Kitchen Oriental SAPANA", romaji: "Sodegaura (FC)", phone: "0438-75-0100", note: "FC" },
+    { code: "OSA", name: "大崎店", brand: "Asian Dining & Bar SAPANA", romaji: "Osaki (FC)", phone: "03-6420-0085", note: "FC" },
+    { code: "SIN", name: "品川店", brand: "Asian Dining & Bar SAPANA", romaji: "Shinagawa", phone: "03-6262-1161", note: "2027年1月10日オープン予定" }
   ],
   // [品名, 単位, 刻み, 重い=1/軽い=0, English, नेपाली]
   items: [

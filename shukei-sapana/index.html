@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SAPANA 受注集計表</title>
+<title>Global SAPANA 受注集計表</title>
 <script src="../sapana-data.js"></script>
 <style>
 /* SAPANA集計：市場の伝票台帳。画面は大きな文字、印刷は完全白黒A4 */
@@ -102,7 +102,7 @@ h3.col-head{font-size:12pt;color:#000;margin:6px 0 2px}
 }
 </style></head><body>
 <div class="wrap">
-<h1>SAPANA 受注集計表<span class="tag">Global</span></h1>
+<h1>Global SAPANA 受注集計表</h1>
 <p class="sub">発注は自動で集計されるよ。「更新」を押すと最新を読み直すよ。</p>
 <div class="row">
 <button class="primary" id="refreshBtn">🔄 更新</button>
@@ -125,7 +125,7 @@ h3.col-head{font-size:12pt;color:#000;margin:6px 0 2px}
 <div id="editor"></div>
 </div>
 <script>
-var PAGE_VERSION="20261219sapana1";
+var PAGE_VERSION="20261219sapana2";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},editTarget=null;
 var adjust={};try{adjust=JSON.parse(localStorage.getItem("sapana-adjust")||"{}")}catch(e){}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -211,7 +211,7 @@ function renderAgg(agg){
   document.getElementById("panel-agg").innerHTML=
     '<div class="agg-screen"><div class="agg-cols"><div><h3 class="col-head">重い</h3>'+lines(heavyItems(all),false)
     +'</div><div><h3 class="col-head">軽い</h3>'+lines(lightItems(all),false)+'</div></div></div>'
-    +'<div class="print-sheet goukei"><h2>SAPANA 殿</h2><div class="gdate">納品日 '+esc(dateLabel(selectedDate))+'</div>'
+    +'<div class="print-sheet goukei"><h2>Global SAPANA 殿</h2><div class="gdate">納品日 '+esc(dateLabel(selectedDate))+'</div>'
     +'<div class="gcols"><div class="gcol">'+lines(heavyItems(all),true)+'</div><div class="gcol">'+lines(lightItems(all),true)+'</div></div></div>';
 }
 /* 【固定仕様 2026-12-19本人指定】2店舗×品物（と数量変更）はカレー屋だけ。
