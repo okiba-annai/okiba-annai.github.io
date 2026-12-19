@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261219sapanaorder20" />
+<meta name="page-version" content="20261219sapanaorder21" />
 <link rel="icon" href="../order/icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <meta name="apple-mobile-web-app-title" content="ORDER SYSTEM" />
@@ -1524,7 +1524,7 @@ if (draft.note) document.getElementById("note").value = draft.note;
 
 // 納品希望日の初期値：配送日は18時まで今日（当日の急な追加を受け付けるため）、
 // 18時を過ぎたら次の配送日。配送日でない日は次の配送日。
-// 候補は今日＋今後の配送曜日（sapana-data.jsのdeliveryDays、仮置き火曜・木曜・土曜）で、日付は手動で変更できる。
+// 候補は今日＋今後の配送曜日（sapana-data.jsのdeliveryDays、確定：火曜・木曜・土曜。カレーも焼肉も両方）で、日付は手動で変更できる。
 var DELIVERY_WEEKDAYS = (window.SAPANA && SAPANA.deliveryDays) || [2, 4, 6];
 var DELIVERY_WEEKDAYS_OOM = [3];
 function currentBranchCode() {

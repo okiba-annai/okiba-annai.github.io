@@ -20,7 +20,7 @@
 var SAPANA = {
   company: "Global SAPANA",
   companyLabel: "Global SAPANA",
-  // 配送曜日（0=日,1=月,2=火,3=水,4=木,5=金,6=土）仮置き：火・木・土
+  // 配送曜日（0=日,1=月,2=火,3=水,4=木,5=金,6=土）確定：火・木・土（2026-12-19本人指定。カレーも焼肉も両方）
   deliveryDays: [2, 4, 6],
   // 送信先（SAPANA専用Googleフォームを作ったら入れる）
   form: { action: "https://docs.google.com/forms/d/e/1FAIpQLSf0mpIh9wNn45e50PKM9hKFOdwyeEhSE54GKC0dES_N9UxhHg/formResponse", entryOrderText: "entry.46649253", entryShop: "entry.1394076258" },
