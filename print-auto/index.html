@@ -7,7 +7,7 @@
 <script>
 /* キャッシュ対策：サーバーの同じページと版を比べて、古ければ自動で読み直す。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219pickone1";
+var PAGE_VERSION="20261219bulk1231";
 (function(){
   var lastCheck=0;
   function checkVersion(){
@@ -99,6 +99,7 @@ body{font-family:-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;bac
   body.only-ichiran .sheet:not(.ichiran):not(.memo-b),
   body.only-memo .sheet:not(.memo-a),
   body.only-picking .sheet:not(.picking){display:none}
+  body.bulk .sheet.memolist{display:none}
   .pick-one-wrap{display:none}
   body.only-one .sheet{display:none}
   body.only-one .sheet.print-target{display:block}
@@ -111,14 +112,14 @@ svg,svg *{fill:#000!important;stroke:#000!important}
 <body>
 <div class="controls">
   <h1>紙ベース印刷</h1>
-  <p>商品合計・一覧・ピッキングをA4で印刷します。全部まとめて印刷すると、商品合計→メモ→一覧→メモ→ピッキング（全店）の順に出ます。店舗別メモは商品合計と一覧の両方に1枚ずつ付きます。PDFにしたい時は印刷画面でピンチ／共有からPDF保存してください。</p>
+  <p>商品合計・一覧・ピッキングをA4で印刷します。一括印刷は、1集計（商品合計）→2一覧（店舗×品物）→3ピッキング（全店）の順に出ます。店舗別メモは4番で別に印刷できます。PDFにしたい時は印刷画面でピンチ／共有からPDF保存してください。</p>
   <div class="row">
     <button id="btnReal" class="on">実データ</button>
     <button id="btnDummy">見本（ダミー）</button>
     <select id="dateSel"></select>
   </div>
   <div class="row">
-    <button class="primary" onclick="printMode('')">1 全部まとめて印刷</button>
+    <button class="primary" onclick="printMode('bulk')">1 一括印刷（商品合計＋一覧＋ピッキング全部）</button>
     <button onclick="printMode('only-goukei')">2 商品合計＋メモ</button>
     <button onclick="printMode('only-ichiran')">3 一覧＋メモ</button>
     <button onclick="printMode('only-memo')">4 メモだけ</button>
