@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220looksame1";
+var PAGE_VERSION="20261220color1";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -422,6 +422,71 @@ button:active,.tab:active,.company-tab:active{transform:scale(.98)}
 .shop-list{margin-top:28px}
 .shop-cell{border-radius:14px;padding:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+}
+
+@media screen{
+/* 配色（2026-12-20本人指定「白と黒はシンプルだけど見やすいかといったら違う」）
+   考え方：会社の色が画面の空気になる。DIPWAY=青／Global SAPANA=橙／全社合計=紫。
+   濃色＝選択中・印刷・総合計、薄地＝未選択タブ・見出し、紙色＝背景。履歴だけ茶の破線（過去の意味）、
+   真ん中の計は薄い琥珀、黄色は数量変更の印。色は意味のある所だけ。印刷は完全白黒のまま。 */
+body{--co:#1d4ed8;--co-deep:#1e3a8a;--co-soft:#dbeafe;--co-pale:#eff6ff;--paper:#f2f6fd;--co-line:#93b4e8;background:var(--paper);color:#1c1917}
+body.company-sapana{--co:#b45309;--co-deep:#7c3a06;--co-soft:#fde9c8;--co-pale:#fff6e8;--paper:#fbf5ea;--co-line:#e3b06a}
+body.company-all{--co:#6d28d9;--co-deep:#4c1d95;--co-soft:#ede9fe;--co-pale:#f5f0ff;--paper:#f7f3fd;--co-line:#bda6ee}
+h1{color:var(--co-deep)} .sub{color:#57534e}
+.now-showing{background:var(--co);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+button{background:#fff;color:#1c1917;border-color:var(--co-line)}
+button.primary{background:#fff;color:var(--co-deep);border-color:var(--co)}
+button.print{background:var(--co);color:#fff;border-color:var(--co)}
+button.print-all{background:var(--co-soft);color:var(--co-deep);border-color:var(--co)}
+.mode-tab,.date-tab{background:#fff;color:#292524;border:2px solid var(--co-line)}
+.mode-tab.on,.date-tab.on{background:var(--co);color:#fff;border-color:var(--co);box-shadow:0 4px 0 var(--co-deep)}
+.mode-tab.history{background:#fffbeb;color:#92400e;border:2px dashed #b45309}
+.mode-tab.history.on{background:#92400e;color:#fff;border:2px dashed #78350f;box-shadow:0 4px 0 #451a03}
+.mode-note{color:#92400e}
+.summary,.date,.all-summary{color:var(--co-deep);background:var(--co-pale);border-left:8px solid var(--co);border-radius:10px;padding:10px 12px}
+.tab{background:#fff;border:2px solid var(--co-line);color:#292524}
+.tab .tab-num{color:var(--co)}
+.tab.on{background:var(--co);color:#fff;border-color:var(--co);box-shadow:0 5px 0 var(--co-deep)}
+.tab.on .tab-num{color:#fff}
+.panel{background:#fff;border-color:var(--co-line)}
+.agg-head{color:var(--co-deep);background:var(--co-pale);border-bottom:2px solid var(--co-line)}
+.agg-line{border-bottom:1.5px solid #e7e2d9}
+.agg-line.none{color:#78716c}.agg-line .un{color:#57534e}
+.agg-line input{border-color:var(--co-line);background:#fff;color:#1c1917}
+.agg-line.adjusted .nm{background:#fff0a8}
+.agg-total{color:var(--co-deep)}
+h3.col-head,.pick-col h3{color:var(--co-deep);background:var(--co-soft);border-bottom:2px solid var(--co-line);border-radius:8px;padding:6px 8px}
+.pick-col.light h3{background:var(--co-pale)}
+.pick-col.heavy{border-right:3px solid var(--co-line)}
+.store{background:#fff;border-color:var(--co-line)}
+.store-head .code,.store-head .pick-code{color:var(--co)}
+.store-head .meta,.store-head .pick-meta{color:#57534e}
+.pick{color:#1c1917;border-bottom:1.5px solid #e7e2d9}
+.pick.none{color:#8a8378}
+.pick.done{color:#78716c;background:var(--co-pale)}
+.pick-memo{border-color:var(--co-line);color:#1c1917;background:var(--co-pale)}
+.pick-one-btn{background:var(--co);color:#fff;border-color:var(--co)}
+.matrix th,.matrix td{border:1.5px solid var(--co-line)}
+.matrix th{background:var(--co-soft);color:var(--co-deep)}
+.matrix td:first-child,.matrix th:first-child{background:var(--co-pale);color:#1c1917}
+.matrix .sougoukei{background:var(--co);color:#fff}
+.matrix th.sougoukei{background:var(--co);color:#fff}
+.matrix .kei{background:#fef3c7;color:#92400e}
+.matrix td.changed{background:#fff0a8;color:#1c1917}
+.matrix td.selected{outline:4px solid var(--co);background:var(--co-soft);color:#1c1917}
+.shop-list h2{color:var(--co-deep)}
+.shop-cell{background:#fff;border-color:var(--co-line)}
+.shop-cell b{color:var(--co)}
+.shop-cell .shop-romaji{color:#57534e}
+.changed-item{background:#fff8d6;border-color:#d9a400}
+.delivery-sheet{background:#fff;border-color:var(--co-line)}
+.delivery-issuer{color:var(--co-deep)}
+#editor{background:#fff;border-top:4px solid var(--co)}
+#editor input{border-color:var(--co-line)}
+#editSave{background:var(--co);color:#fff}
+.all-table th{background:var(--co-soft);color:var(--co-deep)}
+.test-banner{background:#fffbeb;border:3px dashed #b45309;color:#92400e}
+#sapanaFrame{background:transparent}
 }
 </style></head><body class="company-dipway">
 <h1>受注集計表</h1>
