@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220tab5same2";
+var PAGE_VERSION="20261220tab5same3";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -609,6 +609,13 @@ font-weight:900;font-size:17px;line-height:1.5;border-radius:10px;padding:10px 1
 .pick.warn.qty{color:#000;font-weight:900}
 .store-warn-mark{color:#000}
 }
+
+/* 横一列の色統一（2026-12-20本人指定「ここの色統一しよ」「全印刷だけちょい濃くして」）:
+   更新・全印刷・印刷・履歴は同じ色（白地・緑枠・濃緑文字）で等幅。
+   全印刷だけ少し濃い薄緑地で目立たせる。履歴を開いている時だけ濃緑地・白文字。 */
+.row button{flex:1 1 0;background:#fff;color:var(--g-dark);border:2px solid var(--g)}
+.row button.print-all{flex:1 1 0;background:var(--g-soft);color:var(--g-dark);border:2px solid var(--g);font-weight:900}
+.row button.history-btn.on{background:var(--g);color:#fff;border-color:var(--g)}
 </style></head><body class="company-dipway">
 <h1>受注集計表</h1>
 <p class="sub">発注は自動で集計されるよ。「更新」を押すと最新を読み直すよ。</p>
@@ -637,7 +644,7 @@ font-weight:900;font-size:17px;line-height:1.5;border-radius:10px;padding:10px 1
 </div>
 <div class="row dipway-ui">
 <button class="primary" id="refreshBtn">🔄 更新</button>
-<button class="print-all" id="printAllBtn">🖨 一括印刷</button>
+<button class="print-all" id="printAllBtn">🖨 全印刷</button>
 <button class="print" id="printBtn">🖨 印刷</button>
 <button type="button" class="history-btn" id="historyBtn" aria-expanded="false">履歴</button>
 </div>
@@ -1793,7 +1800,7 @@ function printNote(pages){
   if(b.contains("print-all")){
     var pick=shownStores("panel-pick")||1;
     if(!total)total=2+pick;
-    return "一括印刷：1集計1枚＋2店舗×品物1枚＋3ピッキング"+pick+"枚＝全部で"+total+"枚（納品書は含まない）";
+    return "全印刷：1集計1枚＋2店舗×品物1枚＋3ピッキング"+pick+"枚＝全部で"+total+"枚（納品書は含まない）";
   }
   if(b.contains("company-all"))return "全社合計（仕入れ総量）で"+(total||1)+"枚";
   var t=document.querySelector(".tab.on"),k=t?t.dataset.tab:"";
