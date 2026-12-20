@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220tab5same3";
+var PAGE_VERSION="20261220maru1";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -577,7 +577,7 @@ button.print-all{font-size:19px;line-height:1.3;white-space:nowrap}
 body.show-past .date-tab.past,.date-tab.past.on{display:block}
 }
 
-/* 1〜5タブも選ぶと少し育つ（2026-12-20本人指定「少し大きさ変われば良いよ」）。
+/* ①〜⑤タブ（2026-12-20本人指定「数字ややこしいから①にしよ」「表記ね」表記だけ、仕組み・数字は不変）も選ぶと少し育つ（2026-12-20本人指定「少し大きさ変われば良いよ」）。
    未選択は少し小さく、選択中は今の大きさくらい。行の高さは固定して下がずれない。 */
 .tabs{grid-auto-rows:64px;align-items:center}
 .tab{min-height:52px;height:52px;font-size:15px;opacity:.82;
@@ -636,11 +636,11 @@ font-weight:900;font-size:17px;line-height:1.5;border-radius:10px;padding:10px 1
 <div id="allBody"></div>
 </section>
 <div class="tabs dipway-ui">
-<button class="tab on" data-tab="agg"><span class="tab-num">1</span>受注集計</button>
-<button class="tab" data-tab="matrix"><span class="tab-num">2</span>店舗×品物</button>
-<button class="tab" data-tab="pick"><span class="tab-num">3</span>ピッキング</button>
-<button class="tab" data-tab="delivery"><span class="tab-num">4</span>納品書</button>
-<button class="tab" data-tab="edit"><span class="tab-num">5</span>数量変更</button>
+<button class="tab on" data-tab="agg"><span class="tab-num">①</span>受注集計</button>
+<button class="tab" data-tab="matrix"><span class="tab-num">②</span>店舗×品物</button>
+<button class="tab" data-tab="pick"><span class="tab-num">③</span>ピッキング</button>
+<button class="tab" data-tab="delivery"><span class="tab-num">④</span>納品書</button>
+<button class="tab" data-tab="edit"><span class="tab-num">⑤</span>数量変更</button>
 </div>
 <div class="row dipway-ui">
 <button class="primary" id="refreshBtn">🔄 更新</button>
@@ -920,7 +920,7 @@ if(!editable)return "<td"+(isCaseWarn(n,c)?" class='warn-cell'":"")+">"+(v?fmt(v
 var ch=adjust[adjKey(c,n)];
 var sel=editTarget&&editTarget.code===c&&editTarget.item===n;
 return "<td class='editable"+(ch?" changed":"")+(sel?" selected":"")+(isCaseWarn(n,c)?" warn-cell":"")+"' data-code='"+esc(c)+"' data-item='"+esc(n)+"'>"+(v?fmt(v):"<span class='plus'>＋</span>")+"</td>"}
-return '<h2 class="print-title">店舗×品物　'+esc(dateLabel(selectedDate))+'</h2>'+caseWarnHTML()+'<div class="matrix-wrap"><table class="matrix"><tr><th>品物</th><th class="sougoukei">総<br>合<br>計</th>'+
+return '<h2 class="print-title">②店舗×品物　'+esc(dateLabel(selectedDate))+'</h2>'+caseWarnHTML()+'<div class="matrix-wrap"><table class="matrix"><tr><th>品物</th><th class="sougoukei">総<br>合<br>計</th>'+
 LEFT_CODES.map(function(c){return "<th class='shop'>"+codeHead(c)+"</th>"}).join("")+
 "<th class='kei'>計</th>"+
 right.map(function(c){return "<th class='shop'>"+codeHead(c)+"</th>"}).join("")+"</tr>"+
@@ -938,7 +938,7 @@ var code=k.split("|")[1],name=k.split("|").slice(2).join("|");
 return "<div class='changed-item'><span>"+esc(code)+" "+esc(name)+"："+fmt(baseTotalCode(name,code))+" → "+fmt(totalCode(name,code))+" "+esc(unitOf(name))+"</span><button type='button' class='small' data-reset='"+esc(k)+"'>元に戻す</button></div>"}).join("")+
 "<button type='button' class='small' id='resetAllBtn'>変更を全部元に戻す</button>"
 :"<p class='edit-note'>まだ変更はないよ。</p>";
-return "<p class='edit-note'>表のマスを押すと、その店の数量を変えられるよ。黄色いマスが変更した分。集計・一覧・ピッキング全部に反映されるよ（発注データ自体は変わらないよ）。</p>"+
+return "<p class='edit-note'>表のマスを押すと、その店の数量を変えられるよ。黄色いマスが変更した分。①集計・②店舗×品物・③ピッキング全部に反映されるよ（発注データ自体は変わらないよ）。</p>"+
 matrixHTML(true)+"<div class='changed-list'>"+list+"</div>"}
 function renderEditor(){
 var ed=document.getElementById("editor");
@@ -1034,7 +1034,7 @@ return "<div class='store"+(isOpen?" open":"")+"' data-code='"+esc(c)+"'><div cl
    5数量変更の調整は totalCode 経由でピッキングと同じく効く。
    一括印刷は1・2・3だけ（納品書は含めない）。 */
 document.getElementById("panel-delivery").innerHTML=orders.length?
-"<p class='delivery-note'>店を開くと納品書が見られるよ。店の中の印刷マークでその店だけ、上部の印刷ボタンで全店分が出るよ（単価・金額なし）。</p>"+
+"<p class='delivery-note'>店を開くと④納品書が見られるよ。店の中の印刷マークでその店だけ、上部の印刷ボタンで全店分が出るよ（単価・金額なし）。</p>"+
 FIXED_PICK_CODES.filter(function(c){
 return orders.some(function(o){return codeOf(o.shop)===c})||FIXED_PICK_ITEMS.some(function(it){return totalCode(it[0],c)>0});
 }).map(function(c){
@@ -1800,14 +1800,14 @@ function printNote(pages){
   if(b.contains("print-all")){
     var pick=shownStores("panel-pick")||1;
     if(!total)total=2+pick;
-    return "全印刷：1集計1枚＋2店舗×品物1枚＋3ピッキング"+pick+"枚＝全部で"+total+"枚（納品書は含まない）";
+    return "全印刷：①集計1枚＋②店舗×品物1枚＋③ピッキング"+pick+"枚＝全部で"+total+"枚（納品書は含まない）";
   }
   if(b.contains("company-all"))return "全社合計（仕入れ総量）で"+(total||1)+"枚";
   var t=document.querySelector(".tab.on"),k=t?t.dataset.tab:"";
-  if(b.contains("print-one"))return (k==="delivery"?"この店の納品書":"この店のピッキング")+"で"+(total||1)+"枚";
-  if(k==="delivery"){var n=shownStores("panel-delivery");return "納品書："+(n?n+"店分で":"")+(total||n||1)+"枚（1店1枚）"}
-  var labels={agg:"1受注集計",matrix:"2店舗×品物",pick:"3ピッキング",edit:"5数量変更"};
-  if(k==="pick"){var m=shownStores("panel-pick");return "3ピッキング："+(m?m+"店分で":"")+(total||m||1)+"枚（1店1枚）"}
+  if(b.contains("print-one"))return (k==="delivery"?"この店の④納品書":"この店の③ピッキング")+"で"+(total||1)+"枚";
+  if(k==="delivery"){var n=shownStores("panel-delivery");return "④納品書："+(n?n+"店分で":"")+(total||n||1)+"枚（1店1枚）"}
+  var labels={agg:"①受注集計",matrix:"②店舗×品物",pick:"③ピッキング",delivery:"④納品書",edit:"⑤数量変更"};
+  if(k==="pick"){var m=shownStores("panel-pick");return "③ピッキング："+(m?m+"店分で":"")+(total||m||1)+"枚（1店1枚）"}
   return (labels[k]||"この表")+"で"+(total||1)+"枚";
 }
 function readyHtml(pages){

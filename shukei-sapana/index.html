@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220tab5same3";
+var PAGE_VERSION="20261220maru1";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -504,7 +504,7 @@ body.show-past .date-tab.past,.date-tab.past.on{display:block}
 .matrix.yakiniku-matrix{min-width:0;width:100%}
 .matrix.yakiniku-matrix td.editable{font-size:22px;padding:10px 4px}
 
-/* 1〜5タブも選ぶと少し育つ（2026-12-20本人指定「少し大きさ変われば良いよ」）。
+/* ①〜⑤タブ（2026-12-20本人指定「数字ややこしいから①にしよ」「表記ね」表記だけ、仕組み・数字は不変）も選ぶと少し育つ（2026-12-20本人指定「少し大きさ変われば良いよ」）。
    未選択は少し小さく、選択中は今の大きさくらい。行の高さは固定して下がずれない。 */
 .tabs{grid-auto-rows:64px;align-items:center}
 .tab{min-height:52px;height:52px;font-size:15px;opacity:.82;
@@ -530,11 +530,11 @@ box-shadow:0 6px 0 var(--g-dark),0 12px 20px rgba(29,38,25,.22)}
 <h1>Global SAPANA 受注集計表</h1>
 <p class="sub">発注は自動で集計されるよ。「更新」を押すと最新を読み直すよ。</p>
 <div class="tabs">
-<button class="tab on" data-tab="agg"><span class="tab-num">1</span>受注集計</button>
-<button class="tab" data-tab="matrix"><span class="tab-num">2</span>店舗×品物</button>
-<button class="tab" data-tab="pick"><span class="tab-num">3</span>ピッキング</button>
-<button class="tab" data-tab="delivery"><span class="tab-num">4</span>納品書</button>
-<button class="tab" data-tab="edit"><span class="tab-num">5</span>数量変更</button>
+<button class="tab on" data-tab="agg"><span class="tab-num">①</span>受注集計</button>
+<button class="tab" data-tab="matrix"><span class="tab-num">②</span>店舗×品物</button>
+<button class="tab" data-tab="pick"><span class="tab-num">③</span>ピッキング</button>
+<button class="tab" data-tab="delivery"><span class="tab-num">④</span>納品書</button>
+<button class="tab" data-tab="edit"><span class="tab-num">⑤</span>数量変更</button>
 </div>
 <div class="row">
 <button class="primary" id="refreshBtn">🔄 更新</button>
@@ -554,7 +554,7 @@ box-shadow:0 6px 0 var(--g-dark),0 12px 20px rgba(29,38,25,.22)}
 <section class="shop-list no-print"><h2>店舗一覧（8支店）</h2><div class="shop-grid"><div class="shop-cell"><b>SDB</b><span class="shop-name">水道橋西口店</span><span class="shop-romaji">Suidobashi</span></div><div class="shop-cell"><b>AKA</b><span class="shop-name">赤坂見附店</span><span class="shop-romaji">Akasaka-Mitsuke</span></div><div class="shop-cell"><b>PAL</b><span class="shop-name">パレスサイド店</span><span class="shop-romaji">Palaceside</span></div><div class="shop-cell"><b>YKN</b><span class="shop-name">焼肉＆ミートビストロ・サパナ</span><span class="shop-romaji">Yakiniku Sapana</span></div><div class="shop-cell"><b>KUD</b><span class="shop-name">九段下店</span><span class="shop-romaji">Kudanshita</span></div><div class="shop-cell"><b>OTM</b><span class="shop-name">大手町店</span><span class="shop-romaji">Otemachi</span></div><div class="shop-cell"><b>KYB</b><span class="shop-name">京橋店</span><span class="shop-romaji">Kyobashi</span></div><div class="shop-cell"><b>SIN</b><span class="shop-name">品川店</span><span class="shop-romaji">Shinagawa</span></div></div></section>
 </div>
 <script>
-var PAGE_VERSION="20261220tab5same3";
+var PAGE_VERSION="20261220maru1";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},openDeliveryShops={},editTarget=null,editKind="curry";
 /* 日付一覧（2026-12-20本人指定）: 18時を過ぎていない納品日を先に、しまった日も一緒に出す（新しい順＋済）。
    集計も18時で履歴にしまう（2026-12-20本人指定「集計表も18時で履歴にしまおう」）:
@@ -834,7 +834,7 @@ function matrixHTML(agg,editable){
   }).join("");
   if(yakinikuEdit)return '<div class="matrix-wrap"><table class="matrix yakiniku-matrix"><tr><th class="nm">品物</th>'
     +head(left)+'</tr>'+rows+'</table></div>';
-  return '<h2 class="print-title">店舗×品物　'+esc(dateLabel(selectedDate))+'</h2>'
+  return '<h2 class="print-title">②店舗×品物　'+esc(dateLabel(selectedDate))+'</h2>'
     +'<div class="matrix-wrap"><table class="matrix"><tr><th class="nm">品物</th><th class="sougoukei">総<br>合<br>計</th>'
     +head(left)+'<th class="kei">計</th>'+head(right)+'</tr>'+rows+'</table></div>';
 }
@@ -913,7 +913,7 @@ function renderDelivery(agg){
     .filter(function(c){return agg.per[c]&&Object.keys(agg.per[c]).some(function(n){return agg.per[c][n]>0})});
   if(!codes.length){document.getElementById("panel-delivery").innerHTML='<div class="empty">発注はまだないよ</div>';return}
   document.getElementById("panel-delivery").innerHTML=
-    '<p class="delivery-note">店を開くと納品書が見られるよ。店の中の印刷マークでその店だけ、上部の印刷ボタンで全店分が出るよ（単価・金額なし）。</p>'
+    '<p class="delivery-note">店を開くと④納品書が見られるよ。店の中の印刷マークでその店だけ、上部の印刷ボタンで全店分が出るよ（単価・金額なし）。</p>'
     +codes.map(function(c){
     var st=storeOf(c),isOpen=!!openDeliveryShops[c];
     var shopItems=(st.type==="yakiniku"&&SAPANA.yakinikuItems.length)
@@ -1397,14 +1397,14 @@ function printNote(pages){
   if(b.contains("print-all")){
     var pick=shownStores("panel-pick")||1;
     if(!total)total=2+pick;
-    return "全印刷：1集計1枚＋2店舗×品物1枚＋3ピッキング"+pick+"枚＝全部で"+total+"枚（納品書は含まない）";
+    return "全印刷：①集計1枚＋②店舗×品物1枚＋③ピッキング"+pick+"枚＝全部で"+total+"枚（納品書は含まない）";
   }
   if(b.contains("company-all"))return "全社合計（仕入れ総量）で"+(total||1)+"枚";
   var t=document.querySelector(".tab.on"),k=t?t.dataset.tab:"";
-  if(b.contains("print-one"))return (k==="delivery"?"この店の納品書":"この店のピッキング")+"で"+(total||1)+"枚";
-  if(k==="delivery"){var n=shownStores("panel-delivery");return "納品書："+(n?n+"店分で":"")+(total||n||1)+"枚（1店1枚）"}
-  var labels={agg:"1受注集計",matrix:"2店舗×品物",pick:"3ピッキング",edit:"5数量変更"};
-  if(k==="pick"){var m=shownStores("panel-pick");return "3ピッキング："+(m?m+"店分で":"")+(total||m||1)+"枚（1店1枚）"}
+  if(b.contains("print-one"))return (k==="delivery"?"この店の④納品書":"この店の③ピッキング")+"で"+(total||1)+"枚";
+  if(k==="delivery"){var n=shownStores("panel-delivery");return "④納品書："+(n?n+"店分で":"")+(total||n||1)+"枚（1店1枚）"}
+  var labels={agg:"①受注集計",matrix:"②店舗×品物",pick:"③ピッキング",delivery:"④納品書",edit:"⑤数量変更"};
+  if(k==="pick"){var m=shownStores("panel-pick");return "③ピッキング："+(m?m+"店分で":"")+(total||m||1)+"枚（1店1枚）"}
   return (labels[k]||"この表")+"で"+(total||1)+"枚";
 }
 function readyHtml(pages){
