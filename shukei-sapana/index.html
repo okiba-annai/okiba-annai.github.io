@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220noband7";
+var PAGE_VERSION="20261220shukei18h1";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -547,10 +547,13 @@ body.show-past .date-tab.past,.date-tab.past.on{display:block}
 <section class="shop-list no-print"><h2>店舗一覧（8支店）</h2><div class="shop-grid"><div class="shop-cell"><b>SDB</b><span class="shop-name">水道橋西口店</span><span class="shop-romaji">Suidobashi</span></div><div class="shop-cell"><b>AKA</b><span class="shop-name">赤坂見附店</span><span class="shop-romaji">Akasaka-Mitsuke</span></div><div class="shop-cell"><b>PAL</b><span class="shop-name">パレスサイド店</span><span class="shop-romaji">Palaceside</span></div><div class="shop-cell"><b>YKN</b><span class="shop-name">焼肉＆ミートビストロ・サパナ</span><span class="shop-romaji">Yakiniku Sapana</span></div><div class="shop-cell"><b>KUD</b><span class="shop-name">九段下店</span><span class="shop-romaji">Kudanshita</span></div><div class="shop-cell"><b>OTM</b><span class="shop-name">大手町店</span><span class="shop-romaji">Otemachi</span></div><div class="shop-cell"><b>KYB</b><span class="shop-name">京橋店</span><span class="shop-romaji">Kyobashi</span></div><div class="shop-cell"><b>SIN</b><span class="shop-name">品川店</span><span class="shop-romaji">Shinagawa</span></div></div></section>
 </div>
 <script>
-var PAGE_VERSION="20261220noband7";
+var PAGE_VERSION="20261220shukei18h1";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},openDeliveryShops={},editTarget=null;
-/* 日付一覧（2026-12-20本人指定）: 今日以降を先に、過去も一緒に出す（新しい順＋済） */
-var savedDate="";
+/* 日付一覧（2026-12-20本人指定）: 18時を過ぎていない納品日を先に、しまった日も一緒に出す（新しい順＋済）。
+   集計も18時で履歴にしまう（2026-12-20本人指定「集計表も18時で履歴にしまおう」）:
+   納品日18:00（日本時間）を過ぎたらその日は履歴側。初期表示は次の納品日（なければ空）。
+   開いたまま18時を過ぎたら自動で次へ。履歴から手動で開いた日は勝手に戻さない。 */
+var savedDate="",manualArchivedDate="";
 var adjust={};try{adjust=JSON.parse(localStorage.getItem("sapana-adjust")||"{}")}catch(e){}
 /* 1受注集計の数量調整と単価（納品日ごとに端末保存）。数量調整は1の合計だけに効く差分で、
    2店舗×品物・3ピッキングの店舗別内訳は変えない。 */
@@ -673,25 +676,30 @@ function fitPrintFonts(agg){
   r.setProperty("--pick-fs",fs(pickRows,10.5)+"pt");
   r.setProperty("--matrix-fs",(curry.length<=57?8:curry.length<=64?7.5:7)+"pt");
 }
-function todayIso(){var n=new Date(Date.now()+9*3600*1000);return n.getUTCFullYear()+"-"+pad(n.getUTCMonth()+1)+"-"+pad(n.getUTCDate())}
+function jstNow(){return new Date(Date.now()+9*3600*1000)}
+function todayIso(){var n=jstNow();return n.getUTCFullYear()+"-"+pad(n.getUTCMonth()+1)+"-"+pad(n.getUTCDate())}
+function isArchivedDate(d){if(!d)return false;var t=todayIso();if(d<t)return true;if(d>t)return false;return jstNow().getUTCHours()>=18}
+function pickCurrentDate(dates){for(var i=0;i<dates.length;i++){if(!isArchivedDate(dates[i]))return dates[i]}return ""}
+var lastArchivedKey="";
 function render(){
   var dates=[];allOrders.forEach(function(o){if(o.date&&dates.indexOf(o.date)<0)dates.push(o.date)});
   dates.sort();
-  var today=todayIso();
-  var future=dates.filter(function(d){return d>=today}),past=dates.filter(function(d){return d<today}).reverse();
-  var visible=future.concat(past);
-  selectedDate=visible.indexOf(savedDate)>=0?savedDate:(future[0]||past[0]||"");
+  var current=dates.filter(function(d){return !isArchivedDate(d)}),past=dates.filter(function(d){return isArchivedDate(d)}).reverse();
+  var visible=current.concat(past);
+  lastArchivedKey=past.join(",");
+  if(savedDate&&visible.indexOf(savedDate)>=0&&(!isArchivedDate(savedDate)||manualArchivedDate===savedDate)){selectedDate=savedDate}
+  else{selectedDate=pickCurrentDate(dates);manualArchivedDate=""}
   savedDate=selectedDate;
   document.getElementById("dateTabs").innerHTML=visible.length?visible.map(function(d){
-    return '<button class="date-tab'+(d===selectedDate?" on":"")+(d<today?" past":"")+'" data-date="'+d+'">'+esc(dateLabel(d))+(d<today?'<span class="date-done">済</span>':"")+'</button>';
+    return '<button class="date-tab'+(d===selectedDate?" on":"")+(isArchivedDate(d)?" past":"")+'" data-date="'+d+'">'+esc(dateLabel(d))+(isArchivedDate(d)?'<span class="date-done">済</span>':"")+'</button>';
   }).join(""):'<span class="date-none">納品分はまだないよ</span>';
   document.querySelectorAll(".date-tab").forEach(function(b){
-    b.addEventListener("click",function(){selectedDate=b.dataset.date;savedDate=selectedDate;render()});
+    b.addEventListener("click",function(){selectedDate=b.dataset.date;savedDate=selectedDate;manualArchivedDate=isArchivedDate(selectedDate)?selectedDate:"";render()});
   });
     var orders=ordersForDate(),agg=aggregate();
   var shopCount=Object.keys(agg.per).length;
   document.getElementById("summary").textContent=orders.length?
-    (selectedDate&&selectedDate<todayIso()?"過去　":"")+dateLabel(selectedDate)+"　発注 "+orders.length+"件 ／ 店舗 "+shopCount+" ／ 品目 "+Object.keys(agg.totals).filter(function(k){return agg.totals[k]>0}).length:"発注はまだないよ";
+    (selectedDate&&isArchivedDate(selectedDate)?"過去　":"")+dateLabel(selectedDate)+"　発注 "+orders.length+"件 ／ 店舗 "+shopCount+" ／ 品目 "+Object.keys(agg.totals).filter(function(k){return agg.totals[k]>0}).length:"発注はまだないよ";
   fitPrintFonts(agg);renderTestBanner();renderAgg(agg);renderMatrix(agg,false);renderPick(agg);renderDelivery(agg);renderMatrix(agg,true);
   showTab(currentTab);
 }
@@ -1089,6 +1097,20 @@ function loadOrders(manual){
 }
 document.getElementById("refreshBtn").addEventListener("click",function(){loadOrders(true)});
 loadOrders(false);
+/* 開いたまま18時を過ぎたら次へ（60秒ごと＋画面復帰時）。入力中は次回に回す */
+function check18hSwitch(){
+  var dates=[];allOrders.forEach(function(o){if(o.date&&dates.indexOf(o.date)<0)dates.push(o.date)});dates.sort();
+  var archivedKey=dates.filter(function(d){return isArchivedDate(d)}).reverse().join(",");
+  var mustSwitch=selectedDate&&isArchivedDate(selectedDate)&&manualArchivedDate!==selectedDate;
+  if(!mustSwitch&&archivedKey===lastArchivedKey)return;
+  var ae=document.activeElement;
+  if(ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA")&&!mustSwitch)return;
+  render();
+}
+setInterval(check18hSwitch,60000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)check18hSwitch()});
+window.addEventListener("pageshow",check18hSwitch);
+window.addEventListener("focus",check18hSwitch);
 </script><script>
 /* ===== 印刷用PDF＋共有シート方式（2026-12-19 本人実機で印刷ボタン無反応への対策）=====
    Museアプリ内ブラウザ／ホーム画面アプリでは window.print() が無反応になることがある。

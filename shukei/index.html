@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220noband7";
+var PAGE_VERSION="20261220shukei18h1";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -684,24 +684,42 @@ function shopLabel(shop){var toks=String(shop).toUpperCase().split(/[^A-Z0-9]+/)
 var orders=[];try{localStorage.removeItem("seki-shukei-orders")}catch(e){}
 var allOrders=[],selectedDate="";
 /* 日付一覧（2026-12-20本人指定「通常／履歴ボタンは消して、日付一覧に過去も出す」）:
-   今日以降を先に（近い順）、過去は後ろに新しい順＋「済」。選んだ日付の分だけ表示し、過去分を現在の集計に混ぜない。 */
-var savedDate="";
+   18時を過ぎていない納品日を先に（近い順）、しまった日は後ろに新しい順＋「済」。
+   選んだ日付の分だけ表示し、しまった分を現在の集計に混ぜない。
+   集計も18時で履歴にしまう（2026-12-20本人指定「集計表も18時で履歴にしまおう」）:
+   納品日18:00（日本時間）を過ぎたらその日は履歴側。初期表示は次の納品日（なければ空）。
+   開いたまま18時を過ぎたら自動で次へ切り替わる。履歴から手動で開いた日は勝手に戻さない。 */
+var savedDate="",manualArchivedDate="";
 function normDate(d){var m=String(d||"").match(/(\d{4})[-年](\d{1,2})[-月](\d{1,2})/);return m?m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2):""}
 function dateLabel(d){if(!d)return"";var dt=new Date(d+"T00:00:00");return (dt.getMonth()+1)+"月"+dt.getDate()+"日（"+"日月火水木金土"[dt.getDay()]+"）納品"}
-function todayIso(){var n=new Date(Date.now()+9*3600*1000);return n.getUTCFullYear()+"-"+("0"+(n.getUTCMonth()+1)).slice(-2)+"-"+("0"+n.getUTCDate()).slice(-2)}
+function jstNow(){return new Date(Date.now()+9*3600*1000)}
+function todayIso(){var n=jstNow();return n.getUTCFullYear()+"-"+("0"+(n.getUTCMonth()+1)).slice(-2)+"-"+("0"+n.getUTCDate()).slice(-2)}
+function isArchivedDate(d){if(!d)return false;var t=todayIso();if(d<t)return true;if(d>t)return false;return jstNow().getUTCHours()>=18}
+function pickCurrentDate(dates){for(var i=0;i<dates.length;i++){if(!isArchivedDate(dates[i]))return dates[i]}return ""}
 function applyDateFilter(){
 var dates=[];allOrders.forEach(function(o){var d=normDate(o.date);o.date=d;if(d&&dates.indexOf(d)<0)dates.push(d)});dates.sort();
-var today=todayIso();
-var future=dates.filter(function(d){return d>=today}),past=dates.filter(function(d){return d<today}).reverse();
-var visible=future.concat(past);
-selectedDate=visible.indexOf(savedDate)>=0?savedDate:(future[0]||past[0]||"");
+var current=dates.filter(function(d){return !isArchivedDate(d)}),past=dates.filter(function(d){return isArchivedDate(d)}).reverse();
+var visible=current.concat(past);
+if(savedDate&&visible.indexOf(savedDate)>=0&&(!isArchivedDate(savedDate)||manualArchivedDate===savedDate)){selectedDate=savedDate}
+else{selectedDate=pickCurrentDate(dates);manualArchivedDate=""}
 savedDate=selectedDate;
 orders=selectedDate?allOrders.filter(function(o){return o.date===selectedDate}):[];
 var box=document.getElementById("dateTabs");
-if(box)box.innerHTML=visible.length?visible.map(function(d){return "<button type='button' class='date-tab"+(d===selectedDate?" on":"")+(d<today?" past":"")+"' data-date='"+d+"'>"+dateLabel(d)+(d<today?"<span class='date-done'>済</span>":"")+"</button>"}).join("")
+if(box)box.innerHTML=visible.length?visible.map(function(d){return "<button type='button' class='date-tab"+(d===selectedDate?" on":"")+(isArchivedDate(d)?" past":"")+"' data-date='"+d+"'>"+dateLabel(d)+(isArchivedDate(d)?"<span class='date-done'>済</span>":"")+"</button>"}).join("")
 :"<span class='date-none'>納品分はまだないよ</span>";
-if(box)box.querySelectorAll(".date-tab").forEach(function(el){el.addEventListener("click",function(){selectedDate=el.getAttribute("data-date");savedDate=selectedDate;editTarget=null;applyDateFilter();render()})});
+if(box)box.querySelectorAll(".date-tab").forEach(function(el){el.addEventListener("click",function(){selectedDate=el.getAttribute("data-date");savedDate=selectedDate;manualArchivedDate=isArchivedDate(selectedDate)?selectedDate:"";editTarget=null;applyDateFilter();render()})});
 }
+/* 開いたまま18時を過ぎたら次へ（60秒ごと＋画面復帰時）。自動更新の読み直しとは別に判定する */
+function check18hSwitch(){
+var before=selectedDate;
+applyDateFilter();
+if(selectedDate!==before){editTarget=null;render()}
+if(typeof currentCompany!=="undefined"&&currentCompany==="all"&&typeof renderAllCompany==="function")renderAllCompany();
+}
+setInterval(check18hSwitch,60000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)check18hSwitch()});
+window.addEventListener("pageshow",check18hSwitch);
+window.addEventListener("focus",check18hSwitch);
 // 見本の仮発注は端末に残っていても表示しない（本物の発注はそのまま）
 function isSampleOrder(o){
 var code=codeOf(o.shop||"");
@@ -917,7 +935,7 @@ var oldEditWrap=document.querySelector("#panel-edit .matrix-wrap");
 if(oldMatrixWrap&&oldMatrixWrap.offsetParent!==null)savedMatrixScrollLeft=oldMatrixWrap.scrollLeft;
 if(oldEditWrap&&oldEditWrap.offsetParent!==null)savedEditScrollLeft=oldEditWrap.scrollLeft;
 var names=itemNames(),sh=shops();
-document.getElementById("summary").textContent=orders.length?((selectedDate&&selectedDate<todayIso()?"過去　":"")+(selectedDate?dateLabel(selectedDate)+"　":"")+"発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):"";
+document.getElementById("summary").textContent=orders.length?((selectedDate&&isArchivedDate(selectedDate)?"過去　":"")+(selectedDate?dateLabel(selectedDate)+"　":"")+"発注 "+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):(selectedDate?"":"今の納品分はまだないよ");
 var empty='<p class="empty">まだ発注がないよ</p>';
 function goukeiLine(r){var q=rowQty(r),p=rowPrice(r),a=rowAmount(r),b=r.box?boxOf(r.key):0;
 var manual=r.qtyMode==="manual"; // 個行は個数を箱欄の真下（gbox位置）に出す
@@ -1317,7 +1335,7 @@ applyJunbanOrder();render();
 // sapana-data.js の sheetId を読む）を同名品目で合算する仕入れ総量。
 var currentCompany="dipway";
 var sapanaOrdersCache=null,allCompanyDate="";
-var allSavedDate="";
+var allSavedDate="",allManualArchivedDate="";
 var ITEM_ALIAS={"玉ねぎ":"玉ねぎ（5kg）","たまねぎ":"玉ねぎ（5kg）","玉葱":"玉ねぎ（5kg）","タマネギ":"玉ねぎ（5kg）","リンゴ":"りんご","大蒜":"ニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","アスパラ":"アスパラガス","いんげん":"インゲン","竹の葉":"笹の葉","2kgもやし":"1kgもやし","もやし":"1kgもやし","もやし1キロ":"1kgもやし","木綿pc":"木綿豆腐"};
 function canonItem(n){return ITEM_ALIAS[n]||n}
 function sapanaCodeOf(shop){var toks=String(shop||"").toUpperCase().split(/[^A-Z0-9]+/);if(window.SAPANA)for(var i=0;i<toks.length;i++){if(SAPANA.stores.some(function(s){return s.code===toks[i]}))return toks[i]}var m=String(shop||"").match(/([A-Za-z0-9]+)\s/);return m?m[1].toUpperCase():""}
@@ -1418,17 +1436,18 @@ var dates=[];
 allOrders.forEach(function(o){var d=normDate(o.date);if(d&&dates.indexOf(d)<0)dates.push(d)});
 (sapanaOrdersCache||[]).forEach(function(o){var d=normDate(o.date);if(d&&dates.indexOf(d)<0)dates.push(d)});
 dates.sort();
-var today=todayIso();
-var future=dates.filter(function(d){return d>=today}),past=dates.filter(function(d){return d<today}).reverse();
-var visible=future.concat(past);
-allCompanyDate=visible.indexOf(allSavedDate)>=0?allSavedDate:(future[0]||past[0]||"");
+/* 全社合計も18時で履歴にしまう（初期は次の納品日、なければ空） */
+var current=dates.filter(function(d){return !isArchivedDate(d)}),past=dates.filter(function(d){return isArchivedDate(d)}).reverse();
+var visible=current.concat(past);
+if(allSavedDate&&visible.indexOf(allSavedDate)>=0&&(!isArchivedDate(allSavedDate)||allManualArchivedDate===allSavedDate)){allCompanyDate=allSavedDate}
+else{allCompanyDate=pickCurrentDate(dates);allManualArchivedDate=""}
 allSavedDate=allCompanyDate;
 var box=document.getElementById("allDateTabs");
 box.innerHTML=visible.length?visible.map(function(d){
-return "<button type='button' class='date-tab"+(d===allCompanyDate?" on":"")+(d<today?" past":"")+"' data-date='"+d+"'>"+dateLabel(d)+(d<today?"<span class='date-done'>済</span>":"")+"</button>"}).join("")
+return "<button type='button' class='date-tab"+(d===allCompanyDate?" on":"")+(isArchivedDate(d)?" past":"")+"' data-date='"+d+"'>"+dateLabel(d)+(isArchivedDate(d)?"<span class='date-done'>済</span>":"")+"</button>"}).join("")
 :"<span class='date-none'>納品分はまだないよ</span>";
 box.querySelectorAll(".date-tab").forEach(function(el){
-el.addEventListener("click",function(){allCompanyDate=el.getAttribute("data-date");allSavedDate=allCompanyDate;renderAllCompany()})});
+el.addEventListener("click",function(){allCompanyDate=el.getAttribute("data-date");allSavedDate=allCompanyDate;allManualArchivedDate=isArchivedDate(allCompanyDate)?allCompanyDate:"";renderAllCompany()})});
 var dt=dipwayTotalsFor(allCompanyDate),st=sapanaTotalsFor(allCompanyDate);
 var il=allItemList(),list=il.list.slice();
 Object.keys(dt).concat(Object.keys(st)).forEach(function(n){
@@ -1443,7 +1462,7 @@ var rows=list.filter(function(o){
 var dCount=allOrders.filter(function(o){return normDate(o.date)===allCompanyDate}).length;
 var sCount=(sapanaOrdersCache||[]).filter(function(o){return normDate(o.date)===allCompanyDate}).length;
 document.getElementById("allSummary").textContent=allCompanyDate?
-((allCompanyDate&&allCompanyDate<todayIso()?"過去　":"")+dateLabel(allCompanyDate)+"　全社合計（仕入れ総量）　DIPWAY "+dCount+"件 ／ Global SAPANA "+sCount+"件 ／ 品目 "+rows.length):"";
+((allCompanyDate&&isArchivedDate(allCompanyDate)?"過去　":"")+dateLabel(allCompanyDate)+"　全社合計（仕入れ総量）　DIPWAY "+dCount+"件 ／ Global SAPANA "+sCount+"件 ／ 品目 "+rows.length):"今の納品分はまだないよ";
 /* 単位が会社で違う品目（トマト・キュウリ：DIPWAY=ケース／SAPANA=kg、
    2026-12-19本人指定）は換算せず混ぜて足さない。合計は「13ケース＋5kg」と分けて出す。 */
 var sapUnit={};
