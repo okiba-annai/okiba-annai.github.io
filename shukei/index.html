@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220tomato-warn1";
+var PAGE_VERSION="20261220tab5same1";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -379,7 +379,7 @@ button.print-all{font-size:21px;white-space:normal;line-height:1.45}
 @media screen{
 /* デザイン（2026-12-20本人指定「タブの大きさ・色・配置 センス出るよ」「余白 見やすくセンス良く ゴチャゴチャさせない」）
    モチーフは市場の伝票台帳／駅の案内板。余白は8の倍数のリズム、色は会社タブだけが主役。
-   会社タブ=大きな札、選択中は浮いて影。1〜5タブ=数字を大きく、5番は全幅でバランス。 */
+   会社タブ=大きな札、選択中は浮いて影。1〜5タブ=数字を大きく、5番も他と同じサイズ（右は空白でよい、2026-12-20本人指定）。 */
 body{padding:16px 12px 28px}
 h1{letter-spacing:.02em;margin:0 0 8px}
 .sub{margin:0 0 20px}
@@ -396,7 +396,8 @@ button.print-all{background:#f2f2f2}
 .tab .tab-num{font-size:24px;font-weight:900;line-height:1;color:#999;font-variant-numeric:tabular-nums}
 .tab.on{background:#111;color:#fff;border-color:#111;box-shadow:0 5px 0 #999}
 .tab.on .tab-num{color:#fff}
-.tab[data-tab="edit"]{grid-column:1/-1}
+/* 5数量変更も他と同じサイズ（2026-12-20本人指定「空白できてもいいから5同じサイズにして」）。
+   2列グリッドで5は左、右は空白でよい。全幅にしない。 */
 button:active,.tab:active,.company-tab:active{transform:scale(.98)}
 .company-tab.on:active{transform:translateY(-1px) scale(.99)}
 .panel{border-radius:18px;padding:14px 10px;margin-top:0}
