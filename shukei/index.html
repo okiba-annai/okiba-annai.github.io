@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220tab5same1";
+var PAGE_VERSION="20261220tab5same2";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -701,7 +701,7 @@ var allOrders=[],selectedDate="";
    集計も18時で履歴にしまう（2026-12-20本人指定「集計表も18時で履歴にしまおう」）:
    納品日18:00（日本時間）を過ぎたらその日は履歴側。初期表示は次の納品日（なければ空）。
    開いたまま18時を過ぎたら自動で次へ切り替わる。履歴から手動で開いた日は勝手に戻さない。 */
-var savedDate="",manualArchivedDate="";
+var savedDate="",manualArchivedDate="",manualEmpty=false;
 function normDate(d){var m=String(d||"").match(/(\d{4})[-年](\d{1,2})[-月](\d{1,2})/);return m?m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2):""}
 function dateLabel(d){if(!d)return"";var dt=new Date(d+"T00:00:00");return (dt.getMonth()+1)+"月"+dt.getDate()+"日（"+"日月火水木金土"[dt.getDay()]+"）納品"}
 function jstNow(){return new Date(Date.now()+9*3600*1000)}
@@ -712,14 +712,17 @@ function applyDateFilter(){
 var dates=[];allOrders.forEach(function(o){var d=normDate(o.date);o.date=d;if(d&&dates.indexOf(d)<0)dates.push(d)});dates.sort();
 var current=dates.filter(function(d){return !isArchivedDate(d)}),past=dates.filter(function(d){return isArchivedDate(d)}).reverse();
 var visible=current.concat(past);
-if(savedDate&&visible.indexOf(savedDate)>=0&&(!isArchivedDate(savedDate)||manualArchivedDate===savedDate)){selectedDate=savedDate}
-else{selectedDate=pickCurrentDate(dates);manualArchivedDate=""}
+/* 履歴から今の納品分（空）へ戻れるように（2026-12-20本人報告「履歴でたまんま」）:
+   次の納品分がまだない時は日付一覧に「今の納品分」ボタンを出し、押すとまっさらへ戻る */
+if(manualEmpty&&!current.length){selectedDate=""}
+else if(savedDate&&visible.indexOf(savedDate)>=0&&(!isArchivedDate(savedDate)||manualArchivedDate===savedDate)){selectedDate=savedDate}
+else{selectedDate=pickCurrentDate(dates);manualArchivedDate="";manualEmpty=false}
 savedDate=selectedDate;
 orders=selectedDate?allOrders.filter(function(o){return o.date===selectedDate}):[];
 var box=document.getElementById("dateTabs");
-if(box)box.innerHTML=visible.length?visible.map(function(d){return "<button type='button' class='date-tab"+(d===selectedDate?" on":"")+(isArchivedDate(d)?" past":"")+"' data-date='"+d+"'>"+dateLabel(d)+(isArchivedDate(d)?"<span class='date-done'>済</span>":"")+"</button>"}).join("")
+if(box)box.innerHTML=visible.length?((current.length?"":"<button type='button' class='date-tab past"+(!selectedDate?" on":"")+"' data-date=''>今の納品分</button>")+visible.map(function(d){return "<button type='button' class='date-tab"+(d===selectedDate?" on":"")+(isArchivedDate(d)?" past":"")+"' data-date='"+d+"'>"+dateLabel(d)+(isArchivedDate(d)?"<span class='date-done'>済</span>":"")+"</button>"}).join(""))
 :"<span class='date-none'>納品分はまだないよ</span>";
-if(box)box.querySelectorAll(".date-tab").forEach(function(el){el.addEventListener("click",function(){selectedDate=el.getAttribute("data-date");savedDate=selectedDate;manualArchivedDate=isArchivedDate(selectedDate)?selectedDate:"";editTarget=null;applyDateFilter();render()})});
+if(box)box.querySelectorAll(".date-tab").forEach(function(el){el.addEventListener("click",function(){selectedDate=el.getAttribute("data-date");savedDate=selectedDate;manualEmpty=!selectedDate;manualArchivedDate=isArchivedDate(selectedDate)?selectedDate:"";editTarget=null;applyDateFilter();render()})});
 }
 /* 開いたまま18時を過ぎたら次へ（60秒ごと＋画面復帰時）。自動更新の読み直しとは別に判定する */
 function check18hSwitch(){
@@ -1894,6 +1897,16 @@ try{
 document.querySelectorAll(".history-btn").forEach(function(b){b.addEventListener("click",function(){
 var on=document.body.classList.toggle("show-past");
 document.querySelectorAll(".history-btn").forEach(function(x){x.classList.toggle("on",on);x.setAttribute("aria-expanded",on?"true":"false")});
+/* 空表示（次の納品分がまだない）で履歴を開いたら、直近の過去日付へそのまま切り替える
+   （2026-12-20本人報告「ディップ1履歴が切り替えできないよ」「この時間ならまっさらなはず」）。
+   日付一覧を出すだけだと切り替わったように見えないため。過去日付を選んだ後は
+   日付一覧から別の日にも切り替えられる。 */
+if(on){
+var box=document.getElementById(b.id==="allHistoryBtn"?"allDateTabs":"dateTabs");
+if(box&&!box.querySelector(".date-tab.on[data-date]:not([data-date=\"\"])")){
+var first=box.querySelector(".date-tab.past[data-date]:not([data-date=\"\"])");
+if(first)first.click();
+}}
 })});
 </script>
 </body></html>
