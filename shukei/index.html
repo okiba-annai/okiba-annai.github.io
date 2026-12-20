@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220nounder1";
+var PAGE_VERSION="20261220emptyprint1";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -1257,7 +1257,20 @@ el.classList.toggle("print-target",target);
 setPrintInline(el,target)});
 document.body.classList.add("print-one");
 printAfterPaint()}
+
+/* 発注がない時は空の紙を作らない（2026-12-20本人「3枚ってなんだろ？」）。
+   全印刷・印刷を押しても「まだ発注がないよ」とだけ出して終わる。 */
+function showNoOrders(){
+  var old=document.getElementById("noOrdersOverlay"); if(old)old.remove();
+  var ov=document.createElement("div"); ov.id="noOrdersOverlay";
+  ov.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(255,255,255,.97);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:22px;padding:90px 18px 24px;text-align:center;font-family:-apple-system,'Hiragino Sans',sans-serif;color:#111";
+  ov.innerHTML="<div style='font-size:34px;font-weight:bold'>まだ発注がないよ</div>"
+    +"<button type='button' id='noOrdersClose' style='font-size:24px;font-weight:bold;padding:16px 34px;border:3px solid #111;border-radius:16px;background:#fff;color:#111;touch-action:manipulation;cursor:pointer'>閉じる</button>";
+  document.body.appendChild(ov);
+  document.getElementById("noOrdersClose").addEventListener("click",function(){ov.remove()});
+}
 document.getElementById("printBtn").addEventListener("click",function(){
+if(!orders.length){showNoOrders();return}
 document.body.classList.remove("print-all");
 // 3ピッキングで開いている店がちょうど1店なら、その店だけ1枚印刷する
 if(currentTab==="pick"){
@@ -1278,6 +1291,7 @@ document.getElementById("panel-memo1").classList.add("hidden");
 document.getElementById("panel-memo2").classList.add("hidden");
 showTab(currentTab)}
 document.getElementById("printAllBtn").addEventListener("click",function(){
+if(!orders.length){showNoOrders();return}
 printAllPanels.forEach(function(id){document.getElementById(id).classList.remove("hidden")});
 document.getElementById("panel-edit").classList.add("hidden");
 document.getElementById("panel-delivery").classList.add("hidden");
@@ -1608,7 +1622,11 @@ document.querySelectorAll(".company-tab").forEach(function(t){
 t.addEventListener("click",function(){showCompany(t.dataset.company)})});
 document.getElementById("allRefreshBtn").addEventListener("click",function(){
 loadOrders(true);loadSapanaOrders().then(renderAllCompany);});
-document.getElementById("allPrintBtn").addEventListener("click",function(){printAfterPaint()});
+document.getElementById("allPrintBtn").addEventListener("click",function(){
+var dN=allOrders.filter(function(o){return normDate(o.date)===allCompanyDate}).length;
+var sN=(sapanaOrdersCache||[]).filter(function(o){return normDate(o.date)===allCompanyDate}).length;
+if(!allCompanyDate||(!dN&&!sN)){showNoOrders();return}
+printAfterPaint()});
 </script><script>
 /* ===== 印刷用PDF＋共有シート方式（2026-12-19 本人実機で印刷ボタン無反応への対策）=====
    Museアプリ内ブラウザ／ホーム画面アプリでは window.print() が無反応になることがある。
@@ -1938,9 +1956,27 @@ function startPdfPrint(){
     var blob=buildPdf(images);
     pdfState={blob:blob,url:URL.createObjectURL(blob),filename:pdfFilename(),pages:images.length};
     window.__lastPrintPdf=pdfState;
-    showOverlay(readyHtml(images.length));
-    wireOverlay();
     busy=false;
+    /* 1タップで共有シートまで行けるか試す（2026-12-20本人「最初の楽だったんだけどな
+       印刷おしたら印刷画面てまるやつ」）。iPhone Safariはwindow.print()が無効化
+       されることがあり、ホーム画面アプリではほぼ機能しない。PDF生成の非同期を
+       挟むと共有シートがブロックされることがあるので、生成直後にそのまま
+       navigator.shareを試し、ダメなら今までの大きなボタン（2タップ目）に落とす。 */
+    var file=null;
+    try{file=new File([blob],pdfState.filename,{type:"application/pdf"})}catch(e){}
+    var data=file?{files:[file],title:pdfState.filename}:null;
+    if(data&&navigator.share&&(!navigator.canShare||navigator.canShare(data))){
+      navigator.share(data).then(function(){
+        showOverlay(readyHtml(images.length));wireOverlay();
+        var m=document.getElementById("pdfShareMsg");
+        if(m)m.textContent="共有シートで「プリント」を選んでね。終わったら「閉じる」を押してね。";
+      }).catch(function(){
+        showOverlay(readyHtml(images.length));wireOverlay();
+      });
+    }else{
+      showOverlay(readyHtml(images.length));
+      wireOverlay();
+    }
   }).catch(function(e){
     window.__lastPrintPdfError=String(e&&e.message||e);
     showOverlay("<div style='font-size:28px;font-weight:bold;line-height:1.55'>PDFが作れなかったよ。<br>下のボタンで印刷画面を出してね。</div>"
