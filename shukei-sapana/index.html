@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261221void3";
+var PAGE_VERSION="20261221void4";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -293,6 +293,14 @@ body.embed{padding:0 0 16px}
 body.embed h1,body.embed .sub{display:none}
 #editor{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:4px solid #111;padding:14px 14px 24px;z-index:50;box-shadow:0 -6px 24px rgba(0,0,0,.3);font-size:24px}
 #editor:empty{display:none}
+/* 会社タブ埋め込み（embed）では iframe が全高になるため fixed 下シートが画面外（ページ最下部）に
+   出てしまう（2026-12-21本人実機「数量変更ウインドウが出てこない」）。埋め込み時だけ
+   押したマスの行の直下にシートを入れて、その場で見えるようにする。直接開いた時は今まで通り下シート。 */
+body.embed #editor{position:sticky;left:6px;width:calc(100vw - 56px);max-width:560px;box-shadow:none;border:3px solid var(--g,#2f7a2e);border-radius:14px;padding:12px;margin:6px 0;text-align:left;white-space:normal}
+body.embed .editor-row>td{background:#fff!important;padding:4px 6px}
+body.embed .editor-inner b{display:block;margin-bottom:8px}
+body.embed .editor-inner .void-row{flex-wrap:wrap}
+body.embed .editor-inner .void-sum{flex:1 1 100%}
 #editor input{font-size:30px;font-weight:bold;width:140px;text-align:center;border:3px solid #111;border-radius:14px;padding:10px 4px}
 #editor button{min-height:56px;margin-top:10px}
 #editSave{background:#111;color:#fff}
@@ -596,7 +604,7 @@ box-shadow:0 6px 0 var(--g-dark),0 12px 20px rgba(29,38,25,.22)}
 <section class="shop-list no-print"><h2>店舗一覧（8支店）</h2><div class="shop-grid"><div class="shop-cell"><b>SDB</b><span class="shop-name">水道橋西口店</span><span class="shop-romaji">Suidobashi</span></div><div class="shop-cell"><b>AKA</b><span class="shop-name">赤坂見附店</span><span class="shop-romaji">Akasaka-Mitsuke</span></div><div class="shop-cell"><b>PAL</b><span class="shop-name">パレスサイド店</span><span class="shop-romaji">Palaceside</span></div><div class="shop-cell"><b>YKN</b><span class="shop-name">焼肉＆ミートビストロ・サパナ</span><span class="shop-romaji">Yakiniku Sapana</span></div><div class="shop-cell"><b>KUD</b><span class="shop-name">九段下店</span><span class="shop-romaji">Kudanshita</span></div><div class="shop-cell"><b>OTM</b><span class="shop-name">大手町店</span><span class="shop-romaji">Otemachi</span></div><div class="shop-cell"><b>KYB</b><span class="shop-name">京橋店</span><span class="shop-romaji">Kyobashi</span></div><div class="shop-cell"><b>SIN</b><span class="shop-name">品川店</span><span class="shop-romaji">Shinagawa</span></div></div></section>
 </div>
 <script>
-var PAGE_VERSION="20261221void3";
+var PAGE_VERSION="20261221void4";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},openDeliveryShops={},editTarget=null,editKind="curry";
 /* 日付一覧（2026-12-20本人指定）: 18時を過ぎていない納品日を先に、しまった日も一緒に出す（新しい順＋済）。
    集計も18時で履歴にしまう（2026-12-20本人指定「集計表も18時で履歴にしまおう」）:
@@ -902,6 +910,11 @@ function renderMatrix(agg,editable){
   var kindTabs=editable?'<div class="edit-kind-tabs" role="tablist" aria-label="数量変更の店の種類">'
     +'<button type="button" class="edit-kind-tab'+(editKind==="curry"?" on":"")+'" data-edit-kind="curry">カレー</button>'
     +'<button type="button" class="edit-kind-tab'+(editKind==="yakiniku"?" on":"")+'" data-edit-kind="yakiniku">焼肉</button></div>':"";
+  if(editable){/* 埋め込み時に行直下へ入れたシートが innerHTML 差し替えで消えないよう先に救出 */
+    var ed0=document.getElementById("editor");
+    if(ed0&&document.getElementById("panel-edit").contains(ed0))
+      document.querySelector(".wrap").insertBefore(ed0,document.querySelector(".shop-list"));
+  }
   document.getElementById(editable?"panel-edit":"panel-matrix").innerHTML=kindTabs+matrixHTML(agg,editable);
   if(editable){
     document.querySelectorAll("#panel-edit .edit-kind-tab").forEach(function(b){
@@ -917,13 +930,26 @@ function renderMatrix(agg,editable){
 }
 function renderEditor(agg){
   var ed=document.getElementById("editor");
-  if(currentTab!=="edit"||!editTarget){ed.innerHTML="";return}
+  if(currentTab!=="edit"||!editTarget){ed.innerHTML="";window._lastEditKey="";return}
   var st=storeOf(editTarget.code);
   var cur=(agg.per[editTarget.code]||{})[editTarget.item]||0;
-  ed.innerHTML="<b>"+esc(editTarget.code+" "+(st?st.name:""))+"／"+esc(editTarget.item.replace("|"," "))+"</b>　"
+  ed.innerHTML='<div class="editor-inner"><b>'+esc(editTarget.code+" "+(st?st.name:""))+"／"+esc(editTarget.item.replace("|"," "))+"</b>　"
     +'<input id="editQty" inputmode="decimal" value="'+fmt(cur)+'"> '
     +'<button id="editSave">この数量にする</button> <button id="editReset">元に戻す</button>'
-    +voidBoxHTML(editTarget.code);
+    +voidBoxHTML(editTarget.code)+"</div>";
+  /* 埋め込み時は押した行の直下へシートを移す（fixedだと画面外になるため。2026-12-21修正） */
+  if(document.body.classList.contains("embed")){
+    var sel=document.querySelector("#panel-edit td.editable.selected");
+    if(sel){
+      var tr=sel.parentNode,row=document.createElement("tr");row.className="editor-row";
+      var cell=document.createElement("td");cell.colSpan=tr.children.length;
+      cell.appendChild(ed);row.appendChild(cell);
+      tr.parentNode.insertBefore(row,tr.nextSibling);
+      var key=selectedDate+"|"+editTarget.code+"|"+editTarget.item;
+      if(window._lastEditKey!==key){window._lastEditKey=key;
+        setTimeout(function(){ed.scrollIntoView({block:"center"})},30);}
+    }
+  }
   document.getElementById("editSave").addEventListener("click",function(){
     var v=parseFloat(document.getElementById("editQty").value)||0;
     adjust[selectedDate+"|"+editTarget.code+"|"+editTarget.item]=v;
