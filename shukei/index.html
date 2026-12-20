@@ -1320,11 +1320,11 @@ var times=(adj.receivedAt||[]).map(function(t){return Date.parse(t)});
 var matched=out.filter(function(o){return (o.shop===adj.shop||adj.shop.indexOf(o.shop)>=0||o.shop.indexOf(adj.shop)>=0)&&normDate(o.date)===adj.date&&o._ts&&times.some(function(t){return Math.abs(o._ts-t)<=2000})});
 if(matched.length){
 out=out.filter(function(o){return matched.indexOf(o)<0});
-out.push(JSON.parse(JSON.stringify(adj.replaceWith)));
+if(adj.replaceWith&&adj.replaceWith.items&&adj.replaceWith.items.length)out.push(JSON.parse(JSON.stringify(adj.replaceWith))); // replaceWithがnull＝テスト発注等の除外（置き換えなし）
 }else{
  // 予備データ(orders.json)には受信時刻がない。統合前の件数だけ残っている時だけ置き換え、統合後の追加発注は消さない
  var same=out.filter(function(o){return (o.shop===adj.shop||adj.shop.indexOf(o.shop)>=0||o.shop.indexOf(adj.shop)>=0)&&normDate(o.date)===adj.date&&!o._ts});
- if(same.length===times.length&&times.length>1){out=out.filter(function(o){return same.indexOf(o)<0});out.push(JSON.parse(JSON.stringify(adj.replaceWith)));}
+ if(same.length===times.length&&times.length>1){out=out.filter(function(o){return same.indexOf(o)<0});if(adj.replaceWith&&adj.replaceWith.items&&adj.replaceWith.items.length)out.push(JSON.parse(JSON.stringify(adj.replaceWith)));}
 }
 });
 out.forEach(function(o){delete o._ts});

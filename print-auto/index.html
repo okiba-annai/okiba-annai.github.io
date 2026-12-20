@@ -272,9 +272,9 @@ function applyAdjustments(list,adjustments){
   for(const adj of (adjustments||[])){
     const times=(adj.receivedAt||[]).map(t=>Date.parse(t));
     const matched=out.filter(o=>(o.shop===adj.shop||adj.shop.includes(o.shop)||o.shop.includes(adj.shop))&&String(o.date).slice(0,10)===adj.date&&o._ts&&times.some(t=>Math.abs(o._ts-t)<=2000));
-    if(matched.length){out=out.filter(o=>!matched.includes(o));out.push(JSON.parse(JSON.stringify(adj.replaceWith)));}
+    if(matched.length){out=out.filter(o=>!matched.includes(o));if(adj.replaceWith&&adj.replaceWith.items&&adj.replaceWith.items.length)out.push(JSON.parse(JSON.stringify(adj.replaceWith)));} // replaceWithがnull＝テスト発注等の除外
     else{const same=out.filter(o=>(o.shop===adj.shop||adj.shop.includes(o.shop)||o.shop.includes(adj.shop))&&String(o.date).slice(0,10)===adj.date&&!o._ts);
-      if(same.length===times.length&&times.length>1){out=out.filter(o=>!same.includes(o));out.push(JSON.parse(JSON.stringify(adj.replaceWith)));}}
+      if(same.length===times.length&&times.length>1){out=out.filter(o=>!same.includes(o));if(adj.replaceWith&&adj.replaceWith.items&&adj.replaceWith.items.length)out.push(JSON.parse(JSON.stringify(adj.replaceWith)));}}
   }
   out.forEach(o=>delete o._ts);return out;
 }
