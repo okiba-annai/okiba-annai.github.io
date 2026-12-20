@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220maru1";
+var PAGE_VERSION="20261220maru2";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -999,7 +999,7 @@ document.getElementById("panel-agg").innerHTML=orders.length?
 expandRows(heavyItems).map(goukeiLine).join("")+"</div><div class='gcol'>"+expandRows(lightItems).map(goukeiLine).join("")+
 "<div class='shiwake'>仕分け作業　1,000</div></div></div>"+
 "<div class='gtotal' id='aggTotalPrint'>"+(grand!=null?"合計　"+fmtYen(grand):"")+"</div></div>"+
-'<div class="agg-screen">'+caseWarnHTML()+'<p class="agg-note">丸付き品目は箱・パック×単価、それ以外は数量×単価で金額が出るよ。数量の変更は1の合計だけ（★印）で、2・3の店舗別は変わらないよ。</p>'+
+'<div class="agg-screen">'+caseWarnHTML()+'<p class="agg-note">丸付き品目は箱・パック×単価、それ以外は数量×単価で金額が出るよ。数量の変更は①の合計だけ（★印）で、②・③の店舗別は変わらないよ。</p>'+
 "<div class='agg-cols'><div><h3>重い</h3>"+aggHead+expandRows(heavyItems).map(aggScreenLine).join("")+"</div>"+
 "<div><h3>軽い</h3>"+aggHead+expandRows(lightItems).map(aggScreenLine).join("")+"</div></div>"+
 "<div class='agg-total' id='aggTotalScreen'>"+(grand!=null?"合計　"+fmtYen(grand)+" <small>（仕分け作業1,000円込み）</small>":"")+"</div></div>":empty;
