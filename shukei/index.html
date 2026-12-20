@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220emptyprint1";
+var PAGE_VERSION="20261220emptyprint2";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -1905,9 +1905,7 @@ function readyHtml(pages){
     +"<button type='button' id='pdfShareBtn' style='"+BTN+"'>"+main+"</button>"
     +"<div id='pdfShareMsg' style='font-size:22px;font-weight:bold;min-height:30px'></div>"
     +"<div>"
-    +"<a id='pdfOpenLink' target='_blank' rel='noopener' style='"+BTN2+"'>PDFを開く</a>"
-    +"<a id='pdfSaveLink' style='"+BTN2+"'>PDFを保存</a>"
-    +"<button type='button' id='pdfDirectBtn' style='"+BTN2+"'>そのまま印刷画面</button>"
+    /* 「PDFを開く」「PDFを保存」「そのまま印刷画面」は外した（2026-12-20本人「ここいらない」）。大きな緑ボタンと閉じるだけ */
     +"<button type='button' id='pdfCloseBtn' style='"+BTN2+"'>閉じる</button>"
     +"</div>";
 }
@@ -1918,9 +1916,6 @@ function wireOverlay(){
   if(open)open.href=pdfState.url;
   if(save){save.href=pdfState.url;save.setAttribute("download",pdfState.filename)}
   document.getElementById("pdfCloseBtn").addEventListener("click",closeOverlay);
-  document.getElementById("pdfDirectBtn").addEventListener("click",function(){
-    closeOverlay();setTimeout(origPrint,60);
-  });
   document.getElementById("pdfShareBtn").addEventListener("click",function(){
     if(!navigator.share){closeOverlay();setTimeout(origPrint,60);return}
     var file;
@@ -1931,7 +1926,7 @@ function wireOverlay(){
       if(msg)msg.textContent="共有シートで「プリント」を選んでね。終わったら「閉じる」を押してね。";
     }).catch(function(e){
       if(e&&e.name==="AbortError")return;
-      if(msg)msg.textContent="共有シートが出なかったよ。下の「PDFを開く」か「そのまま印刷画面」を試してね。";
+      if(msg)msg.textContent="共有シートが出なかったよ。もう一度大きなボタンを押してね。";
     });
   });
 }
