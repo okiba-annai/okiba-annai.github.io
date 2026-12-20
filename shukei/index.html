@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261220emptyprint2";
+var PAGE_VERSION="20261221void1";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -1469,19 +1469,33 @@ if(line.indexOf("■メモ")>=0){inItems=false;return}
 if(!inItems)return;
 var m=line.match(/^\d+\.\s*(.+?)[　\s]+([\d.]+)\s*(.*)$/);
 if(m)items.push({name:m[1].trim(),qty:Number(m[2]),unit:m[3].trim()});});
-return {shop:shop,date:date,items:items};}
+var oid=text.match(/\u25a0\u767a\u6ce8ID[\uff1a:]\s*(\S+)/);return {shop:shop,date:date,items:items,orderId:oid?oid[1]:""};}
 /* SAPANAテスト発注の除外は shukei-sapana/reset.json の cutoff（DIPWAY方式） */
 var SAPANA_CUTOFF=0;
+
+/* 発注無効（2026-12-21 SAPANA試作）: 全社合計でも無効分を外す */
+function sapanaVoidSig(items){return (items||[]).map(function(it){return canonItem(it.name||"")+"|"+Number(it.qty||0)+"|"+(it.unit||"")}).sort().join(";")}
+var SAPANA_VOIDS=[];
+function parseSapanaVoid(text){
+if(!text||text.indexOf("\u3010\u767a\u6ce8\u7121\u52b9\u3011")<0)return null;
+var o=parseSapanaText(text.replace("\u25a0\u7121\u52b9\u306b\u3059\u308b\u767a\u6ce8\u5185\u5bb9","\u25a0\u6ce8\u6587\u5185\u5bb9"));
+var oid=text.match(/\u25a0\u7121\u52b9\u306b\u3059\u308b\u767a\u6ce8ID[\uff1a:]\s*(\S+)/);
+return {code:sapanaCodeOf(o.shop),date:o.date,orderId:oid?oid[1]:"",sig:sapanaVoidSig(o.items)};}
+function sapanaVoided(o){return SAPANA_VOIDS.some(function(v){
+if(v.orderId&&o.orderId&&o.orderId===v.orderId)return true;
+if(!v.orderId&&v.code&&sapanaCodeOf(o.shop)===v.code&&normDate(o.date)===v.date&&v.sig&&sapanaVoidSig(o.items)===v.sig)return true;
+return false;})}
 function loadSapanaSheet(id){
 return new Promise(function(resolve){
 var done=false,timer=setTimeout(function(){if(!done){done=true;resolve([])}},15000);
 window.__allSapanaSheet=function(data){if(done)return;done=true;clearTimeout(timer);
-try{var rows=(data.table&&data.table.rows)||[],out=[];
+try{var rows=(data.table&&data.table.rows)||[],out=[],voids=[];
 rows.forEach(function(row){var c=(row&&row.c)||[];
 var text=c[1]&&c[1].v?String(c[1].v):"";if(!text)return;
+var v=parseSapanaVoid(text);if(v){voids.push(v);return}
 var ts=cellTime(c[0]);if(ts&&SAPANA_CUTOFF&&ts<=SAPANA_CUTOFF)return;
 var o=parseSapanaText(text);if(o.date&&o.items.length)out.push(o);});
-resolve(out);}catch(e){resolve([])}};
+SAPANA_VOIDS=voids;resolve(out.filter(function(o){return !sapanaVoided(o)}));}catch(e){resolve([])}};
 var s=document.createElement("script");
 s.src="https://docs.google.com/spreadsheets/d/"+id+"/gviz/tq?tqx=out:json;responseHandler:__allSapanaSheet&headers=1&_="+Date.now();
 s.onerror=function(){if(!done){done=true;clearTimeout(timer);resolve([])}};
@@ -1509,7 +1523,7 @@ return Promise.all(jobs).then(function(parts){
 /* parts[0]=orders.json、parts[1]=シート。DIPWAYと同じ統合ルールで二重を防ぐ */
 var list=mergeSapanaOrders(parts[1]||[],parts[0]||[]);
 try{list=list.concat(JSON.parse(localStorage.getItem("sapana-test-orders")||"[]"))}catch(e){}
-sapanaOrdersCache=list;return list;});}
+list=list.filter(function(o){return !sapanaVoided(o)});sapanaOrdersCache=list;return list;});}
 function dipwayTotalsFor(date){
 var per={};
 allOrders.filter(function(o){return normDate(o.date)===date}).forEach(function(o){

@@ -1,4 +1,10 @@
 <!doctype html>
+<!-- 集計で無効にされた発注は、開いた時・60秒ごと・画面復帰時に
+回答シートのの印を見て履歴から消え、新規に戻る（追加発注にならない）。
+照合は■発注IDが正、旧発注は店＋納品日＋品目一致。詳細はsapana-data.js先頭。 -->
+<!-- 集計で無効にされた発注は、開いた時・60秒ごと・画面復帰時に
+回答シートのの印を見て履歴から消え、新規に戻る（追加発注にならない）。
+照合は■発注IDが正、旧発注は店＋納品日＋品目一致。詳細はsapana-data.js先頭。 -->
 <!-- Global SAPANA発注フォーム：DIPWAY発注フォーム（order/index.html）と全体の見た目・発注カードを同一にした版（2026-12-19本人指定）。中身はsapana-data.js（会社・店舗・カレー59品目・焼肉50品目・送信先）。 -->
 <!--
 【カレー屋発注システム ベース仕様 2026-12-20本人指定「次もこれベースだからね」】
@@ -55,7 +61,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261220sapanaorder49" />
+<meta name="page-version" content="20261221sapanaorder50" />
 <script>
 /* まとめサイトのトップは一覧 /order-sapana/links/ へ転送する（DIPWAY /order/links/ と
    同じ階層関係にするため。一覧が店舗URLの階層の外にあると、ホーム画面アプリの
@@ -2119,6 +2125,7 @@ if (data.company) lines.push(L.company + L.sep + data.company);
 if (data.branch) lines.push(L.branch + L.sep + data.branch);
 lines.push(L.shop + L.sep + (data.shop || L.empty));
 lines.push(L.date + L.sep + dateStr);
+if (data.orderId && lang === "ja") lines.push("■発注ID：" + data.orderId);
 lines.push("");
 lines.push(L.items);
 if (data.items.length === 0) {
@@ -2272,7 +2279,7 @@ var data = collect();
 if (!showErrors(validate(data))) return;
 // 送信前に、この端末の発注履歴へ1件追加する
 var entry = addHistoryEntry(data);
-if (entry) data.orderedAt = entry.orderedAt;
+if (entry) { data.orderedAt = entry.orderedAt; data.orderId = entry.id;}
 clearDraft();
 window.__orderSubmitting = true;
 // サーバーへ直接送信する（メール画面は開かない）
@@ -2576,7 +2583,269 @@ entry = upcoming[0];
 }
 if (entry) showDone(entryToOrder(entry), true, entry.id);
 })();
+
+// 集計で無効にされた発注を店側履歴から消す。
+// 回答シートの行を読み、発注ID（旧発注は店＋納品日＋品目一致）で照合。
+(function () {
+var checking = false;
+function sigItems(items) {
+return (items || []).map(function (it) {
+var name = it.ja || it.name || "";
+var unit = it.unit || (UNITS[it.unitIdx]? UNITS[it.unitIdx].ja: "");
+return name + "|" + Number(it.qty || 0) + "|" + unit;
+}).sort().join(";");
+}
+function parseVoid(text) {
+if (!text || text.indexOf("\u3010\u767a\u6ce8\u7121\u52b9\u3011") < 0) return null;
+function grab(re) { var m = text.match(re); return m? m[1].trim(): "";}
+var branch = grab(/支店名[：:]\s*(.+)/);
+var codeM = branch.match(/^[A-Za-z0-9]+/);
+var dateStr = grab(/納品希望日[：:]\s*(.+)/);
+var dm = dateStr.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/) || dateStr.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+var date = dm? dm[1] + "-" + String(dm[2]).padStart(2, "0") + "-" + String(dm[3]).padStart(2, "0"): "";
+var items = [], inItems = false;
+text.split("\n").forEach(function (line) {
+if (line.indexOf("■無効にする発注内容") >= 0) { inItems = true; return;}
+if (line.indexOf("■") === 0 && inItems) { inItems = false; return;}
+if (!inItems) return;
+var m = line.match(/^\d+\.\s*(.+?)[　\s]+([\d.]+)\s*(.*)$/);
+if (m) items.push({ name: m[1].trim(), qty: Number(m[2]), unit: m[3].trim()});
+});
+return { code: codeM? codeM[0].toUpperCase(): "", date: date,
+orderId: grab(/■無効にする発注ID[：:]\s*(\S+)/), sig: sigItems(items)};
+}
+function entryVoided(entry, voids) {
+return voids.some(function (v) {
+if (v.orderId && entry.id === v.orderId) return true;
+if (!v.orderId && v.code && entryBranchCode(entry) === v.code &&
+entry.dateISO === v.date && v.sig && sigItems(entry.items) === v.sig) return true;
+return false;
+});
+}
+function applyVoids(voids) {
+if (!voids.length) return;
+var raw;
+try { raw = JSON.parse(window.localStorage.getItem(HISTORY_KEY) || "[]");} catch (e) { return;}
+if (!Array.isArray(raw)) return;
+var kept = raw.filter(function (e) { return!entryVoided(e, voids);});
+if (kept.length === raw.length) return;
+try { window.localStorage.setItem(HISTORY_KEY, JSON.stringify(kept));} catch (e) {}
+updateHistoryButton();
+renderOrderedPanel();
+if (document.getElementById("historyView").classList.contains("show")) renderHistory();
+// 発注済み画面で無効分を見ていたら新規画面へ戻す（追加発注にしない）
+var state = loadViewState();
+var upcoming = upcomingOrders();
+if (document.getElementById("doneView").classList.contains("show") &&
+(!state ||!state.entryId ||!kept.some(function (e) { return e.id === state.entryId;}))) {
+if (upcoming.length === 0) startNewOrder();
+}
+}
+function checkVoids() {
+if (checking || window.__orderSubmitting) return;
+var sheetId = window.SAPANA && SAPANA.sheetId;
+if (!sheetId) return;
+checking = true;
+var done = false;
+var timer = setTimeout(function () { checking = false;}, 15000);
+window.__sapanaVoidSheet = function (data) {
+if (done) return; done = true; clearTimeout(timer); checking = false;
+try {
+var rows = (data.table && data.table.rows) || [], voids = [];
+rows.forEach(function (row) {
+var c = (row && row.c) || [];
+var text = c[1] && c[1].v? String(c[1].v): "";
+var v = parseVoid(text);
+if (v) voids.push(v);
+});
+applyVoids(voids);
+} catch (e) {}
+};
+var s = document.createElement("script");
+s.src = "https://docs.google.com/spreadsheets/d/" + sheetId +
+"/gviz/tq?tqx=out:json;responseHandler:__sapanaVoidSheet&headers=1&_=" + Date.now();
+s.onerror = function () { checking = false;};
+document.head.appendChild(s);
+}
+document.addEventListener("visibilitychange", function () { if (!document.hidden) checkVoids();});
+window.addEventListener("pageshow", checkVoids);
+window.addEventListener("focus", checkVoids);
+setInterval(checkVoids, 60000);
+checkVoids();
+})();
+
 // 18時強制新規画面（2026-12-20本人指定「18時とともにこの画面を強制的に新規画面にできない？」）:
+// 最後の確定済み発注の納品日18:00を過ぎたら、発注済み画面を自動で新規オーダー画面に切り替える
+// （確定済みは発注履歴に残り、納品日は次の配送日）。
+// 入力画面上部の発注済みパネルも消える。入力途中の未確定数量・メモも
+// フレッシュに消える（2026-12-20本人指定「途中は消して良い」。確定済みは履歴に残る）。
+// 判定は開いた時・開いたまま1分おき・画面に戻ってきた時。
+(function () {
+function cutoffMsFor(entry) {
+  var d = parseISO(entry.dateISO);
+  if (!d) return NaN;
+  d.setHours(18, 0, 0, 0);
+  var ordered = new Date(entry.orderedAt).getTime();
+  // 納品日18時を過ぎてから入った発注（当日の急な追加など）は、その場で消さず
+  // 次の配送日の18時まで発注済み画面を残す
+  if (!isNaN(ordered) && ordered >= d.getTime()) {
+    var guard = 0;
+    do { d.setDate(d.getDate() + 1); guard++; }
+    while (deliveryWeekdays().indexOf(d.getDay()) === -1 && guard < 14);
+    d.setHours(18, 0, 0, 0);
+  }
+  return d.getTime();
+}
+function showNewOrderToast() {
+  var toast = document.createElement("div");
+  toast.textContent = currentLang === "en" ? "Started a new order" :
+    currentLang === "ne" ? "नयाँ अर्डर सुरु भयो" : "新しいオーダーを始めました";
+  toast.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;" +
+    "background:#256b25;color:#fff;font-size:18px;font-weight:bold;padding:12px 20px;border-radius:999px;" +
+    "box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap";
+  document.body.appendChild(toast);
+  setTimeout(function () { toast.remove(); }, 4000);
+}
+function checkForceNewOrder() {
+  if (window.__orderSubmitting) return;
+  if (document.getElementById("historyView").classList.contains("show")) return;
+  var doneVisible = document.getElementById("doneView").classList.contains("show");
+  var formVisible = document.getElementById("formView").style.display !== "none";
+  if (!doneVisible && !formVisible) return; // 店舗一覧など
+  var entries = loadHistory().filter(function (e) {
+    return e.dateISO && entryMatchesCurrentShop(e) && isAfterPanelClear(e);
+  });
+  if (entries.length === 0) return;
+  entries.sort(function (a, b) {
+    return new Date(b.orderedAt).getTime() - new Date(a.orderedAt).getTime();
+  });
+  var latest = entries[0];
+  if (Date.now() < cutoffMsFor(latest)) return;
+  // 入力途中でも未確定数量・メモを消して新規画面にする（本人指定「途中は消して良い」）
+  startNewOrder(); // 確定済みは履歴へ、数量・メモはフレッシュ、納品日は次の配送日
+  showNewOrderToast();
+}
+document.addEventListener("visibilitychange", function () { if (!document.hidden) checkForceNewOrder(); });
+window.addEventListener("pageshow", checkForceNewOrder);
+window.addEventListener("focus", checkForceNewOrder);
+setInterval(checkForceNewOrder, 60000);
+checkForceNewOrder();
+})();
+// 長押し選択・右クリックメニュー防止（画面全体。メモ欄だけ例外）
+(function () {
+  function isNote(e) { return e.target && e.target.closest && e.target.closest("#note"); }
+  document.addEventListener("contextmenu", function (e) { if (!isNote(e)) e.preventDefault(); });
+  document.addEventListener("selectstart", function (e) { if (!isNote(e)) e.preventDefault(); });
+  document.querySelectorAll("img").forEach(function (img) { img.draggable = false; });
+})();
+// 自動更新（2026-12-20本人指定「自動更新できないの？」）:
+// 開いたままの画面も、60秒ごと＋画面に戻ってきた時に本体と品目データの版を確認し、
+// 新しければ自動で読み直す。店専用URL（/order-sapana/sdb/ 等）でも本体 index.html を見る
+// （相対参照は店専用ラッパーの <base> で本体フォルダに解決される）。
+// 入力中の数量・メモ・納品日・単位は下書き保存して読み直し後に復元するので消えない。
+// 送信中とメモ等フォーカス中は読み直さず、フォーカスが外れてから行う。
+(function () {
+  var myVersion = (document.querySelector('meta[name="page-version"]') || {}).content || "";
+  if (!myVersion || !window.fetch) return;
+  var pendingVersion = "";
+  var pendingSince = 0;
+  var lastInputAt = Date.now();
+  var checking = false;
+  // 読み直し直後の小さな表示（3言語）
+  try {
+    if (sessionStorage.getItem("auto-updated:" + location.pathname)) {
+      sessionStorage.removeItem("auto-updated:" + location.pathname);
+      var toast = document.createElement("div");
+      toast.textContent = currentLang === "en" ? "Updated to the latest items" :
+        currentLang === "ne" ? "नयाँ विवरणमा अपडेट भयो" : "新しい内容に更新しました";
+      toast.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;" +
+        "background:#256b25;color:#fff;font-size:18px;font-weight:bold;padding:12px 20px;border-radius:999px;" +
+        "box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap";
+      document.body.appendChild(toast);
+      setTimeout(function () { toast.remove(); }, 4000);
+    }
+  } catch (e) {}
+  function isBusy() {
+    if (window.__orderSubmitting) return true;
+    var ae = document.activeElement;
+    return !!(ae && (ae.tagName === "TEXTAREA" || ae.tagName === "INPUT" || ae.tagName === "SELECT"));
+  }
+  function reloadTo(version) {
+    var key = "auto-update-reload:" + location.pathname;
+    var now = Date.now();
+    try {
+      var last = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (last && last.version === version && now - last.at < 60000) return; // ループ防止
+      sessionStorage.setItem(key, JSON.stringify({ version: version, at: now }));
+      sessionStorage.setItem("auto-updated:" + location.pathname, version);
+    } catch (e) {}
+    try { updatePreview(); } catch (e) {} // 下書き保存（数量・メモ・納品日・単位）
+    var u = new URL(window.location.href);
+    u.searchParams.set("v", version);
+    u.searchParams.set("t", String(now));
+    window.location.replace(u.toString());
+  }
+  function maybeReload(version) {
+    if (!version || version === myVersion) return;
+    if (isBusy()) {
+      if (pendingVersion !== version) { pendingVersion = version; pendingSince = Date.now(); }
+      // フォーカスが残ったままでも無期限に止めない:
+      // 入力操作が60秒なく、保留が2分を超えたら下書き保存して読み直す
+      // （送信中だけは絶対に読み直さない）
+      if (!window.__orderSubmitting && Date.now() - pendingSince > 120000 &&
+          Date.now() - lastInputAt > 60000) {
+        pendingVersion = ""; pendingSince = 0;
+        try { if (window.getSelection) window.getSelection().removeAllRanges(); } catch (e) {}
+        reloadTo(version);
+      }
+      return;
+    }
+    pendingVersion = ""; pendingSince = 0;
+    reloadTo(version);
+  }
+  function check() {
+    if (checking || document.hidden) return;
+    checking = true;
+    var now = Date.now();
+    var jobs = [
+      fetch("index.html?check=" + now, { cache: "no-store" }).then(function (r) { return r.text(); })
+        .then(function (html) {
+          var m = html.match(/name="page-version" content="([^"]+)"/);
+          return m ? m[1] : "";
+        }).catch(function () { return ""; })
+    ];
+    // 品目データ（sapana-data.js）だけ変わった場合も検知する
+    jobs.push(fetch("../sapana-data.js?check=" + now, { cache: "no-store" }).then(function (r) { return r.text(); })
+      .then(function (js) {
+        var m = js.match(/dataVersion:\s*"([^"]+)"/);
+        var mine = (window.SAPANA && SAPANA.dataVersion) || "";
+        return (m && mine && m[1] !== mine) ? myVersion + "+data" + m[1] : "";
+      }).catch(function () { return ""; }));
+    Promise.all(jobs).then(function (versions) {
+      checking = false;
+      for (var i = 0; i < versions.length; i++) {
+        if (versions[i] && versions[i] !== myVersion) { maybeReload(versions[i]); return; }
+      }
+    }).catch(function () { checking = false; });
+  }
+  ["input", "keydown"].forEach(function (ev) {
+    document.addEventListener(ev, function () { lastInputAt = Date.now(); }, { passive: true });
+  });
+  document.addEventListener("focusout", function () {
+    if (!pendingVersion) return;
+    setTimeout(function () { if (pendingVersion && !isBusy()) maybeReload(pendingVersion); }, 600);
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+  window.addEventListener("pageshow", function () { check(); });
+  window.addEventListener("focus", function () { check(); });
+  setInterval(check, 60000);
+  setTimeout(check, 5000);
+})();
+window.addEventListener("pageshow", function (e) { if (e.persisted) window.location.reload(); });
+</script>
+<div id="photo-credits" style="font-size:12px;color:#666;padding:16px;line-height:1.6">商品写真：ぱくたそ（すしぱく他）、food.foto、Wikimedia Commons（そらみみ、photobeast、Nesnad、米澤 大真、Tatsuo Yamashita、Mark Mrwizard、nesnad 他、CC BY / CC BY-SA / CC0）、北海道農業・農村リアル素材。詳細は ../order/img-jp/CREDITS-JP.md</div>
+</body>
+</html>// 18時強制新規画面（2026-12-20本人指定「18時とともにこの画面を強制的に新規画面にできない？」）:
 // 最後の確定済み発注の納品日18:00を過ぎたら、発注済み画面を自動で新規オーダー画面に切り替える
 // （確定済みは発注履歴に残り、納品日は次の配送日）。
 // 入力画面上部の発注済みパネルも消える。入力途中の未確定数量・メモも
