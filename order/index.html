@@ -53,7 +53,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261220dipwayorder18" />
+<meta name="page-version" content="20261221dipwayorder19" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <!-- manifestは置かない: iOSホーム画面登録時にstart_url="."が店舗クエリを落とすため (2026-12-19実機) -->
@@ -873,8 +873,77 @@ function sendToServer(data) {
       (data.company && data.branch) ? data.company + "／" + data.branch : data.shop);
   }
   // GoogleフォームはCORSで応答を読めないため no-cors で送る（送信自体は届く）
-  return fetch(SERVER_FORM.action, { method: "POST", mode: "no-cors", body: fd });
+  return fetch(SERVER_FORM.action, { method: "POST", mode: "no-cors", body: fd })
+    .then(function (r) { dualSend(data); return r; });
 }
+// 二重送信（並行テスト、2026-12-21本人決定）: Googleフォームが主。同じ発注を
+// 新サーバー試作にも送り、集計の数字を比べる。サーバー側が失敗しても店の表示は
+// 成功のまま（失敗は端末に記録し、次に開いた時に同じ冪等キーで再送する）。
+// 止める時は DUAL_SEND.enabled を false にして公開するだけ（旧システムだけに戻る）。
+var DUAL_SEND = {
+  enabled: true,
+  api: "https://order-server.okiba-annai.workers.dev/api/order",
+  company: "dipway"
+};
+function dualQueueKey() { return "dual-send-pending:" + DUAL_SEND.company; }
+function dualLoadQueue() {
+  try { return JSON.parse(window.localStorage.getItem(dualQueueKey()) || "[]"); }
+  catch (e) { return []; }
+}
+function dualSaveQueue(q) {
+  try { window.localStorage.setItem(dualQueueKey(), JSON.stringify(q)); } catch (e) {}
+}
+function dualFlush() {
+  if (!DUAL_SEND.enabled || !window.fetch) return;
+  var q = dualLoadQueue();
+  if (!q.length) return;
+  var entry = q[0];
+  fetch(DUAL_SEND.api, {
+    method: "POST", keepalive: true,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(entry.payload)
+  }).then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    var rest = dualLoadQueue().filter(function (e) {
+      return e.payload.client_id !== entry.payload.client_id;
+    });
+    dualSaveQueue(rest);
+    if (rest.length) dualFlush();
+  }).catch(function (err) {
+    var cur = dualLoadQueue();
+    cur.forEach(function (e) {
+      if (e.payload.client_id === entry.payload.client_id) {
+        e.attempts = (e.attempts || 0) + 1;
+        e.lastError = String(err && err.message || err);
+        e.lastTriedAt = new Date().toISOString();
+      }
+    });
+    dualSaveQueue(cur);
+  });
+}
+function dualSend(data) {
+  if (!DUAL_SEND.enabled) return;
+  try {
+    var payload = {
+      company: DUAL_SEND.company,
+      store: currentBranchCode(),
+      delivery_date: data.dateISO,
+      memo: data.note || "",
+      client_id: "dual-" + (data.orderId || (Date.now() + "-" + Math.random().toString(36).slice(2, 10))),
+      lines: data.items.map(function (it) {
+        return { item: it.item.ja, unit: UNITS[it.unitIdx].ja, qty: it.qty };
+      })
+    };
+    var q = dualLoadQueue();
+    if (!q.some(function (e) { return e.payload.client_id === payload.client_id; })) {
+      q.push({ payload: payload, attempts: 0, queuedAt: new Date().toISOString() });
+      dualSaveQueue(q);
+    }
+    dualFlush();
+  } catch (e) {}
+}
+setTimeout(dualFlush, 3000);
+
 
 // 単位（表示は言語ごとに切り替える。メール本文では必ず日本語）
 var UNITS = [
@@ -2114,7 +2183,7 @@ var data = collect();
 if (!showErrors(validate(data))) return;
 // 送信前に、この端末の発注履歴へ1件追加する
 var entry = addHistoryEntry(data);
-if (entry) data.orderedAt = entry.orderedAt;
+if (entry) { data.orderedAt = entry.orderedAt; data.orderId = entry.id; }
 clearDraft();
 window.__orderSubmitting = true;
 // サーバーへ直接送信する（メール画面は開かない）
