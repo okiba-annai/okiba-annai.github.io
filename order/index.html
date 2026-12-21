@@ -17,6 +17,9 @@
      （確定済みは履歴に残る。入力途中の未確定数量・メモも消える。
      2026-12-20本人指定「途中は消して良い」。入力保持より18時切替が優先）
    - 発注済み画面のボタンは「追加で発注する」だけ
+   - 新規発注が済んだら納品予定一覧と「追加」ボタンだけ表示（商品一覧は出さない）。
+     追加を押すと注意ウインドウ（追加分だけ選ぶ・発注済み品目は選ばない、3言語）が出て、
+     確認してから商品一覧が出る（2026-12-21本人指定、二重発注防止）
    - 新規オーダーボタンなし。18時自動切替＋追加発注だけが今後のベース
      （2026-12-20本人指定「共通で消して」。18時までは追加発注だけなので、
      ボタンがあると迷うため。入力画面上部にも発注済み画面にも置かない）
@@ -53,7 +56,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261221dipwayorder22" />
+<meta name="page-version" content="20261221dipwayorder23" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <!-- manifestは置かない: iOSホーム画面登録時にstart_url="."が店舗クエリを落とすため (2026-12-19実機) -->
@@ -539,6 +542,29 @@ font-family: inherit; cursor: pointer; box-shadow: var(--shadow); padding: 14px 
 }
 .btn-add:active { background: var(--green-dark);}
 
+/* 追加発注の注意ウインドウ＋発注済みだけ表示（2026-12-21本人指定）:
+   新規発注が済んだら納品予定一覧と「追加」ボタンだけ。追加を押すと注意が出て、
+   確認してから商品一覧が出る（二重発注防止）。 */
+#formView.ordered-only > section:not(#orderedPanel),
+#formView.ordered-only > .actions,
+#formView.ordered-only > .foot-note,
+#formView.ordered-only > .error-box { display: none !important; }
+#panelAddBtn { margin-top: 14px; }
+.addwarn-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55);
+display: none; align-items: center; justify-content: center; z-index: 10000; padding: 20px; }
+.addwarn-overlay.show { display: flex; }
+.addwarn-box { background: #fff; border-radius: 20px; padding: 28px 24px;
+max-width: 560px; width: 100%; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+.addwarn-icon { font-size: 56px; line-height: 1; }
+.addwarn-title { font-size: 28px; font-weight: 900; margin: 12px 0; }
+.addwarn-body { font-size: 23px; font-weight: 800; line-height: 1.6; margin: 0 0 22px; }
+.addwarn-ok { width: 100%; min-height: 72px; border: none; border-radius: 16px;
+background: var(--green); color: #fff; font-size: 23px; font-weight: 800;
+font-family: inherit; cursor: pointer; padding: 14px 12px; }
+.addwarn-cancel { width: 100%; min-height: 60px; margin-top: 12px;
+border: 3px solid var(--green); border-radius: 16px; background: #fff;
+color: var(--green-dark); font-size: 21px; font-weight: 800; font-family: inherit; cursor: pointer; }
+
 
 /* 発注履歴 */
 /* 2026-12-19本人指定「発注履歴は下の方にして」: 画面最下部に控えめに置く */
@@ -756,6 +782,7 @@ font-size: 26px; font-weight: 800; font-family: inherit; cursor: pointer; line-h
 <div id="orderedItems"></div>
 <div id="orderedNoteWrap"></div>
 <p class="ordered-lead" id="orderedLead">⚠ 追加発注は、追加する商品だけ入力してください。発注済みの商品をもう一度入れると二重になります。</p>
+<button type="button" class="btn-add" id="panelAddBtn">追加で発注する</button>
 </section>
 
 <section>
@@ -822,6 +849,16 @@ font-size: 26px; font-weight: 800; font-family: inherit; cursor: pointer; line-h
 <p class="history-lead" id="historyLead">この端末で発注した内容が、新しい順に表示されます。タップすると品目と数量が見られます。</p>
 <div id="historyList"></div>
 <button type="button" class="btn-back" id="historyBackBtn">注文フォームに戻る</button>
+</div>
+
+<div class="addwarn-overlay" id="addWarnOverlay" role="alertdialog" aria-modal="true">
+<div class="addwarn-box">
+<div class="addwarn-icon" aria-hidden="true">⚠</div>
+<p class="addwarn-title" id="addWarnTitle"></p>
+<p class="addwarn-body" id="addWarnBody"></p>
+<button type="button" class="addwarn-ok" id="addWarnOk"></button>
+<button type="button" class="addwarn-cancel" id="addWarnCancel"></button>
+</div>
 </div>
 
 <button type="button" class="history-btn" id="historyBtn" aria-expanded="false">
@@ -1177,6 +1214,9 @@ historyItemCount: function (n) { return n + "品目";},
 orderedStamp: "✓ 発注済み",
 voidStamp: "無効",
 orderedLead: "⚠ 追加発注は、追加する商品だけ入力してください。発注済みの商品をもう一度入れると二重になります。",
+addWarnTitle: "追加発注の注意",
+addWarnBody: "追加分だけを選んでください。すでに発注した品目は選ばないでください（選ぶと二重になります）。",
+addWarnOk: "分かりました。追加分だけ選びます", addWarnCancel: "やめる",
 orderedMeta: function (times, n, when) { return times + "回発注・合計" + n + "品目（最後の発注 " + when + "）";},
 combinedTitle: function (times) { return "この納品日の合計（" + times + "回分）";},
 standaloneTitle: "この店をホーム画面に追加するには",
@@ -1226,6 +1266,9 @@ historyItemCount: function (n) { return n + (n === 1 ? " item" : " items");},
 orderedStamp: "✓ Ordered",
 voidStamp: "Void",
 orderedLead: "⚠ For an additional order, enter ONLY the items you are adding. Entering already-ordered items again will double them.",
+addWarnTitle: "Before you add items",
+addWarnBody: "Please select ONLY the items you are adding. Do not select items you have already ordered (they would be doubled).",
+addWarnOk: "OK — I will select only the added items", addWarnCancel: "Cancel",
 orderedMeta: function (times, n, when) { return times + (times === 1 ? " order" : " orders") + " · " + n + (n === 1 ? " item" : " items") + " total (last ordered " + when + ")";},
 combinedTitle: function (times) { return "Total for this delivery date (" + times + (times === 1 ? " order" : " orders") + ")";},
 standaloneTitle: "To add this store to your Home Screen",
@@ -1275,6 +1318,9 @@ historyItemCount: function (n) { return n + " सामान";},
 orderedStamp: "✓ अर्डर भइसकेको छ",
 voidStamp: "अमान्य",
 orderedLead: "⚠ थप अर्डरमा थप्ने सामान मात्र हाल्नुहोस्। अर्डर भइसकेको सामान फेरि हाल्दा दोहोरो हुन्छ।",
+addWarnTitle: "थप अर्डर गर्नुअघि",
+addWarnBody: "थप्ने सामान मात्र छान्नुहोस्। अर्डर भइसकेको सामान नछान्नुहोस् (छानेमा दोहोरो हुन्छ)।",
+addWarnOk: "बुझें, थप्ने सामान मात्र छान्छु", addWarnCancel: "रद्द गर्नुहोस्",
 orderedMeta: function (times, n, when) { return times + " पटक अर्डर · जम्मा " + n + " सामान (अन्तिम अर्डर " + when + ")";},
 combinedTitle: function (times) { return "यो डेलिभरी मितिको जम्मा (" + times + " पटक)";},
 standaloneTitle: "यो पसल होम स्क्रिनमा थप्न",
@@ -1723,7 +1769,8 @@ row.appendChild(a); row.appendChild(b); container.appendChild(row);
 function renderOrderedPanel() {
 var panel = document.getElementById("orderedPanel");
 var upcoming = upcomingOrders();
-if (upcoming.length === 0) { panel.classList.remove("show"); return; }
+if (upcoming.length === 0) { panel.classList.remove("show");
+document.getElementById("formView").classList.remove("ordered-only"); return; }
 var sameDate = upcoming.filter(function (e) { return e.dateISO === upcoming[0].dateISO; });
 var agg = aggregateOrders(sameDate);
 var S = STRINGS[currentLang];
@@ -1745,6 +1792,9 @@ b.textContent = note;
 row.appendChild(a); row.appendChild(b); noteWrap.appendChild(row);
 });
 document.getElementById("orderedLead").textContent = S.orderedLead;
+document.getElementById("panelAddBtn").textContent = S.addBtn;
+// 発注済みの間は納品予定一覧＋追加ボタンだけ。追加確認後は商品一覧（addMode）
+document.getElementById("formView").classList.toggle("ordered-only", !addMode);
 panel.classList.add("show");
 }
 // 画面の状態（発注済み画面かフォームか）を残し、開き直したら同じ画面に戻す
@@ -2364,8 +2414,27 @@ updateHistoryButton();
 updatePreview();
 window.scrollTo(0, 0);
 }
+// 追加ボタン→注意ウインドウ→確認してから商品一覧（2026-12-21本人指定）
+function showAddWarning() {
+var S = STRINGS[currentLang];
+document.getElementById("addWarnTitle").textContent = S.addWarnTitle;
+document.getElementById("addWarnBody").textContent = S.addWarnBody;
+document.getElementById("addWarnOk").textContent = S.addWarnOk;
+document.getElementById("addWarnCancel").textContent = S.addWarnCancel;
+document.getElementById("addWarnOverlay").classList.add("show");
+}
+function hideAddWarning() {
+document.getElementById("addWarnOverlay").classList.remove("show");
+}
+document.getElementById("addWarnCancel").addEventListener("click", hideAddWarning);
+document.getElementById("addWarnOk").addEventListener("click", function () {
+hideAddWarning();
+startAdditionalOrder();
+});
+document.getElementById("addBtn").addEventListener("click", showAddWarning);
+document.getElementById("panelAddBtn").addEventListener("click", showAddWarning);
 // 追加する（数量を0に戻し、店情報は保持してフォームへ戻る）
-document.getElementById("addBtn").addEventListener("click", function () {
+function startAdditionalOrder() {
 itemList.querySelectorAll(".item").forEach(function (row) {
 row.querySelector(".item-qty").value = "0";
 row.classList.remove("selected");
@@ -2380,7 +2449,7 @@ clearDraft();
 renderOrderedPanel();
 updatePreview();
 window.scrollTo(0, 0);
-});
+}
 
 
 
@@ -2482,6 +2551,11 @@ document.getElementById("doneTitle").textContent = S.doneTitle;
 document.getElementById("doneLead").textContent = serverReady() ? S.doneLeadServer : S.doneLead;
 document.getElementById("h-receipt").textContent = S.receiptTitle;
 document.getElementById("addBtn").textContent = S.addBtn;
+document.getElementById("panelAddBtn").textContent = S.addBtn;
+document.getElementById("addWarnTitle").textContent = S.addWarnTitle;
+document.getElementById("addWarnBody").textContent = S.addWarnBody;
+document.getElementById("addWarnOk").textContent = S.addWarnOk;
+document.getElementById("addWarnCancel").textContent = S.addWarnCancel;
 if (document.getElementById("doneView").classList.contains("show")) renderDone();
 document.getElementById("t-foot").textContent = serverReady() ? S.footServer : S.foot;
 document.getElementById("historyBtnLabel").textContent = S.historyBtn;
@@ -2579,6 +2653,7 @@ entry = upcoming[0];
 }
 }
 if (entry) showDone(entryToOrder(entry), true, entry.id);
+renderOrderedPanel();
 })();
 // 公開中の商品マスタが新しければ読み直して品目欄を作り直す（入力中の数量は品名で引き継ぐ）
 (function () {
