@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261222koqty1";
+var PAGE_VERSION="20261222koqty2";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -872,7 +872,7 @@ function subQtyOf(key){return (subQtyBook[selectedDate]||{})[key]||0}
 function aggRows(o){
 var name=o[0],unit=(name==="キュウリ"?cucumberUnit(""):o[1]),boxUnit=boxUnitOf(name);
 if(name==="キャベツ"||name==="大根")return [ // 2026-12-22本人指定: 発注数量（個・本）は個の行、箱の行は箱数入力用（保存キー不変）
-{key:name+"|個",name:name,label:name+"（個）",unit:unit,qtyMode:"agg",box:false,amt:"qty"},
+{key:name+"|個",name:name,label:name+"（個）",unit:unit,qtyMode:"agg",manual:true,box:false,amt:"sub"},
 {key:name+"|箱",name:name,label:name+"（箱）",unit:unit,qtyMode:"none",box:true,boxUnit:boxUnit,amt:"box"}];
 if(name==="生姜")return [
 {key:name+"|箱1",name:name,label:name+"（箱1）",unit:unit,qtyMode:"agg",box:true,boxUnit:boxUnit,amt:"box"},
@@ -884,7 +884,7 @@ if(MARU_ITEMS.indexOf(name)>=0)return [{key:name,name:name,label:name,unit:unit,
 return [{key:name,name:name,label:name,unit:unit,qtyMode:"agg",box:false,amt:"qty"}]}
 function rowQty(r){return r.qtyMode==="agg"?aggQty(r.name):r.qtyMode==="manual"?subQtyOf(r.key):0}
 function rowPrice(r){var p=priceOf(r.key);if(!p&&r.key!==r.name)p=priceOf(r.name);return p}
-function rowBasis(r){return r.amt==="box"?boxOf(r.key):rowQty(r)}
+function rowBasis(r){return r.amt==="box"?boxOf(r.key):r.amt==="sub"?subQtyOf(r.key):rowQty(r)}
 function rowAmount(r){var p=rowPrice(r),b=rowBasis(r);return (p&&b)?Math.round(b*p):0}
 function allAggRows(){
 var rows=[];
@@ -1049,16 +1049,16 @@ var names=itemNames(),sh=shops();
 document.getElementById("summary").textContent=orders.length?((selectedDate?dateLabel(selectedDate)+"　":"")+orders.length+"件 ／ 店舗 "+sh.length+" ／ 品目 "+names.length):(selectedDate?"":"まだないよ");
 var empty='<p class="empty">まだ発注がないよ</p>';
 function goukeiLine(r){var q=rowQty(r),p=rowPrice(r),a=rowAmount(r),b=r.box?boxOf(r.key):0;
-var manual=r.qtyMode==="manual"; // 個行は個数を箱欄の真下（gbox位置）に出す
-return "<div class='gline' data-print-item='"+esc(r.key)+"'><span class='gnm'>"+esc(r.label)+"</span><span class='gqt'>"+(!manual&&q?fmt(q)+esc(r.unit):"")+"</span><span class='gbox'>"+(manual?(q?fmt(q)+esc(r.unit):""):(b?fmt(b)+esc(r.boxUnit||"箱"):""))+"</span><span class='gprice'>"+(p?fmtYen(p):"")+"</span><span class='gamt'>"+(a?fmtYen(a):"")+"</span></div>"}
+var manual=!!r.manual; // 発注数量は個の行に表示。個数入力・金額計算は従来通り（表示だけ変更）
+return "<div class='gline' data-print-item='"+esc(r.key)+"'><span class='gnm'>"+esc(r.label)+"</span><span class='gqt'>"+(q?fmt(q)+esc(r.unit):"")+"</span><span class='gbox'>"+(manual?(subQtyOf(r.key)?fmt(subQtyOf(r.key))+esc(r.unit):""):(b?fmt(b)+esc(r.boxUnit||"箱"):""))+"</span><span class='gprice'>"+(p?fmtYen(p):"")+"</span><span class='gamt'>"+(a?fmtYen(a):"")+"</span></div>"}
 function aggScreenLine(r){var q=rowQty(r),p=rowPrice(r),a=rowAmount(r),b=r.box?boxOf(r.key):0,adj=r.qtyMode==="agg"&&aggDelta(r.name)!==0;
-var manual=r.qtyMode==="manual"; // 個行（キャベツ・大根）は個数欄を箱欄の真下へ。箱欄自体はそのまま
-var qtyCell=manual?"<span></span>":"<span class='agg-num'>"+(r.qtyMode==="none"?"<span class='agg-spacer'></span>":
+var manual=!!r.manual; // 発注数量は個の行に表示、個数入力欄は従来通り箱欄の列（表示だけ変更）
+var qtyCell="<span class='agg-num'>"+(r.qtyMode==="none"?"<span class='agg-spacer'></span>":
 "<input class='agg-qty' type='number' inputmode='decimal' min='0' step='any' value='"+(q?fmt(q):"")+"' placeholder='0' aria-label='"+esc(r.label)+" 数量'>")+
 (r.qtyMode==="none"?"":"<span class='un'>"+esc(r.unit)+"</span>")+"</span>";
 var boxCell=r.box?"<span class='agg-num'><input class='agg-box' type='number' inputmode='decimal' min='0' step='any' value='"+(b?fmt(b):"")+"' placeholder='0' aria-label='"+esc(r.label)+" "+esc(r.boxUnit||"箱")+"'><span class='un'>"+esc(r.boxUnit||"箱")+"</span></span>":
-manual?"<span class='agg-num'><input class='agg-subqty' type='number' inputmode='decimal' min='0' step='any' value='"+(q?fmt(q):"")+"' placeholder='0' aria-label='"+esc(r.label)+" 数量'><span class='un'>"+esc(r.unit)+"</span></span>":"<span></span>";
-return "<div class='agg-line"+(aggQty(r.name)?"":" none")+(adj?" adjusted":"")+"' data-agg-item='"+esc(r.key)+"' data-agg-name='"+esc(r.name)+"' data-qty-mode='"+r.qtyMode+"' data-amt-mode='"+r.amt+"' data-unit='"+esc(r.unit)+"' data-box-unit='"+esc(r.boxUnit||"箱")+"' data-label='"+esc(r.label)+"'>"+
+manual?"<span class='agg-num'><input class='agg-subqty' type='number' inputmode='decimal' min='0' step='any' value='"+(subQtyOf(r.key)?fmt(subQtyOf(r.key)):"")+"' placeholder='0' aria-label='"+esc(r.label)+" 数量'><span class='un'>"+esc(r.unit)+"</span></span>":"<span></span>";
+return "<div class='agg-line"+(aggQty(r.name)?"":" none")+(adj?" adjusted":"")+"' data-agg-item='"+esc(r.key)+"' data-agg-name='"+esc(r.name)+"' data-qty-mode='"+r.qtyMode+"' data-amt-mode='"+r.amt+"' data-unit='"+esc(r.unit)+"' data-box-unit='"+esc(r.boxUnit||"箱")+"' data-label='"+esc(r.label)+"' data-manual='"+(manual?"1":"")+"'>"+
 "<span class='nm'>"+esc(r.label)+(adj?" ★":"")+"</span>"+qtyCell+boxCell+
 "<input class='agg-price' type='number' inputmode='numeric' min='0' step='1' value='"+(p?p:"")+"' placeholder='単価' aria-label='"+esc(r.label)+" 単価'>"+
 "<span class='amt'>"+(a?fmtYen(a):"")+"</span>"+
@@ -1138,7 +1138,7 @@ document.querySelectorAll(".agg-line").forEach(function(row){
 var key=row.getAttribute("data-agg-item"),name=row.getAttribute("data-agg-name"),
 qtyMode=row.getAttribute("data-qty-mode"),amtMode=row.getAttribute("data-amt-mode"),
 unit=row.getAttribute("data-unit"),boxUnit=row.getAttribute("data-box-unit")||"箱",label=row.getAttribute("data-label");
-var r={key:key,name:name,label:label,unit:unit,qtyMode:qtyMode,amt:amtMode,box:!!row.querySelector(".agg-box")};
+var r={key:key,name:name,label:label,unit:unit,qtyMode:qtyMode,amt:amtMode,manual:row.getAttribute("data-manual")==="1",box:!!row.querySelector(".agg-box")};
 function refreshAggRow(){
 var q=rowQty(r),p=rowPrice(r),a=rowAmount(r),b=r.box?boxOf(key):0,adj=qtyMode==="agg"&&aggDelta(name)!==0;
 row.classList.toggle("adjusted",adj);row.classList.toggle("none",!aggQty(name));
@@ -1146,8 +1146,8 @@ row.querySelector(".nm").textContent=label+(adj?" ★":"");
 row.querySelector(".amt").textContent=a?fmtYen(a):"";
 document.querySelectorAll(".gline").forEach(function(g){
 if(g.getAttribute("data-print-item")!==key)return;
-g.querySelector(".gqt").textContent=(qtyMode!=="manual"&&q)?fmt(q)+unit:"";
-g.querySelector(".gbox").textContent=qtyMode==="manual"?(q?fmt(q)+unit:""):(b?fmt(b)+boxUnit:"");
+g.querySelector(".gqt").textContent=q?fmt(q)+unit:"";
+g.querySelector(".gbox").textContent=r.manual?(subQtyOf(key)?fmt(subQtyOf(key))+unit:""):(b?fmt(b)+boxUnit:"");
 g.querySelector(".gprice").textContent=p?fmtYen(p):"";
 g.querySelector(".gamt").textContent=a?fmtYen(a):"";});
 var gt=aggGrandTotal();
