@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261219printpdf2";
+var PAGE_VERSION="20261221mint1";
 (function(){
   var lastCheck=0,reloading=false;
   function checkVersion(force){
@@ -179,7 +179,7 @@ svg,svg *{fill:#000!important;stroke:#000!important}
 <div id="editor" class="hidden"></div>
 <section class="shop-list no-print"><h2>店舗一覧（22支店）</h2><div class="shop-grid"><div class="shop-cell"><b>YOK</b><span class="shop-name">ディップパレス新横浜店</span><span class="shop-romaji">Shin-Yokohama</span></div><div class="shop-cell"><b>NAK</b><span class="shop-name">ディップパレス中目黒店</span><span class="shop-romaji">Nakameguro</span></div><div class="shop-cell"><b>OMO</b><span class="shop-name">マザーインディア表参道店</span><span class="shop-romaji">Omotesando</span></div><div class="shop-cell"><b>ROP</b><span class="shop-name">ディップパレス六本木店</span><span class="shop-romaji">Roppongi</span></div><div class="shop-cell"><b>HIV</b><span class="shop-name">ディップガーデン日比谷店</span><span class="shop-romaji">Hibiya</span></div><div class="shop-cell"><b>AZA</b><span class="shop-name">マザーインディア麻布十番店</span><span class="shop-romaji">Azabu-Juban</span></div><div class="shop-cell"><b>TAM</b><span class="shop-name">ディップマハル溜池山王店</span><span class="shop-romaji">Tameike-Sanno</span></div><div class="shop-cell"><b>ARI</b><span class="shop-name">ディップガーデンテラス有明ガーデン店</span><span class="shop-romaji">Ariake</span></div><div class="shop-cell"><b>MIT</b><span class="shop-name">ディップパレス三田店</span><span class="shop-romaji">Mita</span></div><div class="shop-cell"><b>OKA</b><span class="shop-name">ディップパレス御徒町店</span><span class="shop-romaji">Okachimachi</span></div><div class="shop-cell"><b>MOT</b><span class="shop-name">マザーインディア半蔵門店</span><span class="shop-romaji">Hanzomon</span></div><div class="shop-cell"><b>SAW</b><span class="shop-name">サワディー麹町店</span><span class="shop-romaji">Kojimachi</span></div><div class="shop-cell"><b>4CH</b><span class="shop-name">ディップパレス四谷四丁目店</span><span class="shop-romaji">Yotsuya-Yonchome</span></div><div class="shop-cell"><b>HON</b><span class="shop-name">ディップマハル四谷本店</span><span class="shop-romaji">Yotsuya</span></div><div class="shop-cell"><b>KAG</b><span class="shop-name">ディップマハル神楽坂店</span><span class="shop-romaji">Kagurazaka</span></div><div class="shop-cell"><b>KOI</b><span class="shop-name">ディップパレス文京ガーデン店</span><span class="shop-romaji">Bunkyo Garden</span></div><div class="shop-cell"><b>IID</b><span class="shop-name">ディップパレス飯田橋サクラテラス店</span><span class="shop-romaji">Iidabashi</span></div><div class="shop-cell"><b>OTE</b><span class="shop-name">マザーインディア大手町店</span><span class="shop-romaji">Otemachi</span></div><div class="shop-cell"><b>M</b><span class="shop-name">マザーインディア三越前店</span><span class="shop-romaji">Mitsukoshimae</span></div><div class="shop-cell"><b>CLO</b><span class="shop-name">マザーズキッチンプラス カメイドクロック店</span><span class="shop-romaji">Kameido</span></div><div class="shop-cell"><b>AKB</b><span class="shop-name">ディップパレス秋葉原UDX店</span><span class="shop-romaji">Akihabara</span></div><div class="shop-cell"><b>OOM</b><span class="shop-name">ディップガーデン大宮店</span><span class="shop-romaji">Omiya</span></div></div></section>
 <script>
-var ORDER=[["キャベツ", "個"], ["紫キャベツ", "個"], ["大根", "本"], ["赤玉ねぎ", "kg"], ["じゃが芋", "kg"], ["人参", "kg"], ["ピーマン", "kg"], ["赤ピーマン", "kg"], ["ナス", "kg"], ["生姜", "kg"], ["レモン", "個"], ["ニンニク", "パック"], ["アボカド", "個"], ["ライム", "個"], ["パパイヤ", "個"], ["カボチャ", "個"], ["カリフラワー", "個"], ["長芋", "本"], ["ブロッコリー", "個"], ["1kgもやし", "袋"], ["トマト", "ケース"], ["キュウリ", "kg"], ["レタス", "個"], ["サニーレタス", "個"], ["水菜", "パック"], ["セロリー", "本"], ["にら", "パック"], ["小ねぎ", "パック"], ["香菜", "パック"], ["空芯菜", "パック"], ["ほうれん草", "パック"], ["スペアミント", "パック"], ["プチトマト", "パック"], ["インゲン", "パック"], ["大葉", "パック"], ["厚揚げ", "パック"], ["りんご", "個"], ["バナナ", "本"], ["タケノコ", "個"], ["青唐辛子", "パック"], ["豆腐", "パック"], ["しめじ", "パック"], ["ズッキーニ", "個"], ["赤パプリカ", "個"], ["黄パプリカ", "個"], ["チンゲン菜", "パック"]];
+var ORDER=[["キャベツ", "個"], ["紫キャベツ", "個"], ["大根", "本"], ["赤玉ねぎ", "kg"], ["じゃが芋", "kg"], ["人参", "kg"], ["ピーマン", "kg"], ["赤ピーマン", "kg"], ["ナス", "kg"], ["生姜", "kg"], ["レモン", "個"], ["ニンニク", "パック"], ["アボカド", "個"], ["ライム", "個"], ["パパイヤ", "個"], ["カボチャ", "個"], ["カリフラワー", "個"], ["長芋", "本"], ["ブロッコリー", "個"], ["1kgもやし", "袋"], ["トマト", "ケース"], ["キュウリ", "kg"], ["レタス", "個"], ["サニーレタス", "個"], ["水菜", "パック"], ["セロリー", "本"], ["にら", "パック"], ["小ねぎ", "パック"], ["香菜", "パック"], ["空芯菜", "パック"], ["ほうれん草", "パック"], ["ミント", "パック"], ["プチトマト", "パック"], ["インゲン", "パック"], ["大葉", "パック"], ["厚揚げ", "パック"], ["りんご", "個"], ["バナナ", "本"], ["タケノコ", "個"], ["青唐辛子", "パック"], ["豆腐", "パック"], ["しめじ", "パック"], ["ズッキーニ", "個"], ["赤パプリカ", "個"], ["黄パプリカ", "個"], ["チンゲン菜", "パック"]];
 var HEAVY_NAMES=ORDER.slice(0,22).map(function(o){return o[0]});
 var STEPS={};
 var ORDER_UPDATED_AT="2026-12-17T23:47:00+09:00";
@@ -262,7 +262,7 @@ var items=[];
 c.split("\n").forEach(function(line){
 var m=line.match(/^\s*\d+[.．]\s*(.+?)[　\s—-]+(\d+(?:\.\d+)?)\s*(個|kg|本|ケース|袋|パック|piece|case|bag|pack)?\s*$/);
 if(!m)return;
-var name=m[1].trim(); if(name==="万能ねぎ"||name==="万能ネギ")name="小ねぎ";
+var name=m[1].trim(); if(name==="万能ねぎ"||name==="万能ネギ")name="小ねぎ"; if(name==="スペアミント")name="ミント";
 var known=ORDER.filter(function(o){return o[0]===name})[0];
 items.push({name:name,qty:parseFloat(m[2]),unit:m[3]||(known?known[1]:"")});
 });

@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261221void2";
+var PAGE_VERSION="20261221mint1";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -704,7 +704,7 @@ font-weight:900;font-size:17px;line-height:1.5;border-radius:10px;padding:10px 1
 <div id="editor" class="hidden dipway-ui"></div>
 <section class="shop-list no-print dipway-ui"><h2>店舗一覧（22支店）</h2><div class="shop-grid"><div class="shop-cell"><b>YOK</b><span class="shop-name">ディップパレス新横浜店</span><span class="shop-romaji">Shin-Yokohama</span></div><div class="shop-cell"><b>NAK</b><span class="shop-name">ディップパレス中目黒店</span><span class="shop-romaji">Nakameguro</span></div><div class="shop-cell"><b>OMO</b><span class="shop-name">マザーインディア表参道店</span><span class="shop-romaji">Omotesando</span></div><div class="shop-cell"><b>ROP</b><span class="shop-name">ディップパレス六本木店</span><span class="shop-romaji">Roppongi</span></div><div class="shop-cell"><b>HIV</b><span class="shop-name">ディップガーデン日比谷店</span><span class="shop-romaji">Hibiya</span></div><div class="shop-cell"><b>AZA</b><span class="shop-name">マザーインディア麻布十番店</span><span class="shop-romaji">Azabu-Juban</span></div><div class="shop-cell"><b>TAM</b><span class="shop-name">ディップマハル溜池山王店</span><span class="shop-romaji">Tameike-Sanno</span></div><div class="shop-cell"><b>ARI</b><span class="shop-name">ディップガーデンテラス有明ガーデン店</span><span class="shop-romaji">Ariake</span></div><div class="shop-cell"><b>MIT</b><span class="shop-name">ディップパレス三田店</span><span class="shop-romaji">Mita</span></div><div class="shop-cell"><b>OKA</b><span class="shop-name">ディップパレス御徒町店</span><span class="shop-romaji">Okachimachi</span></div><div class="shop-cell"><b>MOT</b><span class="shop-name">マザーインディア半蔵門店</span><span class="shop-romaji">Hanzomon</span></div><div class="shop-cell"><b>SAW</b><span class="shop-name">サワディー麹町店</span><span class="shop-romaji">Kojimachi</span></div><div class="shop-cell"><b>4CH</b><span class="shop-name">ディップパレス四谷四丁目店</span><span class="shop-romaji">Yotsuya-Yonchome</span></div><div class="shop-cell"><b>HON</b><span class="shop-name">ディップマハル四谷本店</span><span class="shop-romaji">Yotsuya</span></div><div class="shop-cell"><b>KAG</b><span class="shop-name">ディップマハル神楽坂店</span><span class="shop-romaji">Kagurazaka</span></div><div class="shop-cell"><b>KOI</b><span class="shop-name">ディップパレス文京ガーデン店</span><span class="shop-romaji">Bunkyo Garden</span></div><div class="shop-cell"><b>IID</b><span class="shop-name">ディップパレス飯田橋サクラテラス店</span><span class="shop-romaji">Iidabashi</span></div><div class="shop-cell"><b>OTE</b><span class="shop-name">マザーインディア大手町店</span><span class="shop-romaji">Otemachi</span></div><div class="shop-cell"><b>M</b><span class="shop-name">マザーインディア三越前店</span><span class="shop-romaji">Mitsukoshimae</span></div><div class="shop-cell"><b>CLO</b><span class="shop-name">マザーズキッチンプラス カメイドクロック店</span><span class="shop-romaji">Kameido</span></div><div class="shop-cell"><b>AKB</b><span class="shop-name">ディップパレス秋葉原UDX店</span><span class="shop-romaji">Akihabara</span></div><div class="shop-cell"><b>OOM</b><span class="shop-name">ディップガーデン大宮店</span><span class="shop-romaji">Omiya</span></div></div></section>
 <script>
-var ORDER=[["キャベツ", "個"], ["紫キャベツ", "個"], ["大根", "本"], ["赤玉ねぎ", "kg"], ["じゃが芋", "kg"], ["人参", "kg"], ["ピーマン", "kg"], ["赤ピーマン", "kg"], ["ナス", "kg"], ["生姜", "kg"], ["レモン", "個"], ["ニンニク", "パック"], ["アボカド", "個"], ["ライム", "個"], ["パパイヤ", "個"], ["カボチャ", "個"], ["カリフラワー", "個"], ["長芋", "本"], ["ブロッコリー", "個"], ["1kgもやし", "袋"], ["トマト", "ケース"], ["キュウリ", "kg"], ["レタス", "個"], ["サニーレタス", "個"], ["水菜", "パック"], ["セロリー", "本"], ["にら", "パック"], ["小ねぎ", "パック"], ["香菜", "パック"], ["空芯菜", "パック"], ["ほうれん草", "パック"], ["スペアミント", "パック"], ["プチトマト", "パック"], ["インゲン", "パック"], ["大葉", "パック"], ["厚揚げ", "パック"], ["りんご", "個"], ["バナナ", "本"], ["タケノコ", "個"], ["青唐辛子", "パック"], ["豆腐", "パック"], ["しめじ", "パック"], ["ズッキーニ", "個"], ["赤パプリカ", "個"], ["黄パプリカ", "個"], ["チンゲン菜", "パック"]];
+var ORDER=[["キャベツ", "個"], ["紫キャベツ", "個"], ["大根", "本"], ["赤玉ねぎ", "kg"], ["じゃが芋", "kg"], ["人参", "kg"], ["ピーマン", "kg"], ["赤ピーマン", "kg"], ["ナス", "kg"], ["生姜", "kg"], ["レモン", "個"], ["ニンニク", "パック"], ["アボカド", "個"], ["ライム", "個"], ["パパイヤ", "個"], ["カボチャ", "個"], ["カリフラワー", "個"], ["長芋", "本"], ["ブロッコリー", "個"], ["1kgもやし", "袋"], ["トマト", "ケース"], ["キュウリ", "kg"], ["レタス", "個"], ["サニーレタス", "個"], ["水菜", "パック"], ["セロリー", "本"], ["にら", "パック"], ["小ねぎ", "パック"], ["香菜", "パック"], ["空芯菜", "パック"], ["ほうれん草", "パック"], ["ミント", "パック"], ["プチトマト", "パック"], ["インゲン", "パック"], ["大葉", "パック"], ["厚揚げ", "パック"], ["りんご", "個"], ["バナナ", "本"], ["タケノコ", "個"], ["青唐辛子", "パック"], ["豆腐", "パック"], ["しめじ", "パック"], ["ズッキーニ", "個"], ["赤パプリカ", "個"], ["黄パプリカ", "個"], ["チンゲン菜", "パック"]];
 var HEAVY_NAMES=ORDER.slice(0,22).map(function(o){return o[0]});
 var STEPS={"キュウリ":1}; // 2026-12-21本人指定: DIPWAYきゅうりは1kg刻み
 var ORDER_UPDATED_AT="2026-12-21T15:10:00+09:00";
@@ -835,7 +835,7 @@ function priceOf(name){return (priceBook[selectedDate]||{})[name]||0}
 /* 1受注集計の箱・単価（2026-12-19本人指定）。
    写真で品目の左に丸・二重丸が付いている品目だけ箱・単価の形にする。
    丸付き（写真で確定）: キャベツ（二重丸）・大根・じゃが芋・人参・ピーマン・
-   ナス・生姜・レモン・レタス・サニーレタス・空芯菜・スペアミント・りんご・バナナ。
+   ナス・生姜・レモン・レタス・サニーレタス・空芯菜・ミント・りんご・バナナ。
    丸付き通常: 数量・単位はそのまま、右隣に箱と単価。金額＝箱×単価。
    例外は行を分ける: キャベツ・大根＝箱数の行と個数の行でそれぞれ単価
    （個数の行は個数×単価）、生姜＝2種類の箱でそれぞれ箱数と単価、
@@ -848,7 +848,7 @@ function priceOf(name){return (priceBook[selectedDate]||{})[name]||0}
    キャベツ（個）・大根（個）の個数入力欄は数量欄ではなく、上の箱行の箱欄の真下
    （赤丸の列）に置く（2026-12-19 18:19本人指定「箱じゃない、個」
    「箱は箱でいいの。そこの列に、新しくできた個の入力欄を移動してほしいの」）。
-   りんご・バナナ・スペアミント・空芯菜（1）・空芯菜（2）は箱ではなくパック
+   りんご・バナナ・ミント・空芯菜（1）・空芯菜（2）は箱ではなくパック
    （2026-12-19 18:27本人指定「箱じゃなくてパックにしてほしい」）。数字の横に○パック。
    他の丸付き品目は今まで通り箱。金額＝パック数×単価。ウェブ版・プリント版とも。
    箱・パック欄は0.5のような小数も入力できる（2026-12-19 18:28本人指定
@@ -860,8 +860,8 @@ function priceOf(name){return (priceBook[selectedDate]||{})[name]||0}
    単価は円の整数なので inputmode="numeric" のまま。
    これは1タブだけの形で、2店舗×品物・3ピッキングには反映しない
    （2026-12-19 18:30本人指定「これ1番だけの形だから、2番とか3番に反映しなくていいからね」）。 */
-var MARU_ITEMS=["キャベツ","大根","じゃが芋","人参","ピーマン","ナス","生姜","レモン","レタス","サニーレタス","空芯菜","スペアミント","りんご","バナナ"];
-var PACK_ITEMS=["りんご","バナナ","スペアミント","空芯菜"]; // 箱欄の単位がパックの品目
+var MARU_ITEMS=["キャベツ","大根","じゃが芋","人参","ピーマン","ナス","生姜","レモン","レタス","サニーレタス","空芯菜","ミント","りんご","バナナ"];
+var PACK_ITEMS=["りんご","バナナ","ミント","空芯菜"]; // 箱欄の単位がパックの品目
 function boxUnitOf(name){return PACK_ITEMS.indexOf(name)>=0?"パック":"箱"}
 var boxBook={};try{boxBook=JSON.parse(localStorage.getItem("seki-shukei-box-v1")||"{}")}catch(e){}
 function saveBoxBook(){try{localStorage.setItem("seki-shukei-box-v1",JSON.stringify(boxBook))}catch(e){}}
@@ -947,7 +947,7 @@ function shops(){var s=[];orders.forEach(function(o){if(s.indexOf(o.shop)<0)s.pu
    列: 品物｜総合計（品物の右・全店合計）｜左9店｜計（真ん中・見出し中央）｜右12店。数字だけ・単位なし。
    【固定仕様 2026-12-19 本人指定「OKAからAKBまでの合計を真ん中に出して」】真ん中の計＝OKA〜AKB（右12店: OKA,MOT,SAW,4CH,HON,KAG,KOI,IID,OTE,M,CLO,AKB）の合計。総合計＝全店合計。計を総合計と同じにしないこと（OOMは計に入れない）。
    印刷: A4 1枚・白黒・最小トナー。商品マスタを変えた時だけ下の固定リストも合わせて更新する。 */
-var FIXED_ITEMS=["キャベツ", "紫キャベツ", "大根", "赤玉ねぎ", "じゃが芋", "人参", "ピーマン", "赤ピーマン", "ナス", "生姜", "レモン", "ニンニク", "アボカド", "ライム", "パパイヤ", "カボチャ", "カリフラワー", "長芋", "ブロッコリー", "1kgもやし", "トマト", "キュウリ", "セロリー", "レタス", "サニーレタス", "水菜", "にら", "小ねぎ", "香菜", "空芯菜", "ほうれん草", "スペアミント", "プチトマト", "ラディッシュ", "インゲン", "アスパラガス", "大葉", "りんご", "バナナ", "タケノコ", "青唐辛子", "厚揚げ", "豆腐", "しめじ", "ズッキーニ", "赤パプリカ", "黄パプリカ", "チンゲン菜"];
+var FIXED_ITEMS=["キャベツ", "紫キャベツ", "大根", "赤玉ねぎ", "じゃが芋", "人参", "ピーマン", "赤ピーマン", "ナス", "生姜", "レモン", "ニンニク", "アボカド", "ライム", "パパイヤ", "カボチャ", "カリフラワー", "長芋", "ブロッコリー", "1kgもやし", "トマト", "キュウリ", "セロリー", "レタス", "サニーレタス", "水菜", "にら", "小ねぎ", "香菜", "空芯菜", "ほうれん草", "ミント", "プチトマト", "ラディッシュ", "インゲン", "アスパラガス", "大葉", "りんご", "バナナ", "タケノコ", "青唐辛子", "厚揚げ", "豆腐", "しめじ", "ズッキーニ", "赤パプリカ", "黄パプリカ", "チンゲン菜"];
 var LEFT_CODES=["YOK","NAK","OMO","ROP","HIV","AZA","TAM","ARI","MIT"];
 var RIGHT_CODES=["OKA","MOT","SAW","4CH","HON","KAG","KOI","IID","OTE","M","CLO","AKB"];
 /* 【ピッキング 固定仕様 2026-12-19】数値以外は固定。確定イメージ picking-akb-real-20261219-bold-noframe.png。
@@ -956,7 +956,7 @@ var RIGHT_CODES=["OKA","MOT","SAW","4CH","HON","KAG","KOI","IID","OTE","M","CLO"
    表示: 受注品目名と数量は濃く太く、注文なしは薄字ダッシュ。数量枠なし、各行に薄い横罫線、チェック欄あり。
    下部: 「店舗からのメモ」一枠だけ低め（メモ発注欄なし）。印刷: A4 1店1枚・白黒。
    商品マスタ／店舗情報を変えた時だけ下の固定リストも合わせて更新する。 */
-var FIXED_PICK_ITEMS=[["キャベツ", "個", 1], ["紫キャベツ", "個", 1], ["大根", "本", 1], ["赤玉ねぎ", "kg", 1], ["じゃが芋", "kg", 1], ["人参", "kg", 1], ["ピーマン", "kg", 1], ["赤ピーマン", "kg", 1], ["ナス", "kg", 1], ["生姜", "kg", 1], ["レモン", "個", 1], ["ニンニク", "パック", 1], ["アボカド", "個", 1], ["ライム", "個", 1], ["パパイヤ", "個", 1], ["カボチャ", "個", 1], ["カリフラワー", "個", 1], ["長芋", "本", 1], ["ブロッコリー", "個", 1], ["1kgもやし", "袋", 1], ["トマト", "ケース", 1], ["キュウリ", "kg", 1], ["セロリー", "本", 1], ["レタス", "個", 0], ["サニーレタス", "個", 0], ["水菜", "パック", 0], ["にら", "パック", 0], ["小ねぎ", "パック", 0], ["香菜", "パック", 0], ["空芯菜", "パック", 0], ["ほうれん草", "パック", 0], ["スペアミント", "パック", 0], ["プチトマト", "パック", 0], ["ラディッシュ", "パック", 0], ["インゲン", "パック", 0], ["アスパラガス", "個", 0], ["大葉", "パック", 0], ["りんご", "個", 0], ["バナナ", "本", 0], ["タケノコ", "個", 0], ["青唐辛子", "パック", 0], ["厚揚げ", "パック", 0], ["豆腐", "パック", 0], ["しめじ", "パック", 0], ["ズッキーニ", "個", 0], ["赤パプリカ", "個", 0], ["黄パプリカ", "個", 0], ["チンゲン菜", "パック", 0]];
+var FIXED_PICK_ITEMS=[["キャベツ", "個", 1], ["紫キャベツ", "個", 1], ["大根", "本", 1], ["赤玉ねぎ", "kg", 1], ["じゃが芋", "kg", 1], ["人参", "kg", 1], ["ピーマン", "kg", 1], ["赤ピーマン", "kg", 1], ["ナス", "kg", 1], ["生姜", "kg", 1], ["レモン", "個", 1], ["ニンニク", "パック", 1], ["アボカド", "個", 1], ["ライム", "個", 1], ["パパイヤ", "個", 1], ["カボチャ", "個", 1], ["カリフラワー", "個", 1], ["長芋", "本", 1], ["ブロッコリー", "個", 1], ["1kgもやし", "袋", 1], ["トマト", "ケース", 1], ["キュウリ", "kg", 1], ["セロリー", "本", 1], ["レタス", "個", 0], ["サニーレタス", "個", 0], ["水菜", "パック", 0], ["にら", "パック", 0], ["小ねぎ", "パック", 0], ["香菜", "パック", 0], ["空芯菜", "パック", 0], ["ほうれん草", "パック", 0], ["ミント", "パック", 0], ["プチトマト", "パック", 0], ["ラディッシュ", "パック", 0], ["インゲン", "パック", 0], ["アスパラガス", "個", 0], ["大葉", "パック", 0], ["りんご", "個", 0], ["バナナ", "本", 0], ["タケノコ", "個", 0], ["青唐辛子", "パック", 0], ["厚揚げ", "パック", 0], ["豆腐", "パック", 0], ["しめじ", "パック", 0], ["ズッキーニ", "個", 0], ["赤パプリカ", "個", 0], ["黄パプリカ", "個", 0], ["チンゲン菜", "パック", 0]];
 var FIXED_PICK_CODES=["YOK", "NAK", "OMO", "ROP", "HIV", "AZA", "TAM", "ARI", "MIT", "OKA", "MOT", "SAW", "4CH", "HON", "KAG", "KOI", "IID", "OTE", "M", "CLO", "AKB", "OOM"];
 var FIXED_PICK_STORES={"YOK": ["ディップパレス新横浜店", "045-620-2539"], "NAK": ["ディップパレス中目黒店", "03-3794-2343"], "OMO": ["マザーインディア表参道ヒルズ店", "03-6447-0030"], "ROP": ["ディップパレス六本木店", "03-5545-5415"], "HIV": ["ディップガーデン TOKYO 日比谷グルメリウム店", "03-6205-7209"], "AZA": ["マザーインディア麻布十番店", "03-6434-0111"], "TAM": ["ディップマハル溜池山王店", "03-3568-3358"], "ARI": ["ディップガーデンテラス有明ガーデン店", "03-6426-0140"], "MIT": ["ディップパレス三田店", "03-6809-3303"], "OKA": ["ディップパレス御徒町店", "03-3834-0575"], "MOT": ["マザーインディア半蔵門駅前店", "03-3263-3207"], "SAW": ["サワディー麹町店", "03-5215-6185"], "4CH": ["ディップパレス四谷四丁目店", "03-3358-6528"], "HON": ["ディップマハル四谷本店", "03-3341-9465"], "KAG": ["ディップマハル神楽坂店", "03-3260-3290"], "KOI": ["ディップパレス文京ガーデン店", "03-3868-2230"], "IID": ["ディップパレス飯田橋サクラテラス店", "03-6272-9847"], "OTE": ["マザーインディア大手町店", "03-6262-0717"], "M": ["マザーインディア三越前店", "03-6262-3107"], "CLO": ["マザーズキッチンプラス カメイドクロック店", "03-5875-1017"], "AKB": ["ディップパレス秋葉原UDX店", "03-6206-0272"], "OOM": ["ディップガーデン大宮店", "048-729-7797"]};
 function codeOf(shop){var toks=String(shop).toUpperCase().split(/[^A-Z0-9]+/);for(var i=0;i<toks.length;i++){if(SHOP_NAMES[toks[i]])return toks[i]}return shop}
@@ -1461,7 +1461,7 @@ applyJunbanOrder();render();
 var currentCompany="dipway";
 var sapanaOrdersCache=null,allCompanyDate="";
 var allSavedDate="",allManualArchivedDate="";
-var ITEM_ALIAS={"たくわん":"たくあん","玉ねぎ":"玉ねぎ（5kg）","たまねぎ":"玉ねぎ（5kg）","玉葱":"玉ねぎ（5kg）","タマネギ":"玉ねぎ（5kg）","リンゴ":"りんご","大蒜":"ニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","アスパラ":"アスパラガス","いんげん":"インゲン","竹の葉":"笹の葉","2kgもやし":"1kgもやし","もやし":"1kgもやし","もやし1キロ":"1kgもやし","木綿pc":"木綿豆腐","赤キャベツ":"紫キャベツ"};
+var ITEM_ALIAS={"スペアミント":"ミント","たくわん":"たくあん","玉ねぎ":"玉ねぎ（5kg）","たまねぎ":"玉ねぎ（5kg）","玉葱":"玉ねぎ（5kg）","タマネギ":"玉ねぎ（5kg）","リンゴ":"りんご","大蒜":"ニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","アスパラ":"アスパラガス","いんげん":"インゲン","竹の葉":"笹の葉","2kgもやし":"1kgもやし","もやし":"1kgもやし","もやし1キロ":"1kgもやし","木綿pc":"木綿豆腐","赤キャベツ":"紫キャベツ"};
 function canonItem(n){return ITEM_ALIAS[n]||n}
 function sapanaCodeOf(shop){var toks=String(shop||"").toUpperCase().split(/[^A-Z0-9]+/);if(window.SAPANA)for(var i=0;i<toks.length;i++){if(SAPANA.stores.some(function(s){return s.code===toks[i]}))return toks[i]}var m=String(shop||"").match(/([A-Za-z0-9]+)\s/);return m?m[1].toUpperCase():""}
 function parseSapanaText(text){
