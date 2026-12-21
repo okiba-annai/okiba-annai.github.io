@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261221void1";
+var PAGE_VERSION="20261221void2";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -1482,8 +1482,9 @@ var o=parseSapanaText(text.replace("\u25a0\u7121\u52b9\u306b\u3059\u308b\u767a\u
 var oid=text.match(/\u25a0\u7121\u52b9\u306b\u3059\u308b\u767a\u6ce8ID[\uff1a:]\s*(\S+)/);
 return {code:sapanaCodeOf(o.shop),date:o.date,orderId:oid?oid[1]:"",sig:sapanaVoidSig(o.items)};}
 function sapanaVoided(o){return SAPANA_VOIDS.some(function(v){
-if(v.orderId&&o.orderId&&o.orderId===v.orderId)return true;
-if(!v.orderId&&v.code&&sapanaCodeOf(o.shop)===v.code&&normDate(o.date)===v.date&&v.sig&&sapanaVoidSig(o.items)===v.sig)return true;
+if(v.orderId&&o.orderId)return o.orderId===v.orderId;
+if(v._ts&&o._ts&&o._ts>v._ts)return false;
+if(v.code&&sapanaCodeOf(o.shop)===v.code&&normDate(o.date)===v.date&&v.sig&&sapanaVoidSig(o.items)===v.sig)return true;
 return false;})}
 function loadSapanaSheet(id){
 return new Promise(function(resolve){
@@ -1492,9 +1493,10 @@ window.__allSapanaSheet=function(data){if(done)return;done=true;clearTimeout(tim
 try{var rows=(data.table&&data.table.rows)||[],out=[],voids=[];
 rows.forEach(function(row){var c=(row&&row.c)||[];
 var text=c[1]&&c[1].v?String(c[1].v):"";if(!text)return;
-var v=parseSapanaVoid(text);if(v){voids.push(v);return}
-var ts=cellTime(c[0]);if(ts&&SAPANA_CUTOFF&&ts<=SAPANA_CUTOFF)return;
-var o=parseSapanaText(text);if(o.date&&o.items.length)out.push(o);});
+var ts=cellTime(c[0]);
+var v=parseSapanaVoid(text);if(v){v._ts=ts;voids.push(v);return}
+if(ts&&SAPANA_CUTOFF&&ts<=SAPANA_CUTOFF)return;
+var o=parseSapanaText(text);if(o.date&&o.items.length){o._ts=ts;out.push(o)}});
 SAPANA_VOIDS=voids;resolve(out.filter(function(o){return !sapanaVoided(o)}));}catch(e){resolve([])}};
 var s=document.createElement("script");
 s.src="https://docs.google.com/spreadsheets/d/"+id+"/gviz/tq?tqx=out:json;responseHandler:__allSapanaSheet&headers=1&_="+Date.now();

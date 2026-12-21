@@ -61,7 +61,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261221sapanaorder51" />
+<meta name="page-version" content="20261221sapanaorder52" />
 <script>
 /* まとめサイトのトップは一覧 /order-sapana/links/ へ転送する（DIPWAY /order/links/ と
    同じ階層関係にするため。一覧が店舗URLの階層の外にあると、ホーム画面アプリの
@@ -542,6 +542,17 @@ word-break: break-word;
 display: inline-block; background: var(--green); color: #fff;
 font-size: 15px; font-weight: 800; border-radius: 999px;
 padding: 1px 12px; margin-right: 8px; vertical-align: 2px;
+}
+/* 無効スタンプ（2026-12-21本人決定「スタンプ型」）: 履歴は消さず大きな無効を残す */
+.history-badge.void { background: #b91c1c; }
+.history-card.voided { position: relative; overflow: hidden; }
+.history-card.voided .history-detail, .history-card.voided .history-head { opacity: 0.55; }
+.void-stamp {
+position: absolute; top: 50%; left: 50%; z-index: 2; pointer-events: none;
+transform: translate(-50%, -50%) rotate(-12deg);
+border: 6px solid #b91c1c; border-radius: 14px; color: #b91c1c;
+font-size: 64px; font-weight: 900; letter-spacing: 0.12em; line-height: 1.15; white-space: nowrap;
+padding: 2px 14px 2px 22px; background: rgba(255,255,255,0.72);
 }
 #combinedWrap { display: none;}
 #combinedWrap.show { display: block;}
@@ -1150,6 +1161,7 @@ orderedAt: "発注日時",
 doneSaved: "この発注は「発注履歴」に保存しました。",
 historyItemCount: function (n) { return n + "品目";},
 orderedStamp: "✓ 発注済み",
+voidStamp: "無効",
 orderedLead: "⚠ 追加発注は、追加する商品だけ入力してください。発注済みの商品をもう一度入れると二重になります。",
 orderedMeta: function (times, n, when) { return times + "回発注・合計" + n + "品目（最後の発注 " + when + "）";},
 combinedTitle: function (times) { return "この納品日の合計（" + times + "回分）";},
@@ -1200,6 +1212,7 @@ orderedAt: "Ordered",
 doneSaved: "This order was saved to your order history.",
 historyItemCount: function (n) { return n + (n === 1 ? " item" : " items");},
 orderedStamp: "✓ Ordered",
+voidStamp: "Void",
 orderedLead: "⚠ For an additional order, enter ONLY the items you are adding. Entering already-ordered items again will double them.",
 orderedMeta: function (times, n, when) { return times + (times === 1 ? " order" : " orders") + " · " + n + (n === 1 ? " item" : " items") + " total (last ordered " + when + ")";},
 combinedTitle: function (times) { return "Total for this delivery date (" + times + (times === 1 ? " order" : " orders") + ")";},
@@ -1250,6 +1263,7 @@ orderedAt: "अर्डर गरेको समय",
 doneSaved: "यो अर्डर अर्डर इतिहासमा सुरक्षित भयो।",
 historyItemCount: function (n) { return n + " सामान";},
 orderedStamp: "✓ अर्डर भइसकेको छ",
+voidStamp: "अमान्य",
 orderedLead: "⚠ थप अर्डरमा थप्ने सामान मात्र हाल्नुहोस्। अर्डर भइसकेको सामान फेरि हाल्दा दोहोरो हुन्छ।",
 orderedMeta: function (times, n, when) { return times + " पटक अर्डर · जम्मा " + n + " सामान (अन्तिम अर्डर " + when + ")";},
 combinedTitle: function (times) { return "यो डेलिभरी मितिको जम्मा (" + times + " पटक)";},
@@ -1479,7 +1493,14 @@ main.className = "history-head-main";
 var when = document.createElement("span");
 when.className = "history-when";
 when.textContent = L.date + L.sep + (formatDate(dateISO, currentLang) || dateISO);
-if (dateISO && dateISO >= todayISO()) {
+var liveEntries = entries.filter(function (e) { return !e.voided; });
+if (entries.some(function (e) { return e.voided; })) {
+var vbadge = document.createElement("span");
+vbadge.className = "history-badge void";
+vbadge.textContent = S.voidStamp;
+when.insertBefore(vbadge, when.firstChild);
+}
+if (dateISO && dateISO >= todayISO() && liveEntries.length) {
 var badge = document.createElement("span");
 badge.className = "history-badge";
 badge.textContent = S.orderedStamp;
@@ -1530,7 +1551,13 @@ history.filter(function (entry) { return historyEntryDate(entry) === selectedHis
 .sort(function (a, b) { return String(a.orderedAt).localeCompare(String(b.orderedAt)); })
 .forEach(function (entry) {
 var card = document.createElement("div");
-card.className = "history-card open";
+card.className = "history-card open" + (entry.voided ? " voided" : "");
+if (entry.voided) {
+var stamp = document.createElement("div");
+stamp.className = "void-stamp";
+stamp.textContent = S.voidStamp;
+card.appendChild(stamp);
+}
 var head = document.createElement("div");
 head.className = "history-head";
 var main = document.createElement("span");
@@ -1646,7 +1673,7 @@ return isNaN(t) || t > panelClearedAtMs();
 function upcomingOrders() {
 var today = todayISO();
 return loadHistory().filter(function (entry) {
-return entry.dateISO && entry.dateISO >= today && entryMatchesCurrentShop(entry) && isAfterPanelClear(entry);
+return !entry.voided && entry.dateISO && entry.dateISO >= today && entryMatchesCurrentShop(entry) && isAfterPanelClear(entry);
 });
 }
 // 同じ納品日の発注を品目ごとに合計する
@@ -2584,7 +2611,7 @@ entry = upcoming[0];
 if (entry) showDone(entryToOrder(entry), true, entry.id);
 })();
 
-// 集計で無効にされた発注を店側履歴から消す。
+// 集計で無効にされた発注に店側履歴で「無効」スタンプを付ける（消さない）。
 // 回答シートの行を読み、発注ID（旧発注は店＋納品日＋品目一致）で照合。
 (function () {
 var checking = false;
@@ -2616,8 +2643,10 @@ orderId: grab(/■無効にする発注ID[：:]\s*(\S+)/), sig: sigItems(items)}
 }
 function entryVoided(entry, voids) {
 return voids.some(function (v) {
-if (v.orderId && entry.id === v.orderId) return true;
-if (!v.orderId && v.code && entryBranchCode(entry) === v.code &&
+if (v.orderId && entry.id) return entry.id === v.orderId;
+var ordered = entry.orderedAt? new Date(entry.orderedAt).getTime(): 0;
+if (v._ts && ordered && ordered > v._ts) return false;
+if (v.code && entryBranchCode(entry) === v.code &&
 entry.dateISO === v.date && v.sig && sigItems(entry.items) === v.sig) return true;
 return false;
 });
@@ -2627,9 +2656,14 @@ if (!voids.length) return;
 var raw;
 try { raw = JSON.parse(window.localStorage.getItem(HISTORY_KEY) || "[]");} catch (e) { return;}
 if (!Array.isArray(raw)) return;
-var kept = raw.filter(function (e) { return!entryVoided(e, voids);});
-if (kept.length === raw.length) return;
-try { window.localStorage.setItem(HISTORY_KEY, JSON.stringify(kept));} catch (e) {}
+// スタンプ型（2026-12-21本人決定）: 履歴は消さず voided 印を付けて大きな「無効」を残す。
+// upcomingOrders から外れるので発注済みパネルは消え、次は追加発注でなく新規に戻る。
+var changed = false;
+raw.forEach(function (e) {
+if (!e.voided && entryVoided(e, voids)) { e.voided = true; changed = true;}
+});
+if (!changed) return;
+try { window.localStorage.setItem(HISTORY_KEY, JSON.stringify(raw));} catch (e) {}
 updateHistoryButton();
 renderOrderedPanel();
 if (document.getElementById("historyView").classList.contains("show")) renderHistory();
@@ -2637,7 +2671,7 @@ if (document.getElementById("historyView").classList.contains("show")) renderHis
 var state = loadViewState();
 var upcoming = upcomingOrders();
 if (document.getElementById("doneView").classList.contains("show") &&
-(!state ||!state.entryId ||!kept.some(function (e) { return e.id === state.entryId;}))) {
+(!state ||!state.entryId ||!upcoming.some(function (e) { return e.id === state.entryId;}))) {
 if (upcoming.length === 0) startNewOrder();
 }
 }
@@ -2656,7 +2690,12 @@ rows.forEach(function (row) {
 var c = (row && row.c) || [];
 var text = c[1] && c[1].v? String(c[1].v): "";
 var v = parseVoid(text);
-if (v) voids.push(v);
+if (v) {
+var cell = c[0] || {}, ts = 0, m = String(cell.v || "").match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?\)/);
+if (m) ts = Date.UTC(+m[1], +m[2], +m[3], (+(m[4] || 0)) - 9, +(m[5] || 0), +(m[6] || 0));
+else { var t = Date.parse(cell.f || cell.v); ts = isNaN(t)? 0: t;}
+v._ts = ts; voids.push(v);
+}
 });
 applyVoids(voids);
 } catch (e) {}

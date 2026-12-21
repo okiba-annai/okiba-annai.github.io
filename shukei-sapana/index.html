@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261221void5";
+var PAGE_VERSION="20261221void6";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -622,7 +622,7 @@ box-shadow:0 6px 0 var(--g-dark),0 12px 20px rgba(29,38,25,.22)}
 <section class="shop-list no-print"><h2>店舗一覧（8支店）</h2><div class="shop-grid"><div class="shop-cell"><b>SDB</b><span class="shop-name">水道橋西口店</span><span class="shop-romaji">Suidobashi</span></div><div class="shop-cell"><b>AKA</b><span class="shop-name">赤坂見附店</span><span class="shop-romaji">Akasaka-Mitsuke</span></div><div class="shop-cell"><b>PAL</b><span class="shop-name">パレスサイド店</span><span class="shop-romaji">Palaceside</span></div><div class="shop-cell"><b>YKN</b><span class="shop-name">焼肉＆ミートビストロ・サパナ</span><span class="shop-romaji">Yakiniku Sapana</span></div><div class="shop-cell"><b>KUD</b><span class="shop-name">九段下店</span><span class="shop-romaji">Kudanshita</span></div><div class="shop-cell"><b>OTM</b><span class="shop-name">大手町店</span><span class="shop-romaji">Otemachi</span></div><div class="shop-cell"><b>KYB</b><span class="shop-name">京橋店</span><span class="shop-romaji">Kyobashi</span></div><div class="shop-cell"><b>SIN</b><span class="shop-name">品川店</span><span class="shop-romaji">Shinagawa</span></div></div></section>
 </div>
 <script>
-var PAGE_VERSION="20261221void5";
+var PAGE_VERSION="20261221void6";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},openDeliveryShops={},editTarget=null,editKind="curry";
 /* 日付一覧（2026-12-20本人指定）: 18時を過ぎていない納品日を先に、しまった日も一緒に出す（新しい順＋済）。
    集計も18時で履歴にしまう（2026-12-20本人指定「集計表も18時で履歴にしまおう」）:
@@ -1104,7 +1104,7 @@ function voidBoxHTML(c){
       +(o.note?'<br>メモ：'+esc(o.note):"")+'</div>'
       +'<button type="button" class="void-btn" data-void-key="'+c+"|"+i+'">この発注を無効にする</button></div>';
   }).join("");
-  return '<div class="void-box no-print"><h4>発注を無効にする（集計から外れ、店の履歴も消えて新規に戻るよ）</h4>'+rows+'</div>';
+  return '<div class="void-box no-print"><h4>発注を無効にする（集計から外れ、店の履歴に「無効」スタンプが残って新規に戻るよ）</h4>'+rows+'</div>';
 }
 function voidOrder(key,btn){
   var p=key.split("|"),c=p[0],idx=Number(p[1]);
@@ -1112,7 +1112,7 @@ function voidOrder(key,btn){
   var o=list[idx];if(!o)return;
   var st=storeOf(c);
   var sum=(o.items||[]).map(function(it){return it.name+" "+it.qty+(it.unit||"")}).join("、");
-  if(!confirm(c+" "+(st?st.name:"")+" の発注を無効にする？\n"+sum+"\n集計から外れて、店の履歴も消えて新規に戻るよ。"))return;
+  if(!confirm(c+" "+(st?st.name:"")+" の発注を無効にする？\n"+sum+"\n集計から外れて、店の履歴に「無効」スタンプが残って新規に戻るよ。"))return;
   btn.disabled=true;btn.textContent="無効にしてる…";
   var lines=["【発注無効】","","会社名：Global SAPANA",
     "支店名："+c+" "+(st?st.name:""),"店名："+(o.shop||c+" "+(st?st.name:"")),
@@ -1124,10 +1124,10 @@ function voidOrder(key,btn){
   fd.append(SAPANA.form.entryOrderText,lines.join("\n"));
   if(SAPANA.form.entryShop)fd.append(SAPANA.form.entryShop,"Global SAPANA／"+c+" "+(st?st.name:""));
   fetch(SAPANA.form.action,{method:"POST",mode:"no-cors",body:fd}).then(function(){
-    VOID_LIST.push({code:c,date:o.date,orderId:o.orderId||"",sig:voidSig(o.items)});
+    VOID_LIST.push({code:c,date:o.date,orderId:o.orderId||"",sig:voidSig(o.items),_ts:Date.now()});saveVoidList();
     allOrders=allOrders.filter(function(x){return x!==o});
     render();
-    alert("無効にしたよ。店の画面を開くと履歴が消えて新規に戻るよ。");
+    alert("無効にしたよ。店の画面を開くと履歴に「無効」スタンプが付いて新規に戻るよ。");
   }).catch(function(){
     btn.disabled=false;btn.textContent="この発注を無効にする";
     alert("送れなかったよ。もう一度押してね。");
@@ -1302,11 +1302,28 @@ var oid=text.match(/■無効にする発注ID[：:]\s*(\S+)/);
 return {code:codeOf(o.shop),date:o.date,orderId:oid?oid[1]:"",sig:voidSig(o.items)};
 }
 function isVoided(o,voids){return (voids||[]).some(function(v){
-if(v.orderId&&o.orderId&&o.orderId===v.orderId)return true;
-if(!v.orderId&&v.code&&codeOf(o.shop)===v.code&&o.date===v.date&&v.sig&&voidSig(o.items)===v.sig)return true;
+if(v.orderId&&o.orderId)return o.orderId===v.orderId;
+/* IDなし無効印は印より前の発注だけ（同じ内容の再発注を消さない） */
+if(v._ts&&o._ts&&o._ts>v._ts)return false;
+if(v.code&&codeOf(o.shop)===v.code&&o.date===v.date&&v.sig&&voidSig(o.items)===v.sig)return true;
 return false;
 })}
+/* 無効印はシートから毎回読み直す（2026-12-21修正: 以前はシートの無効印を
+   読んでおらず、無効化しても開き直すと発注が戻っていた）。
+   送信直後でシート反映前の再読み込みでも戻らないよう、端末にも控える。 */
 var VOID_LIST=[];
+try{VOID_LIST=JSON.parse(localStorage.getItem("sapana-void-list")||"[]")}catch(e){}
+function saveVoidList(){try{localStorage.setItem("sapana-void-list",JSON.stringify(VOID_LIST))}catch(e){}}
+function mergeVoids(sheetVoids){
+  var out=(sheetVoids||[]).slice();
+  VOID_LIST.forEach(function(v){
+    var dup=out.some(function(x){
+      if(v.orderId||x.orderId)return !!(v.orderId&&x.orderId&&v.orderId===x.orderId);
+      return v.code===x.code&&v.date===x.date&&v.sig===x.sig;});
+    if(!dup)out.push(v);
+  });
+  VOID_LIST=out;saveVoidList();
+}
 function loadFromSheet(id){
   return new Promise(function(resolve,reject){
     var done=false;
@@ -1314,17 +1331,20 @@ function loadFromSheet(id){
     window.__sapanaSheet=function(data){
       if(done)return;done=true;clearTimeout(timer);
       try{
-        var rows=(data.table&&data.table.rows)||[],out=[];
+        var rows=(data.table&&data.table.rows)||[],out=[],voids=[];
         rows.forEach(function(row){
           var c=(row&&row.c)||[];
           var text=c[1]&&c[1].v?String(c[1].v):"";
           if(!text)return;
           var ts=cellTime(c[0]);
+          var v=parseVoidText(text);
+          if(v){v._ts=ts;voids.push(v);return}
           if(ts&&SAPANA_CUTOFF&&ts<=SAPANA_CUTOFF)return;
           var o=parseOrderText(text);
-          if(o.date&&o.items.length)out.push(o);
+          if(o.date&&o.items.length){o._ts=ts;out.push(o)}
         });
-        resolve(out);
+        mergeVoids(voids);
+        resolve(out.filter(function(o){return !isVoided(o,VOID_LIST)}));
       }catch(e){reject(e)}
     };
     var s=document.createElement("script");
