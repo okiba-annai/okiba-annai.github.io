@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261221hyoki1";
+var PAGE_VERSION="20261222boxbelow1";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -844,10 +844,10 @@ function priceOf(name){return (priceBook[selectedDate]||{})[name]||0}
    箱・個数・単価は会社・納品日ごとに保存（持ち越さない）。DIPWAYだけ。SAPANAは変えない。
    単位（個・箱など）は見出しではなく数字のすぐ横に書く（2026-12-19 18:13本人指定
    「個数とか、箱とかっていうのは、数字の横に書いてほしい」）。ウェブ版・プリント版とも。
-   【タイプB】キャベツ・大根の箱行＋個行（2026-12-19本人命名「それタイプBだ」）。
-   キャベツ（個）・大根（個）の個数入力欄は数量欄ではなく、上の箱行の箱欄の真下
-   （赤丸の列）に置く（2026-12-19 18:19本人指定「箱じゃない、個」
-   「箱は箱でいいの。そこの列に、新しくできた個の入力欄を移動してほしいの」）。
+   【タイプB】キャベツ・大根の個行＋箱行（2026-12-19本人命名「それタイプBだ」）。
+   キャベツ（個）・大根（個）の個数入力欄は数量欄ではなく、箱欄と同じ列に置く
+   （2026-12-19 18:19本人指定「箱じゃない、個」）。
+   行の順番は2026-12-22本人指定で個／本が上、箱が下（受注側も箱カードを下にする）。
    りんご・バナナ・ミント・空芯菜（1）・空芯菜（2）は箱ではなくパック
    （2026-12-19 18:27本人指定「箱じゃなくてパックにしてほしい」）。数字の横に○パック。
    他の丸付き品目は今まで通り箱。金額＝パック数×単価。ウェブ版・プリント版とも。
@@ -871,9 +871,9 @@ function boxOf(key){return (boxBook[selectedDate]||{})[key]||0}
 function subQtyOf(key){return (subQtyBook[selectedDate]||{})[key]||0}
 function aggRows(o){
 var name=o[0],unit=(name==="キュウリ"?cucumberUnit(""):o[1]),boxUnit=boxUnitOf(name);
-if(name==="キャベツ"||name==="大根")return [
-{key:name+"|箱",name:name,label:name+"（箱）",unit:unit,qtyMode:"agg",box:true,boxUnit:boxUnit,amt:"box"},
-{key:name+"|個",name:name,label:name+"（個）",unit:unit,qtyMode:"manual",box:false,amt:"qty"}];
+if(name==="キャベツ"||name==="大根")return [ // 2026-12-22本人指定: 受注側も個／本カードが上、箱カードは下
+{key:name+"|個",name:name,label:name+"（個）",unit:unit,qtyMode:"manual",box:false,amt:"qty"},
+{key:name+"|箱",name:name,label:name+"（箱）",unit:unit,qtyMode:"agg",box:true,boxUnit:boxUnit,amt:"box"}];
 if(name==="生姜")return [
 {key:name+"|箱1",name:name,label:name+"（箱1）",unit:unit,qtyMode:"agg",box:true,boxUnit:boxUnit,amt:"box"},
 {key:name+"|箱2",name:name,label:name+"（箱2）",unit:unit,qtyMode:"none",box:true,boxUnit:boxUnit,amt:"box"}];
