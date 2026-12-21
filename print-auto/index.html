@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261221murasaki1";
+var PAGE_VERSION="20261221hyoki1";
 (function(){
   var lastCheck=0,reloading=false;
   function checkVersion(force){
@@ -154,7 +154,7 @@ function aggregate(orders){
     perStore[c]=perStore[c]||{};
     if(o.note)notes[c]=(notes[c]?notes[c]+"\n":"")+o.note;
     for(const it of o.items||[]){
-      const nm=it.name==="スペアミント"?"ミント":(it.name==="赤キャベツ"?"紫キャベツ":it.name);
+      const nm=it.name==="スペアミント"?"ミント":(it.name==="赤キャベツ"?"紫キャベツ":(it.name==="むきにんにく"?"ムキニンニク":(it.name==="長ネギ"?"長ねぎ":it.name)));
       perStore[c][nm]=(perStore[c][nm]||0)+Number(it.qty||0);
       totals[nm]=(totals[nm]||0)+Number(it.qty||0);
     }
