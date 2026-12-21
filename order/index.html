@@ -53,7 +53,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261221dipwayorder19" />
+<meta name="page-version" content="20261221dipwayorder20" />
 <link rel="icon" href="icon.svg?v=20261218c" type="image/svg+xml" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://drive.google.com/uc?id=1QxLg7DZVhk2eEJxmNRsGaikk3nPRfJg2&amp;export=download" />
 <!-- manifestは置かない: iOSホーム画面登録時にstart_url="."が店舗クエリを落とすため (2026-12-19実機) -->
@@ -978,7 +978,7 @@ var ITEMS = [
 { ja: "ブロッコリー", en: "Broccoli", ne: "ब्रोकाउली (हरियो काउली)", unit: 0, step: 1},
 { ja: "1kgもやし", en: "Bean sprouts (1kg)", ne: "क्वाँटी टुसा (1kg)", unit: 4, step: 1},
 { ja: "トマト", en: "Tomato", ne: "गोलभेडा", unit: 3, step: 0.5},
-{ ja: "キュウリ", en: "Cucumber", ne: "काँक्रो", unit: 3, step: 0.5},
+{ ja: "キュウリ", en: "Cucumber", ne: "काँक्रो", unit: 1, step: 1} // 2026-12-21本人指定: DIPWAYきゅうりはケースでなく1kg刻み（単位kg・刻み1・箱単位なし）,
 { ja: "レタス", en: "Lettuce", ne: "लेटुस", unit: 0, step: 1},
 { ja: "サニーレタス", en: "Sunny lettuce", ne: "सनी लेटुस", unit: 0, step: 1},
 { ja: "水菜", en: "Mizuna", ne: "मिजुना", unit: 5, step: 1},
@@ -1008,7 +1008,7 @@ var ITEMS = [
 
 // 商品マスタ（../items.json と商品管理ページの保存分）を反映する。
 // 公開マスタが新しければそちら、この端末で変えた分が新しければそちらを使う。
-var ITEMS_UPDATED_AT = "2026-12-17T23:47:00+09:00";
+var ITEMS_UPDATED_AT = "2026-12-21T15:10:00+09:00";
 function applyItemMaster(data) {
   if (!data || !Array.isArray(data.items) || !data.items.length) return false;
   var out = [], seen = {};
