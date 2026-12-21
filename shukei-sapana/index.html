@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261221void4";
+var PAGE_VERSION="20261221void5";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -304,6 +304,24 @@ body.embed .editor-inner .void-sum{flex:1 1 100%}
 #editor input{font-size:30px;font-weight:bold;width:140px;text-align:center;border:3px solid #111;border-radius:14px;padding:10px 4px}
 #editor button{min-height:56px;margin-top:10px}
 #editSave{background:#111;color:#fff}
+/* ⑤数量変更シートをDIPWAY型に統一（2026-12-21本人指定「5」）:
+   店名・品名大きく別行、数量特大、−／＋・0・この数量にする・閉じる。
+   無効ボックスはシート下部に残す。埋め込み時は行直下表示（void4）を維持。 */
+@media screen{body.editor-open{padding-bottom:680px}}
+.edit-note{font-size:21px;font-weight:bold;line-height:1.55;margin:8px 6px}
+.changed-list{margin:8px 6px}
+.changed-item{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:22px;font-weight:bold;border:2px solid #d9a400;border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff8d6}
+button.small{font-size:20px;padding:10px 16px;flex:none}
+#editor .ed-shop{font-size:24px;font-weight:bold;color:#333;text-align:left}
+#editor .ed-item{font-size:36px;font-weight:bold;margin:2px 0;text-align:left;line-height:1.25}
+#editor .ed-qty{font-size:60px;font-weight:bold;text-align:center;margin:4px 0;line-height:1.1}
+#editor .ed-qty small{font-size:28px}
+#editor .ed-sub{font-size:20px;color:#a11212;font-weight:bold;text-align:center;margin:0 0 8px}
+#editor .ed-row{display:flex;gap:10px;margin-top:10px}
+#editor .ed-row button{flex:1;font-size:32px;padding:14px 4px;margin-top:0;min-height:64px}
+#editor .ed-row button.small{font-size:22px;padding:12px 4px}
+#editor .ed-row input{flex:0 0 140px}
+#editor .void-box{margin-top:14px;text-align:left}
 }
 
 @media screen{
@@ -604,7 +622,7 @@ box-shadow:0 6px 0 var(--g-dark),0 12px 20px rgba(29,38,25,.22)}
 <section class="shop-list no-print"><h2>店舗一覧（8支店）</h2><div class="shop-grid"><div class="shop-cell"><b>SDB</b><span class="shop-name">水道橋西口店</span><span class="shop-romaji">Suidobashi</span></div><div class="shop-cell"><b>AKA</b><span class="shop-name">赤坂見附店</span><span class="shop-romaji">Akasaka-Mitsuke</span></div><div class="shop-cell"><b>PAL</b><span class="shop-name">パレスサイド店</span><span class="shop-romaji">Palaceside</span></div><div class="shop-cell"><b>YKN</b><span class="shop-name">焼肉＆ミートビストロ・サパナ</span><span class="shop-romaji">Yakiniku Sapana</span></div><div class="shop-cell"><b>KUD</b><span class="shop-name">九段下店</span><span class="shop-romaji">Kudanshita</span></div><div class="shop-cell"><b>OTM</b><span class="shop-name">大手町店</span><span class="shop-romaji">Otemachi</span></div><div class="shop-cell"><b>KYB</b><span class="shop-name">京橋店</span><span class="shop-romaji">Kyobashi</span></div><div class="shop-cell"><b>SIN</b><span class="shop-name">品川店</span><span class="shop-romaji">Shinagawa</span></div></div></section>
 </div>
 <script>
-var PAGE_VERSION="20261221void4";
+var PAGE_VERSION="20261221void5";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},openDeliveryShops={},editTarget=null,editKind="curry";
 /* 日付一覧（2026-12-20本人指定）: 18時を過ぎていない納品日を先に、しまった日も一緒に出す（新しい順＋済）。
    集計も18時で履歴にしまう（2026-12-20本人指定「集計表も18時で履歴にしまおう」）:
@@ -651,13 +669,12 @@ function aggregate(){
       per[c][k]=(per[c][k]||0)+Number(it.qty||0);
     });
   });
-  Object.keys(per).forEach(function(c){
-    Object.keys(adjust).forEach(function(k){
-      var p=k.split("|");
-      if(p[0]!==selectedDate||p[1]!==c)return;
-      var key=p.length>=4?p.slice(2).join("|"):itemKey(p[2],masterUnit(p[2],c));
-      per[c][key]=adjust[k];
-    });
+  Object.keys(adjust).forEach(function(k){
+    var p=k.split("|");
+    if(p[0]!==selectedDate||!storeOf(p[1]))return;
+    per[p[1]]=per[p[1]]||{};
+    var key=p.length>=4?p.slice(2).join("|"):itemKey(p[2],masterUnit(p[2],p[1]));
+    per[p[1]][key]=adjust[k];
   });
   Object.keys(per).forEach(function(c){Object.keys(per[c]).forEach(function(n){
     totals[n]=(totals[n]||0)+per[c][n];})});
@@ -794,6 +811,12 @@ function renderTestBanner(){
   });
 }
 function renderAgg(agg){
+  /* ①空表示はDIPWAY型（2026-12-21本人指定）: 発注がなければ品目表を出さず
+     「まだ発注がないよ」だけ。案内文は数量×単価向けのまま（中身の違い） */
+  if(!ordersForDate().length){
+    document.getElementById("panel-agg").innerHTML='<p class="empty">まだ発注がないよ</p>';
+    return;
+  }
   function baseQty(name){return Math.round((agg.totals[name]||0)*100)/100}
   function aggQty(name){var v=baseQty(name)+aggDelta(name);return v>0?Math.round(v*100)/100:0}
   function aggAmount(name){var p=priceOf(name);return p?Math.round(aggQty(name)*p):0}
@@ -906,6 +929,39 @@ function matrixHTML(agg,editable){
     +'<div class="matrix-wrap"><table class="matrix"><tr><th class="nm">品物</th><th class="sougoukei">総<br>合<br>計</th>'
     +head(left)+'<th class="kei">計</th>'+head(right)+'</tr>'+rows+'</table></div>';
 }
+/* ⑤数量変更（DIPWAY型に統一 2026-12-21本人指定）: 元の数量・刻み・変更一覧 */
+function baseQtyCode(code,item){
+  var name=item.split("|")[0],unit=item.split("|").slice(1).join("|"),sum=0;
+  ordersForDate().forEach(function(o){
+    if(codeOf(o.shop)!==code)return;
+    (o.items||[]).forEach(function(it){
+      if(it.name===name&&(it.unit||masterUnit(it.name,code))===unit)sum+=Number(it.qty||0);
+    });
+  });
+  return Math.round(sum*100)/100;
+}
+function stepOfItem(code,item){
+  var name=item.split("|")[0],unit=item.split("|").slice(1).join("|");
+  var st=storeOf(code);
+  var list=(st&&st.type==="yakiniku")?SAPANA.yakinikuItems:SAPANA.items;
+  var hit=list.filter(function(i){return i[0]===name&&i[1]===unit})[0]
+    ||SAPANA.allItems().filter(function(i){return i[0]===name&&i[1]===unit})[0]
+    ||list.filter(function(i){return i[0]===name})[0];
+  return hit&&hit[2]?hit[2]:1;
+}
+function saveAdjust(){try{localStorage.setItem("sapana-adjust",JSON.stringify(adjust))}catch(e){}}
+function changedListHTML(){
+  var keys=Object.keys(adjust).filter(function(k){return k.indexOf(selectedDate+"|")===0});
+  if(!keys.length)return '<div class="changed-list"><p class="edit-note">まだ変更はないよ。</p></div>';
+  return '<div class="changed-list">'+keys.map(function(k){
+    var p=k.split("|"),code=p[1],item=p.slice(2).join("|");
+    var name=item.split("|")[0],unit=item.split("|").slice(1).join("|");
+    var cur=adjust[k];
+    return '<div class="changed-item"><span>'+esc(code)+" "+esc(name)+"："
+      +(baseQtyCode(code,item)?fmt(baseQtyCode(code,item)):"0")+" → "+(cur?fmt(cur):"0")+" "+esc(unit)
+      +'</span><button type="button" class="small" data-reset="'+esc(k)+'">元に戻す</button></div>';
+  }).join("")+'<button type="button" class="small" id="resetAllBtn">変更を全部元に戻す</button></div>';
+}
 function renderMatrix(agg,editable){
   var kindTabs=editable?'<div class="edit-kind-tabs" role="tablist" aria-label="数量変更の店の種類">'
     +'<button type="button" class="edit-kind-tab'+(editKind==="curry"?" on":"")+'" data-edit-kind="curry">カレー</button>'
@@ -915,7 +971,9 @@ function renderMatrix(agg,editable){
     if(ed0&&document.getElementById("panel-edit").contains(ed0))
       document.querySelector(".wrap").insertBefore(ed0,document.querySelector(".shop-list"));
   }
-  document.getElementById(editable?"panel-edit":"panel-matrix").innerHTML=kindTabs+matrixHTML(agg,editable);
+  document.getElementById(editable?"panel-edit":"panel-matrix").innerHTML=kindTabs
+    +(editable?'<p class="edit-note">表のマスを押すと、その店の数量を変えられるよ。黄色いマスが変更した分。①集計・②店舗×品物・③ピッキング・④納品書全部に反映されるよ（発注データ自体は変わらないよ）。</p>':"")
+    +matrixHTML(agg,editable)+(editable?changedListHTML():"");
   if(editable){
     document.querySelectorAll("#panel-edit .edit-kind-tab").forEach(function(b){
       b.addEventListener("click",function(){editKind=b.dataset.editKind;editTarget=null;render()});
@@ -925,18 +983,44 @@ function renderMatrix(agg,editable){
         editTarget={code:td.dataset.code,item:td.dataset.item};render();
       });
     });
+    document.querySelectorAll("#panel-edit [data-reset]").forEach(function(el){
+      el.addEventListener("click",function(){delete adjust[el.getAttribute("data-reset")];saveAdjust();render()});
+    });
+    var ra=document.getElementById("resetAllBtn");
+    if(ra)ra.addEventListener("click",function(){
+      if(confirm("数量の変更を全部元に戻す？")){
+        Object.keys(adjust).forEach(function(k){if(k.indexOf(selectedDate+"|")===0)delete adjust[k]});
+        saveAdjust();render();
+      }
+    });
     renderEditor(agg);
   }
 }
 function renderEditor(agg){
   var ed=document.getElementById("editor");
-  if(currentTab!=="edit"||!editTarget){ed.innerHTML="";window._lastEditKey="";return}
+  if(currentTab!=="edit"||!editTarget){ed.innerHTML="";document.body.classList.remove("editor-open");window._lastEditKey="";return}
   var st=storeOf(editTarget.code);
-  var cur=(agg.per[editTarget.code]||{})[editTarget.item]||0;
-  ed.innerHTML='<div class="editor-inner"><b>'+esc(editTarget.code+" "+(st?st.name:""))+"／"+esc(editTarget.item.replace("|"," "))+"</b>　"
-    +'<input id="editQty" inputmode="decimal" value="'+fmt(cur)+'"> '
-    +'<button id="editSave">この数量にする</button> <button id="editReset">元に戻す</button>'
-    +voidBoxHTML(editTarget.code)+"</div>";
+  var code=editTarget.code,item=editTarget.item;
+  var name=item.split("|")[0],unit=item.split("|").slice(1).join("|");
+  var cur=(agg.per[code]||{})[item]||0;
+  var base=baseQtyCode(code,item),step=stepOfItem(code,item);
+  var adjKey=selectedDate+"|"+code+"|"+item,changed=adjust[adjKey]!=null;
+  var dup=((st&&st.type==="yakiniku")?SAPANA.yakinikuItems:SAPANA.items)
+    .filter(function(i){return i[0]===name}).length>1;
+  ed.innerHTML='<div class="editor-inner">'
+    +'<div class="ed-shop">'+esc(code+(st?" "+st.name:""))+"</div>"
+    +'<div class="ed-item">'+esc(name+(dup?"（"+unit+"）":""))+"</div>"
+    +'<div class="ed-qty">'+(cur?fmt(cur):"0")+" <small>"+esc(unit)+"</small></div>"
+    +(changed?'<p class="ed-sub">元の数量は '+(base?fmt(base):"0")+" "+esc(unit)+"</p>":"")
+    +'<div class="ed-row"><button type="button" id="editMinus">− '+(step?fmt(step):"1")+'</button>'
+    +'<button type="button" id="editPlus">＋ '+(step?fmt(step):"1")+"</button></div>"
+    +'<div class="ed-row"><input id="editQty" type="number" inputmode="decimal" step="'+step+'" min="0" value="'+(cur?fmt(cur):"0")+'">'
+    +'<button type="button" class="small" id="editSave">この数量にする</button></div>'
+    +'<div class="ed-row"><button type="button" class="small" id="editZero">0にする</button>'
+    +(changed?'<button type="button" class="small" id="editReset">元の数量に戻す</button>':"")
+    +'<button type="button" class="small primary" id="editClose">閉じる</button></div>'
+    +voidBoxHTML(code)+"</div>";
+  document.body.classList.add("editor-open");
   /* 埋め込み時は押した行の直下へシートを移す（fixedだと画面外になるため。2026-12-21修正） */
   if(document.body.classList.contains("embed")){
     var sel=document.querySelector("#panel-edit td.editable.selected");
@@ -950,14 +1034,22 @@ function renderEditor(agg){
         setTimeout(function(){ed.scrollIntoView({block:"center"})},30);}
     }
   }
+  function setQty(v){
+    v=Math.max(0,Math.round(v*100)/100);
+    if(v===base)delete adjust[adjKey];else adjust[adjKey]=v;
+    saveAdjust();render();
+  }
+  document.getElementById("editMinus").addEventListener("click",function(){setQty(cur-step)});
+  document.getElementById("editPlus").addEventListener("click",function(){setQty(cur+step)});
+  document.getElementById("editZero").addEventListener("click",function(){setQty(0)});
   document.getElementById("editSave").addEventListener("click",function(){
-    var v=parseFloat(document.getElementById("editQty").value)||0;
-    adjust[selectedDate+"|"+editTarget.code+"|"+editTarget.item]=v;
-    localStorage.setItem("sapana-adjust",JSON.stringify(adjust));render();
+    var v=parseFloat(document.getElementById("editQty").value);
+    if(!isNaN(v))setQty(v);
   });
-  document.getElementById("editReset").addEventListener("click",function(){
-    delete adjust[selectedDate+"|"+editTarget.code+"|"+editTarget.item];
-    localStorage.setItem("sapana-adjust",JSON.stringify(adjust));render();
+  var rb=document.getElementById("editReset");
+  if(rb)rb.addEventListener("click",function(){delete adjust[adjKey];saveAdjust();render()});
+  document.getElementById("editClose").addEventListener("click",function(){
+    editTarget=null;window._lastEditKey="";render();
   });
   /* ⑤のシートにも無効化ボタン（2026-12-21本人指定）。③と同じ仕組み */
   ed.querySelectorAll(".void-btn").forEach(function(el){
@@ -1094,7 +1186,7 @@ function showTab(k){
   var pb=document.getElementById("printBtn");
   pb.style.display=(k==="agg"||k==="matrix"||k==="delivery")?"":"none";
   pb.textContent="🖨 印刷";
-  if(k!=="edit")document.getElementById("editor").innerHTML="";
+  if(k!=="edit"){document.getElementById("editor").innerHTML="";document.body.classList.remove("editor-open")}
 }
 /* 印刷：対象外をinlineで直接隠してから印刷し、afterprintで戻す（iPhone対策） */
 function setInline(el,show){
