@@ -27,6 +27,8 @@
    - 新規発注が済んだら納品予定一覧と「追加」ボタンだけ表示（商品一覧は出さない）。
      追加を押すと注意ウインドウ（追加分だけ選ぶ・発注済み品目は選ばない、3言語）が出て、
      確認してから商品一覧が出る（2026-12-21本人指定、二重発注防止）
+   - 送信成功時は画面数量・メモを即クリア。発注済み画面では下書き保存せず、
+     送信済みと完全一致する下書きは捨てる（2026-12-21二重発注調査の修正）
    - 新規オーダーボタンなし。18時自動切替＋追加発注だけが今後のベース
      （2026-12-20本人指定「共通で消して」。18時までは追加発注だけなので、
      ボタンがあると迷うため。入力画面上部にも発注済み画面にも置かない）
@@ -64,7 +66,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta http-equiv="Cache-Control" content="no-cache" />
-<meta name="page-version" content="20261221sapanaorder58" />
+<meta name="page-version" content="20261221sapanaorder59" />
 <script>
 /* まとめサイトのトップは一覧 /order-sapana/links/ へ転送する（DIPWAY /order/links/ と
    同じ階層関係にするため。一覧が店舗URLの階層の外にあると、ホーム画面アプリの
@@ -1183,6 +1185,7 @@ function serverPayload(data) {
     delivery_date: data.dateISO,
     memo: data.note || "",
     client_id: "dual-" + (data.orderId || (Date.now() + "-" + Math.random().toString(36).slice(2, 10))),
+    allow_duplicate: !!data.allowDuplicate,
     lines: data.items.map(function (it) {
       return { item: it.item.ja, unit: UNITS[it.unitIdx].ja, qty: it.qty };
     })
@@ -1265,8 +1268,13 @@ function sendToServerMain(data) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(serverPayload(data))
   }).then(function (r) {
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    return r.json().catch(function () { return {}; });
+    return r.json().catch(function () { return {}; }).then(function (res) {
+      if (r.status === 409 && res && res.error === "duplicate-content") {
+        var err = new Error("duplicate-content"); err.duplicateContent = true; throw err;
+      }
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return res;
+    });
   }).then(function (res) {
     googleBackupSend(data);
     return res;
@@ -1995,8 +2003,45 @@ function draftKey() {
 return "sapana-order-draft:" + (currentBranchCode() ||
 document.getElementById("shopName").value.trim() || "shop");
 }
+
+// 二重発注防止（2026-12-21調査で判明した欠陥の修正）:
+// 送信成功後は画面数量・メモを即クリアし、発注済み画面では下書きを保存しない。
+// 送信済みと完全一致する下書きは捨てる（追加モードの意図的な同一追加は残す）。
+function sigFromParts(dateISO, note, items) {
+return [dateISO, currentBranchCode(), note || "",
+items.map(function (it) { return it.ja + "|" + it.qty + "|" + it.unitIdx; }).join(";")].join("#");
+}
+function dataSig(data) {
+return sigFromParts(data.dateISO, data.note, data.items.map(function (it) {
+return { ja: it.item.ja, qty: it.qty, unitIdx: it.unitIdx }; }));
+}
+function entrySig(entry) {
+return sigFromParts(entry.dateISO, entry.note, entry.items);
+}
+function isOrderedOnlyScreen() {
+var done = document.getElementById("doneView");
+if (done && done.classList.contains("show")) return true;
+return !addMode && upcomingOrders().length > 0;
+}
+function matchesConfirmedOrder(sig) {
+return loadHistory().some(function (e) {
+return !e.pendingSend && !e.voided && entryMatchesCurrentShop(e) && entrySig(e) === sig;
+});
+}
+function clearFormInputs() {
+itemList.querySelectorAll(".item").forEach(function (row) {
+row.querySelector(".item-qty").value = "0";
+row.classList.remove("selected");
+refreshRow(row);
+});
+document.getElementById("note").value = "";
+clearDraft();
+updatePreview();
+}
 function saveDraft(data) {
 if (!draftReady) return;
+if (isOrderedOnlyScreen()) { clearDraft(); return; }
+if (!addMode && data.items.length && matchesConfirmedOrder(dataSig(data))) { clearDraft(); return; }
 try {
 if (data.items.length === 0 && !data.note) {
 window.localStorage.removeItem(draftKey());
@@ -2040,6 +2085,20 @@ var unit = parts.length > 1 ? parts.slice(1).join("|") : ((draft.units || {})[na
 var key = unit ? base + "|" + unit : base;
 qtys[key] = (qtys[key] || 0) + Number(draft.qtys[name] || 0);
 });
+var _view = loadViewState();
+if (!(_view && _view.addMode)) {
+var _draftItems = Object.keys(qtys).filter(function (n) { return qtys[n] > 0; }).map(function (n) {
+var _parts = n.split("|"); var _base = _parts[0];
+var _it = ITEMS.filter(function (x) { return x.ja === _base; })[0];
+var _unitIdx = _it ? _it.unit : 0;
+var _unitJa = _parts.length > 1 ? _parts.slice(1).join("|") : "";
+if (_unitJa) { var _ui = UNITS.findIndex(function (u) { return u.ja === _unitJa; }); if (_ui >= 0) _unitIdx = _ui; }
+return { ja: _base, qty: qtys[n], unitIdx: _unitIdx };
+});
+if (_draftItems.length && matchesConfirmedOrder(sigFromParts(draft.dateISO, draft.note || "", _draftItems))) {
+clearDraft(); return;
+}
+}
 itemList.querySelectorAll(".item").forEach(function (row) {
 var idx = Number(row.getAttribute("data-index"));
 var unitJa = UNITS[ITEMS[idx].unit] ? UNITS[ITEMS[idx].unit].ja : "";
@@ -2525,6 +2584,10 @@ var entry = null;
 if (window.__pendingSubmit && window.__pendingSubmit.sig === sig) {
   entry = loadHistory().filter(function (e) { return e.id === window.__pendingSubmit.entryId; })[0] || null;
 }
+// 送信途中で画面を閉じても、未送信履歴があれば同じ発注IDで再送する（二重にしない）
+if (!entry) entry = loadHistory().filter(function (e) {
+  return e.pendingSend && entryMatchesCurrentShop(e) && entrySig(e) === sig;
+})[0] || null;
 if (!entry) entry = addHistoryEntry(data);
 if (entry) { data.orderedAt = entry.orderedAt; data.orderId = entry.id; }
 window.__pendingSubmit = { sig: sig, entryId: entry ? entry.id : "" };
@@ -2533,20 +2596,41 @@ try { var _h = loadHistory(); _h.forEach(function (e) { if (entry && e.id === en
   window.localStorage.setItem(HISTORY_KEY, JSON.stringify(_h)); } catch (e) {}
 window.__orderSubmitting = true;
 // サーバー主送信。成功して初めて発注済み表示。失敗したら入力を残して再送できる
+function doSend() {
 sendToServer(data).then(function () {
   window.__orderSubmitting = false;
   window.__pendingSubmit = null;
   try { var _h2 = loadHistory(); _h2.forEach(function (e) { if (entry && e.id === entry.id) delete e.pendingSend; });
     window.localStorage.setItem(HISTORY_KEY, JSON.stringify(_h2)); } catch (e) {}
   clearDraft();
+  clearFormInputs(); // 送信済み数量を画面に残さない（二重発注防止）
   showDone(data, !!entry, entry ? entry.id : "");
-}).catch(function () {
+}).catch(function (err) {
+  if (err && err.duplicateContent && !data.allowDuplicate) {
+    var dupMsg = { ja: "同じ内容の発注がすでにあります。このまま送ると二重になります。本当に送りますか？",
+      en: "An order with exactly the same contents already exists. Sending this will double it. Send anyway?",
+      ne: "ठ्याक्कै उही अर्डर पहिले नै छ। पठाउँदा दोहोरो हुन्छ। साँच्चै पठाउने हो?" };
+    if (window.confirm(dupMsg[currentLang] || dupMsg.ja)) {
+      data.allowDuplicate = true; doSend(); return;
+    }
+    // 送らない: 未送信履歴を取り消して発注済み画面に戻る
+    window.__orderSubmitting = false;
+    window.__pendingSubmit = null;
+    try { var _h3 = loadHistory().filter(function (e) { return !(entry && e.id === entry.id); });
+      window.localStorage.setItem(HISTORY_KEY, JSON.stringify(_h3)); } catch (e) {}
+    clearFormInputs();
+    renderOrderedPanel();
+    updateHistoryButton();
+    return;
+  }
   window.__orderSubmitting = false;
   var msg = { ja: "送信できませんでした。通信を確認して、もう一度発注ボタンを押してください。",
     en: "Could not send. Check your connection and tap the order button again.",
     ne: "पठाउन सकिएन। इन्टरनेट जाँचेर फेरि अर्डर बटन थिच्नुहोस्।" };
   showErrors([msg[currentLang] || msg.ja]);
 });
+}
+doSend();
 }
 document.getElementById("orderBtn").addEventListener("click", submitOrder);
 
@@ -2986,12 +3070,12 @@ hist.forEach(function (e) { if (!e.voided && e.dateISO && e.dateISO >= todayISO(
 var list = Object.keys(dates);
 if (!list.length) return;
 checking = true;
-var doneCount = 0, voidIds = {};
+var doneCount = 0, voidIds = {}, presentIds = {};
 list.forEach(function (date) {
 fetch("https://order-server.okiba-annai.workers.dev/api/orders?company=" + DUAL_SEND.company + "&date=" + date)
 .then(function (r) { return r.json(); })
 .then(function (d) {
-(d.orders || []).forEach(function (o) { if (o.voided && o.client_id) voidIds[o.client_id] = true; });
+(d.orders || []).forEach(function (o) { if (o.client_id) presentIds[o.client_id] = true; if (o.voided && o.client_id) voidIds[o.client_id] = true; });
 })
 .catch(function () {})
 .then(function () {
@@ -3000,12 +3084,21 @@ if (doneCount < list.length) return;
 checking = false;
 var raw;
 try { raw = JSON.parse(window.localStorage.getItem(HISTORY_KEY) || "[]"); } catch (e) { return; }
-var changed = false;
+var changed = false, resolvedPending = [];
 raw.forEach(function (e) {
-if (!e.voided && e.id && voidIds["dual-" + e.id]) { e.voided = true; changed = true; }
+if (!e.id) return;
+// 未送信扱い履歴をサーバー照合: サーバーにあれば確定（pending解除）、無ければ未送信のまま再送可能
+if (e.pendingSend && presentIds["dual-" + e.id]) { delete e.pendingSend; changed = true; resolvedPending.push(e); }
+if (!e.voided && voidIds["dual-" + e.id]) { e.voided = true; changed = true; }
 });
 if (!changed) return;
 try { window.localStorage.setItem(HISTORY_KEY, JSON.stringify(raw)); } catch (e) {}
+if (resolvedPending.length && !addMode) {
+try { var _cur = collect();
+if (_cur.items.length && matchesConfirmedOrder(dataSig(_cur))) clearFormInputs();
+else if (matchesConfirmedOrder(sigFromParts(_cur.dateISO, _cur.note, _cur.items.map(function (it) { return { ja: it.item.ja, qty: it.qty, unitIdx: it.unitIdx }; })))) clearDraft();
+} catch (e) {}
+}
 updateHistoryButton();
 renderOrderedPanel();
 if (document.getElementById("historyView").classList.contains("show")) renderHistory();
