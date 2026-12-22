@@ -1191,6 +1191,10 @@ function serverPayload(data) {
     })
   };
 }
+// サーバー1本化（2026-12-23本人決定「両方止めよ」）: Google予備並行送信は止める。
+// 旧システム（Googleフォーム・シート・旧集計）は消さず残す。再開する時は enabled を true に戻す。
+// DUAL_SEND.enabled=false は旧Google主送信への切り戻し用で、通常は true のまま（サーバー主送信）。
+var GOOGLE_BACKUP = { enabled: false };
 function googleBackupQueueKey() { return "google-backup-pending:" + DUAL_SEND.company; }
 function googleBackupLoad() {
   try { return JSON.parse(window.localStorage.getItem(googleBackupQueueKey()) || "[]"); }
@@ -1209,7 +1213,7 @@ function googleBackupLog(entry, err) {
   } catch (e) {}
 }
 function googleBackupFlush() {
-  if (!window.fetch || !serverReady()) return;
+  if (!GOOGLE_BACKUP.enabled || !window.fetch || !serverReady()) return;
   var q = googleBackupLoad();
   if (!q.length) return;
   var entry = q[0];
@@ -1237,7 +1241,7 @@ function googleBackupFlush() {
 }
 function googleBackupSend(data) {
   try {
-    if (!serverReady()) return;
+    if (!GOOGLE_BACKUP.enabled || !serverReady()) return;
     var entry = {
       client_id: "dual-" + (data.orderId || ""),
       text: buildText(data, "ja"),
