@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261221hyoki1";
+var PAGE_VERSION="20261222printsync1";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -141,6 +141,7 @@ h3.col-head{font-size:24px;margin:10px 0 4px;color:var(--leaf)}
 .pick .ne{font-size:18px;font-weight:normal;margin-left:6px}
 .pick-memo{border:2px solid var(--ink);padding:10px 12px;margin:14px 6px 6px;font-size:21px;min-height:60px;white-space:pre-wrap}
 .print-sheet{display:none}
+.meta-co{display:none}
 
 
 /* 4納品書（2026-12-20本人指定）: ピッキングベース、店ごと1枚、単価・金額なし */
@@ -191,16 +192,30 @@ h1,.sub,.row,.date-tabs,.summary,.tabs,.test-banner,#editor,.no-print{display:no
 .store:not(.open) .store-body{display:block!important}
 .store-head .arrow,.pick-one-btn{display:none!important}
 .store-top{display:block}
-.store-head{border-bottom:0.8pt solid #000;padding-bottom:2mm}
-.store-head .code{font-size:32pt}
-.store-head .sname{font-size:15pt}
-.store-head .meta{font-size:11pt;color:#000}
+/* 店舗別メモ（①②の後に1枚。メモが何もない時は印刷しない） */
+.memolist h2{font-size:16pt;font-weight:normal;margin:0 0 1mm}
+.memolist .gdate{text-align:right;font-size:11pt;margin-bottom:3mm}
+.memolist .mline{display:flex;align-items:baseline;border-bottom:0.4pt dotted #000;padding:1.6mm 0;font-size:13pt;line-height:1.45}
+.memolist .mcode{width:16mm;font-size:15pt}
+.memolist .mname{width:62mm;font-size:11pt}
+.memolist .mnote{flex:1;white-space:pre-wrap}
+/* ③ピッキング固定書式（サーバー版 .picking.sapana-pick と同じ。--ps=店ごとの倍率。
+   罫線間隔広め・文字大きめ・ネパール語特に大きく・上下スッキリ・注文なし薄字） */
+.store-head{border-bottom:0.8pt solid #000;padding-bottom:calc(1.2mm*var(--ps,0.85));position:relative}
+.store-head .code{font-size:calc(27pt*var(--ps,0.85));line-height:1}
+.store-head .sname{font-size:calc(13pt*var(--ps,0.85));display:inline-block;max-width:42%;vertical-align:bottom}
+.store-head .meta{font-size:calc(10.5pt*var(--ps,0.85));line-height:1.35;color:#000;float:right;text-align:right;margin-top:calc(5mm*var(--ps,0.85))}
+.store-head .meta .meta-count{display:none!important}
+.meta-co{display:inline!important}
+.pick-cols{gap:calc(4mm*var(--ps,0.85));margin-top:calc(1.4mm*var(--ps,0.85))}
+.pick-col{padding:0}
 .pick-col.heavy{border-right:none}
-.pick{font-size:var(--pick-fs,10.5pt);line-height:1.25;padding:1.2px 2px;border-bottom:0.4pt solid #000}
-.pick .ne{font-size:9pt;margin-left:4px}
-.pick.none{color:#000;font-weight:normal}
-.pick-memo{border:0.6pt solid #000;min-height:12mm;font-size:11pt;margin:3mm 0 0;padding:2mm 3mm}
-h3.col-head{font-size:12pt;color:#000;margin:6px 0 2px}
+.pick{font-size:calc(14pt*var(--ps,0.85));font-weight:bold;line-height:1.5;padding:calc(0.95mm*var(--ps,0.85)) 0;border-bottom:0.4pt solid #ccc!important}
+.pick .ne{font-size:calc(13pt*var(--ps,0.85));font-weight:bold;margin-left:5px;letter-spacing:-0.02em}
+.pick .qty{white-space:nowrap;font-weight:bold}
+.pick.none,.pick.none *{color:#aaa!important;font-weight:normal}
+.pick-memo{border:0.6pt solid #000;min-height:calc(8.5mm*var(--ps,0.85));font-size:calc(11pt*var(--ps,0.85));margin:calc(1.8mm*var(--ps,0.85)) 0 0;padding:calc(1.4mm*var(--ps,0.85)) calc(3mm*var(--ps,0.85));white-space:pre-wrap}
+h3.col-head{font-size:calc(12pt*var(--ps,0.85));color:#000;margin:0;padding:0 0 calc(0.4mm*var(--ps,0.85));border-bottom:0.4pt solid #bbb!important}
 
 #panel-delivery .delivery-note{display:none}
 .delivery-store .store-top{display:none!important}
@@ -219,8 +234,12 @@ body.print-one #panel-delivery{display:block!important}
 body.print-one #panel-delivery .store{display:none!important}
 body.print-one #panel-delivery .store.print-target{display:block!important;page-break-after:auto;break-after:auto}
 
-/* 印刷は完全白黒：白地・黒文字・黒罫線のみ。グレーの濃淡も使わない */
+/* 印刷は完全白黒：白地・黒文字・黒罫線のみ。グレーの濃淡も使わない（③注文なし薄字だけ例外） */
 *,*::before,*::after{color:#000!important;background:#fff!important;background-color:#fff!important;background-image:none!important;border-color:#000!important;outline-color:#000!important;box-shadow:none!important;text-shadow:none!important;-webkit-print-color-adjust:economy;print-color-adjust:economy}
+#panel-pick .pick.none,#panel-pick .pick.none *{color:#aaa!important}
+#panel-pick .pick{border-bottom-color:#ccc!important}
+#panel-pick h3.col-head{border-bottom-color:#bbb!important}
+body.print-all #panel-memo1,body.print-all #panel-memo2{display:none!important}
 }
 
 /* ===== 統一配置・配色（2026-12-20本人指定「ディップとサパナ見た目同じに」「見やすい配置で統一」「色がゴチャついてる」）=====
@@ -614,7 +633,9 @@ box-shadow:0 6px 0 var(--g-dark),0 12px 20px rgba(29,38,25,.22)}
 <div class="date-tabs" id="dateTabs"></div>
 <p class="summary" id="summary"></p>
 <section class="panel" id="panel-agg"></section>
+<section class="panel hidden" id="panel-memo1"></section>
 <section class="panel hidden" id="panel-matrix"></section>
+<section class="panel hidden" id="panel-memo2"></section>
 <section class="panel hidden" id="panel-pick"></section>
 <section class="panel hidden" id="panel-delivery"></section>
 <section class="panel hidden" id="panel-edit"></section>
@@ -622,8 +643,15 @@ box-shadow:0 6px 0 var(--g-dark),0 12px 20px rgba(29,38,25,.22)}
 <section class="shop-list no-print"><h2>店舗一覧（8支店）</h2><div class="shop-grid"><div class="shop-cell"><b>SDB</b><span class="shop-name">水道橋西口店</span><span class="shop-romaji">Suidobashi</span></div><div class="shop-cell"><b>AKA</b><span class="shop-name">赤坂見附店</span><span class="shop-romaji">Akasaka-Mitsuke</span></div><div class="shop-cell"><b>PAL</b><span class="shop-name">パレスサイド店</span><span class="shop-romaji">Palaceside</span></div><div class="shop-cell"><b>YKN</b><span class="shop-name">焼肉＆ミートビストロ・サパナ</span><span class="shop-romaji">Yakiniku Sapana</span></div><div class="shop-cell"><b>KUD</b><span class="shop-name">九段下店</span><span class="shop-romaji">Kudanshita</span></div><div class="shop-cell"><b>OTM</b><span class="shop-name">大手町店</span><span class="shop-romaji">Otemachi</span></div><div class="shop-cell"><b>KYB</b><span class="shop-name">京橋店</span><span class="shop-romaji">Kyobashi</span></div><div class="shop-cell"><b>SIN</b><span class="shop-name">品川店</span><span class="shop-romaji">Shinagawa</span></div></div></section>
 </div>
 <script>
-var PAGE_VERSION="20261221hyoki1";
+var PAGE_VERSION="20261222printsync1";
 var allOrders=[],selectedDate="",currentTab="agg",openShops={},openDeliveryShops={},editTarget=null,editKind="curry";
+/* サーバー版固定書式に合わせる（2026-12-22本人指定）: ブロッコリー・カリフラワー・コーンは軽い側。
+   ネパール語品名は手書き表記固定: 空芯菜 कुसीनसाई・豆苗 तोम्यो・1kgもやし मोयासी (1kg)。
+   共通データ(sapana-data.js)は発注画面と共有のため、この集計ページ内だけで上書きする */
+(function(){var neFix={"空芯菜":"कुसीनसाई","豆苗":"तोम्यो","1kgもやし":"मोयासी (1kg)"};
+[SAPANA.items,SAPANA.yakinikuItems].forEach(function(list){(list||[]).forEach(function(it){
+if(it[0]==="ブロッコリー"||it[0]==="カリフラワー"||it[0]==="コーン")it[3]=0;
+if(neFix[it[0]])it[5]=neFix[it[0]];});});})();
 /* 日付一覧（2026-12-20本人指定）: 18時を過ぎていない納品日を先に、しまった日も一緒に出す（新しい順＋済）。
    集計も18時で履歴にしまう（2026-12-20本人指定「集計表も18時で履歴にしまおう」）:
    納品日18:00（日本時間）を過ぎたらその日は履歴側。初期表示は次の納品日（なければ空）。
@@ -794,8 +822,20 @@ function render(){
   var shopCount=Object.keys(agg.per).length;
   document.getElementById("summary").textContent=orders.length?
     dateLabel(selectedDate)+"　"+orders.length+"件 ／ 店舗 "+shopCount+" ／ 品目 "+Object.keys(agg.totals).filter(function(k){return agg.totals[k]>0}).length:"まだないよ";
+  var scrollY=window.scrollY;
   fitPrintFonts(agg);renderTestBanner();renderAgg(agg);renderMatrix(agg,false);renderPick(agg);renderDelivery(agg);renderMatrix(agg,true);
+  renderMemoPanels(agg);
   showTab(currentTab);
+  if(window.scrollY!==scrollY)window.scrollTo(window.scrollX,scrollY);
+}
+function renderMemoPanels(agg){
+  var codes=SAPANA.stores.map(function(s){return s.code}).filter(function(c){return agg.notes[c]});
+  window.__hasMemo=codes.length>0; /* メモが何もない時はメモ用紙を印刷しない（2026-12-22本人指定） */
+  var html=codes.length?'<div class="print-sheet memolist"><h2>店舗別メモ</h2><div class="gdate">納品日 '+esc(dateLabel(selectedDate))+'</div>'
+    +codes.map(function(c){var st=storeOf(c);
+      return '<div class="mline"><span class="mcode">'+esc(c)+'</span><span class="mname">'+esc(st?st.name:"")+'</span><span class="mnote">'+esc(agg.notes[c])+'</span></div>';}).join("")+'</div>':"";
+  document.getElementById("panel-memo1").innerHTML=html;
+  document.getElementById("panel-memo2").innerHTML=html;
 }
 function renderTestBanner(){
   var t=[];try{t=JSON.parse(localStorage.getItem("sapana-test-orders")||"[]")}catch(e){}
@@ -920,14 +960,15 @@ function matrixHTML(agg,editable){
     }).join("")}
     var label=it[0]+(variantItems.filter(function(x){return x[0]===it[0]}).length>1?"（"+it[1]+"）":"");
     if(yakinikuEdit)return '<tr><td class="nm">'+esc(label)+'</td>'+cells(left)+'</tr>';
+    /* ②は途中計算「計」列を表示も印刷もなし（2026-12-22本人指定。⑤数量変更だけ従来通り） */
     return '<tr><td class="nm">'+esc(label)+'</td><td class="sougoukei">'+fmt(sougou)+'</td>'
-      +cells(left)+'<td class="kei">'+fmt(kei)+'</td>'+cells(right)+'</tr>';
+      +cells(left)+(editable?'<td class="kei">'+fmt(kei)+'</td>':"")+cells(right)+'</tr>';
   }).join("");
   if(yakinikuEdit)return '<div class="matrix-wrap"><table class="matrix yakiniku-matrix"><tr><th class="nm">品物</th>'
     +head(left)+'</tr>'+rows+'</table></div>';
   return '<h2 class="print-title">②店舗×品物　'+esc(dateLabel(selectedDate))+'</h2>'
     +'<div class="matrix-wrap"><table class="matrix"><tr><th class="nm">品物</th><th class="sougoukei">総<br>合<br>計</th>'
-    +head(left)+'<th class="kei">計</th>'+head(right)+'</tr>'+rows+'</table></div>';
+    +head(left)+(editable?'<th class="kei">計</th>':"")+head(right)+'</tr>'+rows+'</table></div>';
 }
 /* ⑤数量変更（DIPWAY型に統一 2026-12-21本人指定）: 元の数量・刻み・変更一覧 */
 function baseQtyCode(code,item){
@@ -1062,19 +1103,23 @@ function renderPick(agg){
   if(!codes.length){document.getElementById("panel-pick").innerHTML='<div class="empty">発注はまだないよ</div>';return}
   document.getElementById("panel-pick").innerHTML=codes.map(function(c){
     var st=storeOf(c),isOpen=!!openShops[c];
+    var NE_UNIT={"個":"वटा","本":"वटा","箱":"बाकस","パック":"प्याक","袋":"झोला"};
     function rows(list){return list.map(function(it){
       var q=(agg.per[c]||{})[it.key]||0;
-      return '<div class="pick'+(q?"":" none")+'"><span>☐ '+esc(it[0])+(it[5]?'<span class="ne">'+esc(it[5])+'</span>':"")+'</span><span class="qty">'+(q?fmt(q):"－")+" "+esc(it[1])+'</span></div>';
+      var un=it[1]+(NE_UNIT[it[1]]?" "+NE_UNIT[it[1]]:""); /* 単位にネパール語追加（2026-12-22本人指定） */
+      return '<div class="pick'+(q?"":" none")+'"><span>☐ '+esc(it[0])+(it[5]?'<span class="ne">'+esc(it[5])+'</span>':"")+'</span><span class="qty">'+(q?fmt(q):"－")+" "+esc(un)+'</span></div>';
     }).join("")}
     var shopItems=(st.type==="yakiniku"&&SAPANA.yakinikuItems.length)
       ?addExtraUnitRows(SAPANA.yakinikuItems.map(function(it){return variantRow(it,it[1],it[2])}),
           SAPANA.yakinikuItems,Object.keys((agg.per||{})[c]||{}))
       :curryVariantItems(agg,[c]);
     var picked=shopItems.filter(function(it){return ((agg.per[c]||{})[it.key]||0)>0}).length;
-    return '<div class="store'+(isOpen?" open":"")+'" data-code="'+c+'"><div class="store-top">'
+    var pickRowsN=Math.max(heavyItems(shopItems).length,lightItems(shopItems).length,1);
+    var ps=Math.min(0.90,25.4/pickRowsN).toFixed(3); /* サーバー版と同じ倍率（カレー30行=0.847、焼肉27行=0.90） */
+    return '<div class="store'+(isOpen?" open":"")+'" data-code="'+c+'" style="--ps:'+ps+'"><div class="store-top">'
       +'<button type="button" class="store-head" data-shop="'+c+'" data-panel="pick"><span class="arrow">'+(isOpen?"▲":"▼")+'</span> '
       +'<span class="code">'+c+'</span><br><span class="sname">'+esc(st.name)+'</span> '
-      +'<span class="meta">TEL '+esc(st.phone)+'　納品日 '+esc(dateLabel(selectedDate))+'　'+picked+'品目</span></button>'
+      +'<span class="meta"><span class="meta-co">Global SAPANA　</span>TEL '+esc(st.phone)+'　納品日 '+esc(dateLabel(selectedDate))+'<span class="meta-count">　'+picked+'品目</span></span></button>'
       +'<button type="button" class="pick-one-btn" data-code="'+c+'" data-panel="pick" aria-label="'+c+' この店だけ印刷">🖨 印刷</button></div>'
       +'<div class="store-body">'+voidBoxHTML(c)+'<div class="pick-cols"><div class="pick-col heavy"><h3 class="col-head">重い</h3>'+rows(heavyItems(shopItems))
       +'</div><div class="pick-col light"><h3 class="col-head">軽い</h3>'+rows(lightItems(shopItems))+'</div></div>'
@@ -1084,7 +1129,7 @@ function renderPick(agg){
     el.addEventListener("click",function(){var c=el.dataset.shop;openShops[c]=!openShops[c];render()});
   });
   document.querySelectorAll("#panel-pick .pick-one-btn").forEach(function(el){
-    el.addEventListener("click",function(){printOneStore(el.dataset.code,"pick")});
+    el.addEventListener("click",function(){var code=el.dataset.code;reloadThenPrint(function(){printOneStore(code,"pick")})});
   });
   document.querySelectorAll("#panel-pick .void-btn").forEach(function(el){
     el.addEventListener("click",function(){voidOrder(el.dataset.voidKey,el)});
@@ -1169,7 +1214,7 @@ function renderDelivery(agg){
     el.addEventListener("click",function(){var c=el.dataset.shop;openDeliveryShops[c]=!openDeliveryShops[c];render()});
   });
   document.querySelectorAll("#panel-delivery .pick-one-btn").forEach(function(el){
-    el.addEventListener("click",function(){printOneStore(el.dataset.code,"delivery")});
+    el.addEventListener("click",function(){var code=el.dataset.code;reloadThenPrint(function(){printOneStore(code,"delivery")})});
   });
 }
 /* タブと上部印刷ボタンの出し分け（DIPWAYと同じ）:
@@ -1182,9 +1227,9 @@ function showTab(k){
   ["agg","matrix","pick","delivery","edit"].forEach(function(x){
     document.getElementById("panel-"+x).classList.toggle("hidden",x!==k);
   });
-  document.getElementById("printAllBtn").style.display=(k==="agg")?"":"none";
+  document.getElementById("printAllBtn").style.display=(k==="agg"||k==="pick")?"":"none";
   var pb=document.getElementById("printBtn");
-  pb.style.display=(k==="agg"||k==="matrix"||k==="delivery")?"":"none";
+  pb.style.display=(k==="agg"||k==="matrix"||k==="pick"||k==="delivery")?"":"none";
   pb.textContent="🖨 印刷";
   if(k!=="edit"){document.getElementById("editor").innerHTML="";document.body.classList.remove("editor-open")}
 }
@@ -1200,6 +1245,7 @@ function printWith(setup){
   window.print();
 }
 function restorePrint(){
+  document.body.classList.remove("print-all","print-one");
   document.querySelectorAll(".panel,.store").forEach(function(el){
     el.style.removeProperty("display");el.style.removeProperty("page-break-after");
   });
@@ -1208,6 +1254,7 @@ function restorePrint(){
 window.addEventListener("afterprint",restorePrint);
 function printOneStore(code,panel){
   var panelId="panel-"+(panel||"pick");
+  document.body.classList.remove("print-all");document.body.classList.add("print-one");
   printWith(function(){
     document.querySelectorAll(".panel").forEach(function(el){setInline(el,el.id===panelId)});
     document.querySelectorAll("#"+panelId+" .store").forEach(function(el){
@@ -1227,16 +1274,20 @@ function showNoOrders(){
   document.body.appendChild(ov);
   document.getElementById("noOrdersClose").addEventListener("click",function(){ov.remove()});
 }
-document.getElementById("printBtn").addEventListener("click",function(){
+document.getElementById("printBtn").addEventListener("click",function(){reloadThenPrint(function(){
   if(!ordersForDate().length){showNoOrders();return}
+  var memoPanel=currentTab==="agg"?"panel-memo1":currentTab==="matrix"?"panel-memo2":"";
   printWith(function(){
     document.querySelectorAll(".panel").forEach(function(el){
-      setInline(el,el.id==="panel-"+currentTab);
+      setInline(el,el.id==="panel-"+currentTab||(window.__hasMemo&&el.id===memoPanel));
     });
+    if(currentTab==="pick"||currentTab==="delivery")
+      document.querySelectorAll("#panel-"+currentTab+" .store").forEach(function(el){setInline(el,true)});
   });
-});
-document.getElementById("printAllBtn").addEventListener("click",function(){
+})});
+document.getElementById("printAllBtn").addEventListener("click",function(){reloadThenPrint(function(){
   if(!ordersForDate().length){showNoOrders();return}
+  document.body.classList.remove("print-one");document.body.classList.add("print-all");
   printWith(function(){
     document.querySelectorAll(".panel").forEach(function(el){
       setInline(el,["panel-agg","panel-matrix","panel-pick"].indexOf(el.id)>=0);
@@ -1247,7 +1298,7 @@ document.getElementById("printAllBtn").addEventListener("click",function(){
       document.getElementById(id).style.pageBreakAfter="always";
     });
   });
-});
+})});
 document.querySelectorAll(".tab").forEach(function(t){
   t.addEventListener("click",function(){showTab(t.dataset.tab);render()});
 });
@@ -1374,7 +1425,9 @@ function mergeOrders(sheetList,jsonList){
   });
   return out;
 }
+var loadOrdersPromise=null;
 function loadOrders(manual){
+  if(loadOrdersPromise)return loadOrdersPromise;
   var btn=document.getElementById("refreshBtn");
   if(manual){btn.disabled=true;btn.textContent="読み込み中…"}
   var jobs=[fetch("orders.json?v="+Date.now(),{cache:"no-store"})
@@ -1387,7 +1440,7 @@ function loadOrders(manual){
   if(SAPANA.sheetId)jobs.push(resetP.then(function(){
     return loadFromSheet(SAPANA.sheetId).catch(function(){return []});
   }));
-  Promise.all(jobs).then(function(parts){
+  loadOrdersPromise=Promise.all(jobs).then(function(parts){
     /* parts[0]=orders.json、parts[1]=シート。履歴に残すため過去分も含めて統合する
        （テスト分は reset.json cutoff でシート側から除外済み） */
     var list=mergeOrders(parts[1]||[],parts[0]||[]);
@@ -1395,11 +1448,44 @@ function loadOrders(manual){
       var t=JSON.parse(localStorage.getItem("sapana-test-orders")||"[]");
       list=list.concat(t);
     }catch(e){}
-    list.forEach(function(o){(o.items||[]).forEach(function(it){it.name=canonItemName(it.name)})});
+    list.forEach(function(o){(o.items||[]).forEach(function(it){it.name=canonItemName(it.name)});
+      /* 取り込みデータのメモに店名行だけが入ることがある（実メモではないので紙・画面に出さない） */
+      if(o.note)o.note=String(o.note).split("\n").filter(function(l){return !/^(店名|支店名|会社名)[：:]/.test(l.trim())}).join("\n").trim();});
     /* 過去の納品分も読み込む（日付一覧用。表示は選んだ日付の分だけ） */
     allOrders=list.filter(function(o){return !!o.date&&!isVoided(o,VOID_LIST)});
     render();
-  }).then(function(){btn.disabled=false;btn.textContent="🔄 更新"});
+  }).then(function(){btn.disabled=false;btn.textContent="🔄 更新";loadOrdersPromise=null});
+  return loadOrdersPromise;
+}
+/* 開いたまま発注を読み直す（2026-12-22: 朝開いたまま午後に印刷すると朝の状態になる不具合対策。
+   サーバー版と同じく60秒ごと＋画面に戻った時。編集中は入力途中を消さないよう保留する） */
+function isEditingNow(){
+  var ae=document.activeElement;
+  if(ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA"||ae.tagName==="SELECT"))return true;
+  if(editTarget)return true;
+  return false;
+}
+function autoReloadOrders(){
+  if(document.hidden||isEditingNow())return;
+  if(document.getElementById("pdfPrintOverlay")||document.getElementById("noOrdersOverlay"))return;
+  loadOrders(false);
+}
+setInterval(autoReloadOrders,60000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)autoReloadOrders()});
+window.addEventListener("pageshow",autoReloadOrders);
+window.addEventListener("focus",autoReloadOrders);
+document.addEventListener("focusout",function(){setTimeout(autoReloadOrders,800)});
+/* 印刷前に最新データを読み直してから印刷する（読み直し中は二重押し防止） */
+var printReloadBusy=false;
+function reloadThenPrint(fn){
+  if(printReloadBusy)return;
+  printReloadBusy=true;
+  var ae=document.activeElement;
+  if(ae&&ae.blur)ae.blur();
+  var btns=[document.getElementById("printBtn"),document.getElementById("printAllBtn")];
+  btns.forEach(function(b){if(b)b.disabled=true});
+  function done(){printReloadBusy=false;btns.forEach(function(b){if(b)b.disabled=false})}
+  loadOrders(true).then(function(){done();fn()},function(){done();fn()});
 }
 document.getElementById("refreshBtn").addEventListener("click",function(){loadOrders(true)});
 loadOrders(false);
@@ -1478,7 +1564,11 @@ function captureCss(){
     /* 印刷は完全白黒：白地・黒文字・黒罫線のみ（グレーの濃淡も使わない） */
     +".pdf-root,.pdf-root *,.pdf-root *::before,.pdf-root *::after{color:#000!important;"
     +"background:#fff!important;background-color:#fff!important;background-image:none!important;"
-    +"border-color:#000!important;outline-color:#000!important}";
+    +"border-color:#000!important;outline-color:#000!important}"
+    /* ③注文なし薄字・薄罫線だけ例外 */
+    +".pdf-root #panel-pick .pick.none,.pdf-root #panel-pick .pick.none *{color:#aaa!important}"
+    +".pdf-root #panel-pick .pick{border-bottom-color:#ccc!important}"
+    +".pdf-root #panel-pick h3.col-head{border-bottom-color:#bbb!important}";
   captureCssCache=css;
   return css;
 }

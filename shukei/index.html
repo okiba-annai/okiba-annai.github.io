@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261222koqty2";
+var PAGE_VERSION="20261222printsync1";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -157,7 +157,8 @@ button.print-all{background:#7a1f1f;color:#fff;border-color:#7a1f1f}
 .store-top{display:flex;align-items:flex-start;gap:8px}
 .store-top .store-head{flex:1;min-width:0}
 .pick-one-btn{flex:none;margin:6px 2px 0;font-size:18px;padding:10px 12px;min-height:44px;background:#0a6b2d;color:#fff;border-color:#0a6b2d}
-.store:not(.open) .pick-one-btn{display:none}/* 印刷マークは店を開いた時だけ右上に出す */
+/* 店ごとの印刷ボタンは店を閉じたままでも見える（サーバー版と同じ。2026-12-22） */
+.meta-co{display:none}
 /* 1受注集計：数量変更＋単価記入（2026-12-19本人指定「1で数量変更と単価記入」本番）。
    数量の変更は1の合計だけの調整で、2店舗×品物・3ピッキングの内訳は変えない。 */
 .agg-note{font-size:20px;font-weight:bold;line-height:1.5;margin:8px 6px}
@@ -228,15 +229,22 @@ th,td{font-size:15px;padding:4px}.matrix{min-width:0;width:100%}.matrix th,.matr
 #panel-matrix{break-inside:avoid;page-break-inside:avoid}.store{break-inside:avoid;border:2px solid #000;margin:0;page-break-after:always;break-after:page}
 .store:last-child{page-break-after:auto;break-after:auto}
 .store{border:none;padding:0}
-.store h2{font-size:22px}.pick{font-size:13pt;padding:2.2px 2px;border-bottom:0.4pt solid #000;color:#000}
-.pick-col .pick.none{color:#000;font-size:13pt;font-weight:normal;text-align:left;padding:2.2px 2px}
-.pick-col h3{font-size:12.5pt;margin:8px 0 2px;padding:2px;border-bottom:0.4pt solid #000;background:#fff;color:#000}
+.store h2{font-size:22px}
+/* ③ピッキング印刷はサーバー版固定書式（.picking --fx-scale:1.06）と同じ寸法。注文なし薄字だけ白黒の例外 */
+.pick{font-size:13.78pt;font-weight:bold;line-height:1.45;padding:0.74mm 0;border-bottom:0.4pt solid #ccc!important;color:#000}
+.pick-col .pick.none{padding:0.74mm 0;text-align:left}
+.pick-col .pick.none,.pick-col .pick.none *{color:#aaa!important;font-size:13.78pt;font-weight:normal}
+.pick-cols{gap:8.5mm;margin-top:3.18mm}.pick-col{padding:0}
+.pick-col h3{font-size:13.25pt;margin:0;padding:0 0 1.06mm;border-bottom:0.4pt solid #bbb!important;background:#fff;color:#000}
 .pick-col.heavy{border-right:none}
-.pick-memo{border:0.6pt solid #000;min-height:17mm;font-size:11pt;margin:4mm 0 0;padding:2mm 3mm}
-.store-head{border-bottom:0.8pt solid #000;padding-bottom:2mm}
-.store-head .pick-code{font-size:32pt}.store-head .pick-sname{font-size:15pt}.store-head .pick-meta{font-size:11pt;color:#000}
+.pick-memo{border:0.6pt solid #000;min-height:18mm;font-size:11.66pt;margin:4.24mm 0 0;padding:2.12mm 3.18mm;white-space:pre-wrap}
+.store-head{border-bottom:0.85pt solid #000;padding-bottom:2.12mm;position:relative}
+.store-head .pick-code{font-size:33.92pt;line-height:1}.store-head .pick-sname{font-size:15.9pt}.store-head .pick-meta{font-size:11.66pt;color:#000;float:right;text-align:right;margin-top:6mm}
+.case-warn,.store-warn-mark,.warn-mark{display:none!important}
+.meta-co{display:inline!important}
+.matrix td.warn-cell,.pick.warn{box-shadow:none!important;background:#fff!important}
 .store:not(.open) .store-body{display:block!important}
-.store-head{font-size:22px;padding:0}.store-head .arrow{display:none}.store-head .sub2{display:block!important;font-size:16px}
+.store-head{font-size:22px;padding:0}.store-head .arrow{display:none}.store-head .sub2{display:none!important}
 .print-title{display:block;font-size:24px;margin:0 0 10px}
 body.print-all .panel,body.print-all .panel.hidden{display:block!important;page-break-after:always;break-after:page}
 body.print-all #panel-pick{page-break-after:auto;break-after:auto}
@@ -279,6 +287,10 @@ body.company-all .all-summary{font-size:14pt}
 /* 印刷は完全白黒：白地・黒文字・黒罫線のみ。グレーの濃淡も使わない（強調は太字と線の太さで） */
 *,*::before,*::after{color:#000!important;background:#fff!important;background-color:#fff!important;background-image:none!important;border-color:#000!important;outline-color:#000!important;box-shadow:none!important;text-shadow:none!important;-webkit-print-color-adjust:economy;print-color-adjust:economy}
 svg,svg *{fill:#000!important;stroke:#000!important}
+/* ③注文なし薄字・薄罫線だけ例外（サーバー版固定書式と同じ） */
+#panel-pick .pick.none,#panel-pick .pick.none *{color:#aaa!important}
+#panel-pick .pick{border-bottom-color:#ccc!important}
+#panel-pick .pick-col h3{border-bottom-color:#bbb!important}
 }
 
 /* 会社タブ（2026-12-19本人指定「アプリの方も会社タブわけね」）
@@ -608,11 +620,9 @@ font-weight:900;font-size:17px;line-height:1.5;border-radius:10px;padding:10px 1
 .pick.warn.qty{color:#b42318;font-weight:900}
 .store-warn-mark{color:#d92d20;font-weight:900}
 @media print{
-.case-warn{background:#fff!important;border:3px solid #000;color:#000;font-size:12pt;padding:2mm 3mm;margin:2mm 0}
-.matrix td.warn-cell{background:#fff!important;color:#000;font-weight:900;box-shadow:inset 0 0 0 2px #000}
-.pick.warn{background:#fff!important;box-shadow:inset 0 0 0 2px #000}
-.pick.warn.qty{color:#000;font-weight:900}
-.store-warn-mark{color:#000}
+/* トマト3ケース以上の注意事項は紙に載せない（2026-12-22本人指定。画面の警告は残す） */
+.case-warn,.store-warn-mark,.warn-mark{display:none!important}
+.matrix td.warn-cell,.pick.warn{background:#fff!important;box-shadow:none!important}
 }
 
 /* 横一列の色統一（2026-12-20本人指定「ここの色統一しよ」「全印刷だけちょい濃くして」）:
@@ -1081,8 +1091,9 @@ expandRows(heavyItems).map(goukeiLine).join("")+"</div><div class='gcol'>"+expan
 var memoNotes={};
 orders.forEach(function(o){if(o.note){var c=codeOf(o.shop);memoNotes[c]=(memoNotes[c]?memoNotes[c]+"\n":"")+o.note}});
 var memoCodes=Object.keys(memoNotes);
-var memoHTML="<div class='print-sheet memolist'><h2>店舗別メモ</h2><div class='gdate'>納品日 "+esc(dateLabel(selectedDate))+"</div>"+
-(memoCodes.length?memoCodes.map(function(c){return "<div class='mline'><span class='mcode'>"+esc(c)+"</span><span class='mname'>"+esc(SHOP_NAMES[c]||"")+"</span><span class='mnote'>"+esc(memoNotes[c])+"</span></div>"}).join(""):"<div class='none'>メモなし</div>")+"</div>";
+window.__hasMemo=memoCodes.length>0; /* メモが何もない時はメモ用紙を印刷しない（2026-12-22本人指定） */
+var memoHTML=memoCodes.length?"<div class='print-sheet memolist'><h2>店舗別メモ</h2><div class='gdate'>納品日 "+esc(dateLabel(selectedDate))+"</div>"+
+memoCodes.map(function(c){return "<div class='mline'><span class='mcode'>"+esc(c)+"</span><span class='mname'>"+esc(SHOP_NAMES[c]||"")+"</span><span class='mnote'>"+esc(memoNotes[c])+"</span></div>"}).join("")+"</div>":"";
 document.getElementById("panel-memo1").innerHTML=memoHTML;
 document.getElementById("panel-memo2").innerHTML=memoHTML;
 document.getElementById("panel-matrix").innerHTML=matrixHTML(false);
@@ -1097,12 +1108,12 @@ function pickRows(list){
 return list.map(function(it){
 var n=it[0],q=totalCode(n,c);
 var key=selectedDate+"|"+c+"|"+n,isDone=done[key];
-return "<div class='pick"+(q?"":" none")+(isDone?" done":"")+(isCaseWarn(n,c)?" warn":"")+"' data-key='"+esc(key)+"'><span><span class='box'>"+(isDone?"☑":"☐")+"</span> "+esc(n)+(isCaseWarn(n,c)?" ⚠":"")+"</span><span class='qty'>"+(q?fmt(q):"－")+" "+esc(pickUnit(n,c,it[1]))+"</span></div>"}).join("")}
+return "<div class='pick"+(q?"":" none")+(isDone?" done":"")+(isCaseWarn(n,c)?" warn":"")+"' data-key='"+esc(key)+"'><span><span class='box'>"+(isDone?"☑":"☐")+"</span> "+esc(n)+(isCaseWarn(n,c)?"<span class='warn-mark'> ⚠</span>":"")+"</span><span class='qty'>"+(q?fmt(q):"－")+" "+esc(pickUnit(n,c,it[1]))+"</span></div>"}).join("")}
 var rows=caseWarnHTML(c)+"<div class='pick-cols'><div class='pick-col heavy'><h3>重い</h3>"+pickRows(heavyPicked)+"</div><div class='pick-col light'><h3>軽い</h3>"+pickRows(lightPicked)+"</div></div>"+
 "<div class='pick-memo'>店舗からのメモ"+(memoNotes[c]?"\n"+esc(memoNotes[c]):"")+"</div>";
 var remain=picked.filter(function(it){return !done[selectedDate+"|"+c+"|"+it[0]]}).length;
 var isOpen=!!openShops[c];
-return "<div class='store"+(isOpen?" open":"")+"' data-code='"+esc(c)+"'><div class='store-top'><button type='button' class='store-head' data-shop='"+esc(c)+"' data-panel='pick'><span class='arrow'>"+(isOpen?"▲":"▼")+"</span><span class='pick-code'>"+esc(c)+"</span><br><span class='pick-sname'>"+esc(FIXED_PICK_STORES[c][0])+"</span> <span class='pick-meta'>TEL "+esc(FIXED_PICK_STORES[c][1])+"　納品日 "+esc(dateLabel(selectedDate))+"</span><span class='sub2'>"+(caseWarnings(c).length?"<span class='store-warn-mark'>⚠ 3ケース以上、確認して　</span>":"")+picked.length+"品目"+(remain<picked.length?"　残り"+remain+"品目":"")+"</span></button><button type='button' class='pick-one-btn' data-code='"+esc(c)+"' data-panel='pick' aria-label='"+esc(c)+" この店だけ印刷'>🖨 印刷</button></div><div class='store-body'>"+rows+"</div></div>"}).join(""):empty;
+return "<div class='store"+(isOpen?" open":"")+"' data-code='"+esc(c)+"'><div class='store-top'><button type='button' class='store-head' data-shop='"+esc(c)+"' data-panel='pick'><span class='arrow'>"+(isOpen?"▲":"▼")+"</span><span class='pick-code'>"+esc(c)+"</span><br><span class='pick-sname'>"+esc(FIXED_PICK_STORES[c][0])+"</span> <span class='pick-meta'><span class='meta-co'>DIPWAY JAPAN　</span>TEL "+esc(FIXED_PICK_STORES[c][1])+"　納品日 "+esc(dateLabel(selectedDate))+"</span><span class='sub2'>"+(caseWarnings(c).length?"<span class='store-warn-mark'>⚠ 3ケース以上、確認して　</span>":"")+picked.length+"品目"+(remain<picked.length?"　残り"+remain+"品目":"")+"</span></button><button type='button' class='pick-one-btn' data-code='"+esc(c)+"' data-panel='pick' aria-label='"+esc(c)+" この店だけ印刷'>🖨 印刷</button></div><div class='store-body'>"+rows+"</div></div>"}).join(""):empty;
 
 /* 4納品書（2026-12-20本人指定）: 3ピッキングの店ごと品目・数量がベース。
    店ごとに1枚、納品日・店名・品目・数量・単位だけ。単価・金額は入れない。
@@ -1190,7 +1201,8 @@ if(el.getAttribute("data-panel")==="delivery")openDeliveryShops[sh2]=!openDelive
 else openShops[sh2]=!openShops[sh2];
 render();})});
 document.querySelectorAll(".pick-one-btn").forEach(function(el){el.addEventListener("click",function(){
-printOneStore(el.getAttribute("data-code"),el.getAttribute("data-panel")||"pick");})});
+var code=el.getAttribute("data-code"),panel=el.getAttribute("data-panel")||"pick";
+reloadThenPrint(function(){printOneStore(code,panel)});})});
 document.querySelectorAll("#panel-edit td.editable").forEach(function(el){el.addEventListener("click",function(){
 editTarget={code:el.getAttribute("data-code"),item:el.getAttribute("data-item")};
 document.querySelectorAll("#panel-edit td.editable.selected").forEach(function(x){x.classList.remove("selected")});
@@ -1212,9 +1224,9 @@ var currentTab="agg";
 // 4納品書=上部ボタンで全店分（店内マークでその店だけ） / 5数量変更=なし
 // 一括印刷は1・2・3だけ（2026-12-20本人指定。納品書は含めない）
 function updatePrintButtons(k){
-document.getElementById("printAllBtn").style.display=(k==="agg")?"":"none";
+document.getElementById("printAllBtn").style.display=(k==="agg"||k==="pick")?"":"none";
 var pb=document.getElementById("printBtn");
-pb.style.display=(k==="agg"||k==="matrix"||k==="delivery")?"":"none";
+pb.style.display=(k==="agg"||k==="matrix"||k==="pick"||k==="delivery")?"":"none";
 pb.textContent="🖨 印刷";}
 function showTab(k){currentTab=k;updatePrintButtons(k);
 document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x.dataset.tab===k)});
@@ -1276,7 +1288,7 @@ function showNoOrders(){
   document.body.appendChild(ov);
   document.getElementById("noOrdersClose").addEventListener("click",function(){ov.remove()});
 }
-document.getElementById("printBtn").addEventListener("click",function(){
+document.getElementById("printBtn").addEventListener("click",function(){reloadThenPrint(function(){
 if(!orders.length){showNoOrders();return}
 document.body.classList.remove("print-all");
 // 3ピッキングで開いている店がちょうど1店なら、その店だけ1枚印刷する
@@ -1285,10 +1297,11 @@ var openStores=document.querySelectorAll("#panel-pick .store.open");
 if(openStores.length===1){printOneStore(openStores[0].getAttribute("data-code"));return}}
 clearPrintOne();
 if(currentTab==="edit")showTab("matrix");
-// この表だけ：他パネルをinlineで隠してから印刷する
-document.querySelectorAll(".panel").forEach(function(el){setPrintInline(el,el.id==="panel-"+currentTab)});
+// この表だけ：他パネルをinlineで隠してから印刷する。①②はメモがある時だけ店舗別メモも1枚付ける（サーバー版と同じ）
+var memoPanel=currentTab==="agg"?"panel-memo1":currentTab==="matrix"?"panel-memo2":"";
+document.querySelectorAll(".panel").forEach(function(el){setPrintInline(el,el.id==="panel-"+currentTab||(window.__hasMemo&&el.id===memoPanel))});
 if(currentTab==="pick"||currentTab==="delivery")document.querySelectorAll("#panel-"+currentTab+" .store").forEach(function(el){setPrintInline(el,true)});
-printAfterPaint()});
+printAfterPaint()})});
 // 一括印刷：1タブのボタンから 1受注集計→2店舗×品物→3ピッキング全店（納品書は含めない）
 // 隠れているパネルを印刷前に明示的に開く（タブ状態に依存させない）
 var printAllPanels=["panel-agg","panel-matrix","panel-pick"];
@@ -1297,7 +1310,7 @@ document.body.classList.remove("print-all");clearPrintOne();
 document.getElementById("panel-memo1").classList.add("hidden");
 document.getElementById("panel-memo2").classList.add("hidden");
 showTab(currentTab)}
-document.getElementById("printAllBtn").addEventListener("click",function(){
+document.getElementById("printAllBtn").addEventListener("click",function(){reloadThenPrint(function(){
 if(!orders.length){showNoOrders();return}
 printAllPanels.forEach(function(id){document.getElementById(id).classList.remove("hidden")});
 document.getElementById("panel-edit").classList.add("hidden");
@@ -1307,7 +1320,7 @@ printAllPanels.forEach(function(id){setPrintInline(document.getElementById(id),t
 ["panel-memo1","panel-memo2","panel-edit","panel-delivery"].forEach(function(id){setPrintInline(document.getElementById(id),false)});
 document.querySelectorAll("#panel-pick .store").forEach(function(el){setPrintInline(el,true)});
 document.body.classList.add("print-all");
-printAfterPaint()});
+printAfterPaint()})});
 window.addEventListener("afterprint",restoreAfterPrintAll);
 if(window.matchMedia){var printMq=window.matchMedia("print");var onPrintMq=function(e){if(!e.matches)restoreAfterPrintAll()};if(printMq.addEventListener)printMq.addEventListener("change",onPrintMq);else if(printMq.addListener)printMq.addListener(onPrintMq)}
 render();
@@ -1384,10 +1397,15 @@ document.head.appendChild(s);
 }
 // === サーバー直接読みここまで ===
 // 発注を読み込んで集計する（シート直接読み → ダメなら orders.json）
+var loadOrdersPromise=null;
 function loadOrders(manual){
+if(loadOrdersPromise)return loadOrdersPromise;
 var btn=document.getElementById("refreshBtn");
 if(manual&&btn){btn.disabled=true;btn.textContent="読み込み中…"}
 function apply(list){
+var DIP_ALIAS={"スペアミント":"ミント","たくわん":"たくあん","赤キャベツ":"紫キャベツ","長ネギ":"長ねぎ","むきにんにく":"ムキニンニク","万能ねぎ":"小ねぎ","万能ネギ":"小ねぎ","リンゴ":"りんご","アスパラ":"アスパラガス","いんげん":"インゲン"};
+list.forEach(function(o){(o.items||[]).forEach(function(it){if(DIP_ALIAS[it.name])it.name=DIP_ALIAS[it.name]});
+if(o.note)o.note=String(o.note).split("\n").filter(function(l){return !/^(店名|支店名|会社名)[：:]/.test(l.trim())}).join("\n").trim()});
 allOrders=list;applyDateFilter();
 render();
 if(manual&&btn)btn.textContent="🔄 更新";
@@ -1436,9 +1454,41 @@ fromJson().catch(function(){return null})
 if(!pair[0]&&!pair[1])throw new Error("both failed");
 apply(mergeOrders(pair[0],pair[1]));
 });
-return p.catch(function(){
+loadOrdersPromise=p.catch(function(){
 if(manual&&btn)btn.textContent="もう一度押してね";
-}).then(function(){if(btn)btn.disabled=false});
+}).then(function(){if(btn)btn.disabled=false;loadOrdersPromise=null});
+return loadOrdersPromise;
+}
+/* 開いたまま発注を読み直す（2026-12-22: 朝開いたまま午後に印刷すると朝の状態になる不具合対策。
+   サーバー版と同じく60秒ごと＋画面に戻った時。編集中（入力欄フォーカス・数量変更シート表示中）は
+   入力途中の数量・単価を消さないよう読み直しを保留し、編集が終わってから読み直す） */
+function isEditingNow(){
+var ae=document.activeElement;
+if(ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA"||ae.tagName==="SELECT"))return true;
+if(typeof editTarget!=="undefined"&&editTarget)return true;
+return false}
+function autoReloadOrders(){
+if(document.hidden||isEditingNow())return;
+if(document.getElementById("pdfPrintOverlay")||document.getElementById("noOrdersOverlay"))return;
+loadOrders(false);
+if(typeof loadSapanaOrders==="function")loadSapanaOrders().then(function(){if(typeof renderAllCompany==="function")renderAllCompany()});
+}
+setInterval(autoReloadOrders,60000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)autoReloadOrders()});
+window.addEventListener("pageshow",autoReloadOrders);
+window.addEventListener("focus",autoReloadOrders);
+document.addEventListener("focusout",function(){setTimeout(autoReloadOrders,800)});
+/* 印刷前に最新データを読み直してから印刷する（読み直し中は二重押し防止） */
+var printReloadBusy=false;
+function reloadThenPrint(fn){
+if(printReloadBusy)return;
+printReloadBusy=true;
+var ae=document.activeElement;
+if(ae&&ae.blur)ae.blur(); /* 入力途中の数量・単価はchangeで保存してから読み直す */
+var btns=[document.getElementById("printBtn"),document.getElementById("printAllBtn")];
+btns.forEach(function(b){if(b)b.disabled=true});
+function done(){printReloadBusy=false;btns.forEach(function(b){if(b)b.disabled=false})}
+loadOrders(true).then(function(){done();fn()},function(){done();fn()});
 }
 document.getElementById("refreshBtn").addEventListener("click",function(){loadOrders(true)});
 loadOrders(false);
@@ -1711,7 +1761,12 @@ function captureCss(){
     /* 印刷は完全白黒：白地・黒文字・黒罫線のみ（グレーの濃淡も使わない） */
     +".pdf-root,.pdf-root *,.pdf-root *::before,.pdf-root *::after{color:#000!important;"
     +"background:#fff!important;background-color:#fff!important;background-image:none!important;"
-    +"border-color:#000!important;outline-color:#000!important}";
+    +"border-color:#000!important;outline-color:#000!important}"
+    /* ③注文なし薄字・薄罫線だけ例外。注意事項は紙に出さない */
+    +".pdf-root #panel-pick .pick.none,.pdf-root #panel-pick .pick.none *{color:#aaa!important}"
+    +".pdf-root #panel-pick .pick{border-bottom-color:#ccc!important}"
+    +".pdf-root #panel-pick .pick-col h3{border-bottom-color:#bbb!important}"
+    +".pdf-root .case-warn,.pdf-root .store-warn-mark,.pdf-root .warn-mark{display:none!important}";
   captureCssCache=css;
   return css;
 }
