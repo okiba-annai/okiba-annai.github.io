@@ -11,7 +11,7 @@
    旧版だった場合に二度と直らなかった（2026-12-19 本人実機で旧版のままの可能性）。
    今回は間隔（60秒）だけ空けて再試行し、戻ってきた時（pageshow/表示/フォーカス）も確認する。
    ページを更新したら PAGE_VERSION を必ず変えること。 */
-var PAGE_VERSION="20261222printsync1";
+var PAGE_VERSION="20261222printsync2";
 (function(){
   var lastCheck=0,reloading=false;
   function reloadTo(version){
@@ -159,6 +159,7 @@ button.print-all{background:#7a1f1f;color:#fff;border-color:#7a1f1f}
 .pick-one-btn{flex:none;margin:6px 2px 0;font-size:18px;padding:10px 12px;min-height:44px;background:#0a6b2d;color:#fff;border-color:#0a6b2d}
 /* 店ごとの印刷ボタンは店を閉じたままでも見える（サーバー版と同じ。2026-12-22） */
 .meta-co{display:none}
+.meta-br{display:none}
 /* 1受注集計：数量変更＋単価記入（2026-12-19本人指定「1で数量変更と単価記入」本番）。
    数量の変更は1の合計だけの調整で、2店舗×品物・3ピッキングの内訳は変えない。 */
 .agg-note{font-size:20px;font-weight:bold;line-height:1.5;margin:8px 6px}
@@ -238,10 +239,16 @@ th,td{font-size:15px;padding:4px}.matrix{min-width:0;width:100%}.matrix th,.matr
 .pick-col h3{font-size:13.25pt;margin:0;padding:0 0 1.06mm;border-bottom:0.4pt solid #bbb!important;background:#fff;color:#000}
 .pick-col.heavy{border-right:none}
 .pick-memo{border:0.6pt solid #000;min-height:18mm;font-size:11.66pt;margin:4.24mm 0 0;padding:2.12mm 3.18mm;white-space:pre-wrap}
-.store-head{border-bottom:0.85pt solid #000;padding-bottom:2.12mm;position:relative}
-.store-head .pick-code{font-size:33.92pt;line-height:1}.store-head .pick-sname{font-size:15.9pt}.store-head .pick-meta{font-size:11.66pt;color:#000;float:right;text-align:right;margin-top:6mm}
+/* ③見出し配置はサーバー版 .picking .head と同じ（2026-12-22）:
+   左に店コード＋店名、右に会社名・TEL／納品日の2行を右寄せ。店名と会社名をくっつけない */
+.store-head{display:flex;justify-content:space-between;align-items:flex-end;width:100%;border-bottom:0.85pt solid #000;padding:0 0 2.12mm;position:relative}
+.head-left{min-width:0}
+.store-head .pick-code{display:block;font-size:33.92pt;line-height:1}
+.store-head .pick-sname{display:block;font-size:15.9pt;margin-top:1.06mm}
+.store-head .pick-meta{flex:none;font-size:11.66pt;line-height:1.6;color:#000;text-align:right;white-space:nowrap}
 .case-warn,.store-warn-mark,.warn-mark{display:none!important}
 .meta-co{display:inline!important}
+.meta-br{display:inline!important}
 .matrix td.warn-cell,.pick.warn{box-shadow:none!important;background:#fff!important}
 .store:not(.open) .store-body{display:block!important}
 .store-head{font-size:22px;padding:0}.store-head .arrow{display:none}.store-head .sub2{display:none!important}
@@ -1113,7 +1120,7 @@ var rows=caseWarnHTML(c)+"<div class='pick-cols'><div class='pick-col heavy'><h3
 "<div class='pick-memo'>店舗からのメモ"+(memoNotes[c]?"\n"+esc(memoNotes[c]):"")+"</div>";
 var remain=picked.filter(function(it){return !done[selectedDate+"|"+c+"|"+it[0]]}).length;
 var isOpen=!!openShops[c];
-return "<div class='store"+(isOpen?" open":"")+"' data-code='"+esc(c)+"'><div class='store-top'><button type='button' class='store-head' data-shop='"+esc(c)+"' data-panel='pick'><span class='arrow'>"+(isOpen?"▲":"▼")+"</span><span class='pick-code'>"+esc(c)+"</span><br><span class='pick-sname'>"+esc(FIXED_PICK_STORES[c][0])+"</span> <span class='pick-meta'><span class='meta-co'>DIPWAY JAPAN　</span>TEL "+esc(FIXED_PICK_STORES[c][1])+"　納品日 "+esc(dateLabel(selectedDate))+"</span><span class='sub2'>"+(caseWarnings(c).length?"<span class='store-warn-mark'>⚠ 3ケース以上、確認して　</span>":"")+picked.length+"品目"+(remain<picked.length?"　残り"+remain+"品目":"")+"</span></button><button type='button' class='pick-one-btn' data-code='"+esc(c)+"' data-panel='pick' aria-label='"+esc(c)+" この店だけ印刷'>🖨 印刷</button></div><div class='store-body'>"+rows+"</div></div>"}).join(""):empty;
+return "<div class='store"+(isOpen?" open":"")+"' data-code='"+esc(c)+"'><div class='store-top'><button type='button' class='store-head' data-shop='"+esc(c)+"' data-panel='pick'><span class='arrow'>"+(isOpen?"▲":"▼")+"</span><span class='head-left'><span class='pick-code'>"+esc(c)+"</span><br><span class='pick-sname'>"+esc(FIXED_PICK_STORES[c][0])+"</span></span> <span class='pick-meta'><span class='meta-co'>DIPWAY JAPAN　</span>TEL "+esc(FIXED_PICK_STORES[c][1])+"　<br class='meta-br'>納品日 "+esc(dateLabel(selectedDate))+"</span><span class='sub2'>"+(caseWarnings(c).length?"<span class='store-warn-mark'>⚠ 3ケース以上、確認して　</span>":"")+picked.length+"品目"+(remain<picked.length?"　残り"+remain+"品目":"")+"</span></button><button type='button' class='pick-one-btn' data-code='"+esc(c)+"' data-panel='pick' aria-label='"+esc(c)+" この店だけ印刷'>🖨 印刷</button></div><div class='store-body'>"+rows+"</div></div>"}).join(""):empty;
 
 /* 4納品書（2026-12-20本人指定）: 3ピッキングの店ごと品目・数量がベース。
    店ごとに1枚、納品日・店名・品目・数量・単位だけ。単価・金額は入れない。
